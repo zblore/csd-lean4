@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-283; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-284; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -565,6 +565,13 @@ before the meeting).
    `2M + 1250 n² (π/2 + 4/k)`. Left of R5: (γ6b) an event carrier with a sharp
    arrival (the fine packet as the event carrier too), so that the event's time is
    resolved and can be late; then the readings as functions of it.
+   (γ6b) is done (2026-11-29, `RecordLayer/UnifiedReleasedLate.lean`, UD-284): event
+   carrier the fine packet of index `m`, `s₁ = 1250 m² (π/2 − 1/k)`, dwell
+   `1250 m²/k`, gate rate `1/(7500 (m² + n²))`, detector rate
+   `k/(13750 (m² + n²))`, reading time `5000 (m² + n²)/k`, `7 (m² + n²) ≤ 3 k n²`;
+   the first reading uses the clock bound `c (u − s₁)` and not `c u`. Left of R5:
+   (γ6c) an event moved inside one arena (a packet started at another site, or a
+   window that delays the gate), so that two event times are one system.
    What (c) and (d) have to deliver for the chart is R1 to R7 of the contract's §9.4
    (2026-11-26): the time located within the reading time, both controls, and for
    `d ≥ 2` a return that reaches `d + 1` receivers in general position.
