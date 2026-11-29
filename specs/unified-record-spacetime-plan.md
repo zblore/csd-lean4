@@ -1606,6 +1606,7 @@ fibres where the profiles vanish (`RecordLayer/UnifiedRadarRun.lean`, BACKLOG ~~
 | UD-283 | **The released return, the detector's count located (UA-8, UA-20, UA-22; UO-26, R5 of §9.4 in part).** The event carrier, its region and the fibres are those of UD-282. The return carrier is the fine packet of index `n` of UD-108 on a ring of at least `640000 n³` sites, the detector on the far half, `c = 1`. (i) For `n ≥ 100 k³` the packet's free occupancy of the far half is at most `1/(100k)` up to its own time `1250 n² (π/2 − 1/k)` and at least `1 − 1/(100k)` on `[1250 n² (π/2 + 1/k), 1250 n² (3π/2 − 1/k)]`. (ii) For `k ≥ 2`, `n ≥ 100 k³`, `M k ≤ n²` the detector counts `0` at the flow time `1250 n² (π/2 − 1/k)` and `1` at `2M + 1250 n² (π/2 + 4/k)`. (iii) The control: with the event pointer coupled to nothing it counts `0` at the later time. (iv) Both times are within the relative distance `13/(5k)` of `625π n²`, a quarter of the ring over the packet's velocity `4/5`; the first is later than `2M`, the end of the event's window | `two_fifths_sq_le_one_sub_cos`, `fineTail_le`, `arenaObs_farHalf_finePacket_le`, `le_arenaObs_farHalf_finePacket`, `released_located_instance`, `released_located_idle_instance`, `releasedLocated_window` (`RecordLayer/UnifiedReleasedLocated.lean`) | the event's time (between `M/4` and `2M ≤ 2n²/k`) is inside the error: no run has a late event, and that the count's time moves with the event's is not shown; the prediction `625π n²` uses the supplied velocity, ring length and `c = 1`, and with another `c` the delay is divided by `c` (UO-32 not touched); a family of arenas, the ring, the rates and the window fitted to `M`, `n`, `k`; three fifths of the gap between the readings is the detector's reading time; one fibre, a product ray, the event's pointer not read, the event the arrival of UD-245; flow times (R7 untouched) |
 | UD-284 | **The released return, a late event (UA-8, UA-20, UA-22; UO-26, R5 of §9.4 on one fibre).** (i) The abstract statement with the first reading after the event's start: "count `0` at `t₁`" from `s₁ ≤ t₁` and `c (t₁ − s₁) ≤ τ₁`, where `s₁` is the time up to which the event's occupancy is small. (ii) An instance in which both carriers are fine packets of UD-108: the event carrier of index `m` on its own ring, read on the far half, so that the event has the time `625π m²` at the margin `1/k`; the return carrier of index `n`; `c = 1`. For `k ≥ 2`, `m, n ≥ 100 k³`, `7 (m² + n²) ≤ 3 k n²` the detector counts `0` at the flow time `1250 (m² + n²)(π/2 − 1/k)` and `1` at `1250 (m² + n²)(π/2 + 6/k)`. (iii) The control: with the event pointer coupled to nothing it counts `0` at the later time. (iv) Both times are within the relative distance `4/k` of `625π (m² + n²)`, the event's time plus the return's transit time. (v) For `k ≥ 6` and `m'² + n² ≥ 2 (m² + n²)` the run with the event index `m'` still counts `0` at a time not earlier than the time at which the run with the index `m` counts `1` | `released_detector_late_records_of_occupancy`, `releasedLate_gate`, `releasedLate_detector`, `releasedLate_times`, `released_late_instance`, `released_late_idle_instance`, `releasedLate_window`, `releasedLate_separated` (`RecordLayer/UnifiedReleasedLate.lean`) | the event is made late by the index of its ring (length and hop), so two event times are two arenas: no theorem moves the event inside one arena; both velocities, both distances and `c = 1` are supplied, and with another `c` the second term is divided by `c` (UO-32 not touched); a family of arenas, both rings, the rates and the window fitted to `m`, `n`, `k`; the event's time is at most about `0.43 k` transit times; `δ` holds the gate's opening time and the detector's reading time; one fibre, a product ray, the event's pointer not read, the event one carrier reaching a region; flow times (R7 untouched) |
 | UD-285 | **The released return, the event moved inside one arena (UA-8, UA-20, UA-22; UO-26, R5 of §9.4 on one fibre).** The readout is that of UD-284 and does not depend on `θ`. (i) The free carrier started on the fine packet advanced by `θ`: its occupancy of the far half at the flow time `τ` is the packet's weight at `θ + τ`, at most `1/(100k)` while `θ + τ ≤ 1250 m² (π/2 − 1/k)` and at least `1 − 1/(100k)` on `[1250 m² (π/2 + 1/k), 1250 m² (3π/2 − 1/k)]`. (ii) For `0 ≤ θ ≤ 1250 m² (π/2 − 1/k)` and the hypotheses of UD-284 the detector counts `0` at the flow time `1250 (m² + n²)(π/2 − 1/k) − θ` and `1` at `1250 (m² + n²)(π/2 + 6/k) − θ`. (iii) The control at the same start counts `0` at the later time. (iv) The two times are `625π (m² + n²) − θ` minus `1250 (m² + n²)/k` and plus `7500 (m² + n²)/k`. (v) If `θ' ≥ θ + 8750 (m² + n²)/k`, the run started at `θ'` counts `1` no later than the time at which the run started at `θ` still counts `0` | `chainProp_finePacket_add`, `finePacket_ne_zero_at`, `arenaObs_farHalf_free_finePacket_at`, `arenaObs_farHalf_finePacket_at_le`, `le_arenaObs_farHalf_finePacket_at`, `released_shifted_instance`, `released_shifted_idle_instance`, `releasedShifted_readings`, `releasedShifted_separated` (`RecordLayer/UnifiedReleasedShifted.lean`) | the start `θ` is the fine packet after the free flow time `θ`, not a translation of the ring, and the event is moved earlier than `625π m²`, not later; the speeds and `c = 1` are supplied (UO-32 not touched); one arena for all `θ` but a family in `m`, `n`, `k`; one fibre, a product ray, the event's pointer not read, the event one carrier reaching a region; flow times (R7 untouched) |
+| UD-286 | **The released return on an open set of fibres of the event pointer (UA-8, UA-20, UA-22; UO-26, R2 and R3 of §9.4 in part).** (i) The carrier coupled to its pointer through the far half's projector, on a fibre `φ`: its occupancy of the far half at the flow time `s ≥ 0` is within `2 s |f(φ)|` of the free carrier's. (ii) The set `releasedEventFibres m n k` of the conserved angles `φ` with `|f(φ)| · 1150000 k (m² + n²) < 1` and the rate `−2 f'(φ)` within one part in a hundred of `1/(7500 (m² + n²))` is open, contains `0`, and has positive measure. (iii) With the window `gateWindow (1/6) (m²/(150 k (m² + n²))) (m²/(7 k (m² + n²))) (4/5)` and the rest of the readout of UD-284: for every `φ` in that set, every start `θ` of UD-285 and every ready detector angle on the detector's fibre `0`, the detector counts `0` at `1250 (m² + n²)(π/2 − 1/k) − θ` and `1` at `1250 (m² + n²)(π/2 + 6/k) − θ`. (iv) The control on the same fibres counts `0` at the later time | `abs_arenaObs_farHalf_coupled_sub_free_le`, `arenaObs_farHalf_coupled_finePacket_at_le`, `le_arenaObs_farHalf_coupled_finePacket_at`, `releasedEventFibres`, `isOpen_releasedEventFibres`, `zero_mem_releasedEventFibres`, `volume_releasedEventFibres_pos`, `releasedFibre_gate`, `releasedFibre_err`, `released_fibre_instance`, `released_fibre_idle_instance` (`RecordLayer/UnifiedReleasedFibres.lean`) | **the detector's fibre is still the one value `χ₂ = 0`**: the flow with the detector is solved only where its profile vanishes; on `h(χ₂) ≠ 0` the return carrier runs under `c · b · H_R + h(χ₂) Q`, a generator that changes in time and whose terms do not commute, and no bound for it is proved; so the pairs `(φ, χ₂)` reached are an open set times a point, of measure zero, and R3's aim is not met; the window differs from UD-284's; the speeds and `c = 1` supplied; a product ray, the event's pointer not read; flow times |
 
 Exact scope of UD-89 to UD-91. What they give. The records of UD-85 and UD-88 are written by fast
 detectors on a carrier that is at the detector from the start. Here the carrier starts away from
@@ -3764,6 +3765,19 @@ speed (UO-32); one system for all `k`; R2 on every fibre, R3 on a set of positiv
 measure, the meeting of UD-261 as the event, the event's own count, R6, R7. No new
 assumption.
 
+Exact scope of UD-286 (BACKLOG #437; assumptions UA-8, UA-20, UA-22; obligation UO-26).
+What it gives. The instance of UD-285 and its control on every fibre `φ` of the event
+pointer in an open set of positive measure, and from every ready angle of the detector's
+pointer: on those fibres the event carrier is coupled to its pointer, and the Duhamel
+bound of UD-57 keeps its occupancy within `1/(100k)` of the free one up to the second
+reading. What it does not give. A set of positive measure of pairs `(φ, χ₂)`: the
+detector's conserved angle is `0`, because the flow with the detector is solved only
+where its profile vanishes. To leave that fibre one needs the return carrier under
+`c · b(a(u)) · H_R + h(χ₂) Q`: a time-dependent generator, for which the corpus has no
+propagator and no Duhamel bound. That is the next brick of R3 (route (γ7b)). Also not
+given: R2 from every start of the carriers, the meeting as the event, R6, R7. No new
+assumption.
+
 
 ### 4.2 On other arenas — infrastructure, not yet properties of `Σ_*`
 
@@ -5381,6 +5395,10 @@ time. It is not a statement about every dynamics on `Σ`.
   inside one arena: the event carrier started on the packet advanced by `θ`, the
   readings at `625π (m² + n²) − θ` within an error that does not depend on `θ`.
   One fibre; the speeds supplied.
+  ▸ **Forty-third brick, 2026-11-29 (BACKLOG #437) → UD-286.** An open set of fibres
+  of the event pointer, of positive measure, and every ready detector angle. The
+  detector's fibre is still one value: off it the return carrier's generator
+  changes in time, and no bound for it is proved.
   ▸ **What the receiver has to deliver, 2026-11-26 → §9.4.** Items (2) and (3) for the
   transponder of UA-21 are restated as the seven conditions R1 to R7 of §9.4, read off what
   the chart of §9.5 needs. No theorem.
@@ -5721,8 +5739,13 @@ UA-21).
   event carrier started on the packet advanced by `θ`, the readings are at
   `625π (m² + n²) − θ` within an error that does not depend on `θ`
   (`released_shifted_instance`, `releasedShifted_readings`,
-  `releasedShifted_separated`). Still owed: R2 on every fibre and R3 on a set
-  of positive measure, the meeting as the event, the receiver's clock (R7).
+  `releasedShifted_separated`). Since UD-286 the instance holds on an open set of
+  fibres of the event pointer (`released_fibre_instance`,
+  `volume_releasedEventFibres_pos`); the detector's fibre is still the one value
+  where its profile vanishes, so the set of pairs of fibres has measure zero.
+  Still owed: the detector off that fibre (a bound for the return carrier under
+  `c · b · H_R + h(χ₂) Q`), which R2 on every fibre and R3 on a set of positive
+  measure both need; the meeting as the event; the receiver's clock (R7).
 
 **Two ways across.** Linking one record to a later one is not what is missing: the wall
 run has five linked records in one orbit, and UD-241 orders two displays. What L2 lacks

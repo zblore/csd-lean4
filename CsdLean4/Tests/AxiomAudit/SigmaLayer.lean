@@ -24862,4 +24862,46 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.releasedShifted_separated
 
+/-! #437, UA-22: the released return, an open set of fibres of the event pointer (`RecordLayer/UnifiedReleasedFibres.lean`). -/
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_farHalf_coupled_sub_free_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_farHalf_coupled_sub_free_le
+
+/-- info: 'CSD.RecordLayer.arenaObs_farHalf_coupled_finePacket_at_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_farHalf_coupled_finePacket_at_le
+
+/-- info: 'CSD.RecordLayer.le_arenaObs_farHalf_coupled_finePacket_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_arenaObs_farHalf_coupled_finePacket_at
+
+/-- info: 'CSD.RecordLayer.isOpen_releasedEventFibres' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_releasedEventFibres
+
+/-- info: 'CSD.RecordLayer.zero_mem_releasedEventFibres' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.zero_mem_releasedEventFibres
+
+/-- info: 'CSD.RecordLayer.volume_releasedEventFibres_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_releasedEventFibres_pos
+
+/-- info: 'CSD.RecordLayer.releasedFibre_gate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.releasedFibre_gate
+
+/-- info: 'CSD.RecordLayer.releasedFibre_err' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.releasedFibre_err
+
+/-- info: 'CSD.RecordLayer.released_fibre_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_fibre_instance
+
+/-- info: 'CSD.RecordLayer.released_fibre_idle_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_fibre_idle_instance
+
 end CSD.Tests.AxiomAudit
