@@ -849,6 +849,7 @@ public import CsdLean4.RecordLayer.UnifiedReleasedLate
 public import CsdLean4.RecordLayer.UnifiedReleasedLocated
 public import CsdLean4.RecordLayer.UnifiedReleasedRecord
 public import CsdLean4.RecordLayer.UnifiedReleasedReturn
+public import CsdLean4.RecordLayer.UnifiedReleasedShifted
 public import CsdLean4.RecordLayer.UnifiedTriCarrier
 public import CsdLean4.RecordLayer.UnifiedClockAtRest
 public import CsdLean4.RecordLayer.UnifiedOddWall

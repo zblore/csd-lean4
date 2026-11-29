@@ -24824,4 +24824,42 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.releasedLate_separated
 
+/-! #437, UA-22: the released return, the event moved inside one arena (`RecordLayer/UnifiedReleasedShifted.lean`). -/
+
+/-- info: 'CSD.RecordLayer.chainProp_finePacket_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainProp_finePacket_add
+
+/-- info: 'CSD.RecordLayer.finePacket_ne_zero_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.finePacket_ne_zero_at
+
+/-- info: 'CSD.RecordLayer.arenaObs_farHalf_free_finePacket_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_farHalf_free_finePacket_at
+
+/-- info: 'CSD.RecordLayer.arenaObs_farHalf_finePacket_at_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_farHalf_finePacket_at_le
+
+/-- info: 'CSD.RecordLayer.le_arenaObs_farHalf_finePacket_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_arenaObs_farHalf_finePacket_at
+
+/-- info: 'CSD.RecordLayer.released_shifted_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_shifted_instance
+
+/-- info: 'CSD.RecordLayer.released_shifted_idle_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_shifted_idle_instance
+
+/-- info: 'CSD.RecordLayer.releasedShifted_readings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.releasedShifted_readings
+
+/-- info: 'CSD.RecordLayer.releasedShifted_separated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.releasedShifted_separated
+
 end CSD.Tests.AxiomAudit
