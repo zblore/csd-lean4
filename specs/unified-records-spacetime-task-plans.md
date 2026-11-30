@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-287; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-288; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -590,6 +590,16 @@ before the meeting).
    start, `continuous_integralFlow` gives continuity in the start, and the prepared
    start has displacement `≤ 1/100` and in `[9/25, 2/3]`, strictly inside `< 1/6` and
    `(1/3, 1)`. (γ7b) is still what a size for the open set and R2 need.
+   (γ8), R7 on one fibre, is done (2026-11-30,
+   `RecordLayer/UnifiedReleasedReading.lean`, UD-288): clock in the event slot
+   (`H_a ⊗ 1 + 1 ⊗ H_c`), pointer on `(1 ⊗ Y) ⊗ (1 − Q)`, `gated_pointer_count` of
+   UD-147 applied to `stepShift`; `R = k/(250 S)`, `ρ = k/(1000 S)`, amplitude `1/4`,
+   start angle `1/12`, `δ = 1/50` (control `3/50`), window
+   `[1250 S (π/2 + 2/k) − θ, 1250 m² (π/2 − 1/k) + 1250 n² (3π/2 − 1/k) − θ]`.
+   Left: (γ8b) the clock as a carrier at the receiver (UA-12's device with a
+   coincidence gate, UA-18 (c)); (γ8c) the detector and the clock's pointer in one
+   run, which needs a second step of `LF4/PointerStep.lean` over this arena; (γ8d)
+   the reading on the open set of UD-287.
    What (c) and (d) have to deliver for the chart is R1 to R7 of the contract's §9.4
    (2026-11-26): the time located within the reading time, both controls, and for
    `d ≥ 2` a return that reaches `d + 1` receivers in general position.

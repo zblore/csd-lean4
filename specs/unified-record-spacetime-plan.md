@@ -821,6 +821,11 @@ what would discharge or constrain it.
   with `Ē` a real number.
   (d) *What is read.* The return carrier's arrival at a detector at a distance, as UD-242
   to UD-245, by a clock's gated pointer as in UA-18 (e).
+  *Note, 2026-11-30 (UD-288).* The first instance of (d) uses a bare two-level clock
+  beside the event carrier, with the pointer coupled to `(1 ⊗ Y) ⊗ (1 − Q)`, `Q` the
+  receiver's region on the return carrier. The form is UA-17 (c) with the complement
+  of UA-18 (c). The clock is not UA-12's device and has no place of its own. The
+  author has not read this note; the instance stands or falls with it.
   (e) *What may not be assumed.* That the event's pointer displays; the time of the
   release; the speed of the return, which is the band's group velocity times `g(ψ₂) b(θ₁)`
   and so depends on a fibre.
@@ -1608,6 +1613,7 @@ fibres where the profiles vanish (`RecordLayer/UnifiedRadarRun.lean`, BACKLOG ~~
 | UD-285 | **The released return, the event moved inside one arena (UA-8, UA-20, UA-22; UO-26, R5 of §9.4 on one fibre).** The readout is that of UD-284 and does not depend on `θ`. (i) The free carrier started on the fine packet advanced by `θ`: its occupancy of the far half at the flow time `τ` is the packet's weight at `θ + τ`, at most `1/(100k)` while `θ + τ ≤ 1250 m² (π/2 − 1/k)` and at least `1 − 1/(100k)` on `[1250 m² (π/2 + 1/k), 1250 m² (3π/2 − 1/k)]`. (ii) For `0 ≤ θ ≤ 1250 m² (π/2 − 1/k)` and the hypotheses of UD-284 the detector counts `0` at the flow time `1250 (m² + n²)(π/2 − 1/k) − θ` and `1` at `1250 (m² + n²)(π/2 + 6/k) − θ`. (iii) The control at the same start counts `0` at the later time. (iv) The two times are `625π (m² + n²) − θ` minus `1250 (m² + n²)/k` and plus `7500 (m² + n²)/k`. (v) If `θ' ≥ θ + 8750 (m² + n²)/k`, the run started at `θ'` counts `1` no later than the time at which the run started at `θ` still counts `0` | `chainProp_finePacket_add`, `finePacket_ne_zero_at`, `arenaObs_farHalf_free_finePacket_at`, `arenaObs_farHalf_finePacket_at_le`, `le_arenaObs_farHalf_finePacket_at`, `released_shifted_instance`, `released_shifted_idle_instance`, `releasedShifted_readings`, `releasedShifted_separated` (`RecordLayer/UnifiedReleasedShifted.lean`) | the start `θ` is the fine packet after the free flow time `θ`, not a translation of the ring, and the event is moved earlier than `625π m²`, not later; the speeds and `c = 1` are supplied (UO-32 not touched); one arena for all `θ` but a family in `m`, `n`, `k`; one fibre, a product ray, the event's pointer not read, the event one carrier reaching a region; flow times (R7 untouched) |
 | UD-286 | **The released return on an open set of fibres of the event pointer (UA-8, UA-20, UA-22; UO-26, R2 and R3 of §9.4 in part).** (i) The carrier coupled to its pointer through the far half's projector, on a fibre `φ`: its occupancy of the far half at the flow time `s ≥ 0` is within `2 s |f(φ)|` of the free carrier's. (ii) The set `releasedEventFibres m n k` of the conserved angles `φ` with `|f(φ)| · 1150000 k (m² + n²) < 1` and the rate `−2 f'(φ)` within one part in a hundred of `1/(7500 (m² + n²))` is open, contains `0`, and has positive measure. (iii) With the window `gateWindow (1/6) (m²/(150 k (m² + n²))) (m²/(7 k (m² + n²))) (4/5)` and the rest of the readout of UD-284: for every `φ` in that set, every start `θ` of UD-285 and every ready detector angle on the detector's fibre `0`, the detector counts `0` at `1250 (m² + n²)(π/2 − 1/k) − θ` and `1` at `1250 (m² + n²)(π/2 + 6/k) − θ`. (iv) The control on the same fibres counts `0` at the later time | `abs_arenaObs_farHalf_coupled_sub_free_le`, `arenaObs_farHalf_coupled_finePacket_at_le`, `le_arenaObs_farHalf_coupled_finePacket_at`, `releasedEventFibres`, `isOpen_releasedEventFibres`, `zero_mem_releasedEventFibres`, `volume_releasedEventFibres_pos`, `releasedFibre_gate`, `releasedFibre_err`, `released_fibre_instance`, `released_fibre_idle_instance` (`RecordLayer/UnifiedReleasedFibres.lean`) | **the detector's fibre is still the one value `χ₂ = 0`**: the flow with the detector is solved only where its profile vanishes; on `h(χ₂) ≠ 0` the return carrier runs under `c · b · H_R + h(χ₂) Q`, a generator that changes in time and whose terms do not commute, and no bound for it is proved; so the pairs `(φ, χ₂)` reached are an open set times a point, of measure zero, and R3's aim is not met; the window differs from UD-284's; the speeds and `c = 1` supplied; a product ray, the event's pointer not read; flow times |
 | UD-287 | **The released return on an open set of starts, of positive measure (UA-8, UA-20, UA-22; UO-26, R3 of §9.4).** (i) For any arena with one added pointer and any start: the added pointer's displacement `h'(χ₂) ∫₀ᵗ G` along the run, the pointer at `t` as its start moved by it, continuity of the displacement in the start, and, for `G ≤ 0` and `h'(χ₂) ≤ 0`, the pointer's two counts from bounds on the displacement. (ii) The starts with the pointer's angle in the open arc `(0, 1/6)`, `h'(χ₂) < 0`, displacement below `1/6` at `t₁` and in `(1/3, 1)` at `t` are an open set, and from each of them "count `0` at `t₁`" and "count `1` at `t`" are recorded; `μ_FS ⊗ vol ⊗ vol` is positive on nonempty open sets. (iii) At the prepared start of UD-285 with the detector's angle `1/12` the displacement is at most `1/100` at the first reading time and in `[9/25, 2/3]` at the second. (iv) So, for the readout of UD-285 and every start `θ`, the set of starts of the whole arena from which the detector counts `0` at `1250 (m² + n²)(π/2 − 1/k) − θ` and `1` at `1250 (m² + n²)(π/2 + 6/k) − θ` contains an open set around the prepared start and has positive measure. (v) The same for the control and its count `0` | `stepShift`, `stepPointer_flow`, `continuous_stepShift_point`, `monotoneOn_stepShift`, `step_isTickCount`, `step_records_of_shift`, `step_record_zero_of_shift`, `stepArrivalStarts`, `stepZeroStarts`, `isOpen_stepArrivalStarts`, `isOpen_stepZeroStarts`, `stepArrivalStarts_subset`, `stepZeroStarts_subset`, `isOpenPosMeasure_stepMeasure`, `stepShift_released`, `releasedDetectorObs_nonpos`, `released_detector_late_shift_bounds`, `released_detector_idle_shift_le`, `released_shifted_shift_bounds`, `released_shifted_idle_shift_le`, `released_open_starts`, `released_open_measure_pos`, `released_open_idle_starts`, `released_open_idle_measure_pos` (`RecordLayer/UnifiedReleasedOpen.lean`) | **the open set is not exhibited**: it is where five continuous functions satisfy strict inequalities, and its size has no lower bound; off the fibre `χ₂ = 0` only the detector's two counts are given, not where the carriers and the event's pointer are; R2 (every ready start, every fibre) is not touched; the speeds and `c = 1` supplied; the event's pointer not read; flow times |
+| UD-288 | **A clock reads the arrival of the released return (UA-12, UA-17 (c), UA-18 (c) (e), UA-22 (d); UO-26, R7 of §9.4 on one fibre).** (i) A clock with Hamiltonian `H_c` beside the event carrier, `H_a ⊗ 1 + 1 ⊗ H_c`: it runs freely and neither the event's pointer nor the released clock sees it. (ii) The released arena with the added pointer coupled to any observable `M` of the composite; for `M = (1 ⊗ Y) ⊗ (1 − Q)` and a clock with `⟨Y⟩ = sin(R u)` the pointer's displacement is `ρ ∫₀ᵗ sin(R u)(1 − w(u)) du`, `w` the return carrier's occupancy of `Q` at the released clock. (iii) The reading: if `w ≤ ε'` up to `t_a` and `w ≥ q'` on `[t_b, t_c]`, at every flow time of `[t_b, t_c]` the pointer has a count `N` with `|2π N − R t_a| ≤ 2π (3ρ (t_b − t_a) + 7/2)`. (iv) The control: if `w ≤ ε'` up to `T`, the count at every `t ≤ T` has `|2π N − R t| ≤ 2π`. (v) A two-level clock with levels `0`, `R`, prepared in the equal superposition, has `⟨−σ_y⟩ = sin(R u)`. (vi) The instance, in the arena of UD-285 with that clock, `R = k/(250 (m² + n²))`, the pointer's profile `(k/(2000 (m² + n²))) · trainF`, its start `(1/12, 0)`: at every flow time `t` from `1250 (m² + n²)(π/2 + 2/k) − θ` to `1250 m² (π/2 − 1/k) + 1250 n² (3π/2 − 1/k) − θ`, "the clock's pointer has counted `c` at `t`" is a recorded fact for some `c` with `|2π c − R (625π (m² + n²) − θ)| ≤ 32π`. (vii) Its control (`P = 0`): at every `t` up to the end of that window a recorded count `c` with `|2π c − R t| ≤ 2π`. (viii) For `k ≥ 15` and `m ≤ n` the clock's phase at the end of the window exceeds its phase at the predicted time by more than `34π` | `idxCarrierU_kronecker_add`, `idxPointerShift_kronecker_add`, `returnClock_kronecker_add`, `gatedSineShift`, `abs_gatedSineShift_sub_le`, `abs_gatedSineShift_sub_swing_le`, `releasedObsReadout`, `stepShift_released_obs`, `clockGateObs`, `stepShift_released_clock`, `released_return_occupancy`, `released_return_idle_occupancy`, `released_clock_gated_count`, `released_clock_idle_count`, `tickClockH`, `tickClockY`, `tickClockVec`, `arenaObs_tickClockY`, `releasedReading_times`, `releasedReading_numbers`, `releasedReading_gate`, `released_shifted_return_occupancy`, `released_clock_reading_instance`, `released_clock_reading_idle_instance`, `releasedReading_separated` (`RecordLayer/UnifiedReleasedReading.lean`) | **the clock has no place**: a bare two-level system, not UA-12's device, joined to the return carrier by the term wherever it is (the author has not read the note under UA-22 (d)); the splitting `R` is fitted and the error is sixteen ticks of about `5k/4`; `c` exists and is not computed; the clock's pointer replaces the detector of UD-282 to UD-287, so the arrival's counts and the reading are not in one run; one fibre of that pointer and a product ray, not the open set of UD-287; the window is stated in flow time; the speeds and `c = 1` supplied; the event's pointer not read |
 
 Exact scope of UD-89 to UD-91. What they give. The records of UD-85 and UD-88 are written by fast
 detectors on a carrier that is at the detector from the start. Here the carrier starts away from
@@ -3791,6 +3797,20 @@ strictly inside the bounds. What it does not give. A size for the open set. A
 description of the run off the fibre `χ₂ = 0`. R2, which is about every start. The
 meeting of UD-261 as the event, the event's own count, R6, R7. No new assumption.
 
+Exact scope of UD-288 (BACKLOG #437; assumptions UA-12, UA-17 (c), UA-18 (c) (e),
+UA-22 (d); obligation UO-26). What it gives. R7 on one fibre: the time of the arrival
+as a number of tick records of a clock's gated pointer, fixed while the return carrier
+is on the receiver's region, and equal to the clock's phase at the event's time plus
+the transit time within sixteen ticks; and the control, in which the count goes on
+with the clock. The conclusion mentions no flow time other than the window in which
+the count is read. What it does not give. A clock with a place: the two-level system
+is beside the event carrier and is tied to the receiver only by the gate of its
+pointer. The value of the count. The arrival's counts `0` and `1` in the same run
+(the clock's pointer is in the detector's place). The open set of UD-287 for the
+reading. A unit: `2π/R` is the clock's period in flow time, which is the arena's
+(UO-28). R2, R6, the meeting as the event. No new assumption beyond the note under
+UA-22 (d), which the author has not read.
+
 
 ### 4.2 On other arenas — infrastructure, not yet properties of `Σ_*`
 
@@ -5416,6 +5436,10 @@ time. It is not a statement about every dynamics on `Σ`.
   detector's two counts hold from an open set of starts of the whole arena, of
   positive measure, and so does the control's count. The open set is not exhibited
   and R2 is not touched.
+  ▸ **Forty-fifth brick, 2026-11-30 (BACKLOG #437) → UD-288.** R7 on one fibre: a
+  two-level clock's gated pointer counts tick records until the return carrier is
+  on the receiver's region; the count is the clock's phase at the event's time plus
+  the transit time, within sixteen ticks. The clock has no place of its own.
   ▸ **What the receiver has to deliver, 2026-11-26 → §9.4.** Items (2) and (3) for the
   transponder of UA-21 are restated as the seven conditions R1 to R7 of §9.4, read off what
   the chart of §9.5 needs. No theorem.
@@ -5766,7 +5790,12 @@ UA-21).
   continuity of the flow in its start; the open set is not exhibited. Still owed:
   R2 on every ready start and fibre, and a size for the set of R3, which both need
   a bound for the return carrier under `c · b · H_R + h(χ₂) Q`; the meeting as the
-  event; the receiver's clock (R7).
+  event. Since UD-288 R7 holds on one fibre: the arrival is read as a number of
+  tick records of a clock's gated pointer (`released_clock_reading_instance`), with
+  its control (`released_clock_reading_idle_instance`). The clock is a two-level
+  system with no place of its own, and its pointer stands where the detector
+  stood. Still owed for R7: a clock that is a carrier at the receiver, the reading
+  and the arrival's counts in one run, and the reading on the open set of UD-287.
 
 **Two ways across.** Linking one record to a later one is not what is missing: the wall
 run has five linked records in one orbit, and UD-241 orders two displays. What L2 lacks
