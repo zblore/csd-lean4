@@ -24904,4 +24904,122 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_fibre_idle_instance
 
+/-! #437, UA-22: the released return, an open set of starts of positive measure (`RecordLayer/UnifiedReleasedOpen.lean`). -/
+
+/-- info: 'CSD.RecordLayer.continuous_stepFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_stepFlow
+
+/-- info: 'CSD.RecordLayer.continuous_stepIntegrand' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_stepIntegrand
+
+/-- info: 'CSD.RecordLayer.stepShift_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stepShift_zero
+
+/-- info: 'CSD.RecordLayer.continuous_stepShift_time' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_stepShift_time
+
+/-- info: 'CSD.RecordLayer.continuous_stepShift_point' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_stepShift_point
+
+/-- info: 'CSD.RecordLayer.stepPointer_flow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stepPointer_flow
+
+/-- info: 'CSD.RecordLayer.monotoneOn_stepShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.monotoneOn_stepShift
+
+/-- info: 'CSD.RecordLayer.step_isTickCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.step_isTickCount
+
+/-- info: 'CSD.RecordLayer.step_records_of_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.step_records_of_shift
+
+/-- info: 'CSD.RecordLayer.step_record_zero_of_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.step_record_zero_of_shift
+
+/-- info: 'CSD.RecordLayer.isOpen_stepReadyStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_stepReadyStarts
+
+/-- info: 'CSD.RecordLayer.rep_of_mem_stepReadyStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rep_of_mem_stepReadyStarts
+
+/-- info: 'CSD.RecordLayer.isOpen_stepArrivalStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_stepArrivalStarts
+
+/-- info: 'CSD.RecordLayer.isOpen_stepZeroStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_stepZeroStarts
+
+/-- info: 'CSD.RecordLayer.stepArrivalStarts_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stepArrivalStarts_subset
+
+/-- info: 'CSD.RecordLayer.stepZeroStarts_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stepZeroStarts_subset
+
+/-- info: 'CSD.RecordLayer.isOpenPosMeasure_stepMeasure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpenPosMeasure_stepMeasure
+
+/-- info: 'CSD.RecordLayer.stepShift_released' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stepShift_released
+
+/-- info: 'CSD.RecordLayer.releasedDetectorObs_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.releasedDetectorObs_nonpos
+
+/-- info: 'CSD.RecordLayer.released_detector_late_shift_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_detector_late_shift_bounds
+
+/-- info: 'CSD.RecordLayer.released_detector_idle_shift_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_detector_idle_shift_le
+
+/-- info: 'CSD.RecordLayer.arenaObs_one_kronecker_regionProj_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_one_kronecker_regionProj_nonneg
+
+/-- info: 'CSD.RecordLayer.releasedLate_detector_margin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.releasedLate_detector_margin
+
+/-- info: 'CSD.RecordLayer.released_shifted_shift_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_shifted_shift_bounds
+
+/-- info: 'CSD.RecordLayer.released_shifted_idle_shift_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_shifted_idle_shift_le
+
+/-- info: 'CSD.RecordLayer.released_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_open_starts
+
+/-- info: 'CSD.RecordLayer.released_open_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_open_measure_pos
+
+/-- info: 'CSD.RecordLayer.released_open_idle_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_open_idle_starts
+
+/-- info: 'CSD.RecordLayer.released_open_idle_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_open_idle_measure_pos
+
 end CSD.Tests.AxiomAudit

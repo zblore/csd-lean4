@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-286; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-287; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -585,6 +585,11 @@ before the meeting).
    bound `‖U_η(t) − U_0(t)‖ ≤ |η| ‖Q‖ t`, (4) the identification of the arena flow of
    `hamiltonianFlow_stepEnergy` with it, as `hamiltonianFlow_released_detector` does
    at `η = 0`.
+   R3 was reached without (γ7b) (2026-11-29, `RecordLayer/UnifiedReleasedOpen.lean`,
+   UD-287): `hamiltonianFlow_stepEnergy` gives the added pointer's angle at every
+   start, `continuous_integralFlow` gives continuity in the start, and the prepared
+   start has displacement `≤ 1/100` and in `[9/25, 2/3]`, strictly inside `< 1/6` and
+   `(1/3, 1)`. (γ7b) is still what a size for the open set and R2 need.
    What (c) and (d) have to deliver for the chart is R1 to R7 of the contract's §9.4
    (2026-11-26): the time located within the reading time, both controls, and for
    `d ≥ 2` a return that reaches `d + 1` receivers in general position.
