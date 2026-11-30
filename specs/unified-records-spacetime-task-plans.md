@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-290; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-291; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -616,6 +616,21 @@ before the meeting).
    norm, and `step_gated_count_of_tube` over `gated_pointer_count`. The same three
    steps would serve any gate of operator norm at most `1`. Left: a size for the
    set (route (γ7b), the propagator off the fibre).
+   (γ8c) is done (2026-11-30, `RecordLayer/UnifiedReleasedOneRun.lean`, UD-291):
+   `twoStepFlow` on `TriSigma`, the step of `LF4/PointerStep.lean` over
+   `stepEnergy H G₁ h₁` with `baseObs G₂`; `stepEnergy_add_smul_baseObs` turns the
+   base flow of the second step into a one-pointer flow for `H + c G₂`, so
+   `stepPointer_flow` gives the first added pointer at every start. The detector
+   is the first added pointer (`isTickCount_pointer` takes any projection), the
+   clock's pointer the second (`gated_pointer_count` wants the last factor). The
+   prepared start's bounds are those of UD-287 and UD-290, through
+   `twoStepInnerShift_of_lift_eq_zero`, `twoStepOuterShift_of_lift_eq_zero` and
+   `returnDetectorShift_kronecker_add`. Left of R7: (γ8e) a count written by the
+   arrival, i.e. a pointer that reads the clock's pointer when the detector's
+   count changes. The present couplings read the carriers only, and by UD-106
+   turning a pointer changes nothing else in the run, so (γ8e) needs a pointer's
+   moving angle in the energy (the controlled step of UA-20,
+   `LF4/ControlledStep.lean`, UD-233) or the composite carrier of UA-17.
    What (c) and (d) have to deliver for the chart is R1 to R7 of the contract's §9.4
    (2026-11-26): the time located within the reading time, both controls, and for
    `d ≥ 2` a return that reaches `d + 1` receivers in general position.

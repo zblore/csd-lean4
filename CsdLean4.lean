@@ -850,6 +850,7 @@ public import CsdLean4.RecordLayer.UnifiedReleasedLate
 public import CsdLean4.RecordLayer.UnifiedReleasedLocated
 public import CsdLean4.RecordLayer.UnifiedReleasedOpen
 public import CsdLean4.RecordLayer.UnifiedReleasedPlacedClock
+public import CsdLean4.RecordLayer.UnifiedReleasedOneRun
 public import CsdLean4.RecordLayer.UnifiedReleasedReadingOpen
 public import CsdLean4.RecordLayer.UnifiedReleasedReading
 public import CsdLean4.RecordLayer.UnifiedReleasedRecord
