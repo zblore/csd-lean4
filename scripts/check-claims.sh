@@ -1059,7 +1059,11 @@ isSymplectic"
 #   is hamiltonianFlow_stepEnergy on a fibre where the new profile vanishes, the argument of
 #   hamiltonianFlow_controlledEnergy_of_lift_eq_zero for any two smooth functions — EARNED;
 #   hamiltonianFlow_released_detector and _detector_idle are that step over
-#   hamiltonianFlow_released_return, on those fibres only — EARNED, no closed form off them.)
+#   hamiltonianFlow_released_return, on those fibres only — EARNED, no closed form off them;
+#   #437 LF4/EchoLiouville.lean (UD-292): echoVolume_map_hamiltonianFlow is
+#   IsSymplectic.map_hamiltonianFlow_topFormMeasure_wedgePow for stepForm (arenaForm N) on
+#   (CP^N x T^2) x T^2, the top-form measure of its (N+2)nd power — EARNED for that measure;
+#   it is NOT identified with mu_FS (x) vol (x) vol and NOT shown nonzero (module header).)
 DECLARED_VOCAB_THEOREMS="arenaLiouville_cylinder
 hamiltonianFlow_coupledEnergy_reindex
 schrodingerHamiltonian_reindex
@@ -1272,6 +1276,7 @@ hamiltonianFlow_released_return_idle
 hamiltonianFlow_stepEnergy_arena_of_lift_eq_zero
 hamiltonianFlow_released_detector
 hamiltonianFlow_released_detector_idle
+echoVolume_map_hamiltonianFlow
 schrodingerHamiltonian_mul_smul_of_commute
 schrodingerHamiltonian_mul_smul_self
 schrodingerHamiltonian_hamOccA

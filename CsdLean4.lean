@@ -856,6 +856,7 @@ public import CsdLean4.RecordLayer.UnifiedReleasedReading
 public import CsdLean4.RecordLayer.UnifiedReleasedRecord
 public import CsdLean4.RecordLayer.UnifiedReleasedReturn
 public import CsdLean4.RecordLayer.UnifiedReleasedShifted
+public import CsdLean4.RecordLayer.UnifiedReleasedStamp
 public import CsdLean4.RecordLayer.UnifiedTriCarrier
 public import CsdLean4.RecordLayer.UnifiedClockAtRest
 public import CsdLean4.RecordLayer.UnifiedOddWall
@@ -1087,6 +1088,7 @@ public import CsdLean4.LF4.EchoCoupledFlow
 public import CsdLean4.LF4.CrossCoupledFlow
 public import CsdLean4.LF4.ArenaStrokeFlux
 public import CsdLean4.LF4.ArenaVolume
+public import CsdLean4.LF4.EchoLiouville
 public import CsdLean4.LF4.EchoVolume
 public import CsdLean4.LF4.PointerStep
 public import CsdLean4.LF4.TriCoupledFlow

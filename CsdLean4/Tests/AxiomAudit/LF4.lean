@@ -2464,4 +2464,34 @@ bridge in the corpus — the abstract `measure_bridge` and the
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.LF4.hamiltonianFlow_released
 
+/-! #437, UA-20: Liouville on the arena with one added pointer (`LF4/EchoLiouville.lean`). -/
+
+/-- info: 'CSD.LF4.echoChartCover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.echoChartCover
+
+/-- info: 'CSD.LF4.echoBasis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.echoBasis
+
+/-- info: 'CSD.LF4.echoModelHaar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.echoModelHaar
+
+/-- info: 'CSD.LF4.instIsAddHaarMeasure_echoModelHaar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.instIsAddHaarMeasure_echoModelHaar
+
+/-- info: 'CSD.LF4.echoVolume' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.echoVolume
+
+/-- info: 'CSD.LF4.isFiniteMeasure_echoVolume' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.isFiniteMeasure_echoVolume
+
+/-- info: 'CSD.LF4.echoVolume_map_hamiltonianFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.echoVolume_map_hamiltonianFlow
+
 end CSD.Tests.AxiomAudit

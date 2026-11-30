@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-291; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-292; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -631,6 +631,24 @@ before the meeting).
    turning a pointer changes nothing else in the run, so (γ8e) needs a pointer's
    moving angle in the energy (the controlled step of UA-20,
    `LF4/ControlledStep.lean`, UD-233) or the composite carrier of UA-17.
+   (γ8e) is done on the fibres (2026-11-30, `RecordLayer/UnifiedReleasedStamp.lean`,
+   `LF4/EchoLiouville.lean`, UD-292): `stampFlow` is the step of
+   `LF4/PointerStep.lean` over `stepEnergy H G₁ h₁` with the observable
+   `windowObs K hw = w(χ₁) K`. Its base flows are not of the step form, so the
+   measure hypothesis of `map_hamiltonianFlow_stepEnergy` is met by Liouville for
+   the symplectic volume `echoVolume`, an instance of
+   `IsSymplectic.map_hamiltonianFlow_topFormMeasure_wedgePow`. The stamp is a second
+   counter of the clock (the quadrature `placedClockY`), stopped by the window; it
+   does not read the clock's pointer of UD-291. At the prepared start
+   `stampShift_released_sine` gives `gatedSineShift` with the gate
+   `1 − w(1/12 + d(u))`, and the detector's bounds of UD-287 with
+   `monotoneOn_stepShift` and `abs_stepShift_sub_le` put the window at `1` up to the
+   first reading and at `0` from the second for the flow time `2500 (m² + n²)/k`.
+   Left: (γ8f) the stamp off the fibres `h₃(ψ₂) = 0`, where the detector's conserved
+   angle moves at the rate `−h₃(ψ₂) w'(χ₁) K`: a perturbation bound in `|h₃(ψ₂)|`
+   over the run, as UD-286 has for the event's pointer; (γ8g) `echoVolume` as a
+   positive multiple of `μ_FS ⊗ vol ⊗ vol`, by the invariances and the chart
+   computation of `LF4/ArenaVolume.lean` one torus up.
    What (c) and (d) have to deliver for the chart is R1 to R7 of the contract's §9.4
    (2026-11-26): the time located within the reading time, both controls, and for
    `d ≥ 2` a return that reaches `d + 1` receivers in general position.
