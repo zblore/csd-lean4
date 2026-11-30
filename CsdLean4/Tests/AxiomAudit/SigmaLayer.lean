@@ -25128,4 +25128,62 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_clock_reading_idle_instance
 
+/-! #437, UA-22: the released return, a clock with a place reads the arrival (`RecordLayer/UnifiedReleasedPlacedClock.lean`; the gate-general theorems of `RecordLayer/UnifiedReleasedReading.lean`). -/
+
+/-- info: 'CSD.RecordLayer.stepShift_released_gated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stepShift_released_gated
+
+/-- info: 'CSD.RecordLayer.released_obs_gated_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_obs_gated_count
+
+/-- info: 'CSD.RecordLayer.released_obs_idle_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_obs_idle_count
+
+/-- info: 'CSD.RecordLayer.single_one_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.single_one_ne_zero
+
+/-- info: 'CSD.RecordLayer.arenaObs_diagonal_oneSiteRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_diagonal_oneSiteRay
+
+/-- info: 'CSD.RecordLayer.ringNear_half_iff_mem_farHalf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringNear_half_iff_mem_farHalf
+
+/-- info: 'CSD.RecordLayer.placedClockH_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.placedClockH_isHermitian
+
+/-- info: 'CSD.RecordLayer.arenaKick_placedClockRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaKick_placedClockRay
+
+/-- info: 'CSD.RecordLayer.siteSel_mul_placedY' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteSel_mul_placedY
+
+/-- info: 'CSD.RecordLayer.arenaObs_placedGate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_placedGate
+
+/-- info: 'CSD.RecordLayer.sum_farFromClock_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sum_farFromClock_half
+
+/-- info: 'CSD.RecordLayer.arenaObs_placedGate_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_placedGate_run
+
+/-- info: 'CSD.RecordLayer.released_placedClock_reading_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_placedClock_reading_instance
+
+/-- info: 'CSD.RecordLayer.released_placedClock_reading_idle_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_placedClock_reading_idle_instance
+
 end CSD.Tests.AxiomAudit

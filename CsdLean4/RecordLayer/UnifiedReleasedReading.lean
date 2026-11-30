@@ -34,6 +34,9 @@ The number of tick records then fixed is the reading.
   displacement `ρ ∫₀ᵗ sin(R u)(1 − w(u)) du` against the swing `(ρ/R)(1 − cos R t)`;
 * `releasedObsReadout`, `stepShift_released_obs` — the released arena with a pointer coupled
   to any observable of the composite;
+* `stepShift_released_gated`, ★★★ `released_obs_gated_count`, ★★★ `released_obs_idle_count`
+  — the reading and its control for any gate observable that reads `sin(R u)(1 − w(u))`
+  along the released run;
 * `clockGateObs`, ★★ `stepShift_released_clock` — the gated pointer's displacement;
 * `released_return_occupancy`, `released_return_idle_occupancy` — where the return carrier
   is, as bounds on its occupancy of the receiver's region in flow time;
@@ -332,6 +335,227 @@ theorem stepShift_released_obs (hHa : Ha.IsHermitian) (hP : P.IsHermitian)
   rw [hamiltonianFlow_released_return e hHa hP hHR hf hb hc hcb c pa r a₀ φ u]
   exact schrodingerHamiltonian_reindex e M _
 
+/-- ★★ **A gated sine as the added pointer's displacement.** If along the released run the
+observable `M` reads `sin(R u)(1 − w(u))`, `w` the return carrier's occupancy of `Q` at the
+released clock, the added pointer's displacement is `gatedSineShift` with `ρ = −2 h'(χ₂)`. -/
+theorem stepShift_released_gated (hHa : Ha.IsHermitian) (hP : P.IsHermitian)
+    (hHR : HR.IsHermitian) (hf : Function.Periodic f 1) (hb : Function.Periodic b 1)
+    (hh : Function.Periodic h 1) (hc : ContDiff ℝ ∞ f) (hcb : ContDiff ℝ ∞ b)
+    (hch : ContDiff ℝ ∞ h) (c : ℝ) (M : Matrix (ι × κ) (ι × κ) ℂ) (Q : Matrix κ κ ℂ)
+    (pa : GenArena ι) (r : GenArena κ)
+    (a₀ : ℝ) (φ : AddCircle (1 : ℝ)) (χ : KTorus) (h0 : hh.lift χ.2 = 0) {R : ℝ}
+    (hM : ∀ u, arenaObs M (prodRay (arenaKick (idxCarrierU hHa hP hf φ u) pa)
+        (arenaKick (idxFreeU hHR (returnClock hHa hP hf b c pa a₀ φ u)) r))
+      = Real.sin (R * u) * (1 - arenaObs Q
+          (arenaKick (idxFreeU hHR (returnClock hHa hP hf b c pa a₀ φ u)) r))) (t : ℝ) :
+    stepShift
+        (contMDiff_add_const_smul
+          (contMDiff_coupledEnergy (Matrix.reindex e e (Ha ⊗ₖ (1 : Matrix κ κ ℂ)))
+            (Matrix.reindex e e (P ⊗ₖ (1 : Matrix κ κ ℂ))) hf hc)
+          (contMDiff_controlObs (Matrix.reindex e e ((1 : Matrix ι ι ℂ)
+            ⊗ₖ (HR - ((arenaObs HR r : ℝ) : ℂ) • (1 : Matrix κ κ ℂ)))) hb hcb) c)
+        (contMDiff_sectorEnergy (contMDiff_schrodingerHamiltonian (m := ∞)
+          (Matrix.reindex e e M))) hh hch
+        ((idxArenaEquiv e (prodRay pa r), ((a₀ : AddCircle (1 : ℝ)), φ)), χ) t
+      = gatedSineShift (-2 * hh.deriv_periodic.lift χ.2) R
+        (fun u => arenaObs Q
+          (arenaKick (idxFreeU hHR (returnClock hHa hP hf b c pa a₀ φ u)) r)) t := by
+  rw [stepShift_released_obs e hHa hP hHR hf hb hh hc hcb hch c M pa r a₀ φ χ h0 t]
+  unfold gatedSineShift
+  simp only [hM]
+  rw [intervalIntegral.integral_const_mul]
+  ring
+
+set_option synthInstance.maxSize 1024 in
+/-- ★★★ **The reading of a gated pointer on the released arena, for any gate.** The added
+pointer is coupled to an observable `M` that reads `sin(R u)(1 − w(u))` along the released
+run, on a fibre where its profile vanishes, with rate `ρ = −2 h'(χ₂) > 0`, from a product
+ray; `0 ≤ ⟨Q⟩ ≤ 1` at every ray. If `w ≤ ε'` up to `t_a` and `w ≥ q'` on `[t_b, t_c]`, with
+`ρ ε' t_a ≤ δ`, the four conditions of a swing of amplitude `ρ/R` from the pointer's angle,
+and `ρ (1 − q')(t_c − t_b) ≤ 1/6`: at every flow time of `[t_b, t_c]` the pointer has a
+count `N`, and `|2π N − R t_a| ≤ 2π (3ρ (t_b − t_a) + 7/2)`. -/
+theorem released_obs_gated_count (hHa : Ha.IsHermitian) (hP : P.IsHermitian)
+    (hHR : HR.IsHermitian) (hf : Function.Periodic f 1) (hb : Function.Periodic b 1)
+    (hh : Function.Periodic h 1) (hc : ContDiff ℝ ∞ f) (hcb : ContDiff ℝ ∞ b)
+    (hch : ContDiff ℝ ∞ h) (c : ℝ) (M : Matrix (ι × κ) (ι × κ) ℂ) (Q : Matrix κ κ ℂ)
+    (hQ0 : ∀ p : GenArena κ, 0 ≤ arenaObs Q p) (hQ1 : ∀ p : GenArena κ, arenaObs Q p ≤ 1)
+    (pa : GenArena ι) (r : GenArena κ)
+    (a₀ : ℝ) (φ : AddCircle (1 : ℝ)) {χ : KTorus} (h0 : hh.lift χ.2 = 0) {R : ℝ}
+    (hR : 0 < R) (hρ : 0 < -2 * hh.deriv_periodic.lift χ.2)
+    (hM : ∀ u, arenaObs M (prodRay (arenaKick (idxCarrierU hHa hP hf φ u) pa)
+        (arenaKick (idxFreeU hHR (returnClock hHa hP hf b c pa a₀ φ u)) r))
+      = Real.sin (R * u) * (1 - arenaObs Q
+          (arenaKick (idxFreeU hHR (returnClock hHa hP hf b c pa a₀ φ u)) r)))
+    {ta tb tc ε' q' δ : ℝ} (hta : 0 ≤ ta) (hab : ta ≤ tb) (hbt : tb ≤ tc)
+    (hwε : ∀ u, 0 ≤ u → u ≤ ta → arenaObs Q
+      (arenaKick (idxFreeU hHR (returnClock hHa hP hf b c pa a₀ φ u)) r) ≤ ε')
+    (hwq : ∀ u, tb ≤ u → u ≤ tc → q' ≤ arenaObs Q
+      (arenaKick (idxFreeU hHR (returnClock hHa hP hf b c pa a₀ φ u)) r))
+    (hδ : -2 * hh.deriv_periodic.lift χ.2 * (ε' * ta) ≤ δ)
+    (h₁ : δ < rep χ.1) (h₂ : rep χ.1 + δ ≤ 1 / 6)
+    (h₃ : 1 / 3 < rep χ.1 + 2 * (-2 * hh.deriv_periodic.lift χ.2 / R) - δ)
+    (h₄ : rep χ.1 + 2 * (-2 * hh.deriv_periodic.lift χ.2 / R) + δ ≤ 5 / 6)
+    (hcl : -2 * hh.deriv_periodic.lift χ.2 * ((1 - q') * (tc - tb)) ≤ 1 / 6) :
+    ∀ t, tb ≤ t → t ≤ tc → ∃ n : ℕ,
+      IsTickCount {y : KSigma (N + 1) × KTorus | y.2 ∈ readyArc 2}
+          {y : KSigma (N + 1) × KTorus | y.2 ∈ displayArc}
+          (fun s => (stepForm_isSymplectic (arenaForm_isSymplectic N)).hamiltonianFlow
+        (contMDiff_stepEnergy
+          (contMDiff_add_const_smul
+          (contMDiff_coupledEnergy (Matrix.reindex e e (Ha ⊗ₖ (1 : Matrix κ κ ℂ)))
+            (Matrix.reindex e e (P ⊗ₖ (1 : Matrix κ κ ℂ))) hf hc)
+          (contMDiff_controlObs (Matrix.reindex e e ((1 : Matrix ι ι ℂ)
+            ⊗ₖ (HR - ((arenaObs HR r : ℝ) : ℂ) • (1 : Matrix κ κ ℂ)))) hb hcb) c)
+        (contMDiff_sectorEnergy (contMDiff_schrodingerHamiltonian (m := ∞)
+          (Matrix.reindex e e M))) hh hch) s
+        ((idxArenaEquiv e (prodRay pa r), ((a₀ : AddCircle (1 : ℝ)), φ)), χ)) t n
+        ∧ |(n : ℝ) * (2 * Real.pi) - R * ta|
+          ≤ 2 * Real.pi * (3 * (-2 * hh.deriv_periodic.lift χ.2) * (tb - ta) + 7 / 2) := by
+  have hwc := continuous_arenaObs_returnClock hHa hP hHR hf hcb.continuous c Q pa r a₀ φ
+  have hε0 : 0 ≤ ε' := (hQ0 _).trans (hwε 0 le_rfl hta)
+  have hδ0 : 0 ≤ δ := (mul_nonneg hρ.le (mul_nonneg hε0 hta)).trans hδ
+  have hq0 : 0 ≤ 1 - q' := sub_nonneg.2 ((hwq tb le_rfl hbt).trans (hQ1 _))
+  obtain ⟨Na, Nb, -, hNa, -, hab', hNb, hall⟩ := gated_pointer_count (Y := KSigma (N + 1))
+    (γ := (fun s => (stepForm_isSymplectic (arenaForm_isSymplectic N)).hamiltonianFlow
+        (contMDiff_stepEnergy
+          (contMDiff_add_const_smul
+          (contMDiff_coupledEnergy (Matrix.reindex e e (Ha ⊗ₖ (1 : Matrix κ κ ℂ)))
+            (Matrix.reindex e e (P ⊗ₖ (1 : Matrix κ κ ℂ))) hf hc)
+          (contMDiff_controlObs (Matrix.reindex e e ((1 : Matrix ι ι ℂ)
+            ⊗ₖ (HR - ((arenaObs HR r : ℝ) : ℂ) • (1 : Matrix κ κ ℂ)))) hb hcb) c)
+        (contMDiff_sectorEnergy (contMDiff_schrodingerHamiltonian (m := ∞)
+          (Matrix.reindex e e M))) hh hch) s
+        ((idxArenaEquiv e (prodRay pa r), ((a₀ : AddCircle (1 : ℝ)), φ)), χ)))
+    (q := χ)
+    (D := fun t => gatedSineShift (-2 * hh.deriv_periodic.lift χ.2) R
+      (fun u => arenaObs Q
+          (arenaKick (idxFreeU hHR (returnClock hHa hP hf b c pa a₀ φ u)) r)) t)
+    (R := R) (A := -2 * hh.deriv_periodic.lift χ.2 / R) (δ := δ)
+    (v := -2 * hh.deriv_periodic.lift χ.2) (ta := ta) (tb := tb) (tc := tc) hR
+    (div_pos hρ hR) hδ0 hta hab hbt
+    (fun t _ _ => by
+      have h := stepPointer_flow
+        (contMDiff_add_const_smul
+          (contMDiff_coupledEnergy (Matrix.reindex e e (Ha ⊗ₖ (1 : Matrix κ κ ℂ)))
+            (Matrix.reindex e e (P ⊗ₖ (1 : Matrix κ κ ℂ))) hf hc)
+          (contMDiff_controlObs (Matrix.reindex e e ((1 : Matrix ι ι ℂ)
+            ⊗ₖ (HR - ((arenaObs HR r : ℝ) : ℂ) • (1 : Matrix κ κ ℂ)))) hb hcb) c)
+        (contMDiff_sectorEnergy (contMDiff_schrodingerHamiltonian (m := ∞)
+          (Matrix.reindex e e M))) hh hch
+        ((idxArenaEquiv e (prodRay pa r), ((a₀ : AddCircle (1 : ℝ)), φ)), χ) t
+      rw [stepShift_released_gated e hHa hP hHR hf hb hh hc hcb hch c M Q pa r a₀ φ χ h0 hM
+        t] at h
+      exact h)
+    (fun t ht0 ht1 => (abs_gatedSineShift_sub_swing_le hwc hR.ne' hρ.le ht0
+      (fun u hu0 hu1 => ⟨hQ0 _, hwε u hu0 (hu1.trans ht1)⟩)).trans
+      ((mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ht1 hε0) hρ.le).trans hδ))
+    h₁ h₂ h₃ h₄
+    (fun s t _ hst _ => (abs_gatedSineShift_sub_le hwc hρ.le hst (C := 1)
+      (fun u _ _ => by
+        rw [abs_le]
+        constructor <;> linarith [hQ0 (arenaKick (idxFreeU hHR
+          (returnClock hHa hP hf b c pa a₀ φ u)) r), hQ1 (arenaKick (idxFreeU hHR
+          (returnClock hHa hP hf b c pa a₀ φ u)) r)])).trans_eq (by ring))
+    (fun s t hs hst ht => (abs_gatedSineShift_sub_le hwc hρ.le hst (C := 1 - q')
+      (fun u hu1 hu2 => by
+        rw [abs_le]
+        constructor <;> linarith [hwq u (hs.trans hu1) (hu2.trans ht),
+          hQ1 (arenaKick (idxFreeU hHR (returnClock hHa hP hf b c pa a₀ φ u)) r)])).trans
+      ((mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left (by linarith) hq0) hρ.le).trans hcl))
+  intro t hbt' htc
+  obtain ⟨Nt, hNt, hlo, hhi⟩ := hall t hbt' htc
+  refine ⟨Nt, hNt, ?_⟩
+  have hπ := Real.pi_pos
+  have c1 : (Na : ℝ) ≤ Nt := by exact_mod_cast hab'.trans hlo
+  have c2 : (Nt : ℝ) ≤ Nb + 1 := by exact_mod_cast hhi
+  have hA := abs_le.1 hNa
+  rw [abs_le]
+  constructor
+  · nlinarith [mul_le_mul_of_nonneg_right c1 (by positivity : (0 : ℝ) ≤ 2 * Real.pi),
+      mul_nonneg hρ.le (sub_nonneg.2 hab)]
+  · nlinarith [mul_le_mul_of_nonneg_right (c2.trans (add_le_add_left hNb 1))
+      (by positivity : (0 : ℝ) ≤ 2 * Real.pi)]
+
+set_option synthInstance.maxSize 1024 in
+/-- ★★★ **A gated pointer in the control, for any gate.** The same arena and start. If
+`w ≤ ε'` at every flow time of `[0, T]`, with `ρ ε' T ≤ δ` and the four conditions of a
+swing: at every flow time `t` of `[0, T]` the pointer has a count `N` with
+`|2π N − R t| ≤ 2π`. -/
+theorem released_obs_idle_count (hHa : Ha.IsHermitian) (hP : P.IsHermitian)
+    (hHR : HR.IsHermitian) (hf : Function.Periodic f 1) (hb : Function.Periodic b 1)
+    (hh : Function.Periodic h 1) (hc : ContDiff ℝ ∞ f) (hcb : ContDiff ℝ ∞ b)
+    (hch : ContDiff ℝ ∞ h) (c : ℝ) (M : Matrix (ι × κ) (ι × κ) ℂ) (Q : Matrix κ κ ℂ)
+    (hQ0 : ∀ p : GenArena κ, 0 ≤ arenaObs Q p)
+    (pa : GenArena ι) (r : GenArena κ)
+    (a₀ : ℝ) (φ : AddCircle (1 : ℝ)) {χ : KTorus} (h0 : hh.lift χ.2 = 0) {R : ℝ}
+    (hR : 0 < R) (hρ : 0 < -2 * hh.deriv_periodic.lift χ.2)
+    (hM : ∀ u, arenaObs M (prodRay (arenaKick (idxCarrierU hHa hP hf φ u) pa)
+        (arenaKick (idxFreeU hHR (returnClock hHa hP hf b c pa a₀ φ u)) r))
+      = Real.sin (R * u) * (1 - arenaObs Q
+          (arenaKick (idxFreeU hHR (returnClock hHa hP hf b c pa a₀ φ u)) r)))
+    {T ε' δ : ℝ} (hT : 0 ≤ T)
+    (hwε : ∀ u, 0 ≤ u → u ≤ T → arenaObs Q
+      (arenaKick (idxFreeU hHR (returnClock hHa hP hf b c pa a₀ φ u)) r) ≤ ε')
+    (hδ : -2 * hh.deriv_periodic.lift χ.2 * (ε' * T) ≤ δ)
+    (h₁ : δ < rep χ.1) (h₂ : rep χ.1 + δ ≤ 1 / 6)
+    (h₃ : 1 / 3 < rep χ.1 + 2 * (-2 * hh.deriv_periodic.lift χ.2 / R) - δ)
+    (h₄ : rep χ.1 + 2 * (-2 * hh.deriv_periodic.lift χ.2 / R) + δ ≤ 5 / 6) :
+    ∀ t, 0 ≤ t → t ≤ T → ∃ n : ℕ,
+      IsTickCount {y : KSigma (N + 1) × KTorus | y.2 ∈ readyArc 2}
+          {y : KSigma (N + 1) × KTorus | y.2 ∈ displayArc}
+          (fun s => (stepForm_isSymplectic (arenaForm_isSymplectic N)).hamiltonianFlow
+        (contMDiff_stepEnergy
+          (contMDiff_add_const_smul
+          (contMDiff_coupledEnergy (Matrix.reindex e e (Ha ⊗ₖ (1 : Matrix κ κ ℂ)))
+            (Matrix.reindex e e (P ⊗ₖ (1 : Matrix κ κ ℂ))) hf hc)
+          (contMDiff_controlObs (Matrix.reindex e e ((1 : Matrix ι ι ℂ)
+            ⊗ₖ (HR - ((arenaObs HR r : ℝ) : ℂ) • (1 : Matrix κ κ ℂ)))) hb hcb) c)
+        (contMDiff_sectorEnergy (contMDiff_schrodingerHamiltonian (m := ∞)
+          (Matrix.reindex e e M))) hh hch) s
+        ((idxArenaEquiv e (prodRay pa r), ((a₀ : AddCircle (1 : ℝ)), φ)), χ)) t n
+        ∧ |(n : ℝ) * (2 * Real.pi) - R * t| ≤ 2 * Real.pi := by
+  have hwc := continuous_arenaObs_returnClock hHa hP hHR hf hcb.continuous c Q pa r a₀ φ
+  have hε0 : 0 ≤ ε' := (hQ0 _).trans (hwε 0 le_rfl hT)
+  have hδ0 : 0 ≤ δ := (mul_nonneg hρ.le (mul_nonneg hε0 hT)).trans hδ
+  intro t ht0 htT
+  have hsw := isSwing_snd_of_abs_shift_sub_le (Y := KSigma (N + 1))
+    (γ := (fun s => (stepForm_isSymplectic (arenaForm_isSymplectic N)).hamiltonianFlow
+        (contMDiff_stepEnergy
+          (contMDiff_add_const_smul
+          (contMDiff_coupledEnergy (Matrix.reindex e e (Ha ⊗ₖ (1 : Matrix κ κ ℂ)))
+            (Matrix.reindex e e (P ⊗ₖ (1 : Matrix κ κ ℂ))) hf hc)
+          (contMDiff_controlObs (Matrix.reindex e e ((1 : Matrix ι ι ℂ)
+            ⊗ₖ (HR - ((arenaObs HR r : ℝ) : ℂ) • (1 : Matrix κ κ ℂ)))) hb hcb) c)
+        (contMDiff_sectorEnergy (contMDiff_schrodingerHamiltonian (m := ∞)
+          (Matrix.reindex e e M))) hh hch) s
+        ((idxArenaEquiv e (prodRay pa r), ((a₀ : AddCircle (1 : ℝ)), φ)), χ)))
+    (q := χ)
+    (σ := fun t => gatedSineShift (-2 * hh.deriv_periodic.lift χ.2) R
+      (fun u => arenaObs Q
+          (arenaKick (idxFreeU hHR (returnClock hHa hP hf b c pa a₀ φ u)) r)) t)
+    (R := R) (A := -2 * hh.deriv_periodic.lift χ.2 / R) (δ := δ) (T := t) hR
+    (div_pos hρ hR) hδ0
+    (fun s _ _ => by
+      have h := stepPointer_flow
+        (contMDiff_add_const_smul
+          (contMDiff_coupledEnergy (Matrix.reindex e e (Ha ⊗ₖ (1 : Matrix κ κ ℂ)))
+            (Matrix.reindex e e (P ⊗ₖ (1 : Matrix κ κ ℂ))) hf hc)
+          (contMDiff_controlObs (Matrix.reindex e e ((1 : Matrix ι ι ℂ)
+            ⊗ₖ (HR - ((arenaObs HR r : ℝ) : ℂ) • (1 : Matrix κ κ ℂ)))) hb hcb) c)
+        (contMDiff_sectorEnergy (contMDiff_schrodingerHamiltonian (m := ∞)
+          (Matrix.reindex e e M))) hh hch
+        ((idxArenaEquiv e (prodRay pa r), ((a₀ : AddCircle (1 : ℝ)), φ)), χ) s
+      rw [stepShift_released_gated e hHa hP hHR hf hb hh hc hcb hch c M Q pa r a₀ φ χ h0 hM
+        s] at h
+      exact h)
+    (fun s hs0 hs1 => (abs_gatedSineShift_sub_swing_le hwc hR.ne' hρ.le hs0
+      (fun u hu0 hu1 => ⟨hQ0 _, hwε u hu0 ((hu1.trans hs1).trans htT)⟩)).trans
+      ((mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hs1.trans htT) hε0)
+        hρ.le).trans hδ))
+    h₁ h₂ h₃ h₄
+  exact hsw.exists_tickCount_abs_sub_le ht0
+
 end Obs
 
 /-! ### Where the return carrier is, in flow time -/
@@ -535,75 +759,30 @@ theorem released_clock_gated_count (hHa : Ha.IsHermitian) (hP : P.IsHermitian)
         ((idxArenaEquiv e (prodRay (prodRay pa qc) r), ((a₀ : AddCircle (1 : ℝ)), φ)), χ)) t n
         ∧ |(n : ℝ) * (2 * Real.pi) - R * ta|
           ≤ 2 * Real.pi * (3 * (-2 * hh.deriv_periodic.lift χ.2) * (tb - ta) + 7 / 2) := by
-  have hwc := continuous_arenaObs_returnClock hHa hP hHR hf hcb.continuous c Q pa r a₀ φ
-  have hε0 : 0 ≤ ε' := (hQ0 _).trans (hwε 0 le_rfl hta)
-  have hδ0 : 0 ≤ δ := (mul_nonneg hρ.le (mul_nonneg hε0 hta)).trans hδ
-  have hq0 : 0 ≤ 1 - q' := sub_nonneg.2 ((hwq tb le_rfl hbt).trans (hQ1 _))
-  obtain ⟨Na, Nb, -, hNa, -, hab', hNb, hall⟩ := gated_pointer_count (Y := KSigma (N + 1))
-    (γ := (fun s => (stepForm_isSymplectic (arenaForm_isSymplectic N)).hamiltonianFlow
-        (contMDiff_stepEnergy
-          (contMDiff_add_const_smul
-          (contMDiff_coupledEnergy
-            (Matrix.reindex e e ((Ha ⊗ₖ (1 : Matrix κc κc ℂ) + (1 : Matrix ι ι ℂ) ⊗ₖ Hc)
-              ⊗ₖ (1 : Matrix κ κ ℂ)))
-            (Matrix.reindex e e ((P ⊗ₖ (1 : Matrix κc κc ℂ)) ⊗ₖ (1 : Matrix κ κ ℂ))) hf hc)
-          (contMDiff_controlObs (Matrix.reindex e e ((1 : Matrix (ι × κc) (ι × κc) ℂ)
-            ⊗ₖ (HR - ((arenaObs HR r : ℝ) : ℂ) • (1 : Matrix κ κ ℂ)))) hb hcb) c)
-        (contMDiff_sectorEnergy (contMDiff_schrodingerHamiltonian (m := ∞)
-          (Matrix.reindex e e (clockGateObs ι Yc Q)))) hh hch) s
-        ((idxArenaEquiv e (prodRay (prodRay pa qc) r), ((a₀ : AddCircle (1 : ℝ)), φ)), χ)))
-    (q := χ)
-    (D := fun t => gatedSineShift (-2 * hh.deriv_periodic.lift χ.2) R
-      (fun u => arenaObs Q
-          (arenaKick (idxFreeU hHR (returnClock hHa hP hf b c pa a₀ φ u)) r)) t)
-    (R := R) (A := -2 * hh.deriv_periodic.lift χ.2 / R) (δ := δ)
-    (v := -2 * hh.deriv_periodic.lift χ.2) (ta := ta) (tb := tb) (tc := tc) hR
-    (div_pos hρ hR) hδ0 hta hab hbt
-    (fun t _ _ => by
-      have h := stepPointer_flow
-        (contMDiff_add_const_smul
-          (contMDiff_coupledEnergy
-            (Matrix.reindex e e ((Ha ⊗ₖ (1 : Matrix κc κc ℂ) + (1 : Matrix ι ι ℂ) ⊗ₖ Hc)
-              ⊗ₖ (1 : Matrix κ κ ℂ)))
-            (Matrix.reindex e e ((P ⊗ₖ (1 : Matrix κc κc ℂ)) ⊗ₖ (1 : Matrix κ κ ℂ))) hf hc)
-          (contMDiff_controlObs (Matrix.reindex e e ((1 : Matrix (ι × κc) (ι × κc) ℂ)
-            ⊗ₖ (HR - ((arenaObs HR r : ℝ) : ℂ) • (1 : Matrix κ κ ℂ)))) hb hcb) c)
-        (contMDiff_sectorEnergy (contMDiff_schrodingerHamiltonian (m := ∞)
-          (Matrix.reindex e e (clockGateObs ι Yc Q)))) hh hch
-        ((idxArenaEquiv e (prodRay (prodRay pa qc) r), ((a₀ : AddCircle (1 : ℝ)), φ)), χ) t
-      rw [stepShift_released_clock e hHa hP hHc hYc hHR hf hb hh hc hcb hch c Q pa qc r a₀ φ
-        χ h0 hY t] at h
-      exact h)
-    (fun t ht0 ht1 => (abs_gatedSineShift_sub_swing_le hwc hR.ne' hρ.le ht0
-      (fun u hu0 hu1 => ⟨hQ0 _, hwε u hu0 (hu1.trans ht1)⟩)).trans
-      ((mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ht1 hε0) hρ.le).trans hδ))
-    h₁ h₂ h₃ h₄
-    (fun s t _ hst _ => (abs_gatedSineShift_sub_le hwc hρ.le hst (C := 1)
-      (fun u _ _ => by
-        rw [abs_le]
-        constructor <;> linarith [hQ0 (arenaKick (idxFreeU hHR
-          (returnClock hHa hP hf b c pa a₀ φ u)) r), hQ1 (arenaKick (idxFreeU hHR
-          (returnClock hHa hP hf b c pa a₀ φ u)) r)])).trans_eq (by ring))
-    (fun s t hs hst ht => (abs_gatedSineShift_sub_le hwc hρ.le hst (C := 1 - q')
-      (fun u hu1 hu2 => by
-        rw [abs_le]
-        constructor <;> linarith [hwq u (hs.trans hu1) (hu2.trans ht),
-          hQ1 (arenaKick (idxFreeU hHR (returnClock hHa hP hf b c pa a₀ φ u)) r)])).trans
-      ((mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_left (by linarith) hq0) hρ.le).trans hcl))
-  intro t hbt' htc
-  obtain ⟨Nt, hNt, hlo, hhi⟩ := hall t hbt' htc
-  refine ⟨Nt, hNt, ?_⟩
-  have hπ := Real.pi_pos
-  have c1 : (Na : ℝ) ≤ Nt := by exact_mod_cast hab'.trans hlo
-  have c2 : (Nt : ℝ) ≤ Nb + 1 := by exact_mod_cast hhi
-  have hA := abs_le.1 hNa
-  rw [abs_le]
-  constructor
-  · nlinarith [mul_le_mul_of_nonneg_right c1 (by positivity : (0 : ℝ) ≤ 2 * Real.pi),
-      mul_nonneg hρ.le (sub_nonneg.2 hab)]
-  · nlinarith [mul_le_mul_of_nonneg_right (c2.trans (add_le_add_left hNb 1))
-      (by positivity : (0 : ℝ) ≤ 2 * Real.pi)]
+  have hM : ∀ u : ℝ, arenaObs (clockGateObs ι Yc Q)
+      (prodRay (arenaKick (idxCarrierU (kronecker_add_isHermitian hHa hHc)
+          (kronecker_isHermitian hP
+            (Matrix.isHermitian_one : (1 : Matrix κc κc ℂ).IsHermitian)) hf φ u)
+          (prodRay pa qc))
+        (arenaKick (idxFreeU hHR (returnClock (kronecker_add_isHermitian hHa hHc)
+          (kronecker_isHermitian hP
+            (Matrix.isHermitian_one : (1 : Matrix κc κc ℂ).IsHermitian)) hf b c
+          (prodRay pa qc) a₀ φ u)) r))
+      = Real.sin (R * u) * (1 - arenaObs Q
+          (arenaKick (idxFreeU hHR (returnClock (kronecker_add_isHermitian hHa hHc)
+            (kronecker_isHermitian hP
+              (Matrix.isHermitian_one : (1 : Matrix κc κc ℂ).IsHermitian)) hf b c
+            (prodRay pa qc) a₀ φ u)) r)) := fun u => by
+    rw [arenaKick_idxCarrierU_kronecker_add_prodRay hHa hP hHc, clockGateObs,
+      arenaObs_kronecker (kronecker_isHermitian Matrix.isHermitian_one hYc),
+      arenaObs_one_kronecker, hY, arenaObs_one_sub]
+  exact released_obs_gated_count e (kronecker_add_isHermitian hHa hHc)
+    (kronecker_isHermitian hP (Matrix.isHermitian_one : (1 : Matrix κc κc ℂ).IsHermitian))
+    hHR hf hb hh hc hcb hch c (clockGateObs ι Yc Q) Q hQ0 hQ1 (prodRay pa qc) r a₀ φ h0 hR hρ
+    hM hta hab hbt
+    (fun u h1 h2 => by rw [returnClock_kronecker_add hHa hP hHc]; exact hwε u h1 h2)
+    (fun u h1 h2 => by rw [returnClock_kronecker_add hHa hP hHc]; exact hwq u h1 h2)
+    hδ h₁ h₂ h₃ h₄ hcl
 
 set_option synthInstance.maxSize 1024 in
 /-- ★★★ **The clock's pointer in the control.** The same arena and start. If the return
@@ -644,50 +823,29 @@ theorem released_clock_idle_count (hHa : Ha.IsHermitian) (hP : P.IsHermitian)
           (Matrix.reindex e e (clockGateObs ι Yc Q)))) hh hch) s
         ((idxArenaEquiv e (prodRay (prodRay pa qc) r), ((a₀ : AddCircle (1 : ℝ)), φ)), χ)) t n
         ∧ |(n : ℝ) * (2 * Real.pi) - R * t| ≤ 2 * Real.pi := by
-  have hwc := continuous_arenaObs_returnClock hHa hP hHR hf hcb.continuous c Q pa r a₀ φ
-  have hε0 : 0 ≤ ε' := (hQ0 _).trans (hwε 0 le_rfl hT)
-  have hδ0 : 0 ≤ δ := (mul_nonneg hρ.le (mul_nonneg hε0 hT)).trans hδ
-  intro t ht0 htT
-  have hsw := isSwing_snd_of_abs_shift_sub_le (Y := KSigma (N + 1))
-    (γ := (fun s => (stepForm_isSymplectic (arenaForm_isSymplectic N)).hamiltonianFlow
-        (contMDiff_stepEnergy
-          (contMDiff_add_const_smul
-          (contMDiff_coupledEnergy
-            (Matrix.reindex e e ((Ha ⊗ₖ (1 : Matrix κc κc ℂ) + (1 : Matrix ι ι ℂ) ⊗ₖ Hc)
-              ⊗ₖ (1 : Matrix κ κ ℂ)))
-            (Matrix.reindex e e ((P ⊗ₖ (1 : Matrix κc κc ℂ)) ⊗ₖ (1 : Matrix κ κ ℂ))) hf hc)
-          (contMDiff_controlObs (Matrix.reindex e e ((1 : Matrix (ι × κc) (ι × κc) ℂ)
-            ⊗ₖ (HR - ((arenaObs HR r : ℝ) : ℂ) • (1 : Matrix κ κ ℂ)))) hb hcb) c)
-        (contMDiff_sectorEnergy (contMDiff_schrodingerHamiltonian (m := ∞)
-          (Matrix.reindex e e (clockGateObs ι Yc Q)))) hh hch) s
-        ((idxArenaEquiv e (prodRay (prodRay pa qc) r), ((a₀ : AddCircle (1 : ℝ)), φ)), χ)))
-    (q := χ)
-    (σ := fun t => gatedSineShift (-2 * hh.deriv_periodic.lift χ.2) R
-      (fun u => arenaObs Q
-          (arenaKick (idxFreeU hHR (returnClock hHa hP hf b c pa a₀ φ u)) r)) t)
-    (R := R) (A := -2 * hh.deriv_periodic.lift χ.2 / R) (δ := δ) (T := t) hR
-    (div_pos hρ hR) hδ0
-    (fun s _ _ => by
-      have h := stepPointer_flow
-        (contMDiff_add_const_smul
-          (contMDiff_coupledEnergy
-            (Matrix.reindex e e ((Ha ⊗ₖ (1 : Matrix κc κc ℂ) + (1 : Matrix ι ι ℂ) ⊗ₖ Hc)
-              ⊗ₖ (1 : Matrix κ κ ℂ)))
-            (Matrix.reindex e e ((P ⊗ₖ (1 : Matrix κc κc ℂ)) ⊗ₖ (1 : Matrix κ κ ℂ))) hf hc)
-          (contMDiff_controlObs (Matrix.reindex e e ((1 : Matrix (ι × κc) (ι × κc) ℂ)
-            ⊗ₖ (HR - ((arenaObs HR r : ℝ) : ℂ) • (1 : Matrix κ κ ℂ)))) hb hcb) c)
-        (contMDiff_sectorEnergy (contMDiff_schrodingerHamiltonian (m := ∞)
-          (Matrix.reindex e e (clockGateObs ι Yc Q)))) hh hch
-        ((idxArenaEquiv e (prodRay (prodRay pa qc) r), ((a₀ : AddCircle (1 : ℝ)), φ)), χ) s
-      rw [stepShift_released_clock e hHa hP hHc hYc hHR hf hb hh hc hcb hch c Q pa qc r a₀ φ
-        χ h0 hY s] at h
-      exact h)
-    (fun s hs0 hs1 => (abs_gatedSineShift_sub_swing_le hwc hR.ne' hρ.le hs0
-      (fun u hu0 hu1 => ⟨hQ0 _, hwε u hu0 ((hu1.trans hs1).trans htT)⟩)).trans
-      ((mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hs1.trans htT) hε0)
-        hρ.le).trans hδ))
-    h₁ h₂ h₃ h₄
-  exact hsw.exists_tickCount_abs_sub_le ht0
+  have hM : ∀ u : ℝ, arenaObs (clockGateObs ι Yc Q)
+      (prodRay (arenaKick (idxCarrierU (kronecker_add_isHermitian hHa hHc)
+          (kronecker_isHermitian hP
+            (Matrix.isHermitian_one : (1 : Matrix κc κc ℂ).IsHermitian)) hf φ u)
+          (prodRay pa qc))
+        (arenaKick (idxFreeU hHR (returnClock (kronecker_add_isHermitian hHa hHc)
+          (kronecker_isHermitian hP
+            (Matrix.isHermitian_one : (1 : Matrix κc κc ℂ).IsHermitian)) hf b c
+          (prodRay pa qc) a₀ φ u)) r))
+      = Real.sin (R * u) * (1 - arenaObs Q
+          (arenaKick (idxFreeU hHR (returnClock (kronecker_add_isHermitian hHa hHc)
+            (kronecker_isHermitian hP
+              (Matrix.isHermitian_one : (1 : Matrix κc κc ℂ).IsHermitian)) hf b c
+            (prodRay pa qc) a₀ φ u)) r)) := fun u => by
+    rw [arenaKick_idxCarrierU_kronecker_add_prodRay hHa hP hHc, clockGateObs,
+      arenaObs_kronecker (kronecker_isHermitian Matrix.isHermitian_one hYc),
+      arenaObs_one_kronecker, hY, arenaObs_one_sub]
+  exact released_obs_idle_count e (kronecker_add_isHermitian hHa hHc)
+    (kronecker_isHermitian hP (Matrix.isHermitian_one : (1 : Matrix κc κc ℂ).IsHermitian))
+    hHR hf hb hh hc hcb hch c (clockGateObs ι Yc Q) Q hQ0 (prodRay pa qc) r a₀ φ h0 hR hρ
+    hM hT
+    (fun u h1 h2 => by rw [returnClock_kronecker_add hHa hP hHc]; exact hwε u h1 h2)
+    hδ h₁ h₂ h₃ h₄
 
 end Clock
 

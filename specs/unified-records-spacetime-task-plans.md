@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-288; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-289; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -600,6 +600,13 @@ before the meeting).
    coincidence gate, UA-18 (c)); (γ8c) the detector and the clock's pointer in one
    run, which needs a second step of `LF4/PointerStep.lean` over this arena; (γ8d)
    the reading on the open set of UD-287.
+   (γ8b) is done in a first form (2026-11-30,
+   `RecordLayer/UnifiedReleasedPlacedClock.lean`, UD-289): clock index
+   `ZMod (K+1) × Fin 2`, Hamiltonian `1 ⊗ diag(0, R)`, on the site `H` of a ring of
+   `2H` sites; gate `gateOpL` over `coincProj` for `farFromClock`; the count theorems
+   made general in the gate (`released_obs_gated_count`). Left of (γ8b): a clock
+   packet with a hop (then the gate needs the return packet's weight on arcs, not
+   only on the far half), and a gate narrower than a quarter of the ring.
    What (c) and (d) have to deliver for the chart is R1 to R7 of the contract's §9.4
    (2026-11-26): the time located within the reading time, both controls, and for
    `d ≥ 2` a return that reaches `d + 1` receivers in general position.
