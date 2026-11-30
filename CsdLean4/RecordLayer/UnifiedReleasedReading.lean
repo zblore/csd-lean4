@@ -77,7 +77,8 @@ not in one run.
 the clock's free run is assumed there; the instance's clock has it.
 
 ⚠️ **One fibre of the added pointer** (`h(χ₂) = 0`) and product rays, as UD-275. The open
-set of UD-287 is not redone for the reading.
+set of UD-287 is not redone for this instance; UD-290
+(`RecordLayer/UnifiedReleasedReadingOpen.lean`) gives one for the placed clock of UD-289.
 
 ⚠️ **The window of the reading.** The count is fixed only on `[t_b, t_c]`, while the return
 carrier is on the region; nothing is said after `t_c` (UA-18 (e)).

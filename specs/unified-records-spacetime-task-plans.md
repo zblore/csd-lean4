@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-289; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-290; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -607,6 +607,15 @@ before the meeting).
    made general in the gate (`released_obs_gated_count`). Left of (γ8b): a clock
    packet with a hop (then the gate needs the return packet's weight on arcs, not
    only on the far half), and a gate narrower than a quarter of the ring.
+   (γ8d) is done (2026-11-30, `RecordLayer/UnifiedReleasedReadingOpen.lean`,
+   UD-290), for the arena of UD-289 and not on the open set of UD-287, which is a
+   set of starts of another arena: `stepTubeStarts` (the starts whose pointer's
+   displacement stays within `η` of one run's over `[0, T]`, open by
+   `IsCompact.eventually_forall_of_forall_eventually`), the travel bound
+   `abs_stepShift_sub_le` from `|G| ≤ 2`, which for `placedGate` is its operator
+   norm, and `step_gated_count_of_tube` over `gated_pointer_count`. The same three
+   steps would serve any gate of operator norm at most `1`. Left: a size for the
+   set (route (γ7b), the propagator off the fibre).
    What (c) and (d) have to deliver for the chart is R1 to R7 of the contract's §9.4
    (2026-11-26): the time located within the reading time, both controls, and for
    `d ≥ 2` a return that reaches `d + 1` receivers in general position.
