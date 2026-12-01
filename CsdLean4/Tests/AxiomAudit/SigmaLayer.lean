@@ -25822,4 +25822,66 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_meetingHop_idle_measure_pos
 
+/-! #437, UA-18 (c′), UA-22: the released return, the event is a meeting (`RecordLayer/UnifiedReleasedMeetingEvent.lean`). -/
+
+/-- info: 'CSD.RecordLayer.eventMeetProj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eventMeetProj
+
+/-- info: 'CSD.RecordLayer.eventMeetProj_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eventMeetProj_isHermitian
+
+/-- info: 'CSD.RecordLayer.arenaObs_eventMeetProj_placed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_eventMeetProj_placed
+
+/-- info: 'CSD.RecordLayer.arenaObs_eventMeetProj_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_eventMeetProj_run
+
+/-- info: 'CSD.RecordLayer.eventClockStart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eventClockStart
+
+/-- info: 'CSD.RecordLayer.eventOneRunStart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eventOneRunStart
+
+/-- info: 'CSD.RecordLayer.released_eventRegion_shift_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_eventRegion_shift_bounds
+
+/-- info: 'CSD.RecordLayer.released_eventRegion_idle_shift_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_eventRegion_idle_shift_le
+
+/-- info: 'CSD.RecordLayer.released_meetingEvent_shift_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_meetingEvent_shift_bounds
+
+/-- info: 'CSD.RecordLayer.released_meetingEvent_idle_shift_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_meetingEvent_idle_shift_le
+
+/-- info: 'CSD.RecordLayer.meetingEventReadout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.meetingEventReadout
+
+/-- info: 'CSD.RecordLayer.released_meetingEvent_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_meetingEvent_open_starts
+
+/-- info: 'CSD.RecordLayer.released_meetingEvent_idle_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_meetingEvent_idle_open_starts
+
+/-- info: 'CSD.RecordLayer.released_meetingEvent_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_meetingEvent_measure_pos
+
+/-- info: 'CSD.RecordLayer.released_meetingEvent_idle_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_meetingEvent_idle_measure_pos
+
 end CSD.Tests.AxiomAudit
