@@ -25666,4 +25666,74 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_narrow_idle_measure_pos
 
+/-! #437, UA-18 (c′), UA-20, UA-22: the released return, a gate at the clock's place (`RecordLayer/UnifiedReleasedMeetingGate.lean`). -/
+
+/-- info: 'CSD.RecordLayer.coincProj_eq_diagonal_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincProj_eq_diagonal_ofReal
+
+/-- info: 'CSD.RecordLayer.arenaObs_coincProj_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_coincProj_nonneg
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_coincProj_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_coincProj_le_one
+
+/-- info: 'CSD.RecordLayer.arenaObs_siteSel_placed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_siteSel_placed
+
+/-- info: 'CSD.RecordLayer.arenaObs_coincProj_placed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_coincProj_placed
+
+/-- info: 'CSD.RecordLayer.aheadRel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aheadRel
+
+/-- info: 'CSD.RecordLayer.aheadRel.instDecidableRel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aheadRel.instDecidableRel
+
+/-- info: 'CSD.RecordLayer.meetProj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.meetProj
+
+/-- info: 'CSD.RecordLayer.sum_aheadRel_clockSite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sum_aheadRel_clockSite
+
+/-- info: 'CSD.RecordLayer.arenaObs_meetProj_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_meetProj_run
+
+/-- info: 'CSD.RecordLayer.releasedObs_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.releasedObs_nonpos
+
+/-- info: 'CSD.RecordLayer.stepShift_released_reads' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stepShift_released_reads
+
+/-- info: 'CSD.RecordLayer.meetingStampReadout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.meetingStampReadout
+
+/-- info: 'CSD.RecordLayer.released_meeting_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_meeting_open_starts
+
+/-- info: 'CSD.RecordLayer.released_meeting_idle_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_meeting_idle_open_starts
+
+/-- info: 'CSD.RecordLayer.released_meeting_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_meeting_measure_pos
+
+/-- info: 'CSD.RecordLayer.released_meeting_idle_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_meeting_idle_measure_pos
+
 end CSD.Tests.AxiomAudit

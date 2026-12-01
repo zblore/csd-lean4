@@ -853,7 +853,7 @@ theorem released_narrow_open_starts {J K m n k : ℕ}
         (gateWindow_periodic (1 / 6) ((m : ℝ) ^ 2 / (375 * (k : ℝ) * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2)))
           ((m : ℝ) ^ 2 / (7 * (k : ℝ) * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2))) (4 / 5))
         hhd hhc hw (contDiff_scaledTrainF _) (contDiff_gateWindow _ _ _ _) hcd hcc hcw 1
-        (regionProj (aheadArc (K + 1) (Real.pi / 2) (14 / (k : ℝ))))
+        ((1 : Matrix _ _ ℂ) ⊗ₖ regionProj (aheadArc (K + 1) (Real.pi / 2) (14 / (k : ℝ))))
         (placedClockY (ZMod (J + 1) × Fin 2) (ZMod (K + 1)) (ZMod (K + 1) × Fin 2))
         (prodRay (chainRay (finePacket (L := J + 1) m θ) (finePacket_ne_zero_at hm hJ θ))
         (hopClockRay qs))
@@ -1174,7 +1174,7 @@ theorem released_narrow_idle_open_starts {J K m n k : ℕ}
         (gateWindow_periodic (1 / 6) ((m : ℝ) ^ 2 / (375 * (k : ℝ) * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2)))
           ((m : ℝ) ^ 2 / (7 * (k : ℝ) * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2))) (4 / 5))
         hhd hhc hw (contDiff_scaledTrainF _) (contDiff_gateWindow _ _ _ _) hcd hcc hcw 1
-        (regionProj (aheadArc (K + 1) (Real.pi / 2) (14 / (k : ℝ))))
+        ((1 : Matrix _ _ ℂ) ⊗ₖ regionProj (aheadArc (K + 1) (Real.pi / 2) (14 / (k : ℝ))))
         (placedClockY (ZMod (J + 1) × Fin 2) (ZMod (K + 1)) (ZMod (K + 1) × Fin 2))
         (prodRay (chainRay (finePacket (L := J + 1) m θ) (finePacket_ne_zero_at hm hJ θ))
         (hopClockRay qs))

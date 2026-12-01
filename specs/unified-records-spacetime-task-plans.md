@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-295; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-296; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -671,14 +671,17 @@ before the meeting).
    `released_detector_late_shift_bounds` with `τ₃ = 1250 n² (π/2 + 13/k)`, which the
    crude bound on the released clock reaches when `m ≤ n`. The clock is
    `hopClockH T R = T ⊗ 1 + 1 ⊗ diag(0, R)`; `arenaKick_hopClockRay` splits its run.
-   Left: (γ8j) a gate tied to the clock's place: the detector on the coincidence
-   projector of the clock's site and the return carrier's. On a product ray with the
-   clock on one site it reads the arc's occupancy, so the bounds above carry over
-   (`sectorEnergy_released_run` gives the displacement for any observable of the
-   composite). It needs the author to admit a pointer coupled to a bare coincidence
-   projector, and with a clock that hops it needs the clock's packet localised over
-   the run. (γ8k) a clock whose rate depends on its motion (UA-12's device in place of
-   the two levels beside the sites).
+   (γ8j) is done for a clock on one site (2026-12-01, UD-296,
+   `RecordLayer/UnifiedReleasedMeetingGate.lean`, on UA-18 (c′)): `meetProj` is
+   `coincProj` for `aheadRel`; `arenaObs_coincProj_placed` reduces it to the arc of
+   UD-295 at the prepared start, `stepShift_released_reads` gives the displacement,
+   and `stampShift_released_sine` was generalised to any detector observable. The
+   instance is the stamp's with the detector's matrix replaced.
+   Left: (γ8j′) the same with a clock that hops: the coincidence then reads
+   `Σ c(s) · w(arc from s)`, so it needs the clock's site weights within a stated
+   width over the run (`UnifiedClockPacketLocalised.lean` has a packet at rest) and
+   the arc bounds uniform in the arc's start. (γ8k) a clock whose rate depends on
+   its motion (UA-12's device in place of the two levels beside the sites).
    What (c) and (d) have to deliver for the chart is R1 to R7 of the contract's §9.4
    (2026-11-26): the time located within the reading time, both controls, and for
    `d ≥ 2` a return that reaches `d + 1` receivers in general position.

@@ -569,6 +569,17 @@ what would discharge or constrain it.
   this arena. The author decided (2026-11-14): coincidence only. Order projectors (one
   carrier nearer a wall than another, at any distance), which the first draft of this clause
   used, are not local interactions and are not admitted.
+  (c′) *A pointer on a coincidence projector alone (added 2026-12-01; settled by the charter,
+  the author to confirm or strike).* A pointer may be coupled, through a profile on its own
+  torus as in UA-5 and UA-13 (d), to a coincidence projector `G` with no clock operator
+  beside it: the drift coupling of UA-5 with "the carrier is on these sites" replaced by
+  "the two carriers are within a fixed width of each other". Reasons. It is clause (c) with
+  the level swap replaced by the identity, so it is a sum of products of site projectors
+  and local in the sense the author fixed on 2026-11-14. It is nearer to the charter than
+  the region projector of UA-5: a region projector names sites of the surface by hand,
+  while a coincidence projector names only the meeting of two carriers, and place is to be
+  read from encounters (C-1). Nothing else is admitted by this clause: no order projector,
+  no width that depends on the state. First use: UD-296.
   (d) *Five pointers, one for each reading.* For `B`: its ticks while the messenger is with
   it (the emission reading); its ticks while the messenger is not with it (added to the
   emission reading, the return reading); its ticks while `A` is not with it (the meeting
@@ -1626,6 +1637,7 @@ fibres where the profiles vanish (`RecordLayer/UnifiedRadarRun.lean`, BACKLOG ~~
 | UD-293 | **The stamp's reading from an open set of starts of the whole arena (UA-12, UA-15 (a) (b), UA-17 (c), UA-18 (c) (e), UA-20, UA-22; UO-26, R3 and R7 of §9.4).** UD-292 without its fibre condition. (i) The arrival starts and the idle starts are restated in the detector's first angle along the run of the whole arena: it starts in the open arc `(0, 1/6)`, stays in `(0, 1/3)` up to a flow time `τ`, stays in `(1/6, 1)` from `τ` to `t`, and is in `(1/3, 5/6)` at a flow time `b`; for the control it stays in `(0, 1/3)` up to `t`. Both sets are open, by continuity of the flow in start and time and compactness of the stretch of flow time. (ii) From an arrival start, on every fibre, the detector has counted `0` at every `t₁ ≤ τ` and `1` at `t`; from an idle start it has counted `0` at `t`. The proof reads the definition of the count: before `τ` the pointer never displays, it rests at the start and displays at `b`, and from `τ` on it never rests. (iii) A start on a fibre where the stamp's profile vanishes is an arrival start when its displacement without the stamp does not decrease, is below `1/6` at `t₁`, above `1/3` at `t`, and with the starting angle stays below one turn (the intermediate value theorem gives `τ` and `b`). (iv) `stamp_arrival_reading`, `stamp_idle_reading`, `released_stamp_open_starts` and `released_stamp_idle_open_starts` now hold from every start of the open set, with the same times and the same bounds `62π` and `2π`. | `RecordLayer/UnifiedReleasedStamp.lean`: `continuous_stampDetectorAngle`, `isOpen_stampDetectorTube`, `stampArrivalStarts`, `stampZeroStarts`, `isOpen_stampArrivalStarts`, `isOpen_stampZeroStarts`, `stampFlow_zero`, `not_mem_displayArc_of_mem_coe_Ioo`, `not_mem_readyArc_of_mem_coe_Ioo`, ★ `stampArrivalStarts_counts`, ★ `stampZeroStarts_count`, `stampDetectorAngle_of_lift_eq_zero`, ★★ `exists_mem_stampArrivalStarts`, ★ `mem_stampZeroStarts_of_lift_eq_zero`, ★★ `stamp_arrival_reading`, ★★ `stamp_idle_reading`, ★★★ `released_stamp_open_starts`, ★★★ `released_stamp_idle_open_starts` | proved; **an open set of starts, not shown to have positive measure: the dynamics' measure is the symplectic volume `echoVolume` times Haar, not shown to charge open sets**; no size for the open set and no bound in `|h₃(ψ₂)|`: the run off the fibres is not described; `stamp_inner_isTickCount` of UD-292 is withdrawn (superseded by (ii)); no new assumption |
 | UD-294 | **The stamp's reading from a set of starts of positive measure (UA-12, UA-15 (a) (b), UA-17 (c), UA-18 (c) (e), UA-20, UA-22; UO-26, R3 and R7 of §9.4).** (i) CSD-free: a basis paired by a 2-form `β` with weights `c`, followed by the two coordinate vectors of `ℝ × ℝ`, is paired by `β ⊕ dθ₁ ∧ dθ₂` with one more weight `1`, so the `(k+1)`-st power of the sum on that basis is `(k+1)! ∏ c`. (ii) CSD-free: a smooth top form whose coefficient vanishes at no chart centre gives a top-form measure that charges every nonempty open set. (iii) On `(ℂℙᴺ × T²) × T²` the coefficient of `(stepForm (arenaForm N))^(N+2)` on the basis is `(-4)ᴺ (N+2)! (1 + ‖w‖²)^{-(N+1)}` at every chart point, so `echoVolume` charges every nonempty open set and is nonzero. (iv) The measure of the stamp's dynamics, `echoVolume ⊗ vol`, charges every nonempty open set; the sets of starts of UD-293, for the instance and for its control, have positive measure for it. | `Mathlib/Geometry/Manifold/WedgePowTorusStep.lean`: `IsWeightedPairTuple.prodSum_areaForm`, ★ `IsWeightedPairTuple.prodSum_areaForm_basis`, ★★ `wedgePow_prodSum_areaForm_basis`; `Mathlib/Geometry/Manifold/TopFormMeasureOpenPos.lean`: ★ `topFormMeasure_pos_of_isOpen`, ★★ `isOpenPosMeasure_topFormMeasure`; `LF4/EchoLiouville.lean`: `localRep_stepForm_arenaForm`, ★★ `wedgePow_echoModelForm_echoBasis`, `localRep_echoTopForm_ne_zero`, ★★★ `isOpenPosMeasure_echoVolume`, ★ `echoVolume_ne_zero`; `RecordLayer/UnifiedReleasedStamp.lean`: `isOpenPosMeasure_stampMeasure`, ★★★ `released_stamp_measure_pos`, ★★★ `released_stamp_idle_measure_pos` | proved; **positive measure for the symplectic volume times Haar, which is the measure the flow is shown to preserve; that measure is not identified with `μ_FS ⊗ vol ⊗ vol ⊗ vol` and its total mass is not computed**; no lower bound on the measure of the sets; no new assumption |
 | UD-295 | **A narrow gate, and a clock that hops (UA-8, UA-12, UA-15 (a) (b), UA-17 (c), UA-18 (c) (e), UA-20, UA-22; UO-26, R7 of §9.4).** (i) The sites of a ring at angles in `[a, a + w]`; an arc inside `[π/2, 3π/2]` is part of the far half; on a ring of `4H` sites the site `H` is the first site of the arc from `π/2`. (ii) While the fine packet's predicted position is at least `δ` inside an arc within `[0, 3π/2]`, its weight outside the arc times `1 − cos δ` is at most `1/(6n)`. For `n ≥ 100 k³`, `k ≥ 5`: the free packet's occupancy of the arc from `π/2` of width `14/k` is at least `1 − 1/(100k)` at its own times in `[1250 n² (π/2 + 1/k), 1250 n² (π/2 + 13/k)]`. (iii) A detector whose observable reads less at every ray is displaced less. With the detector on that arc, `k ≥ 5` and `m ≤ n`, its displacement at the prepared start of UD-285 is at most `1/100` at the first reading time and between `9/25` and `2/3` at the second; at most `1/100` in the control. (iv) A clock with the Hamiltonian `T ⊗ 1 + 1 ⊗ diag(0, R)`, `T` any Hermitian matrix on its sites, from any site ray: it moves on its sites and its levels run, each on its own, and its quadrature reads `sin(R u)` along the released run. (v) The statements of UD-293 and UD-294, with the same times and the same bounds `62π` and `2π`, for the arena with the detector on the arc and that clock. | `RecordLayer/UnifiedReleasedNarrowGate.lean`: `aheadArc`, `mem_aheadArc`, `siteAngle_mem`, `aheadArc_subset_farHalf`, `clockSite_angle`, ★ `clockSite_mem_aheadArc`, ★★ `regionWeight_fine_arc`, `arenaObs_regionProj_free_finePacket`, `arenaObs_regionProj_mono`, ★★ `le_arenaObs_arc_finePacket`, `returnDetectorShift_mono_obs`, ★★ `released_arc_shift_bounds`, `released_arc_idle_shift_le`, `hopClockH`, `hopClockH_isHermitian`, `hopClockH_zero`, `hopClockRay`, ★ `arenaKick_hopClockRay`, ★★ `arenaObs_hopClockY_run`, `hopClockStart`, `hopOneRunStart`, `narrowStampReadout`, ★★★ `released_narrow_open_starts`, ★★★ `released_narrow_idle_open_starts`, ★★★ `released_narrow_measure_pos`, ★★★ `released_narrow_idle_measure_pos` | proved; **the arc is narrow in angle (`14/k` of a radian) and still holds many sites; `m ≤ n` is required; the clock's place is used by no term, which is why any hop is allowed; the clock's levels do not feel its motion, so no dilation can be read**; the count is held on the same short window; the rest as UD-292 to UD-294; no new assumption |
+| UD-296 | **A gate at the clock's place (UA-12, UA-15 (a) (b), UA-17 (c), UA-18 (c) (c′) (e), UA-20, UA-22; UO-26, R7 of §9.4).** (i) A coincidence projector reads between `0` and `1` at every ray, entangled or not. (ii) With a clock on one site `s₀` beside another carrier, on a product ray, the coincidence projector of the clock's site and a second carrier's site reads the second carrier's weight on the sites related to `s₀`. (iii) For the relation "at the clock's site or up to the angle `w` past it", on a ring of `4H` sites with the clock on the site `H`, along the released run: the return carrier's occupancy of the arc from `π/2` of width `w`. (iv) A pointer coupled to any observable of the composite that reads an observable `Q` of the return carrier along the run has the displacement `returnDetectorShift` for `Q`. (v) `stampShift_released_sine` (UD-292) now holds for any detector observable. (vi) The statements of UD-293 and UD-294, with the same times and the same bounds `62π` and `2π`, with the detector coupled to that coincidence projector for `w = 14/k`, `k ≥ 5`, `m ≤ n`. | `RecordLayer/UnifiedReleasedMeetingGate.lean`: `coincProj_eq_diagonal_ofReal`, ★ `arenaObs_coincProj_nonneg`, ★ `abs_arenaObs_coincProj_le_one`, `arenaObs_siteSel_placed`, ★★ `arenaObs_coincProj_placed`, `aheadRel`, `meetProj`, `sum_aheadRel_clockSite`, ★★ `arenaObs_meetProj_run`, `releasedObs_nonpos`, ★★ `stepShift_released_reads`, `meetingStampReadout`, ★★★ `released_meeting_open_starts`, ★★★ `released_meeting_idle_open_starts`, ★★★ `released_meeting_measure_pos`, ★★★ `released_meeting_idle_measure_pos` | proved, **on UA-18 (c′), a clause the author has not confirmed**; **the clock does not hop; at the prepared start the coincidence reads what the fixed arc of UD-295 reads; the clock is on the site at the angle `π/2`, another site is not stated**; the rest as UD-292 to UD-295 |
 
 Exact scope of UD-89 to UD-91. What they give. The records of UD-85 and UD-88 are written by fast
 detectors on a carrier that is at the detector from the start. Here the carrier starts away from
@@ -3934,6 +3946,22 @@ rate `R` in flow time and no dilation can be read (UA-12's device is different).
 arena for `m > n`. A longer hold of the count. Everything else UD-292 to UD-294 do not
 give. No new assumption: the detector's term is that of UD-285 on a smaller region.
 
+Exact scope of UD-296 (BACKLOG #437; assumptions UA-12, UA-15 (a) (b), UA-17 (c),
+UA-18 (c) (c′) (e), UA-20, UA-22; obligation UO-26). What it gives. The reading of
+UD-295 with the gate tied to the clock by the energy: the detector's pointer is
+coupled to the coincidence projector "the return carrier is at the clock's site or up
+to the angle `14/k` past it", and the stamp that counts the clock's ticks is stopped
+by that detector's record. No site of the ring appears in the term. So the count of
+the clock's ticks is stopped by the return carrier's arrival at the clock, from a set
+of starts of positive measure, with the control. What it does not give. A confirmed
+term: the coupling is UA-18 (c′), settled on a reading of the charter and not yet
+confirmed by the author. A clock that hops: the clock is on one site. With a hop the
+coincidence reads joint site weights and the clock's packet would have to be kept
+within a stated width; UD-295 allows a hop only because its detector ignores the
+clock. A clock on another site: the instance has it at the angle `π/2`, where the
+times of UD-285 stand. A two-sided or site-narrow gate. A clock whose rate depends on
+its motion. Everything else UD-292 to UD-295 do not give.
+
 
 ### 4.2 On other arenas — infrastructure, not yet properties of `Σ_*`
 
@@ -5590,6 +5618,10 @@ time. It is not a statement about every dynamics on `Σ`.
   arc of width `14/k` from the angle `π/2`, and a clock with any Hermitian hop: the
   statements of UD-293 and UD-294 hold unchanged. The clock's place is used by no
   term, and its levels do not feel its motion.
+  ▸ **Fifty-third brick, 2026-12-01 (BACKLOG #437) → UD-296, on UA-18 (c′).** The
+  detector on the coincidence projector of the clock's site and the return
+  carrier's site: the arrival at the clock stops the clock's count. The clause is
+  new and awaits the author; the clock does not hop.
   ▸ **What the receiver has to deliver, 2026-11-26 → §9.4.** Items (2) and (3) for the
   transponder of UA-21 are restated as the seven conditions R1 to R7 of §9.4, read off what
   the chart of §9.5 needs. No theorem.
@@ -5963,10 +5995,12 @@ UA-21).
   set has positive measure for the measure of the dynamics, the symplectic
   volume `echoVolume` times Haar (`released_stamp_measure_pos`). That measure is
   not identified with `μ_FS ⊗ vol ⊗ vol ⊗ vol`. Since UD-295 the detector reads an
-  arc of width `14/k` and the clock may hop (`released_narrow_measure_pos`). Still
-  owed for R7: a gate tied to the clock's place (a term that compares the clock's
-  site with the return carrier's; a pointer on a bare coincidence projector is not
-  an admitted term), and a clock whose rate depends on its motion.
+  arc of width `14/k` and the clock may hop (`released_narrow_measure_pos`). Since
+  UD-296 the gate is at the clock's place: the detector is coupled to the
+  coincidence projector of the clock's site and the return carrier's
+  (`released_meeting_measure_pos`), on UA-18 (c′), which the author has not
+  confirmed, and for a clock that does not hop. Still owed for R7: that gate with
+  a clock that hops, and a clock whose rate depends on its motion.
 
 **Two ways across.** Linking one record to a later one is not what is missing: the wall
 run has five linked records in one orbit, and UD-241 orders two displays. What L2 lacks

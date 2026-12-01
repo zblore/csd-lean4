@@ -797,7 +797,7 @@ theorem sectorEnergy_released_run (hHa : Ha.IsHermitian) (hP : P.IsHermitian)
   exact schrodingerHamiltonian_reindex e M _
 
 /-- ★★ **The stamp's displacement at a prepared start.** On the released arena with the
-detector coupled to `1 ⊗ Q` and the stamp to `w(χ₁) (−2⟨M⟩)`, on the fibres where both
+detector coupled to any observable `M_d` and the stamp to `w(χ₁) (−2⟨M⟩)`, on the fibres where both
 profiles vanish, from a product ray, with the detector's angle at `a₁`: if `M` reads
 `sin(R u)` along the released run, the stamp's displacement is `gatedSineShift` with
 `ρ = −2 h₃'(ψ₂)` and the gate `1 − w(a₁ + d(u))`, `d` the detector's displacement. -/
@@ -806,7 +806,7 @@ theorem stampShift_released_sine (hHa : Ha.IsHermitian) (hP : P.IsHermitian)
     (hh₁ : Function.Periodic h₁ 1) (hh₃ : Function.Periodic h₃ 1)
     (hw : Function.Periodic w 1) (hc : ContDiff ℝ ∞ f) (hcb : ContDiff ℝ ∞ b)
     (hch₁ : ContDiff ℝ ∞ h₁) (hch₃ : ContDiff ℝ ∞ h₃) (hcw : ContDiff ℝ ∞ w) (c : ℝ)
-    (Q : Matrix κ κ ℂ) (M : Matrix (ι × κ) (ι × κ) ℂ) (pa : GenArena ι) (r : GenArena κ)
+    (Md M : Matrix (ι × κ) (ι × κ) ℂ) (pa : GenArena ι) (r : GenArena κ)
     (a₀ : ℝ) (φ : AddCircle (1 : ℝ)) {χ ψ : KTorus} (h1 : hh₁.lift χ.2 = 0)
     (h3 : hh₃.lift ψ.2 = 0) {R : ℝ}
     (hM : ∀ u, arenaObs M (prodRay (arenaKick (idxCarrierU hHa hP hf φ u) pa)
@@ -820,7 +820,7 @@ theorem stampShift_released_sine (hHa : Ha.IsHermitian) (hP : P.IsHermitian)
           (contMDiff_controlObs (Matrix.reindex e e ((1 : Matrix ι ι ℂ)
             ⊗ₖ (HR - ((arenaObs HR r : ℝ) : ℂ) • (1 : Matrix κ κ ℂ)))) hb hcb) c)
         (contMDiff_sectorEnergy (contMDiff_schrodingerHamiltonian (m := ∞)
-          (Matrix.reindex e e ((1 : Matrix ι ι ℂ) ⊗ₖ Q))))
+          (Matrix.reindex e e Md)))
         (contMDiff_sectorEnergy (contMDiff_schrodingerHamiltonian (m := ∞)
           (Matrix.reindex e e M))) hh₁ hch₁ hh₃ hch₃ hw hcw
         (((idxArenaEquiv e (prodRay pa r), ((a₀ : AddCircle (1 : ℝ)), φ)), χ), ψ) t
@@ -832,7 +832,7 @@ theorem stampShift_released_sine (hHa : Ha.IsHermitian) (hP : P.IsHermitian)
             (contMDiff_controlObs (Matrix.reindex e e ((1 : Matrix ι ι ℂ)
               ⊗ₖ (HR - ((arenaObs HR r : ℝ) : ℂ) • (1 : Matrix κ κ ℂ)))) hb hcb) c)
           (contMDiff_sectorEnergy (contMDiff_schrodingerHamiltonian (m := ∞)
-            (Matrix.reindex e e ((1 : Matrix ι ι ℂ) ⊗ₖ Q)))) hh₁ hch₁
+            (Matrix.reindex e e Md))) hh₁ hch₁
           ((idxArenaEquiv e (prodRay pa r), ((a₀ : AddCircle (1 : ℝ)), φ)), χ) u)) t := by
   rw [stampShift_of_lift_eq_zero _ _ _ hh₁ hch₁ hh₃ hch₃ hw hcw _ h1 h3 t]
   unfold gatedSineShift
@@ -1164,7 +1164,7 @@ theorem released_stamp_open_starts {J K H m n k : ℕ} (hk : 2 ≤ k) (hm : 0 < 
         (gateWindow_periodic (1 / 6) ((m : ℝ) ^ 2 / (375 * (k : ℝ) * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2)))
           ((m : ℝ) ^ 2 / (7 * (k : ℝ) * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2))) (4 / 5))
         hhd hhc hw (contDiff_scaledTrainF _) (contDiff_gateWindow _ _ _ _) hcd hcc hcw 1
-        (regionProj (farHalf (K + 1)))
+        ((1 : Matrix _ _ ℂ) ⊗ₖ regionProj (farHalf (K + 1)))
         (placedClockY (ZMod (J + 1) × Fin 2) (ZMod (K + 1)) (ZMod (K + 1) × Fin 2))
         (prodRay (chainRay (finePacket (L := J + 1) m θ) (finePacket_ne_zero_at hm hJ θ))
         (placedClockRay ((H : ℕ) : ZMod (K + 1))))
@@ -1483,7 +1483,7 @@ theorem released_stamp_idle_open_starts {J K H m n k : ℕ} (hk : 2 ≤ k) (hm :
         (gateWindow_periodic (1 / 6) ((m : ℝ) ^ 2 / (375 * (k : ℝ) * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2)))
           ((m : ℝ) ^ 2 / (7 * (k : ℝ) * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2))) (4 / 5))
         hhd hhc hw (contDiff_scaledTrainF _) (contDiff_gateWindow _ _ _ _) hcd hcc hcw 1
-        (regionProj (farHalf (K + 1)))
+        ((1 : Matrix _ _ ℂ) ⊗ₖ regionProj (farHalf (K + 1)))
         (placedClockY (ZMod (J + 1) × Fin 2) (ZMod (K + 1)) (ZMod (K + 1) × Fin 2))
         (prodRay (chainRay (finePacket (L := J + 1) m θ) (finePacket_ne_zero_at hm hJ θ))
         (placedClockRay ((H : ℕ) : ZMod (K + 1))))
