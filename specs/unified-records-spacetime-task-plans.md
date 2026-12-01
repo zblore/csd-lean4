@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-296; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-297; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -677,11 +677,19 @@ before the meeting).
    UD-295 at the prepared start, `stepShift_released_reads` gives the displacement,
    and `stampShift_released_sine` was generalised to any detector observable. The
    instance is the stamp's with the detector's matrix replaced.
-   Left: (γ8j′) the same with a clock that hops: the coincidence then reads
-   `Σ c(s) · w(arc from s)`, so it needs the clock's site weights within a stated
-   width over the run (`UnifiedClockPacketLocalised.lean` has a packet at rest) and
-   the arc bounds uniform in the arc's start. (γ8k) a clock whose rate depends on
-   its motion (UA-12's device in place of the two levels beside the sites).
+   (γ8j′) is done under a hypothesis (2026-12-01, UD-297,
+   `RecordLayer/UnifiedReleasedMeetingHop.lean`): `arenaObs_coincProj_hop` writes the
+   coincidence as `Σ c(s) · W_s`; `sum_mul_between` and `arenaObs_meetProj_between`
+   put it between the inner arc and the outer arc when the clock keeps weight
+   `1 − ε` within `1/(2k)` of `π/2`; `stepShift_released_between` carries that to the
+   displacement; `released_region_shift_bounds` is `released_detector_late_shift_bounds`
+   for any observable. `clockLocalised_weakHop` discharges the hypothesis by
+   `Matrix.norm_exp_smul_neg_I_sub_le`.
+   Left: (γ8j″) the hypothesis for a clock packet at rest with a real hop: its site
+   weights within a stated width over the run (`UnifiedClockPacketLocalised.lean`,
+   `UnifiedClockAtRest.lean` have such packets for the Dirac clock carrier; here the
+   clock's sites carry a scalar hop). (γ8k) a clock whose rate depends on its motion
+   (UA-12's device in place of the two levels beside the sites).
    What (c) and (d) have to deliver for the chart is R1 to R7 of the contract's §9.4
    (2026-11-26): the time located within the reading time, both controls, and for
    `d ≥ 2` a return that reaches `d + 1` receivers in general position.
