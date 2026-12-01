@@ -192,10 +192,12 @@ public import CsdLean4.Mathlib.Geometry.Manifold.ProductSelfModel
 public import CsdLean4.Mathlib.Geometry.Manifold.RiemannianVolume
 public import CsdLean4.Mathlib.Geometry.Manifold.SymplecticForm
 public import CsdLean4.Mathlib.Geometry.Manifold.TopFormMeasure
+public import CsdLean4.Mathlib.Geometry.Manifold.TopFormMeasureOpenPos
 public import CsdLean4.Mathlib.Geometry.Manifold.TranslationAtlasForm
 public import CsdLean4.Mathlib.Geometry.Manifold.VectorBundle.AlternatingMap
 public import CsdLean4.Mathlib.Geometry.Manifold.WedgeForm
 public import CsdLean4.Mathlib.Geometry.Manifold.WedgePowPairs
+public import CsdLean4.Mathlib.Geometry.Manifold.WedgePowTorusStep
 public import CsdLean4.Mathlib.InformationTheory.ChiSquare
 public import CsdLean4.Mathlib.InformationTheory.CoarseGrainArrow
 public import CsdLean4.Mathlib.InformationTheory.FiniteEntropy
@@ -17065,5 +17067,32 @@ the plane's additive-Haar instance that master's instance search no longer reach
 /-- info: 'Projectivization.hasMFDerivAt_unitaryCurve_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Projectivization.hasMFDerivAt_unitaryCurve_smul
+
+/-! ### A torus pair added to a weighted pair tuple, and open-positivity of a top-form measure (WedgePowTorusStep.lean, TopFormMeasureOpenPos.lean, 2026-12-01, #437) -/
+
+-- GENERIC. A basis paired by β, followed by the two coordinate vectors of ℝ × ℝ, is
+-- paired by β ⊕ area with one more weight 1, so the next power is (k+1)! · ∏ c j.
+-- A smooth top form whose coefficient vanishes at no chart centre gives a measure
+-- that charges every nonempty open set (the argument of
+-- topFormMeasure_ne_zero_of_localRep_ne_zero at every point). Foundational triple.
+/-- info: 'ContinuousAlternatingMap.IsWeightedPairTuple.prodSum_areaForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ContinuousAlternatingMap.IsWeightedPairTuple.prodSum_areaForm
+
+/-- info: 'ContinuousAlternatingMap.IsWeightedPairTuple.prodSum_areaForm_basis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ContinuousAlternatingMap.IsWeightedPairTuple.prodSum_areaForm_basis
+
+/-- info: 'ContinuousAlternatingMap.wedgePow_prodSum_areaForm_basis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ContinuousAlternatingMap.wedgePow_prodSum_areaForm_basis
+
+/-- info: 'DifferentialForm.topFormMeasure_pos_of_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms DifferentialForm.topFormMeasure_pos_of_isOpen
+
+/-- info: 'DifferentialForm.isOpenPosMeasure_topFormMeasure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms DifferentialForm.isOpenPosMeasure_topFormMeasure
 
 end CSD.Tests.AxiomAudit

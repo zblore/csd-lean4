@@ -15,7 +15,7 @@ public import CsdLean4.LF4.EchoLiouville
 
 **Category:** 7-SigmaLayer (the record layer). BACKLOG #437 (obligation UO-26, the mechanism
 of UA-22 (d); link L2 of the skeleton, `specs/unified-record-spacetime-plan.md` §9.4,
-condition R7; routes (γ8e) and (γ8f) of the task plans; contracts UD-292 and UD-293).
+condition R7; routes (γ8e) and (γ8f) of the task plans; contracts UD-292, UD-293 and UD-294).
 
 In UD-289 to UD-291 the clock's pointer is stopped by the return carrier: its observable is
 the clock's quadrature times "the return carrier is not on the receiver's region". The
@@ -79,7 +79,10 @@ stamp is coupled to the placed clock's quadrature `placedClockY` through the win
   facts of the one run, and `|2π c − R (625π (m² + n²) − θ)| ≤ 62π`;
 * ★★★ `released_stamp_idle_open_starts` — **the control**: with the event pointer coupled
   to nothing the detector has counted `0` at the later time and the stamp follows the
-  clock up to it, `|2π c − R t| ≤ 2π`.
+  clock up to it, `|2π c − R t| ≤ 2π`;
+* `isOpenPosMeasure_stampMeasure`, ★★★ `released_stamp_measure_pos`,
+  ★★★ `released_stamp_idle_measure_pos` — both sets of starts have positive measure for the
+  measure of the dynamics (UD-294).
 
 ## Honest scope
 
@@ -92,11 +95,13 @@ and at the prepared start those positions are strictly inside open arcs. That gi
 for the open set and no bound in `|h₃(ψ₂)|`; it is the argument of UD-287 and UD-290, not a
 perturbation estimate.
 
-⚠️ **The open set is not shown to have positive measure.** The measure is the symplectic
-volume of the arena with the detector, times Haar on the stamp's torus
-(`LF4/EchoLiouville.lean`). That it is a positive multiple of `μ_FS ⊗ vol ⊗ vol ⊗ vol`, or
-that it charges open sets, is not proved for this arena. So R3 is met here as an open set
-of starts, not yet as a set of positive measure of the dynamics.
+⚠️ **Positive measure is for the symplectic volume, not for `μ_FS ⊗ vol ⊗ vol ⊗ vol`.** The
+measure of the dynamics is the symplectic volume of the arena with the detector, times Haar
+on the stamp's torus (`LF4/EchoLiouville.lean`). Since UD-294 it charges every nonempty open
+set (`isOpenPosMeasure_echoVolume`), so the sets of starts have positive measure
+(`released_stamp_measure_pos`, `released_stamp_idle_measure_pos`). That this measure is a
+multiple of `μ_FS ⊗ vol ⊗ vol ⊗ vol` is not proved for this arena, so the statement is not
+about the measure of UD-291.
 
 ⚠️ **A stopped count, not a copy.** The stamp is driven by the clock itself and stopped by
 the detector's record. It does not read another pointer's count: no pointer here reads the
@@ -1560,6 +1565,78 @@ theorem released_stamp_idle_open_starts {J K H m n k : ℕ} (hk : 2 ≤ k) (hm :
     (div_pos hρ0 hR) le_rfl (by norm_num : (0 : ℝ) ≤ 1 / 200)
     hopen2 hz.1 hz.2 (by norm_num) (by norm_num)
     (by rw [n2]; norm_num) (by rw [n2]; norm_num)
+
+/-- **The symplectic volume of the arena with the detector, times Haar on the stamp's
+torus, is positive on nonempty open sets.** -/
+theorem isOpenPosMeasure_stampMeasure (N : ℕ) :
+    ((echoVolume N).prod (volume : Measure KTorus)).IsOpenPosMeasure := by
+  have h2 : (volume : Measure KTorus).IsOpenPosMeasure := isOpenPosMeasure_volume_prod
+  infer_instance
+
+set_option synthInstance.maxSize 1024 in
+/-- ★★★ **The arrival's record stops the count, from a set of starts of positive measure.**
+The set of starts of the whole arena from which the detector has counted `0` and then `1` at
+the two flow times of UD-285 and, at every flow time of
+`[1250 (m² + n²)(π/2 + 6/k) − θ, 1250 (m² + n²)(π/2 + 8/k) − θ]`, the stamp has counted a `c`
+with `|2π c − R (625π (m² + n²) − θ)| ≤ 62π`, all as facts of the one run, has positive
+measure for the measure of the dynamics: the symplectic volume of the arena with the
+detector, times Haar on the stamp's torus. -/
+theorem released_stamp_measure_pos {J K H m n k : ℕ} (hk : 2 ≤ k) (hm : 0 < m)
+    (hn : 0 < n) (hmk : 100 * k ^ 3 ≤ m) (hnk : 100 * k ^ 3 ≤ n)
+    (hmn : 7 * (m ^ 2 + n ^ 2) ≤ 3 * k * n ^ 2) (hJ : 640000 * m ^ 3 ≤ J + 1)
+    (hK : 640000 * n ^ 3 ≤ K + 1) {θ : ℝ} (hθ0 : 0 ≤ θ)
+    (hθ1 : θ ≤ 1250 * (m : ℝ) ^ 2 * (Real.pi / 2 - 1 / (k : ℝ)))
+    (e : ((ZMod (J + 1) × Fin 2) × (ZMod (K + 1) × Fin 2)) × (ZMod (K + 1) × Fin 2)
+      ≃ Fin (N + 1)) :
+    0 < ((echoVolume N).prod (volume : Measure KTorus))
+      {z : TriSigma N |
+        ∀ t, (1250 * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2) * (Real.pi / 2 + 6 / (k : ℝ)) - θ) ≤ t →
+        t ≤ (1250 * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2) * (Real.pi / 2 + 8 / (k : ℝ)) - θ) →
+        ∃ c : ℕ, z ∈ compatibleSet (placedStampReadout m k hn hK
+            (regionProj (farHalf (J + 1))) e).semantics
+              [TickReadout.startFact (1 : Fin 3)
+                  (1250 * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2) * (Real.pi / 2 - 1 / (k : ℝ)) - θ) 0,
+                TickReadout.startFact (1 : Fin 3)
+                  (1250 * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2) * (Real.pi / 2 + 6 / (k : ℝ)) - θ) 1,
+                TickReadout.startFact (2 : Fin 3) t c]
+          ∧ |(c : ℝ) * (2 * Real.pi)
+              - ((k : ℝ) / (250 * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2)))
+                * (625 * Real.pi * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2) - θ)|
+            ≤ 62 * Real.pi} := by
+  obtain ⟨U, hU, hx, hsub⟩ :=
+    released_stamp_open_starts (H := H) hk hm hn hmk hnk hmn hJ hK hθ0 hθ1 e
+  have := isOpenPosMeasure_stampMeasure N
+  exact (hU.measure_pos _ ⟨_, hx⟩).trans_le (measure_mono fun z hz' => hsub z hz')
+
+set_option synthInstance.maxSize 1024 in
+/-- ★★★ **The control, from a set of starts of positive measure.** With the event pointer
+coupled to nothing: the set of starts from which the detector has counted `0` at
+`1250 (m² + n²)(π/2 + 6/k) − θ` and, at every flow time `t` up to it, the stamp has counted
+a `c` with `|2π c − R t| ≤ 2π`, as facts of the one run, has positive measure for the
+measure of the dynamics. -/
+theorem released_stamp_idle_measure_pos {J K H m n k : ℕ} (hk : 2 ≤ k) (hm : 0 < m)
+    (hn : 0 < n) (hnk : 100 * k ^ 3 ≤ n)
+    (hmn : 7 * (m ^ 2 + n ^ 2) ≤ 3 * k * n ^ 2) (hJ : 640000 * m ^ 3 ≤ J + 1)
+    (hK : 640000 * n ^ 3 ≤ K + 1) {θ : ℝ} (hθ0 : 0 ≤ θ)
+    (hθ1 : θ ≤ 1250 * (m : ℝ) ^ 2 * (Real.pi / 2 - 1 / (k : ℝ)))
+    (e : ((ZMod (J + 1) × Fin 2) × (ZMod (K + 1) × Fin 2)) × (ZMod (K + 1) × Fin 2)
+      ≃ Fin (N + 1)) :
+    0 < ((echoVolume N).prod (volume : Measure KTorus))
+      {z : TriSigma N |
+        ∀ t, 0 ≤ t →
+        t ≤ (1250 * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2) * (Real.pi / 2 + 6 / (k : ℝ)) - θ) →
+        ∃ c : ℕ, z ∈ compatibleSet (placedStampReadout m k hn hK
+            (0 : Matrix (ZMod (J + 1) × Fin 2) (ZMod (J + 1) × Fin 2) ℂ) e).semantics
+              [TickReadout.startFact (1 : Fin 3)
+                  (1250 * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2) * (Real.pi / 2 + 6 / (k : ℝ)) - θ) 0,
+                TickReadout.startFact (2 : Fin 3) t c]
+          ∧ |(c : ℝ) * (2 * Real.pi)
+              - ((k : ℝ) / (250 * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2))) * t|
+            ≤ 2 * Real.pi} := by
+  obtain ⟨U, hU, hx, hsub⟩ :=
+    released_stamp_idle_open_starts (H := H) hk hm hn hnk hmn hJ hK hθ0 hθ1 e
+  have := isOpenPosMeasure_stampMeasure N
+  exact (hU.measure_pos _ ⟨_, hx⟩).trans_le (measure_mono fun z hz' => hsub z hz')
 
 end Instance
 

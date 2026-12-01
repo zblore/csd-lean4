@@ -2494,4 +2494,24 @@ bridge in the corpus — the abstract `measure_bridge` and the
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.LF4.echoVolume_map_hamiltonianFlow
 
+/-- info: 'CSD.LF4.localRep_stepForm_arenaForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.localRep_stepForm_arenaForm
+
+/-- info: 'CSD.LF4.wedgePow_echoModelForm_echoBasis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.wedgePow_echoModelForm_echoBasis
+
+/-- info: 'CSD.LF4.localRep_echoTopForm_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.localRep_echoTopForm_ne_zero
+
+/-- info: 'CSD.LF4.isOpenPosMeasure_echoVolume' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.isOpenPosMeasure_echoVolume
+
+/-- info: 'CSD.LF4.echoVolume_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.echoVolume_ne_zero
+
 end CSD.Tests.AxiomAudit

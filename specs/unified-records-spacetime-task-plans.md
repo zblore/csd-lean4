@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-293; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-294; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -652,10 +652,16 @@ before the meeting).
    in the set by the intermediate value theorem. No bound in `|h₃(ψ₂)|` and no size
    for the set; a perturbation estimate for the base flows of
    `H + G₁ h₁ + c w(χ₁) K` would give both and is not built.
-   Left: (γ8g) `echoVolume` as a positive multiple of `μ_FS ⊗ vol ⊗ vol`, or at
-   least positive on open sets, by the invariances and the chart computation of
-   `LF4/ArenaVolume.lean` one torus up; with it the open set of UD-293 has positive
-   measure.
+   (γ8g) is done in its weaker form (2026-12-01, UD-294): `echoVolume` charges
+   every nonempty open set (`isOpenPosMeasure_echoVolume`). The chart computation
+   is `wedgePow_echoModelForm_echoBasis`, by the pullback of `fsModelForm_eq_comp`
+   and the generic step `wedgePow_prodSum_areaForm_basis`
+   (`Geometry/Manifold/WedgePowTorusStep.lean`) over
+   `isWeightedPairTuple_prodTorusBasis`; open-positivity is the generic
+   `isOpenPosMeasure_topFormMeasure`. With it `released_stamp_measure_pos` and its
+   control. Left: (γ8h) `echoVolume` as a multiple of `μ_FS ⊗ vol ⊗ vol`, by the
+   invariance argument of `arenaVolume_eq_smul_kMuL` one torus up, and its mass;
+   this would put UD-294 and UD-291 under one measure.
    What (c) and (d) have to deliver for the chart is R1 to R7 of the contract's §9.4
    (2026-11-26): the time located within the reading time, both controls, and for
    `d ≥ 2` a return that reaches `d + 1` receivers in general position.
