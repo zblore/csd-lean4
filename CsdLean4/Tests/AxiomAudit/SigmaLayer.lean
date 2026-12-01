@@ -25560,4 +25560,110 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_stamp_idle_measure_pos
 
+/-! #437, UA-20, UA-22: the released return, a narrow gate and a clock that hops (`RecordLayer/UnifiedReleasedNarrowGate.lean`). -/
+
+/-- info: 'CSD.RecordLayer.aheadArc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aheadArc
+
+/-- info: 'CSD.RecordLayer.mem_aheadArc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_aheadArc
+
+/-- info: 'CSD.RecordLayer.siteAngle_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteAngle_mem
+
+/-- info: 'CSD.RecordLayer.aheadArc_subset_farHalf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aheadArc_subset_farHalf
+
+/-- info: 'CSD.RecordLayer.clockSite_angle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockSite_angle
+
+/-- info: 'CSD.RecordLayer.clockSite_mem_aheadArc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockSite_mem_aheadArc
+
+/-- info: 'CSD.RecordLayer.regionWeight_fine_arc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.regionWeight_fine_arc
+
+/-- info: 'CSD.RecordLayer.arenaObs_regionProj_free_finePacket' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_regionProj_free_finePacket
+
+/-- info: 'CSD.RecordLayer.arenaObs_regionProj_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_regionProj_mono
+
+/-- info: 'CSD.RecordLayer.le_arenaObs_arc_finePacket' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_arenaObs_arc_finePacket
+
+/-- info: 'CSD.RecordLayer.returnDetectorShift_mono_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.returnDetectorShift_mono_obs
+
+/-- info: 'CSD.RecordLayer.released_arc_shift_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_arc_shift_bounds
+
+/-- info: 'CSD.RecordLayer.released_arc_idle_shift_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_arc_idle_shift_le
+
+/-- info: 'CSD.RecordLayer.hopClockH' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hopClockH
+
+/-- info: 'CSD.RecordLayer.hopClockH_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hopClockH_isHermitian
+
+/-- info: 'CSD.RecordLayer.hopClockH_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hopClockH_zero
+
+/-- info: 'CSD.RecordLayer.hopClockRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hopClockRay
+
+/-- info: 'CSD.RecordLayer.arenaKick_hopClockRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaKick_hopClockRay
+
+/-- info: 'CSD.RecordLayer.arenaObs_hopClockY_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_hopClockY_run
+
+/-- info: 'CSD.RecordLayer.hopClockStart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hopClockStart
+
+/-- info: 'CSD.RecordLayer.hopOneRunStart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hopOneRunStart
+
+/-- info: 'CSD.RecordLayer.narrowStampReadout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.narrowStampReadout
+
+/-- info: 'CSD.RecordLayer.released_narrow_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_narrow_open_starts
+
+/-- info: 'CSD.RecordLayer.released_narrow_idle_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_narrow_idle_open_starts
+
+/-- info: 'CSD.RecordLayer.released_narrow_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_narrow_measure_pos
+
+/-- info: 'CSD.RecordLayer.released_narrow_idle_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_narrow_idle_measure_pos
+
 end CSD.Tests.AxiomAudit

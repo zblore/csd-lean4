@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-294; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-295; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -662,6 +662,23 @@ before the meeting).
    control. Left: (γ8h) `echoVolume` as a multiple of `μ_FS ⊗ vol ⊗ vol`, by the
    invariance argument of `arenaVolume_eq_smul_kMuL` one torus up, and its mass;
    this would put UD-294 and UD-291 under one measure.
+   (γ8i), the narrow gate and the hopping clock, is done (2026-12-01, UD-295,
+   `RecordLayer/UnifiedReleasedNarrowGate.lean`). The arc `aheadArc (K+1) (π/2) (14/k)`
+   begins where the far half begins, so only the lower bound on the occupancy is new
+   (`regionWeight_fine_arc`, from `regionWeight_ringPacket_le` on the arc's
+   complement); the upper bounds come from the far half by
+   `arenaObs_regionProj_mono`. `released_arc_shift_bounds` is
+   `released_detector_late_shift_bounds` with `τ₃ = 1250 n² (π/2 + 13/k)`, which the
+   crude bound on the released clock reaches when `m ≤ n`. The clock is
+   `hopClockH T R = T ⊗ 1 + 1 ⊗ diag(0, R)`; `arenaKick_hopClockRay` splits its run.
+   Left: (γ8j) a gate tied to the clock's place: the detector on the coincidence
+   projector of the clock's site and the return carrier's. On a product ray with the
+   clock on one site it reads the arc's occupancy, so the bounds above carry over
+   (`sectorEnergy_released_run` gives the displacement for any observable of the
+   composite). It needs the author to admit a pointer coupled to a bare coincidence
+   projector, and with a clock that hops it needs the clock's packet localised over
+   the run. (γ8k) a clock whose rate depends on its motion (UA-12's device in place of
+   the two levels beside the sites).
    What (c) and (d) have to deliver for the chart is R1 to R7 of the contract's §9.4
    (2026-11-26): the time located within the reading time, both controls, and for
    `d ≥ 2` a return that reaches `d + 1` receivers in general position.
