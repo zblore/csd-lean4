@@ -25464,9 +25464,37 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.mem_stampReadingStarts_self
 
-/-- info: 'CSD.RecordLayer.stamp_inner_isTickCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'CSD.RecordLayer.continuous_stampDetectorAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms CSD.RecordLayer.stamp_inner_isTickCount
+#print axioms CSD.RecordLayer.continuous_stampDetectorAngle
+
+/-- info: 'CSD.RecordLayer.isOpen_stampDetectorTube' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_stampDetectorTube
+
+/-- info: 'CSD.RecordLayer.stampFlow_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stampFlow_zero
+
+/-- info: 'CSD.RecordLayer.not_mem_displayArc_of_mem_coe_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_mem_displayArc_of_mem_coe_Ioo
+
+/-- info: 'CSD.RecordLayer.not_mem_readyArc_of_mem_coe_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_mem_readyArc_of_mem_coe_Ioo
+
+/-- info: 'CSD.RecordLayer.stampDetectorAngle_of_lift_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stampDetectorAngle_of_lift_eq_zero
+
+/-- info: 'CSD.RecordLayer.exists_mem_stampArrivalStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_mem_stampArrivalStarts
+
+/-- info: 'CSD.RecordLayer.mem_stampZeroStarts_of_lift_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_stampZeroStarts_of_lift_eq_zero
 
 /-- info: 'CSD.RecordLayer.stampArrivalStarts_counts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

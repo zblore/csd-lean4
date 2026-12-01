@@ -15,7 +15,7 @@ public import CsdLean4.LF4.EchoLiouville
 
 **Category:** 7-SigmaLayer (the record layer). BACKLOG #437 (obligation UO-26, the mechanism
 of UA-22 (d); link L2 of the skeleton, `specs/unified-record-spacetime-plan.md` §9.4,
-condition R7; route (γ8e) of the task plans; contract UD-292).
+condition R7; routes (γ8e) and (γ8f) of the task plans; contracts UD-292 and UD-293).
 
 In UD-289 to UD-291 the clock's pointer is stopped by the return carrier: its observable is
 the clock's quadrature times "the return carrier is not on the receiver's region". The
@@ -44,9 +44,17 @@ is not of the step form: `χ₂` is not conserved unless `h₃(ψ₂) = 0`.
 * `abs_stampShift_sub_le`, `abs_windowObs_le_two`;
 * `stampDynamics`, `stampReadout` — the arena as a dynamics with a tick readout of three
   pointers, with the measure `echoVolume ⊗ vol`;
-* `stampArrivalStarts`, `stampZeroStarts`, `stampReadingStarts` and their openness;
+* `stampArrivalStarts`, `stampZeroStarts`, `stampReadingStarts` and their openness
+  (`continuous_stampDetectorAngle`, `isOpen_stampDetectorTube`): the first two are stated in
+  the detector's angle along the run of the whole arena, so no fibre is fixed;
+* ★ `stampArrivalStarts_counts`, ★ `stampZeroStarts_count` — the detector's counts from such
+  starts, read off where its angle is at four flow times
+  (`not_mem_displayArc_of_mem_coe_Ioo`, `not_mem_readyArc_of_mem_coe_Ioo`, `stampFlow_zero`);
+* `stampDetectorAngle_of_lift_eq_zero`, ★★ `exists_mem_stampArrivalStarts`,
+  ★ `mem_stampZeroStarts_of_lift_eq_zero` — a start on a fibre `h₃(ψ₂) = 0` is such a start
+  when its displacement without the stamp has the bounds of UD-287;
 * ★★ `stamp_arrival_reading`, ★★ `stamp_idle_reading` — the three facts of one run and the
-  control, from every start of an open set that lies on a fibre `h₃(ψ₂) = 0`.
+  control, from every start of an open set of the whole arena (UD-293).
 
 **The instance.** The arena of UD-289 (the event carrier with its pointer, the placed clock
 beside it, the released return carrier) with the detector of UD-285 and the stamp. The
@@ -63,8 +71,8 @@ stamp is coupled to the placed clock's quadrature `placedClockY` through the win
 * `releasedStamp_numbers`, `placedStampReadout`; the prepared start is
   `placedOneRunStart` of UD-291: detector and stamp at `1/12`, all fibres `0`;
 * ★★★ `released_stamp_open_starts` — **the arrival's record stops the count**: an open set
-  of starts around the prepared one such that from each of its starts on a fibre
-  `h₃(ψ₂) = 0`, at every flow time `t` of
+  of starts around the prepared one, in every coordinate, such that from each of its
+  starts, at every flow time `t` of
   `[1250 (m² + n²)(π/2 + 6/k) − θ, 1250 (m² + n²)(π/2 + 8/k) − θ]`, the three facts "the
   detector has counted `0` at `1250 (m² + n²)(π/2 − 1/k) − θ`", "it has counted `1` at
   `1250 (m² + n²)(π/2 + 6/k) − θ`" and "the stamp has counted `c` at `t`" are recorded
@@ -75,16 +83,20 @@ stamp is coupled to the placed clock's quadrature `placedClockY` through the win
 
 ## Honest scope
 
-⚠️ **Only on the fibres where the stamp's profile vanishes**, a null set of the stamp's
-conserved angle. Off them the detector's conserved angle moves at the rate
-`−h₃(ψ₂) w'(χ₁) K` and no flow is solved (UD-233 has the same limit for the arena's own
-pointer). So the starts reached are an open set intersected with those fibres: no set of
-positive measure is given, and R3 is not met for this statement. UD-291 has positive
-measure because its pointers do not read each other.
+⚠️ **The run off the fibres where the stamp's profile vanishes is not described.** Off
+them the detector's conserved angle moves at the rate `−h₃(ψ₂) w'(χ₁) K` and no flow is
+solved (UD-233 has the same limit for the arena's own pointer). Since UD-293 the statements
+hold from every start of an open set of the whole arena all the same: the flow is continuous
+in its start, the detector's two counts are fixed by where its angle is at four flow times,
+and at the prepared start those positions are strictly inside open arcs. That gives no size
+for the open set and no bound in `|h₃(ψ₂)|`; it is the argument of UD-287 and UD-290, not a
+perturbation estimate.
 
-⚠️ **The measure is the symplectic volume of the arena with the detector, times Haar on the
-stamp's torus** (`LF4/EchoLiouville.lean`). That it is a positive multiple of
-`μ_FS ⊗ vol ⊗ vol ⊗ vol` is not proved for this arena. No statement here is about measure.
+⚠️ **The open set is not shown to have positive measure.** The measure is the symplectic
+volume of the arena with the detector, times Haar on the stamp's torus
+(`LF4/EchoLiouville.lean`). That it is a positive multiple of `μ_FS ⊗ vol ⊗ vol ⊗ vol`, or
+that it charges open sets, is not proved for this arena. So R3 is met here as an open set
+of starts, not yet as a set of positive measure of the dynamics.
 
 ⚠️ **A stopped count, not a copy.** The stamp is driven by the clock itself and stopped by
 the detector's record. It does not read another pointer's count: no pointer here reads the
@@ -368,15 +380,44 @@ def stampReadout :
 
 /-! ### The open sets of starts -/
 
-/-- **The arrival starts for the times `t₁`, `t`**: the arena with the detector is an
-arrival start of UD-287. -/
-def stampArrivalStarts (t₁ t : ℝ) : Set (TriSigma N) :=
-  {z | z.1 ∈ stepArrivalStarts hH hG₁ hh₁ hch₁ t₁ t}
+/-- The detector's first angle along the run is continuous in the start and the flow time. -/
+theorem continuous_stampDetectorAngle :
+    Continuous fun p : TriSigma N × ℝ =>
+      (stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw p.2 p.1).1.2.1 :=
+  continuous_fst.comp (continuous_snd.comp (continuous_fst.comp
+    ((continuous_stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw).comp
+      (continuous_snd.prodMk continuous_fst))))
 
-/-- **The idle starts for the time `t`**: the arena with the detector is an idle start of
-UD-287. -/
+/-- The starts whose detector angle stays in an open set of the circle over a closed stretch
+of flow time form an open set. -/
+theorem isOpen_stampDetectorTube {V : Set (AddCircle (1 : ℝ))} (hV : IsOpen V) (a b : ℝ) :
+    IsOpen {z : TriSigma N | ∀ t ∈ Icc a b,
+      (stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw t z).1.2.1 ∈ V} := by
+  rw [isOpen_iff_eventually]
+  intro z hz
+  exact isCompact_Icc.eventually_forall_of_forall_eventually
+    (P := fun (y : TriSigma N) (t : ℝ) =>
+      (stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw t y).1.2.1 ∈ V)
+    fun t ht => (hV.preimage
+      (continuous_stampDetectorAngle hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw)).mem_nhds (hz t ht)
+
+/-- **The arrival starts for the flow times `τ`, `b`, `t`**: the detector's angle starts in
+the open arc `(0, 1/6)`, stays in `(0, 1/3)` up to `τ`, stays in `(1/6, 1)` from `τ` to `t`,
+and is in `(1/3, 5/6)` at `b`. No fibre is fixed. -/
+def stampArrivalStarts (τ b t : ℝ) : Set (TriSigma N) :=
+  {z | z.1.2.1 ∈ ((↑) : ℝ → AddCircle (1 : ℝ)) '' Ioo (0 : ℝ) (1 / 6)
+    ∧ (∀ u ∈ Icc (0 : ℝ) τ, (stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw u z).1.2.1
+        ∈ ((↑) : ℝ → AddCircle (1 : ℝ)) '' Ioo (0 : ℝ) (1 / 3))
+    ∧ (∀ u ∈ Icc τ t, (stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw u z).1.2.1
+        ∈ ((↑) : ℝ → AddCircle (1 : ℝ)) '' Ioo (1 / 6 : ℝ) 1)
+    ∧ (stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw b z).1.2.1
+        ∈ ((↑) : ℝ → AddCircle (1 : ℝ)) '' Ioo (1 / 3 : ℝ) (5 / 6)}
+
+/-- **The idle starts for the flow time `t`**: the detector's angle stays in the open arc
+`(0, 1/3)` up to `t`. No fibre is fixed. -/
 def stampZeroStarts (t : ℝ) : Set (TriSigma N) :=
-  {z | z.1 ∈ stepZeroStarts hH hG₁ hh₁ hch₁ t}
+  {z | ∀ u ∈ Icc (0 : ℝ) t, (stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw u z).1.2.1
+    ∈ ((↑) : ℝ → AddCircle (1 : ℝ)) '' Ioo (0 : ℝ) (1 / 3)}
 
 /-- **The reading starts around `z₀`**: the stamp's displacement within `η` of that of `z₀`
 at every flow time of `[0, T]`, its rate below `v`, and its angle in the open arc
@@ -388,13 +429,20 @@ def stampReadingStarts (z₀ : TriSigma N) (T η v a ζ : ℝ) : Set (TriSigma N
     ∧ 2 * |hh₃.deriv_periodic.lift z.2.2| < v
     ∧ z.2.1 ∈ ((↑) : ℝ → AddCircle (1 : ℝ)) '' Ioo (a - ζ) (a + ζ)}
 
-theorem isOpen_stampArrivalStarts (t₁ t : ℝ) :
-    IsOpen (stampArrivalStarts (N := N) hH hG₁ hh₁ hch₁ t₁ t) :=
-  (isOpen_stepArrivalStarts hH hG₁ hh₁ hch₁ t₁ t).preimage continuous_fst
+theorem isOpen_stampArrivalStarts (τ b t : ℝ) :
+    IsOpen (stampArrivalStarts hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw τ b t) := by
+  have hc := continuous_stampDetectorAngle hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw
+  have ho : ∀ lo hi : ℝ, IsOpen (((↑) : ℝ → AddCircle (1 : ℝ)) '' Ioo lo hi) := fun lo hi =>
+    QuotientAddGroup.isOpenMap_coe _ isOpen_Ioo
+  exact (((ho 0 (1 / 6)).preimage (continuous_fst.comp (continuous_snd.comp continuous_fst))).inter
+    ((isOpen_stampDetectorTube hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw (ho 0 (1 / 3)) 0 τ).inter
+      ((isOpen_stampDetectorTube hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw (ho (1 / 6) 1) τ t).inter
+        ((ho (1 / 3) (5 / 6)).preimage (hc.comp (continuous_id.prodMk continuous_const))))))
 
 theorem isOpen_stampZeroStarts (t : ℝ) :
-    IsOpen (stampZeroStarts (N := N) hH hG₁ hh₁ hch₁ t) :=
-  (isOpen_stepZeroStarts hH hG₁ hh₁ hch₁ t).preimage continuous_fst
+    IsOpen (stampZeroStarts hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw t) :=
+  isOpen_stampDetectorTube hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw
+    (QuotientAddGroup.isOpenMap_coe _ isOpen_Ioo) 0 t
 
 theorem isOpen_stampReadingStarts (z₀ : TriSigma N) (T η v a ζ : ℝ) :
     IsOpen (stampReadingStarts hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw z₀ T η v a ζ) := by
@@ -429,80 +477,179 @@ theorem mem_stampReadingStarts_self (z₀ : TriSigma N) (T : ℝ) {η v a ζ : �
 
 /-! ### The three facts of one run -/
 
-/-- **The detector's count on a fibre where the stamp's profile vanishes.** If its
-displacement does not decrease on `[0, T]`, its count at `T` is the number of turns of
-`tickIndices` for the displacement at `T`. -/
-theorem stamp_inner_isTickCount (x : EchoSigma N) {ψ : KTorus} (h0 : hh₃.lift ψ.2 = 0)
-    {T : ℝ} (hT : 0 ≤ T)
-    (hm : MonotoneOn (fun t : ℝ => stepShift hH hG₁ hh₁ hch₁ x t) (Icc 0 T)) :
-    IsTickCount {y : TriSigma N | twoStepPointer 1 y ∈ readyArc 2}
-      {y : TriSigma N | twoStepPointer 1 y ∈ displayArc}
-      (fun s => stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw s (x, ψ)) T
-      (tickIndices (1 / 6) (1 / 3) (rep x.2.1) (stepShift hH hG₁ hh₁ hch₁ x T)).card :=
-  isTickCount_pointer (π := twoStepPointer (N := N) 1) (q := x.2)
-    (D := fun t => stepShift hH hG₁ hh₁ hch₁ x t) hT
-    (continuous_stepShift_time hH hG₁ hh₁ hch₁ x).continuousOn hm
-    (stepShift_zero hH hG₁ hh₁ hch₁ x)
-    fun t _ _ => stampFlow_fst_snd_of_lift_eq_zero hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw x h0 t
+/-- The run starts at its start. -/
+theorem stampFlow_zero (z : TriSigma N) :
+    stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw 0 z = z :=
+  integralFlow_zero ((stepForm_isSymplectic (stepForm_isSymplectic
+    (arenaForm_isSymplectic N))).contMDiff_hamiltonianVectorField_tangent
+      (contMDiff_stepEnergy (contMDiff_stepEnergy hH hG₁ hh₁ hch₁)
+        (contMDiff_windowObs hK hw hcw) hh₃ hch₃)) z
 
-/-- ★ **From an arrival start on such a fibre the detector has counted `0` at `t₁` and `1`
-at `t`.** -/
-theorem stampArrivalStarts_counts (hG0 : ∀ s, G₁ s ≤ 0) {z : TriSigma N}
-    (h0 : hh₃.lift z.2.2 = 0) {t₁ t : ℝ} (ht₁ : 0 ≤ t₁) (ht : 0 ≤ t)
-    (hz : z ∈ stampArrivalStarts hH hG₁ hh₁ hch₁ t₁ t) :
+/-- A pointer whose first angle is in the open arc `(0, 1/3)` does not display. -/
+theorem not_mem_displayArc_of_mem_coe_Ioo {q : KTorus}
+    (hq : q.1 ∈ ((↑) : ℝ → AddCircle (1 : ℝ)) '' Ioo (0 : ℝ) (1 / 3)) : q ∉ displayArc := by
+  obtain ⟨-, r1⟩ := rep_of_mem_coe_Ioo le_rfl (by norm_num) hq
+  intro hd
+  change rep q.1 ∈ Ioc (2 * shearWidth 2) (1 - shearWidth 2) at hd
+  rw [shearWidth_two] at hd
+  linarith [hd.1]
+
+/-- A pointer whose first angle is in the open arc `(1/6, 1)` does not rest. -/
+theorem not_mem_readyArc_of_mem_coe_Ioo {q : KTorus}
+    (hq : q.1 ∈ ((↑) : ℝ → AddCircle (1 : ℝ)) '' Ioo (1 / 6 : ℝ) 1) : q ∉ readyArc 2 := by
+  obtain ⟨r0, -⟩ := rep_of_mem_coe_Ioo (by norm_num) le_rfl hq
+  intro hd
+  change rep q.1 ∈ Ioc (0 : ℝ) (shearWidth 2) at hd
+  rw [shearWidth_two] at hd
+  linarith [hd.2]
+
+/-- ★ **From an arrival start the detector has counted `0` at every `t₁ ≤ τ` and `1` at
+`t`**, on every fibre. Before `τ` it never displays; it rests at the start and displays at
+`b`; from `τ` on it never rests again. -/
+theorem stampArrivalStarts_counts {z : TriSigma N} {t₁ τ b t : ℝ} (ht₁ : t₁ ≤ τ)
+    (hb0 : 0 < b) (hbt : b ≤ t)
+    (hz : z ∈ stampArrivalStarts hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw τ b t) :
     IsTickCount {y : TriSigma N | twoStepPointer 1 y ∈ readyArc 2}
         {y : TriSigma N | twoStepPointer 1 y ∈ displayArc}
         (fun s => stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw s z) t₁ 0
       ∧ IsTickCount {y : TriSigma N | twoStepPointer 1 y ∈ readyArc 2}
         {y : TriSigma N | twoStepPointer 1 y ∈ displayArc}
         (fun s => stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw s z) t 1 := by
-  obtain ⟨x, ψ⟩ := z
-  obtain ⟨harc, hρ, h1, h2, h3⟩ := hz
-  obtain ⟨hr0, hr1⟩ := rep_of_mem_stepReadyStarts harc
-  have c0 := stamp_inner_isTickCount hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw x h0 ht₁
-    (monotoneOn_stepShift hH hG₁ hh₁ hch₁ hG0 x hρ.le t₁)
-  rw [card_tickIndices_eq_zero_of_ready hr0 (by linarith)] at c0
-  have c1 := stamp_inner_isTickCount hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw x h0 ht
-    (monotoneOn_stepShift hH hG₁ hh₁ hch₁ hG0 x hρ.le t)
-  rw [card_tickIndices_eq_one_of_ready hr0 hr1.le (by linarith) (by linarith)] at c1
-  exact ⟨c0, c1⟩
+  obtain ⟨hs, hlo, hhi, hbd⟩ := hz
+  have hnd : ∀ u, 0 ≤ u → u ≤ τ →
+      (stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw u z).1.2 ∉ displayArc := fun u h0 h1 =>
+    not_mem_displayArc_of_mem_coe_Ioo (hlo u ⟨h0, h1⟩)
+  have hnr : ∀ u, τ ≤ u → u ≤ t →
+      (stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw u z).1.2 ∉ readyArc 2 := fun u h0 h1 =>
+    not_mem_readyArc_of_mem_coe_Ioo (hhi u ⟨h0, h1⟩)
+  have hr0 : (stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw 0 z).1.2 ∈ readyArc 2 := by
+    rw [stampFlow_zero]
+    obtain ⟨r0, r1⟩ := rep_of_mem_coe_Ioo le_rfl (by norm_num) hs
+    change rep z.1.2.1 ∈ Ioc (0 : ℝ) (shearWidth 2)
+    rw [shearWidth_two]
+    exact ⟨r0, r1.le⟩
+  have hdb : (stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw b z).1.2 ∈ displayArc := by
+    obtain ⟨r0, r1⟩ := rep_of_mem_coe_Ioo (by norm_num) (by norm_num) hbd
+    change rep _ ∈ Ioc (2 * shearWidth 2) (1 - shearWidth 2)
+    rw [shearWidth_two]
+    exact ⟨by linarith, by linarith⟩
+  refine ⟨⟨hasTicks_zero _ _ _ _, ?_⟩, ⟨⟨fun _ => 0, fun _ => b, fun i _ =>
+    ⟨le_rfl, hb0, hbt, hr0, hdb⟩, fun i hi => absurd hi (by omega)⟩, ?_⟩⟩
+  · rintro ⟨a, c, h, -⟩
+    obtain ⟨h0, hac, hc, -, hd⟩ := h 0 Nat.zero_lt_one
+    exact hnd (c 0) (h0.trans hac.le) (hc.trans ht₁) hd
+  · rintro ⟨a, c, h, hord⟩
+    obtain ⟨h0, hac, -, -, hd⟩ := h 0 (by norm_num)
+    obtain ⟨-, hac1, hc1, hr1, -⟩ := h 1 (by norm_num)
+    have h01 := hord 0 (by norm_num)
+    have hτ : τ < c 0 := by
+      by_contra hcon
+      exact hnd (c 0) (h0.trans hac.le) (not_lt.1 hcon) hd
+    exact hnr (a (0 + 1)) (hτ.trans h01).le (hac1.le.trans hc1) hr1
 
-/-- ★ **From an idle start on such a fibre the detector has counted `0` at `t`.** -/
-theorem stampZeroStarts_count (hG0 : ∀ s, G₁ s ≤ 0) {z : TriSigma N}
-    (h0 : hh₃.lift z.2.2 = 0) {t : ℝ} (ht : 0 ≤ t)
-    (hz : z ∈ stampZeroStarts hH hG₁ hh₁ hch₁ t) :
+/-- ★ **From an idle start the detector has counted `0` at `t`**, on every fibre. -/
+theorem stampZeroStarts_count {z : TriSigma N} {t : ℝ}
+    (hz : z ∈ stampZeroStarts hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw t) :
     IsTickCount {y : TriSigma N | twoStepPointer 1 y ∈ readyArc 2}
       {y : TriSigma N | twoStepPointer 1 y ∈ displayArc}
       (fun s => stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw s z) t 0 := by
-  obtain ⟨x, ψ⟩ := z
-  obtain ⟨harc, hρ, h1⟩ := hz
-  obtain ⟨hr0, hr1⟩ := rep_of_mem_stepReadyStarts harc
-  have c0 := stamp_inner_isTickCount hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw x h0 ht
-    (monotoneOn_stepShift hH hG₁ hh₁ hch₁ hG0 x hρ.le t)
-  rwa [card_tickIndices_eq_zero_of_ready hr0 (by linarith)] at c0
+  refine ⟨hasTicks_zero _ _ _ _, ?_⟩
+  rintro ⟨a, c, h, -⟩
+  obtain ⟨h0, hac, hc, -, hd⟩ := h 0 Nat.zero_lt_one
+  exact not_mem_displayArc_of_mem_coe_Ioo (hz (c 0) ⟨h0.trans hac.le, hc⟩) hd
+
+/-- On a fibre where the stamp's profile vanishes, the detector's angle is its start plus
+the displacement it has without the stamp. -/
+theorem stampDetectorAngle_of_lift_eq_zero (x : EchoSigma N) {ψ : KTorus}
+    (h0 : hh₃.lift ψ.2 = 0) (t : ℝ) :
+    (stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw t (x, ψ)).1.2.1
+      = x.2.1 + ((stepShift hH hG₁ hh₁ hch₁ x t : ℝ) : AddCircle (1 : ℝ)) :=
+  congrArg Prod.fst
+    (stampFlow_fst_snd_of_lift_eq_zero hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw x h0 t)
+
+/-- ★★ **A start on a fibre where the stamp's profile vanishes is an arrival start.** Its
+detector angle starts at `r₀` in `(0, 1/6)`, its displacement without the stamp does not
+decrease on `[0, t]`, is below `1/6` at `t₁`, above `1/3` at `t`, and `r₀` plus it stays
+below one turn. Then there are flow times `τ ≥ t₁` and `b` in `(0, t]` for which the start is
+an arrival start. -/
+theorem exists_mem_stampArrivalStarts (x : EchoSigma N) {ψ : KTorus}
+    (h0 : hh₃.lift ψ.2 = 0) {r₀ t₁ t : ℝ} (hr : r₀ ∈ Ioo (0 : ℝ) (1 / 6))
+    (hx : x.2.1 = (r₀ : AddCircle (1 : ℝ))) (ht₁ : 0 ≤ t₁) (h12 : t₁ ≤ t)
+    (hm : MonotoneOn (fun u : ℝ => stepShift hH hG₁ hh₁ hch₁ x u) (Icc 0 t))
+    (h1 : stepShift hH hG₁ hh₁ hch₁ x t₁ < 1 / 6) (h2 : 1 / 3 < stepShift hH hG₁ hh₁ hch₁ x t)
+    (h3 : r₀ + stepShift hH hG₁ hh₁ hch₁ x t < 1) :
+    ∃ τ b : ℝ, t₁ ≤ τ ∧ 0 < b ∧ b ≤ t
+      ∧ (x, ψ) ∈ stampArrivalStarts hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw τ b t := by
+  have hc := (continuous_stepShift_time hH hG₁ hh₁ hch₁ x).continuousOn (s := Icc t₁ t)
+  have hd0 := stepShift_zero hH hG₁ hh₁ hch₁ x
+  obtain ⟨τ, hτ, hτe⟩ := intermediate_value_Icc h12 hc
+    (show (1 / 6 : ℝ) ∈ Icc _ _ from ⟨h1.le, by linarith⟩)
+  obtain ⟨b, hb, hbe⟩ := intermediate_value_Icc h12 hc
+    (show (1 / 3 : ℝ) ∈ Icc _ _ from ⟨by linarith, h2.le⟩)
+  dsimp only at hτe hbe
+  have hτ0 : 0 ≤ τ := ht₁.trans hτ.1
+  have hb0 : 0 < b := by
+    rcases (ht₁.trans hb.1).lt_or_eq with h | h
+    · exact h
+    · rw [← h, hd0] at hbe
+      norm_num at hbe
+  have ang : ∀ u, (stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw u (x, ψ)).1.2.1
+      = ((r₀ + stepShift hH hG₁ hh₁ hch₁ x u : ℝ) : AddCircle (1 : ℝ)) := fun u => by
+    rw [stampDetectorAngle_of_lift_eq_zero hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw x h0 u, hx,
+      AddCircle.coe_add]
+  refine ⟨τ, b, hτ.1, hb0, hb.2, ⟨r₀, hr, hx.symm⟩, fun u hu => ?_, fun u hu => ?_, ?_⟩
+  · have e1 := hm ⟨le_rfl, hu.1.trans (hu.2.trans hτ.2)⟩ ⟨hu.1, hu.2.trans hτ.2⟩ hu.1
+    have e2 := hm ⟨hu.1, hu.2.trans hτ.2⟩ ⟨hτ0, hτ.2⟩ hu.2
+    dsimp only at e1 e2
+    rw [hd0] at e1
+    rw [hτe] at e2
+    exact ⟨_, ⟨by linarith [hr.1], by linarith [hr.2]⟩, (ang u).symm⟩
+  · have e1 := hm ⟨hτ0, hτ.2⟩ ⟨hτ0.trans hu.1, hu.2⟩ hu.1
+    have e2 := hm ⟨hτ0.trans hu.1, hu.2⟩ ⟨hτ0.trans (hu.1.trans hu.2), le_rfl⟩ hu.2
+    dsimp only at e1 e2
+    rw [hτe] at e1
+    exact ⟨_, ⟨by linarith [hr.1], by linarith⟩, (ang u).symm⟩
+  · exact ⟨_, ⟨by linarith [hr.1], by linarith [hr.2]⟩, (ang b).symm⟩
+
+/-- ★ **A start on such a fibre is an idle start** when its detector angle starts at `r₀` in
+`(0, 1/6)` and its displacement without the stamp does not decrease on `[0, t]` and is below
+`1/6` at `t`. -/
+theorem mem_stampZeroStarts_of_lift_eq_zero (x : EchoSigma N) {ψ : KTorus}
+    (h0 : hh₃.lift ψ.2 = 0) {r₀ t : ℝ} (hr : r₀ ∈ Ioo (0 : ℝ) (1 / 6))
+    (hx : x.2.1 = (r₀ : AddCircle (1 : ℝ)))
+    (hm : MonotoneOn (fun u : ℝ => stepShift hH hG₁ hh₁ hch₁ x u) (Icc 0 t))
+    (h1 : stepShift hH hG₁ hh₁ hch₁ x t < 1 / 6) :
+    (x, ψ) ∈ stampZeroStarts hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw t := fun u hu => by
+  have e1 := hm ⟨le_rfl, hu.1.trans hu.2⟩ hu hu.1
+  have e2 := hm hu ⟨hu.1.trans hu.2, le_rfl⟩ hu.2
+  dsimp only at e1 e2
+  rw [stepShift_zero hH hG₁ hh₁ hch₁ x] at e1
+  refine ⟨r₀ + stepShift hH hG₁ hh₁ hch₁ x u, ⟨by linarith [hr.1], by linarith [hr.2]⟩, ?_⟩
+  rw [stampDetectorAngle_of_lift_eq_zero hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw x h0 u, hx,
+    AddCircle.coe_add]
 
 set_option synthInstance.maxSize 1024 in
 /-- ★★ **The arrival's record stops the count.** An arena with the detector and the stamp,
-`G₁ ≤ 0` and `|w(χ₁) K| ≤ 2` everywhere. The run from `z₀` has a stamp displacement within
+`|w(χ₁) K| ≤ 2` everywhere. The run from `z₀` has a stamp displacement within
 `δ` of the swing `A (1 − cos R t)` up to `t_a` and changing by at most `cl` between flow
-times of `[t_b, t_c]`. From a start `z` on a fibre `h₃(ψ₂) = 0` that is an arrival start
-for `t₁`, `t₂` and a reading start around `z₀` up to `t_c`, with the arc `(a − ζ, a + ζ)`
+times of `[t_b, t_c]`. From a start `z`, on any fibre, that is an arrival start for
+`τ ≥ t₁`, `b`, `t₂` and a reading start around `z₀` up to `t_c`, with the arc `(a − ζ, a + ζ)`
 satisfying the four conditions of a swing for `δ + η` and `cl + 2η ≤ 1/6`: at every flow
 time `t` of `[t_b, t_c]` there is a number `n` such that "the detector has counted `0` at
 `t₁`", "it has counted `1` at `t₂`" and "the stamp has counted `n` at `t`" are recorded
 facts of the one run from `z`, and `|2π n − R t_a| ≤ 2π (3 v (t_b − t_a) + 7/2)`. -/
-theorem stamp_arrival_reading (hG₁0 : ∀ s, G₁ s ≤ 0)
+theorem stamp_arrival_reading
     (hWb : ∀ y, |windowObs K hw y| ≤ 2) {z₀ z : TriSigma N}
-    {R A δ η cl v a ζ t₁ t₂ ta tb tc : ℝ}
-    (hR : 0 < R) (hA : 0 < A) (hδ : 0 ≤ δ) (hη : 0 ≤ η) (ht₁ : 0 ≤ t₁) (ht₂ : 0 ≤ t₂)
+    {R A δ η cl v a ζ t₁ t₂ τ b ta tb tc : ℝ}
+    (hR : 0 < R) (hA : 0 < A) (hδ : 0 ≤ δ) (hη : 0 ≤ η) (ht₁ : t₁ ≤ τ) (hb0 : 0 < b)
+    (hbt : b ≤ t₂)
     (hta : 0 ≤ ta) (hab : ta ≤ tb) (hbc : tb ≤ tc)
     (hopen : ∀ t, 0 ≤ t → t ≤ ta →
       |stampShift hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw z₀ t - A * (1 - Real.cos (R * t))| ≤ δ)
     (hclosed : ∀ s t, tb ≤ s → s ≤ t → t ≤ tc →
       |stampShift hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw z₀ t
         - stampShift hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw z₀ s| ≤ cl)
-    (h0 : hh₃.lift z.2.2 = 0)
-    (hz₁ : z ∈ stampArrivalStarts hH hG₁ hh₁ hch₁ t₁ t₂)
+    (hz₁ : z ∈ stampArrivalStarts hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw τ b t₂)
     (hz₂ : z ∈ stampReadingStarts hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw z₀ tc η v a ζ)
     (ha₁ : δ + η ≤ a - ζ) (ha₂ : a + ζ + (δ + η) ≤ 1 / 6)
     (ha₃ : 1 / 3 + (δ + η) ≤ a - ζ + 2 * A) (ha₄ : a + ζ + 2 * A + (δ + η) ≤ 5 / 6)
@@ -514,8 +661,8 @@ theorem stamp_arrival_reading (hG₁0 : ∀ s, G₁ s ≤ 0)
         ∧ |(n : ℝ) * (2 * Real.pi) - R * ta| ≤ 2 * Real.pi * (3 * v * (tb - ta) + 7 / 2) := by
   obtain ⟨hz, hv, harc⟩ := hz₂
   obtain ⟨r0, r1⟩ := rep_of_mem_coe_Ioo (by linarith) (by linarith) harc
-  obtain ⟨c0, c1⟩ := stampArrivalStarts_counts hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw hG₁0 h0
-    ht₁ ht₂ hz₁
+  obtain ⟨c0, c1⟩ := stampArrivalStarts_counts hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw
+    ht₁ hb0 hbt hz₁
   have hv0 : 0 ≤ v := ((mul_nonneg zero_le_two (abs_nonneg _)).trans_lt hv).le
   have htac : ta ≤ tc := hab.trans hbc
   obtain ⟨Na, Nb, -, hNa, -, hab', hNb, hall⟩ := gated_pointer_count (Y := EchoSigma N)
@@ -564,20 +711,19 @@ theorem stamp_arrival_reading (hG₁0 : ∀ s, G₁ s ≤ 0)
         (by positivity : (0 : ℝ) ≤ 2 * Real.pi)]
 
 set_option synthInstance.maxSize 1024 in
-/-- ★★ **The control.** `G₁ ≤ 0` everywhere. The run from `z₀` has a stamp displacement
-within `δ` of the swing `A (1 − cos R t)` up to `T`. From a start `z` on a fibre
-`h₃(ψ₂) = 0` that is an idle start for `t₂` and a reading start around `z₀` up to `T`, with
+/-- ★★ **The control.** The run from `z₀` has a stamp displacement
+within `δ` of the swing `A (1 − cos R t)` up to `T`. From a start `z`, on any fibre, that
+is an idle start for `t₂` and a reading start around `z₀` up to `T`, with
 the arc `(a − ζ, a + ζ)` satisfying the four conditions of a swing for `δ + η`: at every
 flow time `t` of `[0, T]` there is a number `n` such that "the detector has counted `0` at
 `t₂`" and "the stamp has counted `n` at `t`" are recorded facts of the one run from `z`,
 and `|2π n − R t| ≤ 2π`. -/
-theorem stamp_idle_reading (hG₁0 : ∀ s, G₁ s ≤ 0)
+theorem stamp_idle_reading
     {z₀ z : TriSigma N} {R A δ η v a ζ t₂ T : ℝ} (hR : 0 < R) (hA : 0 < A) (hδ : 0 ≤ δ)
-    (hη : 0 ≤ η) (ht₂ : 0 ≤ t₂)
+    (hη : 0 ≤ η)
     (hopen : ∀ t, 0 ≤ t → t ≤ T →
       |stampShift hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw z₀ t - A * (1 - Real.cos (R * t))| ≤ δ)
-    (h0 : hh₃.lift z.2.2 = 0)
-    (hz₁ : z ∈ stampZeroStarts hH hG₁ hh₁ hch₁ t₂)
+    (hz₁ : z ∈ stampZeroStarts hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw t₂)
     (hz₂ : z ∈ stampReadingStarts hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw z₀ T η v a ζ)
     (ha₁ : δ + η ≤ a - ζ) (ha₂ : a + ζ + (δ + η) ≤ 1 / 6)
     (ha₃ : 1 / 3 + (δ + η) ≤ a - ζ + 2 * A) (ha₄ : a + ζ + 2 * A + (δ + η) ≤ 5 / 6) :
@@ -587,7 +733,7 @@ theorem stamp_idle_reading (hG₁0 : ∀ s, G₁ s ≤ 0)
         ∧ |(n : ℝ) * (2 * Real.pi) - R * t| ≤ 2 * Real.pi := by
   obtain ⟨hz, -, harc⟩ := hz₂
   obtain ⟨r0, r1⟩ := rep_of_mem_coe_Ioo (by linarith) (by linarith) harc
-  have c0 := stampZeroStarts_count hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw hG₁0 h0 ht₂ hz₁
+  have c0 := stampZeroStarts_count hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw hz₁
   intro t ht0 htT
   have hsw := isSwing_snd_of_abs_shift_sub_le (Y := EchoSigma N)
     (γ := fun s => stampFlow hH hG₁ hK hh₁ hch₁ hh₃ hch₃ hw hcw s z)
@@ -836,8 +982,8 @@ def placedStampReadout {J K : ℕ} (m k : ℕ) {n : ℕ} (hn : 0 < n)
 set_option synthInstance.maxSize 1024 in
 /-- ★★★ **The arrival's record stops the count.** For the arena of UD-289 with the detector
 of UD-285 and the stamp, and every start `θ` of UD-289: there is an open set of starts of
-the whole arena, containing the prepared start, such that from each of its starts on a
-fibre where the stamp's profile vanishes, at every flow time `t` of
+the whole arena, containing the prepared start, such that from each of its starts, on
+whatever fibre, at every flow time `t` of
 `[1250 (m² + n²)(π/2 + 6/k) − θ, 1250 (m² + n²)(π/2 + 8/k) − θ]`, there is a number `c` for
 which the three facts "the detector has counted `0` at `1250 (m² + n²)(π/2 − 1/k) − θ`",
 "the detector has counted `1` at `1250 (m² + n²)(π/2 + 6/k) − θ`" and "the stamp has
@@ -853,7 +999,6 @@ theorem released_stamp_open_starts {J K H m n k : ℕ} (hk : 2 ≤ k) (hm : 0 < 
     ∃ U : Set (TriSigma N), IsOpen U
       ∧ (placedOneRunStart H hm hJ θ hn hK e) ∈ U
       ∧ ∀ z ∈ U,
-        (scaledTrainF_periodic ((k : ℝ) / (2000 * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2)))).lift z.2.2 = 0 →
         ∀ t, (1250 * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2) * (Real.pi / 2 + 6 / (k : ℝ)) - θ) ≤ t →
         t ≤ (1250 * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2) * (Real.pi / 2 + 8 / (k : ℝ)) - θ) →
         ∃ c : ℕ, z ∈ compatibleSet (placedStampReadout m k hn hK
@@ -1118,15 +1263,14 @@ theorem released_stamp_open_starts {J K H m n k : ℕ} (hk : 2 ≤ k) (hm : 0 < 
       fun u hu1 hu2 => ?_).trans (by rw [zero_mul, mul_zero])
     rw [gB u (h1.trans hu1) (hu2.trans h3)]
     norm_num
-  have hz1 : (placedOneRunStart H hm hJ θ hn hK e)
-      ∈ stampArrivalStarts hHs hGd hhd hcd
-        (1250 * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2) * (Real.pi / 2 - 1 / (k : ℝ)) - θ)
-        (1250 * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2) * (Real.pi / 2 + 6 / (k : ℝ)) - θ) :=
-    show (placedClockStart H hm hJ θ hn hK e) ∈ stepArrivalStarts hHs hGd hhd hcd _ _ from
-    ⟨⟨1 / 12, ⟨by norm_num, by norm_num⟩, rfl⟩, hneg,
-      (E1 _).trans_lt (lt_of_le_of_lt b1 (by norm_num)),
-      lt_of_lt_of_le (by norm_num) (b2.trans (E1 _).ge),
-      (E1 _).trans_lt (lt_of_le_of_lt b3 (by norm_num))⟩
+  obtain ⟨τ, bd, hτ1, hbd0, hbd2, hz1⟩ := exists_mem_stampArrivalStarts hHs hGd hKc hhd hcd
+    hhc hcc hw hcw (placedClockStart H hm hJ θ hn hK e)
+    (ψ := ((((1 / 12 : ℝ) : ℝ) : AddCircle (1 : ℝ)), (0 : AddCircle (1 : ℝ))))
+    (scaledTrainF_lift_zero _) (r₀ := 1 / 12) ⟨by norm_num, by norm_num⟩ rfl hta hab
+    (hmono.mono (Icc_subset_Icc_right hbc))
+    ((E1 _).trans_lt (lt_of_le_of_lt b1 (by norm_num)))
+    (lt_of_lt_of_le (by norm_num) (b2.trans (E1 _).ge))
+    (by linarith [(dB _ le_rfl hbc).2])
   have hz2 : (placedOneRunStart H hm hJ θ hn hK e)
       ∈ stampReadingStarts hHs hGd hKc hhd hcd hhc hcc hw hcw
         (placedOneRunStart H hm hJ θ hn hK e)
@@ -1138,12 +1282,12 @@ theorem released_stamp_open_starts {J K H m n k : ℕ} (hk : 2 ≤ k) (hm : 0 < 
         rw [hl', abs_neg, abs_of_pos (by positivity)]
         linarith)
       ⟨1 / 12, ⟨by norm_num, by norm_num⟩, rfl⟩
-  refine ⟨_, (isOpen_stampArrivalStarts hHs hGd hhd hcd _ _).inter
+  refine ⟨_, (isOpen_stampArrivalStarts hHs hGd hKc hhd hcd hhc hcc hw hcw τ bd _).inter
     (isOpen_stampReadingStarts hHs hGd hKc hhd hcd hhc hcc hw hcw _ _ _ _ _ _), ⟨hz1, hz2⟩,
-    fun z hz h0 => ?_⟩
-  have hcount := stamp_arrival_reading hHs hGd hKc hhd hcd hhc hcc hw hcw hGd0 hWb hR
+    fun z hz => ?_⟩
+  have hcount := stamp_arrival_reading hHs hGd hKc hhd hcd hhc hcc hw hcw hWb hR
     (div_pos hρ0 hR) le_rfl (by norm_num : (0 : ℝ) ≤ 1 / 200)
-    hta ht2 hta hab hbc hopen2 hclosed2 h0 hz.1 hz.2 (by norm_num) (by norm_num)
+    hτ1 hbd0 hbd2 hta hab hbc hopen2 hclosed2 hz.1 hz.2 (by norm_num) (by norm_num)
     (by rw [n2]; norm_num) (by rw [n2]; norm_num) (by norm_num)
   intro t h1 h2
   obtain ⟨c, hc, hbd⟩ := hcount t h1 h2
@@ -1162,7 +1306,7 @@ theorem released_stamp_open_starts {J K H m n k : ℕ} (hk : 2 ≤ k) (hm : 0 < 
 set_option synthInstance.maxSize 1024 in
 /-- ★★★ **The control, on an open set of starts.** With the event pointer coupled to nothing
 (`P = 0`): there is an open set of starts of the whole arena, containing the prepared
-start, such that from each of its starts on a fibre where the stamp's profile vanishes, at
+start, such that from each of its starts, on whatever fibre, at
 every flow time `t` of `[0, 1250 (m² + n²)(π/2 + 6/k) − θ]`, there is a number `c` for which
 "the detector has counted `0` at `1250 (m² + n²)(π/2 + 6/k) − θ`" and "the stamp has counted
 `c` at `t`" are recorded facts of the one run, and `|2π c − R t| ≤ 2π`: with no arrival
@@ -1177,7 +1321,6 @@ theorem released_stamp_idle_open_starts {J K H m n k : ℕ} (hk : 2 ≤ k) (hm :
     ∃ U : Set (TriSigma N), IsOpen U
       ∧ (placedOneRunStart H hm hJ θ hn hK e) ∈ U
       ∧ ∀ z ∈ U,
-        (scaledTrainF_periodic ((k : ℝ) / (2000 * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2)))).lift z.2.2 = 0 →
         ∀ t, 0 ≤ t →
         t ≤ (1250 * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2) * (Real.pi / 2 + 6 / (k : ℝ)) - θ) →
         ∃ c : ℕ, z ∈ compatibleSet (placedStampReadout m k hn hK
@@ -1392,11 +1535,13 @@ theorem released_stamp_idle_open_starts {J K H m n k : ℕ} (hk : 2 ≤ k) (hm :
     rw [gA u hu0 (hu1.trans h2), sub_self]
     exact ⟨le_rfl, le_rfl⟩
   have hz1 : (placedOneRunStart H hm hJ θ hn hK e)
-      ∈ stampZeroStarts hHs hGd hhd hcd
+      ∈ stampZeroStarts hHs hGd hKc hhd hcd hhc hcc hw hcw
         (1250 * ((m : ℝ) ^ 2 + (n : ℝ) ^ 2) * (Real.pi / 2 + 6 / (k : ℝ)) - θ) :=
-    show (placedClockStart H hm hJ θ hn hK e) ∈ stepZeroStarts hHs hGd hhd hcd _ from
-    ⟨⟨1 / 12, ⟨by norm_num, by norm_num⟩, rfl⟩, hneg,
-      (E1 _).trans_lt (lt_of_le_of_lt d1 (by norm_num))⟩
+    mem_stampZeroStarts_of_lift_eq_zero hHs hGd hKc hhd hcd hhc hcc hw hcw
+      (placedClockStart H hm hJ θ hn hK e)
+      (ψ := ((((1 / 12 : ℝ) : ℝ) : AddCircle (1 : ℝ)), (0 : AddCircle (1 : ℝ))))
+      (scaledTrainF_lift_zero _) (r₀ := 1 / 12) ⟨by norm_num, by norm_num⟩ rfl hmono
+      ((E1 _).trans_lt (lt_of_le_of_lt d1 (by norm_num)))
   have hz2 : (placedOneRunStart H hm hJ θ hn hK e)
       ∈ stampReadingStarts hHs hGd hKc hhd hcd hhc hcc hw hcw
         (placedOneRunStart H hm hJ θ hn hK e)
@@ -1408,12 +1553,12 @@ theorem released_stamp_idle_open_starts {J K H m n k : ℕ} (hk : 2 ≤ k) (hm :
         rw [hl', abs_neg, abs_of_pos (by positivity)]
         linarith)
       ⟨1 / 12, ⟨by norm_num, by norm_num⟩, rfl⟩
-  refine ⟨_, (isOpen_stampZeroStarts hHs hGd hhd hcd _).inter
+  refine ⟨_, (isOpen_stampZeroStarts hHs hGd hKc hhd hcd hhc hcc hw hcw _).inter
     (isOpen_stampReadingStarts hHs hGd hKc hhd hcd hhc hcc hw hcw _ _ _ _ _ _), ⟨hz1, hz2⟩,
-    fun z hz h0 => ?_⟩
-  exact stamp_idle_reading hHs hGd hKc hhd hcd hhc hcc hw hcw hGd0 hR
+    fun z hz => ?_⟩
+  exact stamp_idle_reading hHs hGd hKc hhd hcd hhc hcc hw hcw hR
     (div_pos hρ0 hR) le_rfl (by norm_num : (0 : ℝ) ≤ 1 / 200)
-    ht2 hopen2 h0 hz.1 hz.2 (by norm_num) (by norm_num)
+    hopen2 hz.1 hz.2 (by norm_num) (by norm_num)
     (by rw [n2]; norm_num) (by rw [n2]; norm_num)
 
 end Instance

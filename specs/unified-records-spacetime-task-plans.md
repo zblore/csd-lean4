@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-292; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-293; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -644,11 +644,18 @@ before the meeting).
    `1 − w(1/12 + d(u))`, and the detector's bounds of UD-287 with
    `monotoneOn_stepShift` and `abs_stepShift_sub_le` put the window at `1` up to the
    first reading and at `0` from the second for the flow time `2500 (m² + n²)/k`.
-   Left: (γ8f) the stamp off the fibres `h₃(ψ₂) = 0`, where the detector's conserved
-   angle moves at the rate `−h₃(ψ₂) w'(χ₁) K`: a perturbation bound in `|h₃(ψ₂)|`
-   over the run, as UD-286 has for the event's pointer; (γ8g) `echoVolume` as a
-   positive multiple of `μ_FS ⊗ vol ⊗ vol`, by the invariances and the chart
-   computation of `LF4/ArenaVolume.lean` one torus up.
+   (γ8f) is done as an open set of starts (2026-12-01, UD-293), not by a
+   perturbation bound: `stampArrivalStarts` and `stampZeroStarts` are restated in
+   the detector's angle along the run of the whole arena, open by
+   `isOpen_stampDetectorTube`; `stampArrivalStarts_counts` reads the two counts off
+   the definition of `HasTicks`; `exists_mem_stampArrivalStarts` puts a fibre start
+   in the set by the intermediate value theorem. No bound in `|h₃(ψ₂)|` and no size
+   for the set; a perturbation estimate for the base flows of
+   `H + G₁ h₁ + c w(χ₁) K` would give both and is not built.
+   Left: (γ8g) `echoVolume` as a positive multiple of `μ_FS ⊗ vol ⊗ vol`, or at
+   least positive on open sets, by the invariances and the chart computation of
+   `LF4/ArenaVolume.lean` one torus up; with it the open set of UD-293 has positive
+   measure.
    What (c) and (d) have to deliver for the chart is R1 to R7 of the contract's §9.4
    (2026-11-26): the time located within the reading time, both controls, and for
    `d ≥ 2` a return that reaches `d + 1` receivers in general position.
