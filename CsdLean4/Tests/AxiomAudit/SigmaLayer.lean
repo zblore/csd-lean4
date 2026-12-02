@@ -25970,4 +25970,74 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_stayingClock_idle_measure_pos
 
+/-! #437, UA-18 (c′), UA-22: the released return, two carriers that do not meet (`RecordLayer/UnifiedReleasedNoMeeting.lean`). -/
+
+/-- info: 'CSD.RecordLayer.released_detector_quiet_shift_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_detector_quiet_shift_le
+
+/-- info: 'CSD.RecordLayer.cos_sub_le_of_cos_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cos_sub_le_of_cos_nonneg
+
+/-- info: 'CSD.RecordLayer.regionWeight_fine_away' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.regionWeight_fine_away
+
+/-- info: 'CSD.RecordLayer.ringAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringAngle
+
+/-- info: 'CSD.RecordLayer.meetZone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.meetZone
+
+/-- info: 'CSD.RecordLayer.arenaObs_eventMeetProj_placed_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_eventMeetProj_placed_at
+
+/-- info: 'CSD.RecordLayer.arenaObs_eventMeetProj_run_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_eventMeetProj_run_at
+
+/-- info: 'CSD.RecordLayer.arenaObs_regionProj_free_finePacket_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_regionProj_free_finePacket_at
+
+/-- info: 'CSD.RecordLayer.arenaObs_meetZone_finePacket_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_meetZone_finePacket_le
+
+/-- info: 'CSD.RecordLayer.released_noMeetingRegion_shift_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_noMeetingRegion_shift_le
+
+/-- info: 'CSD.RecordLayer.released_noMeeting_shift_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_noMeeting_shift_le
+
+/-- info: 'CSD.RecordLayer.released_noMeeting_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_noMeeting_open_starts
+
+/-- info: 'CSD.RecordLayer.released_noMeeting_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_noMeeting_measure_pos
+
+/-- info: 'CSD.RecordLayer.released_noMeeting_stayingClock_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_noMeeting_stayingClock_open_starts
+
+/-- info: 'CSD.RecordLayer.released_noMeeting_stayingClock_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_noMeeting_stayingClock_measure_pos
+
+/-- info: 'CSD.RecordLayer.ringAngle_seven_eighths' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringAngle_seven_eighths
+
+/-- info: 'CSD.RecordLayer.noMeeting_hypotheses_of_seven_eighths' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.noMeeting_hypotheses_of_seven_eighths
+
 end CSD.Tests.AxiomAudit

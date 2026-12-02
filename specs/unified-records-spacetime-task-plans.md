@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-299; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-300; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -704,8 +704,16 @@ before the meeting).
    UD-297's with the event's index, Hamiltonian, observable and ray replaced.
    Left: (γ9b) a target with dynamics and a narrow meeting: the event carrier's
    occupancy of an arc about a target packet, which needs the bounds of UD-295 at
-   the sending end and re-timed readings (the meeting then ends); (γ9c) a control
-   with both carriers present that do not meet.
+   the sending end and re-timed readings (the meeting then ends); (γ9c), a control
+   with both carriers present that do not meet, is done for late starts (2026-12-02,
+   UD-300, `RecordLayer/UnifiedReleasedNoMeeting.lean`): the target on a site `D`,
+   the zone's occupancy at most `1/(960k)` while the packet is a quarter to three
+   quarters of a turn behind it (`regionWeight_fine_away` with
+   `cos_sub_le_of_cos_nonneg`), and `released_detector_quiet_shift_le` (the idle
+   lemma with `ε > 0`: the pointer stays in the shut part of the window). The
+   instance is UD-298's control with `0` replaced by `eventMeetProj J`. The zone is
+   half the ring, so the sweep `(m² + n²)(π/2 + 6/k)/m²` must fit in the other half:
+   late starts and `n² < 2 m²`. With (γ9b) the restriction goes.
    What (c) and (d) have to deliver for the chart is R1 to R7 of the contract's §9.4
    (2026-11-26): the time located within the reading time, both controls, and for
    `d ≥ 2` a return that reaches `d + 1` receivers in general position.
