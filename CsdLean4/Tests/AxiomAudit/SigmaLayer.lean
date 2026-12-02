@@ -26202,4 +26202,106 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.narrowAway_hypotheses_of_three_quarters
 
+/-! #437, UA-12, UA-22: the released return, a clock whose rate depends on its momentum (`RecordLayer/UnifiedReleasedMovingClock.lean`). -/
+
+/-- info: 'CSD.RecordLayer.stampShift_released_scaledSine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stampShift_released_scaledSine
+
+/-- info: 'CSD.RecordLayer.arenaObs_placedClockY_anyRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_placedClockY_anyRun
+
+/-- info: 'CSD.RecordLayer.one_kronecker_tickClockY_mulVec_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_kronecker_tickClockY_mulVec_zero
+
+/-- info: 'CSD.RecordLayer.one_kronecker_tickClockY_mulVec_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_kronecker_tickClockY_mulVec_one
+
+/-- info: 'CSD.RecordLayer.arenaObs_one_kronecker_tickClockY_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_one_kronecker_tickClockY_mk
+
+/-- info: 'CSD.RecordLayer.arenaObs_one_kronecker_tickClockY_kick_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_one_kronecker_tickClockY_kick_mk
+
+/-- info: 'CSD.RecordLayer.anyClockStart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.anyClockStart
+
+/-- info: 'CSD.RecordLayer.anyClockOneRunStart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.anyClockOneRunStart
+
+/-- info: 'CSD.RecordLayer.anyClockReadout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.anyClockReadout
+
+/-- info: 'CSD.RecordLayer.released_anyClock_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_anyClock_open_starts
+
+/-- info: 'CSD.RecordLayer.released_anyClock_idle_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_anyClock_idle_open_starts
+
+/-- info: 'CSD.RecordLayer.released_anyClock_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_anyClock_measure_pos
+
+/-- info: 'CSD.RecordLayer.released_anyClock_idle_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_anyClock_idle_measure_pos
+
+/-- info: 'CSD.RecordLayer.released_anyClock_slower_counts_less' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_anyClock_slower_counts_less
+
+/-- info: 'CSD.RecordLayer.levelAlign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.levelAlign
+
+/-- info: 'CSD.RecordLayer.levelAlign_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.levelAlign_mem
+
+/-- info: 'CSD.RecordLayer.deviceNorm_devicePacket_singleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.deviceNorm_devicePacket_singleton
+
+/-- info: 'CSD.RecordLayer.devicePacket_singleton_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.devicePacket_singleton_ne_zero
+
+/-- info: 'CSD.RecordLayer.deviceModeRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.deviceModeRay
+
+/-- info: 'CSD.RecordLayer.arenaObs_quadrature_deviceModeRay_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_quadrature_deviceModeRay_run
+
+/-- info: 'CSD.RecordLayer.released_deviceClock_slower_counts_less' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_deviceClock_slower_counts_less
+
+/-- info: 'CSD.RecordLayer.dispE_four_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.dispE_four_three
+
+/-- info: 'CSD.RecordLayer.movingClock_rates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.movingClock_rates
+
+/-- info: 'CSD.RecordLayer.movingClock_separation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.movingClock_separation
+
+/-- info: 'CSD.RecordLayer.released_deviceClock_moving_counts_less' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_deviceClock_moving_counts_less
+
 end CSD.Tests.AxiomAudit

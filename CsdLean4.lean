@@ -857,6 +857,7 @@ public import CsdLean4.RecordLayer.UnifiedReleasedRecord
 public import CsdLean4.RecordLayer.UnifiedReleasedReturn
 public import CsdLean4.RecordLayer.UnifiedReleasedShifted
 public import CsdLean4.RecordLayer.UnifiedReleasedStamp
+public import CsdLean4.RecordLayer.UnifiedReleasedMovingClock
 public import CsdLean4.RecordLayer.UnifiedReleasedNarrowGate
 public import CsdLean4.RecordLayer.UnifiedReleasedMeetingGate
 public import CsdLean4.RecordLayer.UnifiedReleasedMeetingHop

@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-301; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-302; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -695,7 +695,23 @@ before the meeting).
    Left: (γ8j‴) a second-order bound or a packet at rest, for a clock as light as
    the carriers (the first-order bound wastes a factor `k²` and all of the
    packet's stillness). (γ8k) a clock whose rate depends on its motion
-   (UA-12's device in place of the two levels beside the sites).
+   (UA-12's device in place of the two levels beside the sites) is done for the
+   device in one momentum (2026-12-02, UD-302,
+   `RecordLayer/UnifiedReleasedMovingClock.lean`). `stamp_arrival_reading` holds
+   for any rate `R` and any swing `A` in `[13/100, 37/100]`, so UD-295's instance is
+   restated for any clock whose quadrature reads `q sin(R u)`
+   (`released_anyClock_open_starts`: the text of `released_narrow_open_starts` with
+   the clock's energy, ray, rate and amplitude made arguments, the count bound
+   stated as `|2π c − R t_a| ≤ 61π`). The device in one momentum is such a clock by
+   `deviceCoherence_single` of #271 (`arenaObs_quadrature_deviceModeRay_run`); the
+   amplitude is the cosine between the two levels' spinors (`levelAlign_mem`, from
+   `level_align`). Two rays give two ordered counts when the phases differ by more
+   than `122π` (`released_anyClock_slower_counts_less`); the example is the 3-4-5
+   triangle (`movingClock_rates`) with `k ≥ 700` (`movingClock_separation`). Left:
+   (γ8l) a device packet, with a place and a momentum: the quadrature is a sine
+   within `|t| c D` (`dirac_device`), so the count theorem needs a version with an
+   error in the sine, and the packet must stay in the gate of UD-297 while it
+   moves, or the gate must follow it; (γ8m) two clocks in one run.
    (γ9a), the event as a meeting, is done for a target at rest (2026-12-01, UD-298,
    `RecordLayer/UnifiedReleasedMeetingEvent.lean`): `eventMeetProj` is `coincProj`
    for `ringNear (π/2)`; `arenaObs_eventMeetProj_run` reduces it to the far half
