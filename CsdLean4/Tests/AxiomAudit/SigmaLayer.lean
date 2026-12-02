@@ -26040,4 +26040,166 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.noMeeting_hypotheses_of_seven_eighths
 
+/-! #437, UA-18 (c′), UA-22: the released return, a narrow meeting with a target that moves (`RecordLayer/UnifiedReleasedNarrowMeeting.lean`). -/
+
+/-- info: 'CSD.RecordLayer.cos_sub_le_of_cos_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cos_sub_le_of_cos_ge
+
+/-- info: 'CSD.RecordLayer.cos_sub_le_of_cos_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cos_sub_le_of_cos_lt
+
+/-- info: 'CSD.RecordLayer.le_of_mul_one_sub_cos_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_of_mul_one_sub_cos_le
+
+/-- info: 'CSD.RecordLayer.ringZone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringZone
+
+/-- info: 'CSD.RecordLayer.siteAngle_add_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteAngle_add_one
+
+/-- info: 'CSD.RecordLayer.ringDefectAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringDefectAt
+
+/-- info: 'CSD.RecordLayer.norm_ringDefectAt_comm_ringHopH_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_ringDefectAt_comm_ringHopH_le
+
+/-- info: 'CSD.RecordLayer.arenaObs_ringDefectAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_ringDefectAt
+
+/-- info: 'CSD.RecordLayer.targetLocalised_ringHop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.targetLocalised_ringHop
+
+/-- info: 'CSD.RecordLayer.one_sub_targetZone_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_sub_targetZone_le
+
+/-- info: 'CSD.RecordLayer.narrowMeetProj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.narrowMeetProj
+
+/-- info: 'CSD.RecordLayer.narrowMeetProj_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.narrowMeetProj_isHermitian
+
+/-- info: 'CSD.RecordLayer.eventTargetH' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eventTargetH
+
+/-- info: 'CSD.RecordLayer.eventTargetH_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eventTargetH_isHermitian
+
+/-- info: 'CSD.RecordLayer.arenaKick_eventTargetH_prodRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaKick_eventTargetH_prodRay
+
+/-- info: 'CSD.RecordLayer.sum_siteSel_eq_regionProj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sum_siteSel_eq_regionProj
+
+/-- info: 'CSD.RecordLayer.arenaObs_narrowMeetProj_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_narrowMeetProj_le
+
+/-- info: 'CSD.RecordLayer.le_arenaObs_narrowMeetProj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_arenaObs_narrowMeetProj
+
+/-- info: 'CSD.RecordLayer.arenaObs_ringZone_finePacket_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_ringZone_finePacket_mul_le
+
+/-- info: 'CSD.RecordLayer.one_sub_arenaObs_ringZone_finePacket_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_sub_arenaObs_ringZone_finePacket_mul_le
+
+/-- info: 'CSD.RecordLayer.targetZone_numbers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.targetZone_numbers
+
+/-- info: 'CSD.RecordLayer.arenaObs_narrowMeet_run_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_narrowMeet_run_le
+
+/-- info: 'CSD.RecordLayer.le_arenaObs_narrowMeet_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_arenaObs_narrowMeet_run
+
+/-- info: 'CSD.RecordLayer.arenaObs_narrowMeet_away_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_narrowMeet_away_le
+
+/-- info: 'CSD.RecordLayer.released_narrowRegion_shift_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_narrowRegion_shift_bounds
+
+/-- info: 'CSD.RecordLayer.released_narrowMeeting_shift_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_narrowMeeting_shift_bounds
+
+/-- info: 'CSD.RecordLayer.targetEventReadout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.targetEventReadout
+
+/-- info: 'CSD.RecordLayer.released_narrowMeeting_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_narrowMeeting_open_starts
+
+/-- info: 'CSD.RecordLayer.released_narrowMeeting_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_narrowMeeting_measure_pos
+
+/-- info: 'CSD.RecordLayer.released_narrowMeeting_stayingClock_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_narrowMeeting_stayingClock_open_starts
+
+/-- info: 'CSD.RecordLayer.released_narrowMeeting_stayingClock_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_narrowMeeting_stayingClock_measure_pos
+
+/-- info: 'CSD.RecordLayer.released_narrowAwayRegion_shift_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_narrowAwayRegion_shift_le
+
+/-- info: 'CSD.RecordLayer.released_narrowAway_shift_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_narrowAway_shift_le
+
+/-- info: 'CSD.RecordLayer.released_narrowAway_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_narrowAway_open_starts
+
+/-- info: 'CSD.RecordLayer.released_narrowAway_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_narrowAway_measure_pos
+
+/-- info: 'CSD.RecordLayer.released_narrowAway_stayingClock_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_narrowAway_stayingClock_open_starts
+
+/-- info: 'CSD.RecordLayer.released_narrowAway_stayingClock_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_narrowAway_stayingClock_measure_pos
+
+/-- info: 'CSD.RecordLayer.ringAngle_narrowTarget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringAngle_narrowTarget
+
+/-- info: 'CSD.RecordLayer.ringAngle_three_quarters' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringAngle_three_quarters
+
+/-- info: 'CSD.RecordLayer.narrowAway_hypotheses_of_three_quarters' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.narrowAway_hypotheses_of_three_quarters
+
 end CSD.Tests.AxiomAudit

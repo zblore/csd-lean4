@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-300; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-301; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -713,7 +713,22 @@ before the meeting).
    lemma with `ε > 0`: the pointer stays in the shut part of the window). The
    instance is UD-298's control with `0` replaced by `eventMeetProj J`. The zone is
    half the ring, so the sweep `(m² + n²)(π/2 + 6/k)/m²` must fit in the other half:
-   late starts and `n² < 2 m²`. With (γ9b) the restriction goes.
+   late starts and `n² < 2 m²`. (γ9b) is done for a heavy target (2026-12-02, UD-301,
+   `RecordLayer/UnifiedReleasedNarrowMeeting.lean`): the energy `eventTargetH` (the
+   target hops, `|g| ≤ 2`), the projector `narrowMeetProj J (π/k)`. The target's
+   defect from its own site drifts by its commutator with the hop
+   (`targetLocalised_ringHop`); on a product ray the projector reads between the
+   occupancies of the zone narrowed and widened by the target's spread
+   (`le_arenaObs_narrowMeetProj`, `arenaObs_narrowMeetProj_le`); the packet's bound
+   gives both (`regionWeight_fine_away` with `cos_sub_le_of_cos_ge` and
+   `cos_sub_le_of_cos_lt`). The readings are not re-timed: with the target at
+   `π/2 + π/k` the zone begins where the far half began, and
+   `released_detector_late_shift_bounds` asks nothing of the observable after `s₃`,
+   so the end of the meeting costs nothing. The instance is UD-298's text with the
+   energy, the projector and the two readings replaced. The restriction to late
+   starts goes; `n² < 2 m²` stays (the packet's budget is three quarters of a turn
+   and the ring is closed). Left: (γ9d) a light target or one that travels, a
+   contact, and a control when the event carrier laps the ring.
    What (c) and (d) have to deliver for the chart is R1 to R7 of the contract's §9.4
    (2026-11-26): the time located within the reading time, both controls, and for
    `d ≥ 2` a return that reaches `d + 1` receivers in general position.

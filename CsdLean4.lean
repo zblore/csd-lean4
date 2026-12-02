@@ -862,6 +862,7 @@ public import CsdLean4.RecordLayer.UnifiedReleasedMeetingGate
 public import CsdLean4.RecordLayer.UnifiedReleasedMeetingHop
 public import CsdLean4.RecordLayer.UnifiedReleasedMeetingEvent
 public import CsdLean4.RecordLayer.UnifiedReleasedClockStays
+public import CsdLean4.RecordLayer.UnifiedReleasedNarrowMeeting
 public import CsdLean4.RecordLayer.UnifiedReleasedNoMeeting
 public import CsdLean4.RecordLayer.UnifiedTriCarrier
 public import CsdLean4.RecordLayer.UnifiedClockAtRest
