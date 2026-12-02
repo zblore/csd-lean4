@@ -843,6 +843,7 @@ public import CsdLean4.RecordLayer.UnifiedReleasedBounds
 public import CsdLean4.RecordLayer.UnifiedReleasedCarrier
 public import CsdLean4.RecordLayer.UnifiedReleasedClock
 public import CsdLean4.RecordLayer.UnifiedReleasedDetector
+public import CsdLean4.RecordLayer.UnifiedReleasedDilation
 public import CsdLean4.RecordLayer.UnifiedReleasedFibres
 public import CsdLean4.RecordLayer.UnifiedReleasedHistory
 public import CsdLean4.RecordLayer.UnifiedReleasedInstance

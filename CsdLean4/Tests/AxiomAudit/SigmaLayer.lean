@@ -26304,4 +26304,26 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_deviceClock_moving_counts_less
 
+/-! #437, UA-12, UA-18 (c′), UA-22: the released return, two stopped counts and the boost between them (`RecordLayer/UnifiedReleasedDilation.lean`). -/
+
+/-- info: 'CSD.RecordLayer.abs_phase_sub_dilated_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_phase_sub_dilated_le
+
+/-- info: 'CSD.RecordLayer.rate_mul_readingTime_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rate_mul_readingTime_ge
+
+/-- info: 'CSD.RecordLayer.lorentzBoost_three_fifths' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lorentzBoost_three_fifths
+
+/-- info: 'CSD.RecordLayer.deviceExample_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.deviceExample_range
+
+/-- info: 'CSD.RecordLayer.released_meeting_deviceClock_boost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_meeting_deviceClock_boost
+
 end CSD.Tests.AxiomAudit
