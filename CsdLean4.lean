@@ -861,6 +861,7 @@ public import CsdLean4.RecordLayer.UnifiedReleasedNarrowGate
 public import CsdLean4.RecordLayer.UnifiedReleasedMeetingGate
 public import CsdLean4.RecordLayer.UnifiedReleasedMeetingHop
 public import CsdLean4.RecordLayer.UnifiedReleasedMeetingEvent
+public import CsdLean4.RecordLayer.UnifiedReleasedClockStays
 public import CsdLean4.RecordLayer.UnifiedTriCarrier
 public import CsdLean4.RecordLayer.UnifiedClockAtRest
 public import CsdLean4.RecordLayer.UnifiedOddWall

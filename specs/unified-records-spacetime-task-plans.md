@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-298; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-299; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -685,10 +685,16 @@ before the meeting).
    displacement; `released_region_shift_bounds` is `released_detector_late_shift_bounds`
    for any observable. `clockLocalised_weakHop` discharges the hypothesis by
    `Matrix.norm_exp_smul_neg_I_sub_le`.
-   Left: (γ8j″) the hypothesis for a clock packet at rest with a real hop: its site
-   weights within a stated width over the run (`UnifiedClockPacketLocalised.lean`,
-   `UnifiedClockAtRest.lean` have such packets for the Dirac clock carrier; here the
-   clock's sites carry a scalar hop). (γ8k) a clock whose rate depends on its motion
+   (γ8j″) is done for a hop between neighbours (2026-12-02, UD-299,
+   `RecordLayer/UnifiedReleasedClockStays.lean`): the defect `1 − sin` of the site's
+   angle drifts by at most its commutator with the energy times the flow time
+   (`abs_arenaObs_free_sub_le`, from `norm_heisenbergFlow_sub_le_of_commutator_le`
+   with `S' = 0`); the commutator is `4π |h|/L` (`norm_ringDefect_comm_ringHopH_le`);
+   Chebyshev gives the weight (`one_sub_div_le_sum_of_moment`). The instance is
+   UD-298's with `hloc` discharged.
+   Left: (γ8j‴) a second-order bound or a packet at rest, for a clock as light as
+   the carriers (the first-order bound wastes a factor `k²` and all of the
+   packet's stillness). (γ8k) a clock whose rate depends on its motion
    (UA-12's device in place of the two levels beside the sites).
    (γ9a), the event as a meeting, is done for a target at rest (2026-12-01, UD-298,
    `RecordLayer/UnifiedReleasedMeetingEvent.lean`): `eventMeetProj` is `coincProj`

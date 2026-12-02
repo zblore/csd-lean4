@@ -25884,4 +25884,90 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_meetingEvent_idle_measure_pos
 
+/-! #437, UA-18 (c′), UA-22: the released return, a clock that hops and is shown to stay (`RecordLayer/UnifiedReleasedClockStays.lean`). -/
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_free_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_free_sub_le
+
+/-- info: 'CSD.RecordLayer.one_sub_div_le_sum_of_moment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_sub_div_le_sum_of_moment
+
+/-- info: 'CSD.RecordLayer.ringStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringStep
+
+/-- info: 'CSD.RecordLayer.ringStep_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringStep_apply
+
+/-- info: 'CSD.RecordLayer.ringStep_conjTranspose_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringStep_conjTranspose_mul
+
+/-- info: 'CSD.RecordLayer.norm_ringStep_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_ringStep_le
+
+/-- info: 'CSD.RecordLayer.ringHopH' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringHopH
+
+/-- info: 'CSD.RecordLayer.ringHopH_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringHopH_isHermitian
+
+/-- info: 'CSD.RecordLayer.diagonal_mul_ringStep_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diagonal_mul_ringStep_sub
+
+/-- info: 'CSD.RecordLayer.norm_diagonal_comm_ringHopH_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_diagonal_comm_ringHopH_le
+
+/-- info: 'CSD.RecordLayer.sin_siteAngle_add_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sin_siteAngle_add_one
+
+/-- info: 'CSD.RecordLayer.ringDefect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringDefect
+
+/-- info: 'CSD.RecordLayer.norm_ringDefect_comm_ringHopH_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_ringDefect_comm_ringHopH_le
+
+/-- info: 'CSD.RecordLayer.arenaObs_ringDefect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_ringDefect
+
+/-- info: 'CSD.RecordLayer.clockLocalised_ringHop_of_defect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockLocalised_ringHop_of_defect
+
+/-- info: 'CSD.RecordLayer.clockLocalised_ringHop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockLocalised_ringHop
+
+/-- info: 'CSD.RecordLayer.ringHop_run_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringHop_run_le
+
+/-- info: 'CSD.RecordLayer.released_stayingClock_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_stayingClock_open_starts
+
+/-- info: 'CSD.RecordLayer.released_stayingClock_idle_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_stayingClock_idle_open_starts
+
+/-- info: 'CSD.RecordLayer.released_stayingClock_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_stayingClock_measure_pos
+
+/-- info: 'CSD.RecordLayer.released_stayingClock_idle_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_stayingClock_idle_measure_pos
+
 end CSD.Tests.AxiomAudit
