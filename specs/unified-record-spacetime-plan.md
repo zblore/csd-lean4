@@ -589,6 +589,10 @@ what would discharge or constrain it.
   while a coincidence projector names only the meeting of two carriers, and place is to be
   read from encounters (C-1). Nothing else is admitted by this clause: no order projector,
   no width that depends on the state. First use: UD-296.
+  *Note, 2026-12-03 (UD-306; the author to confirm or strike).* The second carrier of the
+  projector may be a carrier with the two components and the hop of UA-8, a packet that
+  travels, where UD-296 to UD-301 had a clock or a target on sites. The projector is the
+  same sum of products of site projectors; nothing is added to the clause.
   (d) *Five pointers, one for each reading.* For `B`: its ticks while the messenger is with
   it (the emission reading); its ticks while the messenger is not with it (added to the
   emission reading, the return reading); its ticks while `A` is not with it (the meeting
@@ -1656,6 +1660,7 @@ fibres where the profiles vanish (`RecordLayer/UnifiedRadarRun.lean`, BACKLOG ~~
 | UD-303 | **The stopped count of the device with momentum is the boosted reading of the clock at the meeting place (UA-12, UA-18 (c′), UA-22; UO-26; L2 and L4 of §9.1 in one relation).** (i) If `C` is within `E` of `Δ t` and `C'` within `E'` of `R' t`, `0 ≤ R' ≤ Δ`, `R'/Δ` within `ε` of `λ`, then `|C' − λ C| ≤ E' + E + ε C`; the flow time is not in the conclusion. (ii) The boost by `3/5` of `(τ, (3/5) τ)` is `((4/5) τ, 0)`. (iii) The device of UD-302 (vi) at one step of momentum is in the stamp's range, and its rate over `Δ` is within `Δ/(5a)` of `4/5`. (iv) Two arenas with the same event carrier, return carrier, sizes and start: UD-301's (narrow meeting, the stamp's clock staying at the meeting place, rate `Δ = k/(250 (m² + n²))`) and UD-302's (the device with the rest energies `4a`, `4a + Δ`, one step of momentum). There are open sets of starts of positive measure, one on each arena, such that for the stopped counts `c` and `c'` of any two of their runs, at any flow times of the window: `c ≥ 5k/8 − 33`, and `2π c'` is within `125π + (Δ/(5a)) 2π c` of the time coordinate of the boost by `3/5` of `(2π c, (3/5) 2π c)`. | `RecordLayer/UnifiedReleasedDilation.lean`: ★ `abs_phase_sub_dilated_le`, `rate_mul_readingTime_ge`, `lorentzBoost_three_fifths`, ★★ `deviceExample_range`, ★★★ `released_meeting_deviceClock_boost` | proved, on UA-18 (c′) and the note under UA-12 (neither confirmed by the author); **two arenas and two runs, related through the flow time up to the detector's first reading, which is the same number in both; the velocity `3/5` and the place `v · 2π c` are supplied, only the two counts are read (UO-28); one relation, the time component of one boost at one velocity: no radar, no chart, no second event (UO-27, UO-30); the error is sixty-two ticks and a half plus the level splitting over the energy, and no limit is taken**; the rest as UD-301 and UD-302 |
 | UD-304 | **One record stops two counts, and the two counts satisfy the boost (UA-12, UA-15 (a) (b), UA-17 (c), UA-18 (c) (e), UA-20, UA-22; UO-26; L2 and L4 of §9.1 in one run; R7 of §9.4).** (i) The arena `((KSigma × T²) × T²) × T²` with the energy `H + G₁ h₁(χ₂) + w(χ₁) K h₃(ψ₂) + w(χ₁) K' h₄(ξ₂)`: the flow is a skew product over `ξ₂`, and under `ξ₂` it is the flow with one stamp for the energy `H + G₁ h₁ + h₄(ξ₂) w K'`; each stamp's pointer is its start moved by its displacement at every start; the flow preserves `echoVolume ⊗ vol ⊗ vol`. (ii) On the fibres where both stamps' profiles vanish each stamp's displacement is the one it has as the only stamp. (iii) From a prepared start on those fibres that is an arrival start with one stamp and whose two single-stamp displacements are swings up to `t_a` and constant on `[t_b, t_c]`: an open set of starts of the whole arena from each of which "the detector has counted `0` at `t₁`", "it has counted `1` at `t₂`", "the first stamp has counted `n` at `t`" and "the second stamp has counted `n'` at `t`" are recorded facts of the one run, with both counts within `2π (3 v (t_b − t_a) + 7/2)` of their phases at `t_a`. (iv) UD-295's arena with a clock of any index, any Hermitian energy, any ray, and two observables with `Yᴴ Y = 1` that read `q sin(R u)`, `q' sin(R' u)` along the clock's free run, both swings in the stamp's range: `|2π c − R t_a| ≤ 61π` and `|2π c' − R' t_a| ≤ 61π`. (v) Two clocks side by side, coupled to nothing, are such a clock. (vi) The clock of two levels with the rate `Δ = k/(250 (m² + n²))` on a site and UA-12's device (rest energies `4a`, `4a + Δ`, twelve sites, hop `3a`, one step of momentum) in one arena: from an open set of starts of positive measure, in the one run, `c ≥ 5k/8 − 31` and `2π c'` is within `122π + (Δ/(5a)) 2π c` of the time coordinate of the boost by `3/5` of `(2π c, (3/5) 2π c)`. | `RecordLayer/UnifiedReleasedTwoStamps.lean`: `twoStampFlow`, ★★ `twoStampFlow_apply`, ★★ `twoStampFlow_fst`, ★ `twoStampFlow_snd`, ★ `twoStampFlow_fst_snd`, ★★ `twoStampFirstShift_of_lift_eq_zero`, ★★ `twoStampSecondShift_of_lift_eq_zero`, `twoStampDynamics`, `twoStampReadout`, ★★ `twoStamp_first_count`, ★★ `twoStamp_second_count`, ★★★ `twoStamp_arrival_facts`, ★★★ `twoStamp_open_starts_of_prepared`, ★ `gatedSine_swing_of_detector`, `besideClockObs`, `twoClockReadout`, ★★★ `released_twoStamps_open_starts`, ★ `arenaObs_kronecker_one_composite_run`, ★ `arenaObs_one_kronecker_composite_run`, ★★★ `released_placedClock_deviceClock_oneRun_boost` | proved, on the notes under UA-12 (not confirmed by the author); **UD-295's arena, so no meeting at the placed clock's site (UD-303's first count was stopped at a meeting place); the two clocks are coupled to nothing but their stamps; the velocity `3/5` is supplied, only the counts are read (UO-28); one relation, the time component of one boost: no radar, no chart, no second event, no reciprocity (UO-27, UO-30); the error is sixty-one ticks plus the level splitting over the energy, and no limit is taken; the measure is `echoVolume ⊗ vol ⊗ vol`**; the rest as UD-295 and UD-302 |
 | UD-305 | **The relative velocity read from radar counts, and the Lorentz statement with no velocity supplied (UA-18; UO-28, first part; L3 and L4 of §9.1), on the wall run of UD-201.** (i) If the boost by `v` of `(T, 0)` is within `E₁`, `E₂` of `(t', x')` and `|T| ≥ L > E₁`, then `|t'| ≥ L − E₁`, `T` and `t'` have one sign, and `x'/t'` is within `(E₁ + E₂)/(L − E₁)` of `v`. (ii) If `t'² − x'²` is within `EI` of `T²`, `|T| ≥ L`, one sign, `|x'/t'| ≤ w < 1`, then the boost by `x'/t'` of `(T, 0)` is within `EI/(L (1 − w²))` of `(t', x')` in both components. (iii) For the family of UD-201 with `k ≥ 1000`, from every start of the same open set of positive measure, at every choice of flow times in the five windows: the velocity read from the moving observer's radar coordinates of the relay event, taken from the meeting (`radarVelocity` of `movingEvent`, a function of three counts), is within `107/k` of `vRel 1 1 (1/2)`; the boost by the read velocity of the rest observer's coordinates is within `2400 K/k` of the moving observer's, in both components. Both errors tend to `0` along the family. | `RecordLayer/UnifiedRadarVelocity.lean`: `radarVelocity`, ★★ `radarVelocity_sub_le`, ★★ `boost_radarVelocity_sub_le`, `WallRadarRead`, ★★ `WallRadarGeometry.readVelocity`, ★★★ `csd_operational_lorentz_velocity_read`, `radar_read_error_relative`, `tendsto_radar_velocity_error`, `tendsto_radar_read_error_relative` | proved, a consequence of UD-201 and UD-202 with no new assumption; **the wall run, not the released return: the `3/5` of UD-303 and UD-304 is still supplied, their device having no place; one meeting and one event, so one ratio, not checked against a second; the moving clock reads and the rest clock runs no radar, so no reciprocity; with the velocity read from the pair the two components carry one equation, the common interval of UD-202; the clock's unit `2π/R₀` is still the arena's; `k ≥ 1000`**; the rest as UD-201 to UD-205 |
+| UD-306 | **A target that travels, and its speed over the event carrier's from two stopped counts (UA-8, UA-12, UA-17 (c), UA-18 (c′), UA-20, UA-22; UO-26, R1 and R7 of §9.4; UO-28 in part).** The arena of UD-301 with the target replaced by a fine packet of index `p ≥ 2m` on the event carrier's ring, started at the angle `π/2 + π/k`, so that it moves on at `m²/p²` of the event carrier's speed; the event pointer on the projector "the event carrier is within `π/k` of the target". `A` is the closing index, `1/A = 1/m² − 1/p²`. (i) On a product ray the meeting projector reads between the first carrier's occupancies of two arcs about any angle `β`, up to the second's weight outside its own arc about `β`. (ii) The event carrier's angle less the target's is the angle of a carrier of index `√A`, advanced by `(A/m²) θc`, less `π/2 + π/k`; so the projector reads at most `1/(100k)` before `1250 A (π/2 − 1/k)` and at least `1 − 1/(100k)` between `1250 A (π/2 + 1/k)` and `1250 A (π/2 + 2/k)`, in the event carrier's own time. (iii) For `k ≥ 5`, `m ≥ 400 k³`, `n ≥ 800 k³`, `A ≤ n²`, the clock of UD-299 and `0 ≤ θc ≤ 1250 m² (π/2 − 1/k)`: an open set of starts of positive measure, containing the prepared start, from each of which the detector has counted `0` then `1` and the stamp a `c` with `|2π c − R (625π (A + n²) − (A/m²) θc)| ≤ 62π`, `R = k/(250 (A + n²))`, as recorded facts of one run. (iv) For two advances `θ₁ ≤ θ₂` of the event carrier in one arena, the counts of the two runs satisfy `|(c₁ − c₂) 2π − R (A/m²)(θ₂ − θ₁)| ≤ 124π`, and if `R (θ₂ − θ₁) ≥ 248π` the number `1 − R (θ₂ − θ₁)/((c₁ − c₂) 2π)` is within `248π/(R (θ₂ − θ₁))` of `m²/p²`. | `RecordLayer/UnifiedReleasedTravellingTarget.lean`: `ringArcAt`, `moverMeetProj`, `eventMoverH`, ★★ `arenaKick_eventMoverH_prodRay`, ★★ `arenaObs_moverMeetProj_le`, ★★ `le_arenaObs_moverMeetProj`, ★★ `arenaObs_ringArcAt_finePacket_mul_le`, ★★ `one_sub_arenaObs_ringArcAt_finePacket_mul_le`, `closingIndex`, `moverStart`, `closing_bounds`, `closingIndex_spec`, ★ `mover_relative_angle`, `mover_numbers`, ★★★ `arenaObs_moverMeet_run_le`, ★★★ `le_arenaObs_moverMeet_run`, `ringHop_run_le_real`, `moverClockStart`, `moverOneRunStart`, `moverEventReadout`, ★★ `released_moverRegion_shift_bounds`, ★★ `released_travellingTarget_shift_bounds`, ★★★ `released_travellingTarget_open_starts`, ★★★ `released_travellingTarget_measure_pos`, ★★★ `released_travellingTarget_stayingClock_open_starts`, ★★★ `released_travellingTarget_stayingClock_measure_pos`, `closingIndex_div_sq`, `abs_one_sub_inv_sub_le`, `abs_phase_diff_le`, ★★ `travellingTarget_velocity_read`, `travellingTarget_velocity_read_of_sep`, `travellingTarget_example`, ★★★ `released_travellingTarget_reading`, ★★★ `released_travellingTarget_velocity_read` | proved; no new assumption, on UA-18 (c′), which the author has not confirmed, with a note there that the target is now a carrier; **not radar and not a replacement of the `3/5` of UD-303 and UD-304: the return carrier starts from one fixed place whatever the place of the meeting, so the count is the meeting's time plus a constant; the speed is a fraction of the event carrier's speed, an arena number that is no limiting speed; the target has no clock and the stopped clock is at rest with a rate that does not depend on motion; two runs, and the difference of the emissions and the clock's rate are supplied, only the two counts are read; the strengths and the reading times are set with the closing index, so the preparation knows the target's speed; `p ≥ 2m`; the separation needs `k` in the hundreds; no control with this energy**; the rest as UD-301 |
 
 Exact scope of UD-89 to UD-91. What they give. The records of UD-85 and UD-88 are written by fast
 detectors on a carrier that is at the detector from the start. Here the carrier starts away from
@@ -4126,6 +4131,22 @@ UD-202 imply: with the velocity read from the pair, the boost's two components a
 common interval. The clock's unit from records, and the synchronisation within a group,
 which are the rest of UO-28. A chart of more than one event (UO-30).
 
+Exact scope of UD-306 (BACKLOG #437; assumptions as UD-301; obligations UO-26 and UO-28 in
+part). What it gives. A target with a place that moves a stated distance, up to a twelfth of
+the ring, before the event carrier meets it: a fine packet, as light as a carrier, where
+UD-301 had a heavy target shown to stay. The meeting's time is the closing distance over the
+difference of the two speeds, and the stopped count holds it within `62π`. Started twice
+with the event carrier advanced by `θ₁` and `θ₂`, the two stopped counts differ by
+`R (θ₂ − θ₁)/(1 − m²/p²)` within `124π`, and the target's speed over the event carrier's is a
+function of the two counts, `R` and `θ₂ − θ₁`, within `248π/(R (θ₂ − θ₁))`. What it does not
+give. Radar: the return carrier starts from one place of its ring whatever the place of the
+meeting, so no round trip from the target is timed. A reading of the emissions: `θ₂ − θ₁`
+is the preparation's. A limiting speed: the event carrier's speed is the arena's (UO-32).
+A moving clock: the target has no clock, and the `3/5` of UD-303 and UD-304 is still
+supplied. One run with both events. A preparation that does not know the target's speed:
+the strengths and the reading times are set with the closing index. A target faster than a
+quarter of the event carrier. The control with this energy.
+
 
 ### 4.2 On other arenas — infrastructure, not yet properties of `Σ_*`
 
@@ -5817,6 +5838,11 @@ time. It is not a statement about every dynamics on `Σ`.
   relative velocity is read from the moving clock's radar of the rest clock at two
   events (the meeting and the relay), and the Lorentz statement holds with the reading
   in place of the band velocity. The wall run only; one ratio; no reciprocity.
+  ▸ **Sixty-third brick, 2026-12-03 (BACKLOG #437) → UD-306.** The target of the event
+  carrier is a packet that travels, and the count the arrival's record stops holds the
+  time of the meeting; from two emissions the target's speed over the event carrier's is a
+  function of two counts. Not radar: the return starts from a fixed place. Two runs; the
+  emissions supplied; the target has no clock.
   ▸ **What the receiver has to deliver, 2026-11-26 → §9.4.** Items (2) and (3) for the
   transponder of UA-21 are restated as the seven conditions R1 to R7 of §9.4, read off what
   the chart of §9.5 needs. No theorem.
@@ -5848,6 +5874,12 @@ has a Lean statement. UO-32 was added on 2026-11-28 with §9.7.
   holds with it (`csd_operational_lorentz_velocity_read`). Still wanted: the same for the
   encounter of UO-26; a second event, so that the reading is checked; the rest clock's
   radar of the moving clock; the unit; the offsets within a group.
+  *Since UD-306 (2026-12-03), on the released return, in part:* a target that travels is
+  met at a time that depends on its speed, and from two emissions its speed over the event
+  carrier's is a function of two stopped counts (`released_travellingTarget_velocity_read`).
+  This is not the reading wanted: the return does not start at the meeting, the
+  difference of the emissions is the preparation's, the speed is a fraction of the event
+  carrier's and not of a limiting speed, and the target carries no clock.
 * **UO-29. The spatial chart of an encounter from records, for `d ≥ 2`.** The hypotheses
   of `trilateration_chart_boostD` (§9.5), each within an error derived from the readings,
   for a return that the encounter causes (UO-26), on one arena. This is the form that
@@ -6244,9 +6276,16 @@ UA-21).
   two levels and the device with momentum, each with a stamp, and the detector's
   record stops both (`released_placedClock_deviceClock_oneRun_boost`). That arena
   is UD-295's, so the count of the clock at rest is not stopped at a meeting
-  place. Still owed for R7: the same on UD-301's arena; the velocity as a reading
-  (UO-28), which since UD-305 the wall run has and the released return has not; a
-  clock as light as the carriers.
+  place. Since UD-306 the target is a packet as light as a carrier and it travels: the
+  event carrier catches it at a time set by the difference of their speeds, the stopped
+  count holds that time (`released_travellingTarget_reading`), and from two emissions the
+  target's speed over the event carrier's is a function of two counts
+  (`released_travellingTarget_velocity_read`). The return carrier still starts from a
+  fixed place, so this is not radar; the emissions are the preparation's; the target has
+  no clock. Still owed for R1: a contact, a return that starts where the meeting is, and
+  a control when the event carrier laps the ring. Still owed for R7: UD-304 on UD-301's
+  arena; the velocity as a radar reading (UO-28), which since UD-305 the wall run has and
+  the released return has not; a clock that moves; a clock as light as the carriers.
 
 **Two ways across.** Linking one record to a later one is not what is missing: the wall
 run has five linked records in one orbit, and UD-241 orders two displays. What L2 lacks

@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-305; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-306; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -743,6 +743,24 @@ before the meeting).
    `radar_rest_time_ge` and `radar_interval_error_le`. On the released return it
    is not done and cannot be with the device in one momentum mode: (γ8q) a clock
    with a place that moves, on the released arena, read by radar at two events.
+   (γ8q) is done in a first part (2026-12-03, UD-306,
+   `RecordLayer/UnifiedReleasedTravellingTarget.lean`): the thing with a place that
+   moves is the target, a fine packet of index `p ≥ 2m`. The coincidence projector
+   names no site, so its bounds hold about any angle (`arenaObs_moverMeetProj_le`,
+   `le_arenaObs_moverMeetProj`, with `ringArcAt`); taken about the target's own centre,
+   the relative angle is that of a carrier of the closing index `A`,
+   `1/A = 1/m² − 1/p²` (`mover_relative_angle`), and UD-301's instance is restated with
+   `A` a real number in place of `m²` (the number lemmas were already over reals). Two
+   starts that differ by the event carrier's advance give two counts whose difference
+   holds `1/(1 − m²/p²)`. Left: (γ8r) a return that starts where the meeting is (a
+   return carrier that rides with the target until released needs an energy
+   `H_slow + b (H_fast − H_slow)`, which is not the released flow of UD-271), so that
+   the round trip is timed; (γ8s) both emissions in one run (two event carriers, two
+   returns, two stamps of one clock: the released flow with two windows); (γ8t) a
+   clock on the target (the hop clock rides a fine packet with no change of rate; a
+   rate that depends on motion needs UA-12's device as a packet, whose two levels'
+   quadrature is a sine only within `|t| c D`, and a signal at the device's own `c`);
+   (γ8u) the control with this energy.
    (γ9a), the event as a meeting, is done for a target at rest (2026-12-01, UD-298,
    `RecordLayer/UnifiedReleasedMeetingEvent.lean`): `eventMeetProj` is `coincProj`
    for `ringNear (π/2)`; `arenaObs_eventMeetProj_run` reduces it to the far half
