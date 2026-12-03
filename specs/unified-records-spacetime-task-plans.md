@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-306; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-307; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -590,6 +590,24 @@ before the meeting).
    start, `continuous_integralFlow` gives continuity in the start, and the prepared
    start has displacement `≤ 1/100` and in `[9/25, 2/3]`, strictly inside `< 1/6` and
    `(1/3, 1)`. (γ7b) is still what a size for the open set and R2 need.
+   (γ7b) is done in a first part without the propagator (2026-12-03, UD-307,
+   `RecordLayer/UnifiedReleasedNotBefore.lean`): while the event pointer's angle is
+   where the window vanishes, the energy on a fibre `χ₂` is the coupled energy of
+   `H_a ⊗ 1 + 1 ⊗ η Q` (`releasedEnergy_eq_coupledEnergy_of_shut`), so
+   `IsSymplectic.hamiltonianFlow_eq_of_eqOn_isOpen` gives the run from
+   `hamiltonianFlow_coupledEnergy_reindex`, and `⟨Q⟩` is conserved by `η Q`. That the
+   angle stays there on every fibre `φ` is `arenaObs_idem_idxCarrierU_le`, from the
+   Duhamel bound on one vector. Left: (γ7c) the run after the window opens. There the
+   return carrier obeys `i ψ' = (c b(a(u)) (H_R − E) + η Q) ψ` with `a(u)` whatever the
+   flow makes it, and the event pointer's conserved angle moves at the rate
+   `c b'(a) (−2⟨H_R − E⟩)`. Wanted: (1) the derivative of an expectation along the
+   arena's flow (the Poisson bracket of `ProjectiveSpacePoissonBracket.lean` with a
+   time-dependent observable), (2) from it the state bound of
+   `Matrix.norm_exp_smul_apply_sub_le` for a generator with a continuous scalar
+   coefficient, compared with the free state at the clock `∫ c b`, (3) a bound on the
+   drift of the conserved angle from `|⟨H_R − E⟩| ≤ 2 |η| ‖[Q, H_R]‖ u`-type
+   estimates. Then R2 up to the transit, and a size for R3. (γ7d) other rays and
+   other angles of the event pointer.
    (γ8), R7 on one fibre, is done (2026-11-30,
    `RecordLayer/UnifiedReleasedReading.lean`, UD-288): clock in the event slot
    (`H_a ⊗ 1 + 1 ⊗ H_c`), pointer on `(1 ⊗ Y) ⊗ (1 − Q)`, `gated_pointer_count` of

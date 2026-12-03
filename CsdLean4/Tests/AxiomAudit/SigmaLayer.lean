@@ -26700,4 +26700,46 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_travellingTarget_velocity_read
 
+/-! #437, UO-26, R2: not before the event, on every fibre (`RecordLayer/UnifiedReleasedNotBefore.lean`). -/
+
+/-- info: 'CSD.RecordLayer.re_inner_toEuclideanLin_idem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.re_inner_toEuclideanLin_idem
+
+/-- info: 'CSD.RecordLayer.norm_toEuclideanLin_idem_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_toEuclideanLin_idem_le
+
+/-- info: 'CSD.RecordLayer.arenaObs_idem_idxCarrierU_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_idem_idxCarrierU_le
+
+/-- info: 'CSD.RecordLayer.releasedEnergy_eq_coupledEnergy_of_shut' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.releasedEnergy_eq_coupledEnergy_of_shut
+
+/-- info: 'CSD.RecordLayer.stepShift_released_of_shut' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stepShift_released_of_shut
+
+/-- info: 'CSD.RecordLayer.step_record_zero_of_abs_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.step_record_zero_of_abs_shift
+
+/-- info: 'CSD.RecordLayer.regionProj_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.regionProj_mul_self
+
+/-- info: 'CSD.RecordLayer.abs_scaledTrainF_lift_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_scaledTrainF_lift_le
+
+/-- info: 'CSD.RecordLayer.notBefore_numbers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.notBefore_numbers
+
+/-- info: 'CSD.RecordLayer.released_notBefore' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_notBefore
+
 end CSD.Tests.AxiomAudit

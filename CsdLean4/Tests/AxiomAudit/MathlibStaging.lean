@@ -74,6 +74,7 @@ public import CsdLean4.Mathlib.Analysis.Matrix.AdiabaticPhase
 public import CsdLean4.Mathlib.Analysis.Matrix.AdiabaticPropagators
 public import CsdLean4.Mathlib.Analysis.Matrix.DuhamelBound
 public import CsdLean4.Mathlib.Analysis.Matrix.DuhamelState
+public import CsdLean4.Mathlib.Analysis.Matrix.DuhamelVector
 public import CsdLean4.Mathlib.Analysis.Matrix.DuhamelFirstOrder
 public import CsdLean4.Mathlib.Analysis.Matrix.DuhamelOrbitRemainder
 public import CsdLean4.Mathlib.Analysis.Matrix.DuhamelSector
@@ -144,6 +145,7 @@ public import CsdLean4.Mathlib.Geometry.Manifold.DifferentialForm
 public import CsdLean4.Mathlib.Geometry.Manifold.ExteriorDerivative
 public import CsdLean4.Mathlib.Geometry.Manifold.FormInvariance
 public import CsdLean4.Mathlib.Geometry.Manifold.HamiltonianFlowVolume
+public import CsdLean4.Mathlib.Geometry.Manifold.HamiltonianFlowLocality
 public import CsdLean4.Mathlib.Geometry.Manifold.HamiltonianLieDerivative
 public import CsdLean4.Mathlib.Geometry.Manifold.HamiltonianVectorField
 public import CsdLean4.Mathlib.Geometry.Manifold.HolomorphicVectorField
@@ -17094,5 +17096,31 @@ the plane's additive-Haar instance that master's instance search no longer reach
 /-- info: 'DifferentialForm.isOpenPosMeasure_topFormMeasure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms DifferentialForm.isOpenPosMeasure_topFormMeasure
+
+/-! #437: the Duhamel bound on one vector (`Mathlib/Analysis/Matrix/DuhamelVector.lean`) and flow locality (`Mathlib/Geometry/Manifold/HamiltonianFlowLocality.lean`). -/
+
+/-- info: 'Matrix.norm_toEuclideanLin_apply_le'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Matrix.norm_toEuclideanLin_apply_le'
+
+/-- info: 'Matrix.toEuclideanLin_mul_apply'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Matrix.toEuclideanLin_mul_apply'
+
+/-- info: 'Matrix.norm_exp_smul_apply_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Matrix.norm_exp_smul_apply_sub_le
+
+/-- info: 'integralFlow_eq_of_eqOn_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms integralFlow_eq_of_eqOn_isOpen
+
+/-- info: 'DifferentialForm.IsSymplectic.hamiltonianVectorField_eq_of_eqOn_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms DifferentialForm.IsSymplectic.hamiltonianVectorField_eq_of_eqOn_isOpen
+
+/-- info: 'DifferentialForm.IsSymplectic.hamiltonianFlow_eq_of_eqOn_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms DifferentialForm.IsSymplectic.hamiltonianFlow_eq_of_eqOn_isOpen
 
 end CSD.Tests.AxiomAudit

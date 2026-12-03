@@ -23,6 +23,7 @@ public import CsdLean4.Mathlib.Analysis.Matrix.AdiabaticBornFock
 public import CsdLean4.Mathlib.Analysis.Matrix.AdiabaticPhase
 public import CsdLean4.Mathlib.Analysis.Matrix.AdiabaticConstant
 public import CsdLean4.Mathlib.Analysis.Matrix.DuhamelBound
+public import CsdLean4.Mathlib.Analysis.Matrix.DuhamelVector
 public import CsdLean4.Mathlib.Analysis.Matrix.DuhamelState
 public import CsdLean4.Mathlib.Analysis.Matrix.DuhamelFirstOrder
 public import CsdLean4.Mathlib.Analysis.Matrix.DuhamelOrbitRemainder
@@ -860,6 +861,7 @@ public import CsdLean4.RecordLayer.UnifiedReleasedShifted
 public import CsdLean4.RecordLayer.UnifiedReleasedStamp
 public import CsdLean4.RecordLayer.UnifiedReleasedTwoStamps
 public import CsdLean4.RecordLayer.UnifiedReleasedTravellingTarget
+public import CsdLean4.RecordLayer.UnifiedReleasedNotBefore
 public import CsdLean4.RecordLayer.UnifiedReleasedMovingClock
 public import CsdLean4.RecordLayer.UnifiedReleasedNarrowGate
 public import CsdLean4.RecordLayer.UnifiedReleasedMeetingGate
@@ -1024,6 +1026,7 @@ public import CsdLean4.Mathlib.Geometry.Manifold.Darboux
 public import CsdLean4.Mathlib.Geometry.Manifold.DarbouxStandardForm
 public import CsdLean4.Mathlib.LinearAlgebra.BilinearForm.SymplecticBasis
 public import CsdLean4.Mathlib.Geometry.Manifold.HamiltonianFlowVolume
+public import CsdLean4.Mathlib.Geometry.Manifold.HamiltonianFlowLocality
 public import CsdLean4.Mathlib.Geometry.Manifold.HamiltonianVectorField
 public import CsdLean4.Mathlib.Geometry.Manifold.TopFormMeasure
 public import CsdLean4.Mathlib.Geometry.Manifold.RiemannianVolume
