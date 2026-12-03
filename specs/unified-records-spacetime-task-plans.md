@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-303; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-304; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -722,6 +722,18 @@ before the meeting).
    `released_anyClock_open_starts` at the same sizes. Left: (γ8m) both counts in
    one run (one arena with the placed clock and the device, two stamps); (γ8o) the
    velocity as a reading, which is UO-28.
+   (γ8m) is done on UD-295's arena (2026-12-03, UD-304,
+   `RecordLayer/UnifiedReleasedTwoStamps.lean`): the second stamp is one more step
+   of `LF4/PointerStep.lean` over the arena with one stamp; under its conserved
+   angle the rest is a one-stamp flow for a shifted energy
+   (`stampEnergy_add_smul_secondWindowObs`), which gives both pointers' motion at
+   every start and the measure; on the zero fibres each stamp's displacement is its
+   single-stamp one, so `stampShift_released_scaledSine` and
+   `exists_mem_stampArrivalStarts` are used as they stand
+   (`twoStamp_open_starts_of_prepared`). Two clocks side by side are one clock with
+   two observables (`arenaKick_idxFreeU_composite`). Left: (γ8p) the same on
+   UD-301's arena (the instance of `released_narrowMeeting_open_starts` with a
+   spectator device and a second stamp); (γ8o) the velocity as a reading.
    (γ9a), the event as a meeting, is done for a target at rest (2026-12-01, UD-298,
    `RecordLayer/UnifiedReleasedMeetingEvent.lean`): `eventMeetProj` is `coincProj`
    for `ringNear (π/2)`; `arenaObs_eventMeetProj_run` reduces it to the far half

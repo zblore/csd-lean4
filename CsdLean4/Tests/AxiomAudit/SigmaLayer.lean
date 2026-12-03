@@ -26326,4 +26326,198 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_meeting_deviceClock_boost
 
+/-! #437, UA-12, UA-20, UA-22: the released return, two counts stopped by one record (`RecordLayer/UnifiedReleasedTwoStamps.lean`). -/
+
+/-- info: 'CSD.RecordLayer.triStep_isSymplectic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.triStep_isSymplectic
+
+/-- info: 'CSD.RecordLayer.quadStep_isSymplectic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.quadStep_isSymplectic
+
+/-- info: 'CSD.RecordLayer.contMDiff_secondWindowObs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_secondWindowObs
+
+/-- info: 'CSD.RecordLayer.stampEnergy_add_smul_secondWindowObs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stampEnergy_add_smul_secondWindowObs
+
+/-- info: 'CSD.RecordLayer.contMDiff_stampEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_stampEnergy
+
+/-- info: 'CSD.RecordLayer.contMDiff_twoStampEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_twoStampEnergy
+
+/-- info: 'CSD.RecordLayer.twoStampFlow_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoStampFlow_apply
+
+/-- info: 'CSD.RecordLayer.twoStampFlow_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoStampFlow_fst
+
+/-- info: 'CSD.RecordLayer.continuous_twoStampFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_twoStampFlow
+
+/-- info: 'CSD.RecordLayer.twoStampFlow_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoStampFlow_zero
+
+/-- info: 'CSD.RecordLayer.twoStampFlow_fst_of_lift_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoStampFlow_fst_of_lift_eq_zero
+
+/-- info: 'CSD.RecordLayer.continuous_twoStampFirstIntegrand' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_twoStampFirstIntegrand
+
+/-- info: 'CSD.RecordLayer.continuous_twoStampSecondIntegrand' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_twoStampSecondIntegrand
+
+/-- info: 'CSD.RecordLayer.continuous_twoStampFirstShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_twoStampFirstShift
+
+/-- info: 'CSD.RecordLayer.continuous_twoStampSecondShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_twoStampSecondShift
+
+/-- info: 'CSD.RecordLayer.twoStampFlow_snd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoStampFlow_snd
+
+/-- info: 'CSD.RecordLayer.twoStampFlow_fst_snd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoStampFlow_fst_snd
+
+/-- info: 'CSD.RecordLayer.twoStampFirstShift_of_lift_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoStampFirstShift_of_lift_eq_zero
+
+/-- info: 'CSD.RecordLayer.twoStampSecondShift_of_lift_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoStampSecondShift_of_lift_eq_zero
+
+/-- info: 'CSD.RecordLayer.abs_twoStampFirstShift_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_twoStampFirstShift_sub_le
+
+/-- info: 'CSD.RecordLayer.abs_twoStampSecondShift_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_twoStampSecondShift_sub_le
+
+/-- info: 'CSD.RecordLayer.stampMeasure_map_add_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stampMeasure_map_add_smul
+
+/-- info: 'CSD.RecordLayer.continuous_twoStampPointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_twoStampPointer
+
+/-- info: 'CSD.RecordLayer.isOpenPosMeasure_twoStampMeasure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpenPosMeasure_twoStampMeasure
+
+/-- info: 'CSD.RecordLayer.continuous_twoStampDetectorAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_twoStampDetectorAngle
+
+/-- info: 'CSD.RecordLayer.isOpen_twoStampDetectorTube' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_twoStampDetectorTube
+
+/-- info: 'CSD.RecordLayer.isOpen_twoStampArrivalStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_twoStampArrivalStarts
+
+/-- info: 'CSD.RecordLayer.isOpen_twoStampFirstReadingStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_twoStampFirstReadingStarts
+
+/-- info: 'CSD.RecordLayer.isOpen_twoStampSecondReadingStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_twoStampSecondReadingStarts
+
+/-- info: 'CSD.RecordLayer.mem_twoStampFirstReadingStarts_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_twoStampFirstReadingStarts_self
+
+/-- info: 'CSD.RecordLayer.mem_twoStampSecondReadingStarts_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_twoStampSecondReadingStarts_self
+
+/-- info: 'CSD.RecordLayer.mem_twoStampArrivalStarts_of_lift_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_twoStampArrivalStarts_of_lift_eq_zero
+
+/-- info: 'CSD.RecordLayer.twoStampArrivalStarts_counts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoStampArrivalStarts_counts
+
+/-- info: 'CSD.RecordLayer.abs_stoppedCount_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_stoppedCount_sub_le
+
+/-- info: 'CSD.RecordLayer.twoStamp_first_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoStamp_first_count
+
+/-- info: 'CSD.RecordLayer.twoStamp_second_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoStamp_second_count
+
+/-- info: 'CSD.RecordLayer.twoStamp_arrival_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoStamp_arrival_facts
+
+/-- info: 'CSD.RecordLayer.twoStamp_open_starts_of_prepared' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoStamp_open_starts_of_prepared
+
+/-- info: 'CSD.RecordLayer.gatedSine_swing_of_detector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gatedSine_swing_of_detector
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_besideClockObs_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_besideClockObs_le_one
+
+/-- info: 'CSD.RecordLayer.arenaObs_besideClockObs_anyRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_besideClockObs_anyRun
+
+/-- info: 'CSD.RecordLayer.released_twoStamps_open_starts_aux' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_twoStamps_open_starts_aux
+
+/-- info: 'CSD.RecordLayer.released_twoStamps_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_twoStamps_open_starts
+
+/-- info: 'CSD.RecordLayer.arenaObs_kronecker_one_composite_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_kronecker_one_composite_run
+
+/-- info: 'CSD.RecordLayer.arenaObs_one_kronecker_composite_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_one_kronecker_composite_run
+
+/-- info: 'CSD.RecordLayer.kronecker_one_conjTranspose_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kronecker_one_conjTranspose_mul_self
+
+/-- info: 'CSD.RecordLayer.one_kronecker_conjTranspose_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_kronecker_conjTranspose_mul_self
+
+/-- info: 'CSD.RecordLayer.released_placedClock_deviceClock_oneRun_boost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_placedClock_deviceClock_oneRun_boost
+
 end CSD.Tests.AxiomAudit
