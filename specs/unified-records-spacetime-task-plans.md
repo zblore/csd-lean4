@@ -26,7 +26,7 @@ Prices are the usual letters and are not estimates of time.
 | 10. `2 + 1` radar | not started | — |
 | 11. `3 + 1` radar | not started | UO-17 |
 | 12. Capstone | not started | UO-19 |
-| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-304; UA-21, UA-22 |
+| The caused return (choice (c)) | items (1) and (2) done for a transponder at rest, with level energies `E₀`, `E₁`; item (3) in part, with one instance (`E₀ = E₁`) | UA-19, UD-211, UD-212, UD-216, UD-224, UD-226, UD-236, UD-240, UD-251 to UD-305; UA-21, UA-22 |
 
 Safeguards of the plan, which every item below keeps: a record event is not a persistent
 register; conditioning on a history is not an interaction; positive measure in a fibre is
@@ -734,6 +734,15 @@ before the meeting).
    two observables (`arenaKick_idxFreeU_composite`). Left: (γ8p) the same on
    UD-301's arena (the instance of `released_narrowMeeting_open_starts` with a
    spectator device and a second stamp); (γ8o) the velocity as a reading.
+   (γ8o) is done for the wall run (2026-12-03, UD-305,
+   `RecordLayer/UnifiedRadarVelocity.lean`): the five counts of UD-201 hold the
+   moving clock's radar of the rest clock at the meeting and at the relay event, so
+   `movingEvent` is a radar pair on the rest clock's worldline and its ratio is the
+   velocity; `radarVelocity_sub_le` and `boost_radarVelocity_sub_le` are the two
+   kinematic steps, and the capstone takes `csd_operational_lorentz_from_records`,
+   `radar_rest_time_ge` and `radar_interval_error_le`. On the released return it
+   is not done and cannot be with the device in one momentum mode: (γ8q) a clock
+   with a place that moves, on the released arena, read by radar at two events.
    (γ9a), the event as a meeting, is done for a target at rest (2026-12-01, UD-298,
    `RecordLayer/UnifiedReleasedMeetingEvent.lean`): `eventMeetProj` is `coincProj`
    for `ringNear (π/2)`; `arenaObs_eventMeetProj_run` reduces it to the far half
