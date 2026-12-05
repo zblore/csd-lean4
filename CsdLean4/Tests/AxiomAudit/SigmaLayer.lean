@@ -27188,4 +27188,50 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_resting_chart_instance
 
+/-! #444, S1 fifth brick: the four clocks in one run (`RecordLayer/UnifiedTorusOneArena.lean`). -/
+
+/-- info: 'CSD.RecordLayer.isTickCount_pointer_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isTickCount_pointer_congr
+
+/-- info: 'CSD.RecordLayer.quadRun_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.quadRun_eq
+
+/-- info: 'CSD.RecordLayer.coincShift_eq_freeShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincShift_eq_freeShift
+
+/-- info: 'CSD.RecordLayer.coincFlow_snd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincFlow_snd
+
+/-- info: 'CSD.RecordLayer.arenaKick_idxFreeU_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaKick_idxFreeU_four
+
+/-- info: 'CSD.RecordLayer.freeShift_four_first' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_four_first
+
+/-- info: 'CSD.RecordLayer.freeShift_four_second' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_four_second
+
+/-- info: 'CSD.RecordLayer.freeShift_four_third' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_four_third
+
+/-- info: 'CSD.RecordLayer.freeShift_four_fourth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_four_fourth
+
+/-- info: 'CSD.RecordLayer.fourCarrier_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fourCarrier_run
+
+/-- info: 'CSD.RecordLayer.torus_resting_chart_one_arena' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_resting_chart_one_arena
+
 end CSD.Tests.AxiomAudit
