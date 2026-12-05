@@ -27024,4 +27024,58 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.wall_relay_second_reading
 
+/-! #444, S1 first brick: the gate on the torus (`RecordLayer/UnifiedTorusGate.lean`). -/
+
+/-- info: 'CSD.RecordLayer.cos_le_cos_aimed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cos_le_cos_aimed
+
+/-- info: 'CSD.RecordLayer.cos_aimed_lt_cos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cos_aimed_lt_cos
+
+/-- info: 'CSD.RecordLayer.mem_torusArcBox' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_torusArcBox
+
+/-- info: 'CSD.RecordLayer.torusArcBox_eq_arcBoxD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torusArcBox_eq_arcBoxD
+
+/-- info: 'CSD.RecordLayer.movedBoxD_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.movedBoxD_one_eq
+
+/-- info: 'CSD.RecordLayer.torusNear_of_mem_torusArcBox' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torusNear_of_mem_torusArcBox
+
+/-- info: 'CSD.RecordLayer.not_torusNear_of_mem_torusArcBox' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_torusNear_of_mem_torusArcBox
+
+/-- info: 'CSD.RecordLayer.sum_arenaObs_siteSel_eq_siteSetProj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sum_arenaObs_siteSel_eq_siteSetProj
+
+/-- info: 'CSD.RecordLayer.torusGate_not_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torusGate_not_le
+
+/-- info: 'CSD.RecordLayer.torusGate_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torusGate_le
+
+/-- info: 'CSD.RecordLayer.one_sub_sum_arenaObs_torusArcBox_flatPacket_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_sub_sum_arenaObs_torusArcBox_flatPacket_le
+
+/-- info: 'CSD.RecordLayer.torus_gate_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_gate_reading
+
+/-- info: 'CSD.RecordLayer.torus_aimed_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_aimed_reading
+
 end CSD.Tests.AxiomAudit
