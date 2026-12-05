@@ -27234,4 +27234,66 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_resting_chart_one_arena
 
+/-! #444, S1 sixth brick: messengers off the axes (`RecordLayer/UnifiedTorusChartOblique.lean`). -/
+
+/-- info: 'CSD.RecordLayer.diagE_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diagE_sq
+
+/-- info: 'CSD.RecordLayer.diagE_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diagE_pos
+
+/-- info: 'CSD.RecordLayer.diagE_of_card_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diagE_of_card_one
+
+/-- info: 'CSD.RecordLayer.diagE_of_card_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diagE_of_card_three
+
+/-- info: 'CSD.RecordLayer.latticeED_diag' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeED_diag
+
+/-- info: 'CSD.RecordLayer.groupVelD_diag' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.groupVelD_diag
+
+/-- info: 'CSD.RecordLayer.groupVelVec_diag' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.groupVelVec_diag
+
+/-- info: 'CSD.RecordLayer.norm_groupVelVec_diag' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_groupVelVec_diag
+
+/-- info: 'CSD.RecordLayer.smul_groupVelVec_diag' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.smul_groupVelVec_diag
+
+/-- info: 'CSD.RecordLayer.abs_angleZD_window_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_angleZD_window_le
+
+/-- info: 'CSD.RecordLayer.obliqueDir_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.obliqueDir_card
+
+/-- info: 'CSD.RecordLayer.oblique_geometry_const' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblique_geometry_const
+
+/-- info: 'CSD.RecordLayer.obliquePacket_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.obliquePacket_ne_zero
+
+/-- info: 'CSD.RecordLayer.torus_oblique_chart_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_oblique_chart_instance
+
+/-- info: 'CSD.RecordLayer.torus_oblique_chart_one_arena' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_oblique_chart_one_arena
+
 end CSD.Tests.AxiomAudit

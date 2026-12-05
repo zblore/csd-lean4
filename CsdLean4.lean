@@ -956,6 +956,7 @@ public import CsdLean4.RecordLayer.UnifiedTorusGate
 public import CsdLean4.RecordLayer.UnifiedTorusPinnedClock
 public import CsdLean4.RecordLayer.UnifiedTorusChart
 public import CsdLean4.RecordLayer.UnifiedTorusChartInstance
+public import CsdLean4.RecordLayer.UnifiedTorusChartOblique
 public import CsdLean4.RecordLayer.UnifiedTorusOneArena
 public import CsdLean4.RecordLayer.UnifiedRecordSpacetimeBridge
 public import CsdLean4.RecordLayer.UnifiedRecordHistoryBridge
