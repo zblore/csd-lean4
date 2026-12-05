@@ -27078,4 +27078,34 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_aimed_reading
 
+/-! #444, S1 second brick: a clock at a site of the torus (`RecordLayer/UnifiedTorusPinnedClock.lean`). -/
+
+/-- info: 'CSD.RecordLayer.tickClock_swing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tickClock_swing
+
+/-- info: 'CSD.RecordLayer.norm_tickClockY_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_tickClockY_le_one
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_siteSel_const_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_siteSel_const_mul_le
+
+/-- info: 'CSD.RecordLayer.one_sub_sum_arenaObs_siteSel_const' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_sub_sum_arenaObs_siteSel_const
+
+/-- info: 'CSD.RecordLayer.mem_torusArcBox_siteAngleD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_torusArcBox_siteAngleD
+
+/-- info: 'CSD.RecordLayer.torus_tickClock_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_tickClock_reading
+
+/-- info: 'CSD.RecordLayer.torus_tickClock_aimed_time' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_tickClock_aimed_time
+
 end CSD.Tests.AxiomAudit
