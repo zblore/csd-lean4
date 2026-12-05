@@ -26864,4 +26864,94 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_notBefore_transit
 
+/-! #443, UO-30: one transformation on several events, from the top (`RecordLayer/UnifiedSharedGeometry.lean`). -/
+
+/-- info: 'CSD.RecordLayer.radarInner_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.radarInner_self
+
+/-- info: 'CSD.RecordLayer.radarInner_eq_intervals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.radarInner_eq_intervals
+
+/-- info: 'CSD.RecordLayer.radarInner_sq_sub_radarCross_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.radarInner_sq_sub_radarCross_sq
+
+/-- info: 'CSD.RecordLayer.radarInterval_mul_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.radarInterval_mul_fst
+
+/-- info: 'CSD.RecordLayer.radarInterval_mul_snd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.radarInterval_mul_snd
+
+/-- info: 'CSD.RecordLayer.eq_of_radarInner_radarCross' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eq_of_radarInner_radarCross
+
+/-- info: 'CSD.RecordLayer.lorentzBoost_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lorentzBoost_sub
+
+/-- info: 'CSD.RecordLayer.lorentzBoost_radarInner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lorentzBoost_radarInner
+
+/-- info: 'CSD.RecordLayer.lorentzBoost_radarCross' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lorentzBoost_radarCross
+
+/-- info: 'CSD.RecordLayer.radarInterval_lorentzBoost_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.radarInterval_lorentzBoost_sub
+
+/-- info: 'CSD.RecordLayer.radarInner_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.radarInner_pos
+
+/-- info: 'CSD.RecordLayer.lorentzBoost_neg_div' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lorentzBoost_neg_div
+
+/-- info: 'CSD.RecordLayer.sharedVelocity_own_place' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sharedVelocity_own_place
+
+/-- info: 'CSD.RecordLayer.abs_sharedVelocity_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_sharedVelocity_lt_one
+
+/-- info: 'CSD.RecordLayer.lorentzBoost_sharedVelocity_reference' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lorentzBoost_sharedVelocity_reference
+
+/-- info: 'CSD.RecordLayer.lorentzBoost_sharedVelocity_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lorentzBoost_sharedVelocity_eq
+
+/-- info: 'CSD.RecordLayer.lorentzBoost_sharedVelocity_eq_of_intervals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lorentzBoost_sharedVelocity_eq_of_intervals
+
+/-- info: 'CSD.RecordLayer.sharedChart_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sharedChart_iff
+
+/-- info: 'CSD.RecordLayer.sharedChart_intervals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sharedChart_intervals
+
+/-- info: 'CSD.RecordLayer.abs_mul_sub_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_mul_sub_mul_le
+
+/-- info: 'CSD.RecordLayer.abs_sub_le_of_radarInner_radarCross' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_sub_le_of_radarInner_radarCross
+
+/-- info: 'CSD.RecordLayer.lorentzBoost_sub_le_of_records' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lorentzBoost_sub_le_of_records
+
 end CSD.Tests.AxiomAudit
