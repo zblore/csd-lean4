@@ -26954,4 +26954,46 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.lorentzBoost_sub_le_of_records
 
+/-! #443, UO-27 and UO-30: two events at one clock (`RecordLayer/UnifiedTwoRelays.lean`). -/
+
+/-- info: 'CSD.RecordLayer.IsTickCount.mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsTickCount.mono
+
+/-- info: 'CSD.RecordLayer.HasTicks.succ_of_passage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.HasTicks.succ_of_passage
+
+/-- info: 'CSD.RecordLayer.IsTickCount.lt_of_passage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsTickCount.lt_of_passage
+
+/-- info: 'CSD.RecordLayer.IsTickCount.lt_iff_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsTickCount.lt_iff_of_ne
+
+/-- info: 'CSD.RecordLayer.readings_order_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.readings_order_iff
+
+/-- info: 'CSD.RecordLayer.readings_match_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.readings_match_iff
+
+/-- info: 'CSD.RecordLayer.radarCross_eq_velocity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.radarCross_eq_velocity
+
+/-- info: 'CSD.RecordLayer.abs_radarCross_le_of_velocity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_radarCross_le_of_velocity
+
+/-- info: 'CSD.RecordLayer.abs_radarInner_sub_le_of_intervals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_radarInner_sub_le_of_intervals
+
+/-- info: 'CSD.RecordLayer.two_relays_shared_boost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.two_relays_shared_boost
+
 end CSD.Tests.AxiomAudit
