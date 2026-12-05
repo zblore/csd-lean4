@@ -26996,4 +26996,18 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.two_relays_shared_boost
 
+/-! #443, UA-18 (e′): a second reading of one pointer (`RecordLayer/UnifiedSecondReading.lean`). -/
+
+/-- info: 'CSD.RecordLayer.next_pointer_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.next_pointer_count
+
+/-- info: 'CSD.RecordLayer.IsGatedHistory.exists_second_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsGatedHistory.exists_second_count
+
+/-- info: 'CSD.RecordLayer.IsGatedHistory.second_count_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsGatedHistory.second_count_lt
+
 end CSD.Tests.AxiomAudit

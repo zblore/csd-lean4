@@ -950,6 +950,7 @@ public import CsdLean4.RecordLayer.UnifiedRadarGeometry
 public import CsdLean4.RecordLayer.UnifiedRadarVelocity
 public import CsdLean4.RecordLayer.UnifiedSharedGeometry
 public import CsdLean4.RecordLayer.UnifiedTwoRelays
+public import CsdLean4.RecordLayer.UnifiedSecondReading
 public import CsdLean4.RecordLayer.UnifiedRecordSpacetimeBridge
 public import CsdLean4.RecordLayer.UnifiedRecordHistoryBridge
 public import CsdLean4.RecordLayer.DiracDeviceTicks
