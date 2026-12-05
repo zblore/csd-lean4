@@ -26742,4 +26742,126 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_notBefore
 
+/-! #437, UO-26, R2: not before the event's time plus the return's transit, on every fibre (`RecordLayer/UnifiedReleasedTransit.lean`). -/
+
+/-- info: 'CSD.RecordLayer.sqrt_le_sqrt_add_mul_of_deriv_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqrt_le_sqrt_add_mul_of_deriv_le
+
+/-- info: 'CSD.RecordLayer.hasDerivAt_arenaObs_path' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hasDerivAt_arenaObs_path
+
+/-- info: 'CSD.RecordLayer.isHamiltonianVectorField_releasedFibre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isHamiltonianVectorField_releasedFibre
+
+/-- info: 'CSD.RecordLayer.hasDerivAt_expectation_releasedFibre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hasDerivAt_expectation_releasedFibre
+
+/-- info: 'CSD.RecordLayer.idxCommObs_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idxCommObs_swap
+
+/-- info: 'CSD.RecordLayer.idxCommObs_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idxCommObs_eq_zero
+
+/-- info: 'CSD.RecordLayer.arenaDM_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaDM_isHermitian
+
+/-- info: 'CSD.RecordLayer.arenaDM_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaDM_mul_self
+
+/-- info: 'CSD.RecordLayer.arenaObs_arenaDM_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_arenaDM_self
+
+/-- info: 'CSD.RecordLayer.arenaObs_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_conjTranspose
+
+/-- info: 'CSD.RecordLayer.one_sub_idem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_sub_idem
+
+/-- info: 'CSD.RecordLayer.arenaObs_idem_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_idem_nonneg
+
+/-- info: 'CSD.RecordLayer.norm_mul_arenaDM' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_mul_arenaDM
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_idxCommObs_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_idxCommObs_le
+
+/-- info: 'CSD.RecordLayer.arenaObs_le_of_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_le_of_near
+
+/-- info: 'CSD.RecordLayer.norm_one_kronecker_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_one_kronecker_le
+
+/-- info: 'CSD.RecordLayer.kronecker_sub'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kronecker_sub'
+
+/-- info: 'CSD.RecordLayer.one_kronecker_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_kronecker_mul
+
+/-- info: 'CSD.RecordLayer.idxCommObs_one_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idxCommObs_one_kronecker
+
+/-- info: 'CSD.RecordLayer.idxCommObs_one_kronecker_kronecker_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idxCommObs_one_kronecker_kronecker_one
+
+/-- info: 'CSD.RecordLayer.one_sub_one_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_sub_one_kronecker
+
+/-- info: 'CSD.RecordLayer.commObs_reindex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.commObs_reindex
+
+/-- info: 'CSD.RecordLayer.expectation_reindex_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_reindex_eq
+
+/-- info: 'CSD.RecordLayer.hasDerivAt_arenaObs_releasedFibre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hasDerivAt_arenaObs_releasedFibre
+
+/-- info: 'CSD.RecordLayer.arenaObs_detector_releasedFibre_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_detector_releasedFibre_le
+
+/-- info: 'CSD.RecordLayer.abs_stepShift_released_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_stepShift_released_le
+
+/-- info: 'CSD.RecordLayer.releasedFibreFlow_snd_of_shut' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.releasedFibreFlow_snd_of_shut
+
+/-- info: 'CSD.RecordLayer.releasedFibreClock_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.releasedFibreClock_mem
+
+/-- info: 'CSD.RecordLayer.transit_numbers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.transit_numbers
+
+/-- info: 'CSD.RecordLayer.released_notBefore_transit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_notBefore_transit
+
 end CSD.Tests.AxiomAudit

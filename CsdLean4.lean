@@ -862,6 +862,7 @@ public import CsdLean4.RecordLayer.UnifiedReleasedStamp
 public import CsdLean4.RecordLayer.UnifiedReleasedTwoStamps
 public import CsdLean4.RecordLayer.UnifiedReleasedTravellingTarget
 public import CsdLean4.RecordLayer.UnifiedReleasedNotBefore
+public import CsdLean4.RecordLayer.UnifiedReleasedTransit
 public import CsdLean4.RecordLayer.UnifiedReleasedMovingClock
 public import CsdLean4.RecordLayer.UnifiedReleasedNarrowGate
 public import CsdLean4.RecordLayer.UnifiedReleasedMeetingGate
