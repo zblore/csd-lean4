@@ -27296,4 +27296,50 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_oblique_chart_one_arena
 
+/-! #444, S1 seventh brick: a messenger's speed from its count (`RecordLayer/UnifiedTorusChartSpeeds.lean`), with `torus_resting_counts` and `torus_oblique_counts`. -/
+
+/-- info: 'CSD.RecordLayer.abs_speed_of_reading_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_speed_of_reading_sub_le
+
+/-- info: 'CSD.RecordLayer.abs_common_speed_distance_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_common_speed_distance_sub_le
+
+/-- info: 'CSD.RecordLayer.chart_of_arrival_counts_common_speed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chart_of_arrival_counts_common_speed
+
+/-- info: 'CSD.RecordLayer.diagSpeed_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diagSpeed_nonneg
+
+/-- info: 'CSD.RecordLayer.diagSpeed_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diagSpeed_sq
+
+/-- info: 'CSD.RecordLayer.diagSpeed_of_card_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diagSpeed_of_card_one
+
+/-- info: 'CSD.RecordLayer.diagSpeed_card_two_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diagSpeed_card_two_ge
+
+/-- info: 'CSD.RecordLayer.diagSpeed_card_three_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diagSpeed_card_three_ge
+
+/-- info: 'CSD.RecordLayer.torus_oblique_speeds_from_counts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_oblique_speeds_from_counts
+
+/-- info: 'CSD.RecordLayer.torus_resting_counts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_resting_counts
+
+/-- info: 'CSD.RecordLayer.torus_oblique_counts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_oblique_counts
+
 end CSD.Tests.AxiomAudit

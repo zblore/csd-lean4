@@ -30,6 +30,8 @@ flow time `0`, and the counts are joined by the geometry: `trilateration_stable`
   `K Σ_i (Δ_i (2 T_i ‖V_i‖ + Δ_i) + Δ₀ (2 T₀ ‖V₀‖ + Δ₀))/2` of `x`, `Δ = ‖V‖ (e + g)`;
 * `groupVelVec` — the group velocity as a vector of `EuclideanSpace ℝ ι`, in sites per unit
   of flow time;
+* ★★ `torus_resting_counts` — the counts of the resting group with the flow time each is
+  near, before the geometry;
 * ★★★ `torus_resting_chart` — **the counts of a resting group locate the origin.** For a
   finite family of observers `j`, each with the run of `torus_tickClock_aimed_time` (its own
   flat messenger packet from the origin with momentum `k₀ j`, its own clock at a site, its
@@ -149,6 +151,68 @@ variable {ι S O : Type*} [Fintype ι] [DecidableEq ι] [Fintype S] [DecidableEq
 
 /-- **The group velocity as a vector**, in sites per unit of flow time. -/
 def groupVelVec (J μ : ℝ) (k : ι → ℝ) : EuclideanSpace ℝ ι := WithLp.toLp 2 (groupVelD J μ k)
+
+omit [Fintype O] in
+/-- ★★ **The tick counts of a resting group, with the flow time each is near.** The runs of
+`torus_resting_chart`, before the geometry: for reading times `t j` in the windows there are
+tick counts `N j`, each of its own flow, with
+`|N j (2π/R j) − t_a j| ≤ (3π/2)(t_b j − t_a j) + 7π/R j`. -/
+theorem torus_resting_counts (h : IsCliffordFamily α β) {e₀ : S → ℂ} (he : β *ᵥ e₀ = e₀)
+    (hn : star e₀ ⬝ᵥ e₀ = 1) {J μ : ℝ} (hμ : 0 < μ)
+    {G₁ : O → Matrix (((ι → ZMod L) × S) × Fin 2) (((ι → ZMod L) × S) × Fin 2) ℂ}
+    (hG₁ : ∀ j, (G₁ j).IsHermitian) (hf : Function.Periodic f 1)
+    (hg : Function.Periodic g 1) (hc : ContDiff ℝ ∞ f) (hcg : ContDiff ℝ ∞ g)
+    (lo : O → ι → ℤ) {Nw : O → ι → ℕ} (hN : ∀ j i, 0 < Nw j i) (hNL : ∀ j i, Nw j i < L)
+    (k₀ : O → ι → ℝ) {wk : O → ι → ℝ} (hwk0 : ∀ j i, 0 ≤ wk j i)
+    (hwk : ∀ j, ∀ m ∈ boxWindowD (lo j) (Nw j), ∀ i, |angleZD L m i - k₀ j i| ≤ wk j i)
+    (hp : ∀ j, (WithLp.toLp 2 (packetD (L := L) α β J μ e₀ (boxWindowD (lo j) (Nw j))
+      (unitAmpD L J μ (flatAmpD (lo j) (Nw j))) 0) :
+        EuclideanSpace ℂ ((ι → ZMod L) × S)) ≠ 0)
+    {θ ψ : O → KTorus} (hθ : ∀ j, hf.lift (θ j).2 = 0) (hψ : ∀ j, hg.lift (ψ j).2 = 0)
+    {R : O → ℝ} (hR : ∀ j, 0 < R j)
+    (hz : ∀ j, hg.deriv_periodic.lift (ψ j).2 = -R j / 8)
+    (hψ1 : ∀ j, rep (ψ j).1 = 1 / 12) (y₀ : O → ι → ZMod L) {w δ : O → ι → ℝ}
+    (hδ : ∀ j i, 0 ≤ δ j i) (hγ : ∀ j i, Real.cos (δ j i) < 1)
+    (hw : ∀ j i, 2 * δ j i ≤ w j i) (hwπ : ∀ j i, w j i + 2 * δ j i ≤ Real.pi)
+    {ε ta tb tc T : O → ℝ}
+    (haim : ∀ j i, Real.cos (δ j i)
+      < Real.cos (2 * Real.pi * (y₀ j i).val / L
+          - 2 * Real.pi / L * groupVelD J μ (k₀ j) i * T j))
+    (hε0 : ∀ j, 0 ≤ ε j)
+    (hε : ∀ j, flatTailD L J μ (Nw j) (wk j) (fun i => Real.cos (δ j i)) (tc j) ≤ ε j)
+    (hta : ∀ j, 0 ≤ ta j) (hab : ∀ j, ta j ≤ tb j) (hbT : ∀ j, tb j ≤ T j)
+    (hTc : ∀ j, T j ≤ tc j) {i₀ : O → ι}
+    (hfar : ∀ j, w j (i₀ j) + 2 * δ j (i₀ j)
+      < |2 * Real.pi / L * groupVelD J μ (k₀ j) (i₀ j)| * (T j - ta j))
+    (hwrap : ∀ j, |2 * Real.pi / L * groupVelD J μ (k₀ j) (i₀ j)| * T j
+      < 2 * Real.pi - (w j (i₀ j) + 2 * δ j (i₀ j)))
+    (hin : ∀ j i, |2 * Real.pi / L * groupVelD J μ (k₀ j) i| * (T j - tb j)
+      ≤ w j i - 2 * δ j i)
+    (hout : ∀ j i, |2 * Real.pi / L * groupVelD J μ (k₀ j) i| * (tc j - T j)
+      ≤ w j i - 2 * δ j i)
+    (hsmall : ∀ j, R j / 4 * ε j * (tc j - tb j) ≤ 1 / 6)
+    (hη : ∀ j, R j / 4 * ε j * ta j < 1 / 12)
+    (t : O → ℝ) (ht1 : ∀ j, tb j ≤ t j) (ht2 : ∀ j, t j ≤ tc j) :
+    ∃ N : O → ℕ,
+      ∀ j, IsTickCount {x : EchoSigma (a * (1 + 1) + 1) | x.2 ∈ readyArc 2}
+          {x : EchoSigma (a * (1 + 1) + 1) | x.2 ∈ displayArc}
+          (fun s => coincFlow e₁ (Equiv.refl (Fin 2)) (latticeDiracHam (L := L) α β J μ)
+            (tickClockH (R j)) (G₁ j)
+            (gateOp (Prod.fst : (ι → ZMod L) × S → ι → ZMod L) (fun _ : Fin 2 => y₀ j)
+              (fun k k' => ¬ torusNear L (w j) k k') tickClockY) hf hg hc hcg s
+            ((idxArenaEquiv (prodIdx e₁ (Equiv.refl (Fin 2)))
+              (prodRay (Projectivization.mk ℂ _ (hp j))
+                (Projectivization.mk ℂ tickClockVec tickClockVec_ne_zero)), θ j), ψ j))
+          (t j) (N j)
+        ∧ |(N j : ℝ) * (2 * Real.pi / R j) - ta j|
+            ≤ 3 * Real.pi / 2 * (tb j - ta j) + 7 * Real.pi / R j := by
+  have hrun := fun j => torus_tickClock_aimed_time e₁ (G₁ := G₁ j) h he hn hμ (hG₁ j) hf hg
+    hc hcg (lo j) (hN j) (hNL j) (k₀ j) (hwk0 j) (hwk j) (hp j) (hθ j) (hψ j) (hR j) (hz j)
+    (hψ1 j) (y₀ j) (hδ j) (hγ j) (hw j) (hwπ j) (haim j) (hε0 j) (hε j) (hta j) (hab j)
+    (hbT j) (hTc j) (hfar j) (hwrap j) (hin j) (hout j) (hsmall j) (hη j) (t j) (ht1 j)
+    (ht2 j)
+  choose N hN using hrun
+  exact ⟨N, hN⟩
 
 /-- ★★★ **The tick counts of a resting group locate the origin.** A finite family of
 observers `j`. Each has the run of `torus_tickClock_aimed_time`: a flat messenger packet of

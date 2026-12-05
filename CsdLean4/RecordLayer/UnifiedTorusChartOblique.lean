@@ -19,8 +19,10 @@ In UD-316 every messenger goes along an axis, so the four speeds are equal and t
 closed along one axis only. Here the momenta are `π/4` along each axis of a set `D` of axes:
 one axis, two axes (a face diagonal) and three axes (the body diagonal). The lattice energy
 is `√(1 + 8 |D|)`, the group velocity is `8/√(1 + 8 |D|)` along each axis of `D`, and the
-speeds are `8/3`, `8√2/√17` and `8√3/5`: the lattice's speed depends on the direction, and
-each observer converts its count with the speed of its own direction.
+speeds are `8/3`, `8√2/√17` and `8√3/5`. The three messengers do not have the same momentum:
+its size is `π/4` times `1`, `√2` and `√3`. A carrier with a rest energy is faster at a
+larger momentum in an isotropic medium too, so these three numbers are not a measure of the
+lattice's anisotropy. Each observer converts its count with the speed of its own messenger.
 
 * `diagK`, `diagE`, `diagE_sq`, `diagE_pos`, `diagE_of_card_one`, `diagE_of_card_three`,
   `latticeED_diag`, ★ `groupVelD_diag`, `groupVelVec_diag`, ★ `norm_groupVelVec_diag`,
@@ -30,6 +32,7 @@ each observer converts its count with the speed of its own direction.
 * `obliqueDir`, `obliqueLo`, `obliqueSite`, `obliquePacket_ne_zero`;
 * ★ `oblique_geometry_const` — the four places are in general position, with the constant
   `3/(2M)`;
+* ★★ `torus_oblique_counts` — the four counts with the flow time each is near;
 * ★★★ `torus_oblique_chart_instance` — **four resting clocks at the sites `(2M, 0, 0)`,
   `(2M, 2M, 0)`, `(2M, 2M, 2M)` and `(0, 2M, 0)`**: every point whose distance to each site
   is that observer's speed times its count times the tick length is within `M/12` of the
@@ -43,10 +46,12 @@ each observer converts its count with the speed of its own direction.
 * **The gate at an angle is exercised, with values.** For the face and body diagonals the
   messenger's box moves along two and three axes at once and the gate "within `π/20000` on
   every axis" opens and closes on all of them together (UD-313).
-* **Each observer uses the speed of its own direction, and that speed is supplied.** The
-  three speeds differ by up to 4%. Nothing here has the observers find the speeds from
-  records, and nothing bounds the error of using one speed for all: the direction term of
-  UD-207 enters as three known numbers, not as an error.
+* **Each observer uses the speed of its own messenger, and that speed is supplied.** The
+  three speeds differ by up to 4%, because the three momenta differ in size; the direction
+  term of UD-207 (the lattice's anisotropy at one size of momentum) is not isolated here.
+  Nothing has the observers find the speeds from records alone, and nothing bounds the error
+  of using one speed for all. There is no messenger here whose speed is the same in every
+  direction.
 * **Diagonal directions only.** The momenta are `π/4` along the chosen axes, so the
   directions are an axis, a face diagonal and the body diagonal. A general direction is not
   treated.
@@ -312,25 +317,16 @@ theorem obliquePacket_ne_zero {M : ℕ} (hM : 10 ^ 35 ≤ M) (hL : L = 8 * M) (j
       have : 10 ^ 16 < 10 ^ 35 := by norm_num
       omega)
 
-/-- ★★★ **Four resting clocks, two of them reached off the axes, locate the origin from
-their tick counts, with numbers.** Three axes, `L = 8M` sites per axis with `M ≥ 10³⁵`,
-`J = 2`, `μ = 1`, the Clifford family `σ_x ⊗ σ_i` with `σ_z ⊗ 1`. Four two-level clocks of
-rate `220000/M` at the sites `(2M, 0, 0)`, `(2M, 2M, 0)`, `(2M, 2M, 2M)` and `(0, 2M, 0)`.
-To each a flat messenger packet goes from the origin, with `10¹⁶` momenta per axis about
-`π/4` along each axis of the observer's direction; its speed is `8 √m / √(1 + 8m)` for a
-direction of `m` axes: `8/3`, `8√2/√17`, `8√3/5`, `8/3`. Each pointer has the profile
-`(27500/M) · trainF` and starts at `(1/12, 0)`; its gate is "not within `π/20000` on every
-axis". At any reading times `t j` within `√(1 + 8m) M/120000` of the arrival time
-`√(1 + 8m) M/4` there are tick counts `N j`, each of its own flow, such that every point `y`
-of space whose distance to each observer's site is that observer's speed times
-`N j · 2π/(220000/M)` is within `M/12` of the origin. The nearest observer is `2M` away. -/
-theorem torus_oblique_chart_instance {M : ℕ} (hL : L = 8 * M) (hM : 10 ^ 35 ≤ M)
+/-- ★★ **The four counts of the oblique instance, with the flow time each is near.** The
+runs of `torus_oblique_chart_instance`, before the geometry: `N j · 2π/(220000/M)` is within
+`(3π/2) · √(1 + 8m) M/24000 + 7π M/220000` of the flow time `√(1 + 8m) M (1/4 − 1/20000)`. -/
+theorem torus_oblique_counts {M : ℕ} (hL : L = 8 * M) (hM : 10 ^ 35 ≤ M)
     (e₁ : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) ≃ Fin (a + 1)) (t : Fin 4 → ℝ)
     (ht1 : ∀ j, diagE (obliqueDir j) * (2 * M) / 8 - diagE (obliqueDir j) * M / 120000 ≤ t j)
     (ht2 : ∀ j, t j ≤ diagE (obliqueDir j) * (2 * M) / 8
       + diagE (obliqueDir j) * M / 120000) :
     ∃ N : Fin 4 → ℕ,
-      (∀ j, IsTickCount {x : EchoSigma (a * (1 + 1) + 1) | x.2 ∈ readyArc 2}
+      ∀ j, IsTickCount {x : EchoSigma (a * (1 + 1) + 1) | x.2 ∈ readyArc 2}
           {x : EchoSigma (a * (1 + 1) + 1) | x.2 ∈ displayArc}
           (fun s => coincFlow e₁ (Equiv.refl (Fin 2))
             (latticeDiracHam (L := L) (fun i : Fin 3 => pauli 0 ⊗ₖ pauli i)
@@ -345,12 +341,13 @@ theorem torus_oblique_chart_instance {M : ℕ} (hL : L = 8 * M) (hM : 10 ^ 35 �
               (prodRay (Projectivization.mk ℂ _ (obliquePacket_ne_zero hM hL j))
                 (Projectivization.mk ℂ tickClockVec tickClockVec_ne_zero)), arrivalFibre),
               ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ)))))
-          (t j) (N j))
-      ∧ ∀ y : EuclideanSpace ℝ (Fin 3),
-          (∀ j, ‖y - diagPlace (obliqueDir j) (2 * M)‖
-            = 8 / diagE (obliqueDir j) * Real.sqrt ((obliqueDir j).card : ℝ)
-              * ((N j : ℝ) * (2 * Real.pi / (220000 / (M : ℝ))))) →
-          ‖y‖ ≤ (M : ℝ) / 12 := by
+          (t j) (N j)
+        ∧ |(N j : ℝ) * (2 * Real.pi / (220000 / (M : ℝ)))
+            - (diagE (obliqueDir j) * (2 * M) / 8 - diagE (obliqueDir j) * M / 20000)|
+          ≤ 3 * Real.pi / 2
+              * (diagE (obliqueDir j) * (2 * M) / 8 - diagE (obliqueDir j) * M / 120000
+                - (diagE (obliqueDir j) * (2 * M) / 8 - diagE (obliqueDir j) * M / 20000))
+            + 7 * Real.pi / (220000 / (M : ℝ)) := by
   have hMr : (10 ^ 35 : ℝ) ≤ M := by exact_mod_cast hM
   have hM0 : (0 : ℝ) < M := by linarith [show (0 : ℝ) < 10 ^ 35 by positivity]
   have hMn : 0 < M := by exact_mod_cast hM0
@@ -391,7 +388,7 @@ theorem torus_oblique_chart_instance {M : ℕ} (hL : L = 8 * M) (hM : 10 ^ 35 �
     have := hσ0 j
     positivity
   have hi₀ : ∀ j : Fin 4, (![0, 0, 0, 1] : Fin 4 → Fin 3) j ∈ obliqueDir j := by decide
-  obtain ⟨N, hN, hY⟩ := torus_resting_chart (O := Fin 4) e₁ cliffordThree chartSpinor_fixed
+  exact torus_resting_counts (O := Fin 4) e₁ cliffordThree chartSpinor_fixed
     star_chartSpinor_dotProduct (J := 2) (μ := 1) one_pos
     (G₁ := fun _ => 0) (fun _ => Matrix.isHermitian_zero) trainF_periodic
     (scaledTrainF_periodic (27500 / (M : ℝ))) contDiff_trainF
@@ -515,15 +512,97 @@ theorem torus_oblique_chart_instance {M : ℕ} (hL : L = 8 * M) (hM : 10 ^ 35 �
         ring
       rw [e]
       linarith [hσ5 j])
-    (0 : Fin 4) (K := 3 / (2 * (M : ℝ))) (by positivity)
-    (fun z => by
-      simp only [smul_groupVelVec_diag]
-      exact oblique_geometry_const hM0 z)
     t ht1 ht2
-  refine ⟨N, hN, fun y hy => ?_⟩
-  have H := hY y (fun j => by
-    rw [smul_groupVelVec_diag, norm_groupVelVec_diag]
-    exact hy j)
+
+/-- ★★★ **Four resting clocks, two of them reached off the axes, locate the origin from
+their tick counts, with numbers.** Three axes, `L = 8M` sites per axis with `M ≥ 10³⁵`,
+`J = 2`, `μ = 1`, the Clifford family `σ_x ⊗ σ_i` with `σ_z ⊗ 1`. Four two-level clocks of
+rate `220000/M` at the sites `(2M, 0, 0)`, `(2M, 2M, 0)`, `(2M, 2M, 2M)` and `(0, 2M, 0)`.
+To each a flat messenger packet goes from the origin, with `10¹⁶` momenta per axis about
+`π/4` along each axis of the observer's direction; its speed is `8 √m / √(1 + 8m)` for a
+direction of `m` axes: `8/3`, `8√2/√17`, `8√3/5`, `8/3`. Each pointer has the profile
+`(27500/M) · trainF` and starts at `(1/12, 0)`; its gate is "not within `π/20000` on every
+axis". At any reading times `t j` within `√(1 + 8m) M/120000` of the arrival time
+`√(1 + 8m) M/4` there are tick counts `N j`, each of its own flow, such that every point `y`
+of space whose distance to each observer's site is that observer's speed times
+`N j · 2π/(220000/M)` is within `M/12` of the origin. The nearest observer is `2M` away. -/
+theorem torus_oblique_chart_instance {M : ℕ} (hL : L = 8 * M) (hM : 10 ^ 35 ≤ M)
+    (e₁ : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) ≃ Fin (a + 1)) (t : Fin 4 → ℝ)
+    (ht1 : ∀ j, diagE (obliqueDir j) * (2 * M) / 8 - diagE (obliqueDir j) * M / 120000 ≤ t j)
+    (ht2 : ∀ j, t j ≤ diagE (obliqueDir j) * (2 * M) / 8
+      + diagE (obliqueDir j) * M / 120000) :
+    ∃ N : Fin 4 → ℕ,
+      (∀ j, IsTickCount {x : EchoSigma (a * (1 + 1) + 1) | x.2 ∈ readyArc 2}
+          {x : EchoSigma (a * (1 + 1) + 1) | x.2 ∈ displayArc}
+          (fun s => coincFlow e₁ (Equiv.refl (Fin 2))
+            (latticeDiracHam (L := L) (fun i : Fin 3 => pauli 0 ⊗ₖ pauli i)
+              (pauli 2 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) 2 1)
+            (tickClockH (220000 / (M : ℝ))) 0
+            (gateOp (Prod.fst : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) → Fin 3 → ZMod L)
+              (fun _ : Fin 2 => obliqueSite L M j)
+              (fun k k' => ¬ torusNear L (fun _ => Real.pi / 20000) k k') tickClockY)
+            trainF_periodic (scaledTrainF_periodic (27500 / (M : ℝ))) contDiff_trainF
+            (contDiff_scaledTrainF (27500 / (M : ℝ))) s
+            ((idxArenaEquiv (prodIdx e₁ (Equiv.refl (Fin 2)))
+              (prodRay (Projectivization.mk ℂ _ (obliquePacket_ne_zero hM hL j))
+                (Projectivization.mk ℂ tickClockVec tickClockVec_ne_zero)), arrivalFibre),
+              ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ)))))
+          (t j) (N j))
+      ∧ ∀ y : EuclideanSpace ℝ (Fin 3),
+          (∀ j, ‖y - diagPlace (obliqueDir j) (2 * M)‖
+            = 8 / diagE (obliqueDir j) * Real.sqrt ((obliqueDir j).card : ℝ)
+              * ((N j : ℝ) * (2 * Real.pi / (220000 / (M : ℝ))))) →
+          ‖y‖ ≤ (M : ℝ) / 12 := by
+  have hMr : (10 ^ 35 : ℝ) ≤ M := by exact_mod_cast hM
+  have hM0 : (0 : ℝ) < M := by linarith [show (0 : ℝ) < 10 ^ 35 by positivity]
+  have hπ := Real.pi_lt_d2
+  have hπ1 := Real.pi_gt_d2
+  have hπ0 := Real.pi_pos
+  have hσ0 : ∀ j, 0 < diagE (obliqueDir j) := fun j => diagE_pos _
+  have hσ3 : ∀ j, 3 ≤ diagE (obliqueDir j) := fun j => by
+    have h1 : (1 : ℝ) ≤ (obliqueDir j).card := by exact_mod_cast (obliqueDir_card j).1
+    nlinarith [diagE_sq (obliqueDir j), hσ0 j]
+  have hs3 : ∀ j, 3 * (M : ℝ) ≤ diagE (obliqueDir j) * M := fun j =>
+    mul_le_mul_of_nonneg_right (hσ3 j) hM0.le
+  have hK0 : (0 : ℝ) ≤ 3 / (2 * (M : ℝ)) := by positivity
+  have hT : ∀ j : Fin 4, 0 ≤ diagE (obliqueDir j) * (2 * (M : ℝ)) / 8 := fun j => by
+    have := hσ0 j
+    positivity
+  obtain ⟨N, hNb⟩ := torus_oblique_counts hL hM e₁ t ht1 ht2
+  refine ⟨N, fun j => (hNb j).1, fun y hy => ?_⟩
+  have H := chart_of_arrival_counts (x := (0 : EuclideanSpace ℝ (Fin 3))) hK0
+    (groupVelVec 2 1 (diagK (obliqueDir 0)))
+    (fun j : Fin 4 => groupVelVec 2 1 (diagK (obliqueDir j)))
+    (T₀ := diagE (obliqueDir 0) * (2 * M) / 8)
+    (T := fun j => diagE (obliqueDir j) * (2 * M) / 8)
+    (fun z => by
+      simp only [zero_add, smul_groupVelVec_diag]
+      exact oblique_geometry_const hM0 z)
+    (c₀ := (N 0 : ℝ) * (2 * Real.pi / (220000 / (M : ℝ))))
+    (ta₀ := diagE (obliqueDir 0) * (2 * M) / 8 - diagE (obliqueDir 0) * M / 20000)
+    (e₀ := 3 * Real.pi / 2
+        * (diagE (obliqueDir 0) * (2 * M) / 8 - diagE (obliqueDir 0) * M / 120000
+          - (diagE (obliqueDir 0) * (2 * M) / 8 - diagE (obliqueDir 0) * M / 20000))
+      + 7 * Real.pi / (220000 / (M : ℝ)))
+    (g₀ := diagE (obliqueDir 0) * (2 * M) / 8
+      - (diagE (obliqueDir 0) * (2 * M) / 8 - diagE (obliqueDir 0) * M / 20000))
+    (c := fun j => (N j : ℝ) * (2 * Real.pi / (220000 / (M : ℝ))))
+    (ta := fun j => diagE (obliqueDir j) * (2 * M) / 8 - diagE (obliqueDir j) * M / 20000)
+    (e := fun j => 3 * Real.pi / 2
+        * (diagE (obliqueDir j) * (2 * M) / 8 - diagE (obliqueDir j) * M / 120000
+          - (diagE (obliqueDir j) * (2 * M) / 8 - diagE (obliqueDir j) * M / 20000))
+      + 7 * Real.pi / (220000 / (M : ℝ)))
+    (g := fun j => diagE (obliqueDir j) * (2 * M) / 8
+      - (diagE (obliqueDir j) * (2 * M) / 8 - diagE (obliqueDir j) * M / 20000))
+    (hT 0) hT (hNb 0).2 (fun j => (hNb j).2) (by linarith [hs3 0])
+    (fun j => by linarith [hs3 j]) le_rfl (fun _ => le_rfl) (y := y)
+    (by
+      rw [zero_add, smul_groupVelVec_diag, norm_groupVelVec_diag]
+      exact hy 0)
+    (fun j => by
+      rw [zero_add, smul_groupVelVec_diag, norm_groupVelVec_diag]
+      exact hy j)
+  rw [sub_zero] at H
   -- each observer's term of the bound
   have hA : ∀ j : Fin 4,
       ‖groupVelVec 2 1 (diagK (obliqueDir j))‖
@@ -598,7 +677,6 @@ theorem torus_oblique_chart_instance {M : ℕ} (hL : L = 8 * M) (hM : 10 ^ 35 �
   rw [c1] at h1
   rw [c2] at h2
   rw [c3] at h3
-  have hK0 : (0 : ℝ) ≤ 3 / (2 * (M : ℝ)) := by positivity
   have hnum : (33 : ℝ) / 4 * (9 / 4000 * (4 + 9 / 4000)) ≤ 1 / 12 := by norm_num
   refine H.trans ?_
   rw [Fin.sum_univ_four]
