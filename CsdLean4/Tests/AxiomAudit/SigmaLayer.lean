@@ -27108,4 +27108,22 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_tickClock_aimed_time
 
+/-! #444, S1 third brick: a resting group's counts locate a place (`RecordLayer/UnifiedTorusChart.lean`). -/
+
+/-- info: 'CSD.RecordLayer.norm_sub_add_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_sub_add_smul
+
+/-- info: 'CSD.RecordLayer.abs_read_distance_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_read_distance_sub_le
+
+/-- info: 'CSD.RecordLayer.chart_of_arrival_counts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chart_of_arrival_counts
+
+/-- info: 'CSD.RecordLayer.torus_resting_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_resting_chart
+
 end CSD.Tests.AxiomAudit
