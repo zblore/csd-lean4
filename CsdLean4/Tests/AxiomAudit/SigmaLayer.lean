@@ -27126,4 +27126,66 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_resting_chart
 
+/-! #444, S1 fourth brick: the instance in three dimensions (`RecordLayer/UnifiedTorusChartInstance.lean`). -/
+
+/-- info: 'CSD.RecordLayer.sq_div_four_le_one_sub_cos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sq_div_four_le_one_sub_cos
+
+/-- info: 'CSD.RecordLayer.latticeED_axis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeED_axis
+
+/-- info: 'CSD.RecordLayer.groupVelD_axis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.groupVelD_axis
+
+/-- info: 'CSD.RecordLayer.groupVelVec_axis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.groupVelVec_axis
+
+/-- info: 'CSD.RecordLayer.norm_groupVelVec_axis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_groupVelVec_axis
+
+/-- info: 'CSD.RecordLayer.smul_groupVelVec_axis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.smul_groupVelVec_axis
+
+/-- info: 'CSD.RecordLayer.abs_angleZD_axis_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_angleZD_axis_le
+
+/-- info: 'CSD.RecordLayer.flatTailD_fin_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flatTailD_fin_three
+
+/-- info: 'CSD.RecordLayer.flatTailD_chart_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flatTailD_chart_le
+
+/-- info: 'CSD.RecordLayer.chartSpinor_fixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chartSpinor_fixed
+
+/-- info: 'CSD.RecordLayer.star_chartSpinor_dotProduct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.star_chartSpinor_dotProduct
+
+/-- info: 'CSD.RecordLayer.chart_geometry_const' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chart_geometry_const
+
+/-- info: 'CSD.RecordLayer.chartDist_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chartDist_bounds
+
+/-- info: 'CSD.RecordLayer.chartPacket_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chartPacket_ne_zero
+
+/-- info: 'CSD.RecordLayer.torus_resting_chart_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_resting_chart_instance
+
 end CSD.Tests.AxiomAudit
