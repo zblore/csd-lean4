@@ -27010,4 +27010,18 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.IsGatedHistory.second_count_lt
 
+/-! #443, UA-18 (e′): the second relay on the walled chain (`RecordLayer/UnifiedWallSecondRelay.lean`). -/
+
+/-- info: 'CSD.RecordLayer.coincShift_second_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincShift_second_reading
+
+/-- info: 'CSD.RecordLayer.wall_relay_gate_weight_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.wall_relay_gate_weight_at
+
+/-- info: 'CSD.RecordLayer.wall_relay_second_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.wall_relay_second_reading
+
 end CSD.Tests.AxiomAudit
