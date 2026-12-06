@@ -960,6 +960,7 @@ public import CsdLean4.RecordLayer.UnifiedTorusChartOblique
 public import CsdLean4.RecordLayer.UnifiedTorusChartSpeeds
 public import CsdLean4.RecordLayer.UnifiedTorusChartIsotropic
 public import CsdLean4.RecordLayer.UnifiedTorusChartFast
+public import CsdLean4.RecordLayer.UnifiedTorusChartRatio
 public import CsdLean4.RecordLayer.UnifiedTorusOneArena
 public import CsdLean4.RecordLayer.UnifiedRecordSpacetimeBridge
 public import CsdLean4.RecordLayer.UnifiedRecordHistoryBridge
