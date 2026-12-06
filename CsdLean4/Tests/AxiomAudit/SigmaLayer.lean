@@ -27480,4 +27480,106 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_iso_chart_instance
 
+/-! #444, S1 ninth brick: messengers of one speed, whatever the size of the momentum (`RecordLayer/UnifiedTorusChartFast.lean`). -/
+
+/-- info: 'CSD.RecordLayer.abs_groupVelD_sub_light_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_groupVelD_sub_light_le
+
+/-- info: 'CSD.RecordLayer.norm_groupVelVec_sub_light_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_groupVelVec_sub_light_le
+
+/-- info: 'CSD.RecordLayer.abs_norm_groupVelVec_sub_light_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_norm_groupVelVec_sub_light_le
+
+/-- info: 'CSD.RecordLayer.fastMu_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fastMu_pos
+
+/-- info: 'CSD.RecordLayer.one_le_fastMult' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_le_fastMult
+
+/-- info: 'CSD.RecordLayer.fastMult_le' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fastMult_le
+
+/-- info: 'CSD.RecordLayer.fastK_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fastK_pos
+
+/-- info: 'CSD.RecordLayer.fastK_sq_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fastK_sq_bounds
+
+/-- info: 'CSD.RecordLayer.fastMult_cast_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fastMult_cast_bounds
+
+/-- info: 'CSD.RecordLayer.fastMom_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fastMom_nonneg
+
+/-- info: 'CSD.RecordLayer.fastMom_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fastMom_eq
+
+/-- info: 'CSD.RecordLayer.fastMom_sq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fastMom_sq_sum
+
+/-- info: 'CSD.RecordLayer.fastMom_sq_sum_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fastMom_sq_sum_bounds
+
+/-- info: 'CSD.RecordLayer.fastMom_sq_sum_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fastMom_sq_sum_pos
+
+/-- info: 'CSD.RecordLayer.sqrt_fastMom_sq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqrt_fastMom_sq_sum
+
+/-- info: 'CSD.RecordLayer.abs_fastMom_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_fastMom_le
+
+/-- info: 'CSD.RecordLayer.fast_defect_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fast_defect_le
+
+/-- info: 'CSD.RecordLayer.abs_groupVelD_fast_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_groupVelD_fast_sub_le
+
+/-- info: 'CSD.RecordLayer.abs_norm_groupVelVec_fast_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_norm_groupVelVec_fast_sub_le
+
+/-- info: 'CSD.RecordLayer.fast_angle_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fast_angle_le
+
+/-- info: 'CSD.RecordLayer.flatTailD_fast_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flatTailD_fast_eq
+
+/-- info: 'CSD.RecordLayer.flatTailD_fast_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flatTailD_fast_le
+
+/-- info: 'CSD.RecordLayer.fastPacket_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fastPacket_ne_zero
+
+/-- info: 'CSD.RecordLayer.torus_fast_counts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_fast_counts
+
+/-- info: 'CSD.RecordLayer.torus_fast_chart_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_fast_chart_instance
+
 end CSD.Tests.AxiomAudit
