@@ -962,6 +962,7 @@ public import CsdLean4.RecordLayer.UnifiedTorusTwoClocks
 public import CsdLean4.RecordLayer.UnifiedTorusPassedClock
 public import CsdLean4.RecordLayer.UnifiedTorusObliqueMeeting
 public import CsdLean4.RecordLayer.UnifiedTorusReceptions
+public import CsdLean4.RecordLayer.UnifiedTorusMovingChart
 public import CsdLean4.RecordLayer.UnifiedTorusPinnedClock
 public import CsdLean4.RecordLayer.UnifiedTorusChart
 public import CsdLean4.RecordLayer.UnifiedTorusChartInstance
@@ -1002,6 +1003,7 @@ public import CsdLean4.RecordLayer.CoupledLiouville
 public import CsdLean4.RecordLayer.LorentzKinematics
 public import CsdLean4.RecordLayer.RadarTrilateration
 public import CsdLean4.RecordLayer.ReceptionChart
+public import CsdLean4.RecordLayer.ReceptionChartFive
 public import CsdLean4.RecordLayer.DiracLatticeCorrections
 public import CsdLean4.CV.TwoSiteDetuned
 public import CsdLean4.CV.CompositeArena

@@ -27754,4 +27754,18 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_reception_clock_instance
 
+/-! #444, twenty-second and twenty-third bricks: the chart of five moving clocks (`RecordLayer/ReceptionChartFive.lean`, `RecordLayer/UnifiedTorusMovingChart.lean`). -/
+
+/-- info: 'CSD.RecordLayer.five_receptions_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.five_receptions_core
+
+/-- info: 'CSD.RecordLayer.five_receptions_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.five_receptions_chart
+
+/-- info: 'CSD.RecordLayer.torus_moving_group_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moving_group_chart
+
 end CSD.Tests.AxiomAudit

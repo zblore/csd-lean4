@@ -1702,6 +1702,7 @@ fibres where the profiles vanish (`RecordLayer/UnifiedRadarRun.lean`, BACKLOG ~~
 | UD-331 | **A moving clock against the resting clock it passes (no new assumption; UO-17 and UO-29; S2, seventh brick).** (i) The run of UD-321's observer `0` with the clock at the site `20480 Q` of the first axis: at reading times within `6144 Q/46000` of `5120 Q` the pointer has a tick count `N` with `|N · 2π/(50/Q) − 5119 Q| ≤ 5 Q`. (ii) One composite of eight carriers and four pointers: the pair of UD-329 (a messenger and the moving device), the pair of (i), and the pairs of UD-321's observers `0` and `1`. For reading times in the windows the four pointers of that one flow line have tick counts, and `|Nm · 2π/(16/Q) − (4/5) · Np · 2π/(50/Q)| ≤ 22 Q`, `Nm` the moving clock's and `Np` the passed clock's. | `RecordLayer/UnifiedTorusPassedClock.lean`: `meetSite`, ★★ `torus_meet_count`, `meetGate`, `passedClockRun`, ★★★ `torus_moving_clock_passes_resting` | proved; (i) by the method of UD-321, (ii) by the method of UD-317; **the place of the resting clock is supplied: it is where the lattice's speeds put the meeting; that the two gates close at one event is not read from records, since the two messengers are two carriers with one start; each count is of its own `t_a` and the bound holds both offsets; one speed, motion along the first axis; eight carriers, each on its own copy of the lattice index; the fibre where the four profiles vanish; UO-17 and UO-29 are not met** |
 | UD-332 | **A moving clock met by a messenger at an angle (values for UD-328; no new assumption; UO-17 and UO-29; S2, eighth brick; §6 item 2 of the feasibility note).** The lattice, the clock, the profile, the gate and the tolerances of UD-329, with the clock started at the site `(1024 Q, 10240 Q, 5120 Q)` and UD-321's fourth messenger (momentum `4κ` along `(2, 2, 1)/3`). The messenger's velocity less the clock's is `(4/15, 8/3, 4/3)` within `11/10⁶` on each axis. At every flow time within `3840 Q/30000` of `3840 Q` the pointer has a tick count `N` with `|N · 2π/(16/Q) − 3072 Q| ≤ 7 Q`. | `RecordLayer/UnifiedTorusObliqueMeeting.lean`: `abs_rate_mul_sub_le`, `oblC`, `oblSite`, `obl_rel_zero`, `obl_rel_one`, `obl_rel_two`, ★★★ `torus_oblique_meeting_clock_instance` | proved from UD-328 and UD-329's lemmas; **the clock's own velocity is still along the first axis: what is at an angle is the messenger and the relative motion, which closes the gate on three axes at three rates; one run, one clock, one messenger; the start is supplied, chosen from the lattice's speeds; the count is of `t_a = 3840 Q (1 − 1/3000)`; the factor at one momentum and one rest energy; UO-17 and UO-29 are not met** |
 | UD-333 | **Four clocks of a moving group each receive a messenger from one place (values for UD-328; no new assumption; UO-17 and UO-29; S2, ninth brick).** (i) For an integer `z`, `cos(θ − 2π val(z mod L)/L) = cos(θ − 2π z/L)`. (ii) For each of UD-321's four messengers `j`, with `recC j = 5 n̂_j − (9, 0, 0)`: the messenger's velocity less the velocity of UD-329's clock is `4 recC j/15` within `16/10⁶` on each axis. (iii) For each `j`, with the lattice, clock, profile, gate and tolerances of UD-329 and the clock started at the site `1024 Q · recC j` (as a residue modulo `L`): at every flow time within `3840 Q/32000` of `3840 Q` the pointer has a tick count `N` with `|N · 2π/(16/Q) − 3072 Q| ≤ 13 Q`. | `RecordLayer/UnifiedTorusReceptions.lean`: `cos_sub_intCast_val`, `recC`, `recAx`, `abs_recC_le`, `le_abs_recC_recAx`, `recSite`, ★★ `rec_rel`, ★★★ `torus_reception_clock_instance` | proved from UD-328 and UD-329's lemmas; **four runs, each with its own flow, not one arena; all four clocks are read at one flow time, so their reception events do not span spacetime in the group's frame; no chart is drawn; each clock's own velocity is along the first axis; the starts are supplied, chosen from the lattice's speeds; the count is of `t_a = 3840 Q (1 − 1/1500)` and the bound `13 Q` holds that offset; UO-17 and UO-29 are not met** |
+| UD-334 | **A moving group's chart of an event from five tick counts (no new assumption; UO-17, UO-29 and UO-30; L3 and L4 of §9.1 for a moving group in `3 + 1`; §9.5, the second form).** (i) Kinematics, messengers at speed `1`: observers at `U · (15/2, 0, 0)`, `U · (−45/4, 15, 0)`, `U · (−45/4, 0, 15)`, `U · (5/4, 10, 5)`, `U · (10, 0, 0)`, `U = 1024 Q`; if readings `σ` are within `52 Q` (`68 Q` for the fifth) of `U` times `15/2`, `75/4`, `75/4`, `45/4`, `10`, then `|‖0 − q_i‖ − σ_i|` is within the tolerance for each, and every `(T, y)` with `|‖y − q_i‖ − (σ_i − T)|` within the tolerances has `‖y‖ ≤ 1536 Q` and `|T| ≤ 1741 Q`. (ii) For the four runs of UD-333 and the run of UD-329 there are tick counts `N j`, `NE` such that the readings `4 N · 2π/(16/Q) − (3/4) c₀ · 1024 Q`, `c₀ = 6, −9, −9, 1, 8`, meet the hypothesis of (i), so its two conclusions hold for them. | `RecordLayer/ReceptionChartFive.lean`: `norm_sub_sq_three`, `norm_le_sum_abs_three`, ★★ `five_receptions_core`, `fivePlace`, `norm_fivePlace`, ★★★ `five_receptions_chart`; `RecordLayer/UnifiedTorusMovingChart.lean`: `movReading`, ★★★ `torus_moving_group_chart` | proved; **the event is the common start at the origin and its boost is the origin: the chart locates it from counts of slowed clocks, but no event away from the common origin is charted, so the boost is tested at one event that both frames share; the velocity `3/5`, the clocks' places in the group's frame, the common start, the rest tick and the speed `4` are supplied, and the frame's places and the corrected readings are entered as numbers (their being `comovingPlace` and the readings of `boostD_started_worldline` is arithmetic outside the theorem); five runs, each with its own flow; the bound is `8%` to `20%` of the clocks' distances; no estimator; each clock's own velocity is along the first axis; UO-17, UO-29 and UO-30 are not met** |
 
 Exact scope of UD-89 to UD-91. What they give. The records of UD-85 and UD-88 are written by fast
 detectors on a carrier that is at the detector from the start. Here the carrier starts away from
@@ -4466,6 +4467,16 @@ five receptions that the chart of UD-323 asks for. What it does not give. The ch
 the five counts are not put into UD-324's bound, and general position is not checked.
 One arena. A clock whose own velocity is off the axes.
 
+Exact scope of UD-334 (BACKLOG #444, twenty-second and twenty-third bricks; no new
+assumption; obligations UO-17, UO-29 and UO-30). What it gives. The chart of §9.5's
+second form with records in it: five clocks of a moving group, each read as a tick
+count of a flow, and from the five counts a time and a place of the event in the
+group's frame, within `1741 Q` and `1536 Q` of the boost of the event. The clocks'
+counts are those of slowed clocks, and the offsets of UD-323 are applied. What it does
+not give. A test of the boost at an event other than the common origin, where the
+boost is trivial. The velocity, the places or the common start from records (UO-28).
+One arena. An accuracy that improves. A clock moving off the axes.
+
 
 ### 4.2 On other arenas — infrastructure, not yet properties of `Σ_*`
 
@@ -6326,6 +6337,9 @@ UD-313; the others have no Lean statement. UO-32 was added on 2026-11-28 with §
   *Since UD-333 (2026-12-07):* four clocks of one group, one for each of UD-321's
   messengers (`torus_reception_clock_instance`). With UD-329's these are five
   receptions; the chart from them is owed.
+  *Since UD-334 (2026-12-07):* the chart from the five counts
+  (`torus_moving_group_chart`): the event is located in the group's frame within
+  `1536 Q` and `1741 Q`. The event is the common origin; another event is owed.
 * **UO-30. A shared operational geometry.** Two groups of observers in relative motion
   reconstruct one collection of encounters, in one run or in a family of runs from one
   preparation family, and one transformation carries the first group's coordinates to the
@@ -6356,6 +6370,9 @@ UD-313; the others have no Lean statement. UO-32 was added on 2026-11-28 with §
   and a moving group that each only receive are related by one boost on every event
   (`reception_charts_boost`). The velocity and the places are supplied; no readings of a
   flow.
+  Since UD-334 (2026-12-07): a moving group's chart of one event from five tick counts
+  (`torus_moving_group_chart`), in `3 + 1`. The event is the common origin of the two
+  frames, so the boost is not yet tested by records at an event where it acts.
 * **UO-31. An effective flat spacetime along a family.** Along a family of experiments of
   improving resolution, the charts of UO-30 stay compatible on a stated domain. To be
   stated before it is proved: which data converge (the intervals between pairs of events,
