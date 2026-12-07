@@ -27620,4 +27620,18 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.reception_chart_boostD_stable
 
+/-! #444, thirteenth brick: the gate for a clock that moves (`RecordLayer/UnifiedTorusMovingGate.lean`). -/
+
+/-- info: 'CSD.RecordLayer.count_mul_rest_tick_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.count_mul_rest_tick_sub_le
+
+/-- info: 'CSD.RecordLayer.torus_moving_gate_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moving_gate_reading
+
+/-- info: 'CSD.RecordLayer.torus_moving_aimed_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moving_aimed_reading
+
 end CSD.Tests.AxiomAudit
