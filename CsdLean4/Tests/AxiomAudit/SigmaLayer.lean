@@ -27740,4 +27740,18 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_oblique_meeting_clock_instance
 
+/-! #444, twenty-first brick: four clocks of a moving group each receive a messenger (`RecordLayer/UnifiedTorusReceptions.lean`). -/
+
+/-- info: 'CSD.RecordLayer.cos_sub_intCast_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cos_sub_intCast_val
+
+/-- info: 'CSD.RecordLayer.rec_rel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rec_rel
+
+/-- info: 'CSD.RecordLayer.torus_reception_clock_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_reception_clock_instance
+
 end CSD.Tests.AxiomAudit
