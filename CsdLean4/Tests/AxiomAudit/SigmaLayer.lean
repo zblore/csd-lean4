@@ -27634,4 +27634,26 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_moving_aimed_reading
 
+/-! #444, fourteenth brick: a clock packet on the torus stays in a moving box (`RecordLayer/UnifiedTorusDevice.lean`). -/
+
+/-- info: 'CSD.RecordLayer.torusArcBox_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torusArcBox_subset
+
+/-- info: 'CSD.RecordLayer.exp_mulVec_devicePacketD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exp_mulVec_devicePacketD
+
+/-- info: 'CSD.RecordLayer.sum_arenaObs_siteSel_free_devicePacketD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sum_arenaObs_siteSel_free_devicePacketD
+
+/-- info: 'CSD.RecordLayer.norm_sq_flatDevicePacketD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_sq_flatDevicePacketD
+
+/-- info: 'CSD.RecordLayer.one_sub_sum_arenaObs_torusArcBox_flatDevice_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_sub_sum_arenaObs_torusArcBox_flatDevice_le
+
 end CSD.Tests.AxiomAudit
