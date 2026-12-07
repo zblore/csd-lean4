@@ -27684,4 +27684,30 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_moving_clock_reading
 
+/-! #444, seventeenth brick: a moving clock on the torus counts `4/5` of the flow time (`RecordLayer/UnifiedTorusMovingClockInstance.lean`). -/
+
+/-- info: 'CSD.RecordLayer.flatAlignD_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flatAlignD_mem
+
+/-- info: 'CSD.RecordLayer.abs_groupVelD_levels_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_groupVelD_levels_sub_le
+
+/-- info: 'CSD.RecordLayer.abs_groupVelD_mov_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_groupVelD_mov_sub_le
+
+/-- info: 'CSD.RecordLayer.movRate_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.movRate_mem
+
+/-- info: 'CSD.RecordLayer.flatTailD_mov_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flatTailD_mov_le
+
+/-- info: 'CSD.RecordLayer.torus_moving_clock_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moving_clock_instance
+
 end CSD.Tests.AxiomAudit

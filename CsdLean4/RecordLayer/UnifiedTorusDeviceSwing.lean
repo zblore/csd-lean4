@@ -27,6 +27,8 @@ reading is `A₀ sin(R s)` within an error that grows with `s`, and its accumula
   without the phase); ★ `flatCoherenceD_zero_eq`, `flatAlignD_pos`,
   `sum_norm_levelWeightD_flat` — the start's coherence is a positive real number, and it is
   the total weight of the momenta;
+* `levelWeightD_flat_mem`, ★★ `flatAlignD_mem` — **`1 − ((μ₁ − μ₀)/μ₀)² ≤ A₀ ≤ 1`** (since
+  UD-329);
 * ★★ `arenaObs_levelSwap_flatDevice` — **the reading along the free orbit of the flat
   device's ray is the real part of `i` times the coherence**;
 * ★★ `abs_arenaObs_levelSwap_flatDevice_sub_le` — **it is `A₀ sin(R s)` within
@@ -294,6 +296,117 @@ theorem flatDevice_swing (h : IsCliffordFamily α β) {e₀ : S → ℂ} (he : �
           (unitAmpD L J μ₁ (flatAmpD lo Nw)) s).re) - A₀ / R * (1 - Real.cos (R * t))|
       ≤ 2 * |z| * (E * t ^ 2 / 2) := h2
     _ = |z| * E * t ^ 2 := by ring
+
+/-- The weight of a momentum in the flat device's coherence is the square of its amplitude
+times the cosine between the two levels' spinors, which is between `1 − ((μ₁ − μ₀)/μ₀)²` and
+`1`. -/
+theorem levelWeightD_flat_mem (h : IsCliffordFamily α β) {e₀ : S → ℂ} (he : β *ᵥ e₀ = e₀)
+    (hn : star e₀ ⬝ᵥ e₀ = 1) {J μ₀ μ₁ : ℝ} (h0 : 0 < μ₀) (h01 : μ₀ ≤ μ₁) (lo : ι → ℤ)
+    (Nw : ι → ℕ) (m : ι → ℤ) :
+    ∃ r : ℝ, levelWeightD (L := L) α β J μ₀ μ₁ e₀ (unitAmpD L J μ₀ (flatAmpD lo Nw))
+        (unitAmpD L J μ₁ (flatAmpD lo Nw)) m = (r : ℂ)
+      ∧ (1 - ((μ₁ - μ₀) / μ₀) ^ 2) * flatAmpD lo Nw m ^ 2 ≤ r ∧ r ≤ flatAmpD lo Nw m ^ 2 := by
+  have h1 : 0 < μ₁ := lt_of_lt_of_le h0 h01
+  have hL : (0 : ℝ) < (L : ℝ) ^ Fintype.card ι := pow_pos (Nat.cast_pos.2 (NeZero.pos L)) _
+  have hE0 : latticeED J μ₀ (angleZD L m) = dispE μ₀ (sNorm (sinS J (angleZD L m))) := rfl
+  have hE1 : latticeED J μ₁ (angleZD L m) = dispE μ₁ (sNorm (sinS J (angleZD L m))) := rfl
+  have hd0 := dispE_sq μ₀ (sNorm (sinS J (angleZD L m)))
+  have hd1 := dispE_sq μ₁ (sNorm (sinS J (angleZD L m)))
+  have hN0 : modeNormSqD L J μ₀ m = (μ₀ + dispE μ₀ (sNorm (sinS J (angleZD L m)))) ^ 2
+      + sNorm (sinS J (angleZD L m)) ^ 2 := by
+    rw [modeNormSqD, hE0]
+    linear_combination hd0
+  have hN1 : modeNormSqD L J μ₁ m = (μ₁ + dispE μ₁ (sNorm (sinS J (angleZD L m)))) ^ 2
+      + sNorm (sinS J (angleZD L m)) ^ 2 := by
+    rw [modeNormSqD, hE1]
+    linear_combination hd1
+  obtain ⟨hlo, hhi⟩ := level_align h0 h01 (sNorm (sinS J (angleZD L m)))
+  rw [← hN0, ← hN1] at hlo hhi
+  have hS0 : 0 < Real.sqrt (modeNormSqD L J μ₀ m) := Real.sqrt_pos.2 (modeNormSqD_pos h0 m)
+  have hS1 : 0 < Real.sqrt (modeNormSqD L J μ₁ m) := Real.sqrt_pos.2 (modeNormSqD_pos h1 m)
+  have hov : (dispE μ₀ (sNorm (sinS J (angleZD L m))) + μ₀)
+        * (dispE μ₀ (sNorm (sinS J (angleZD L m))) + dispE μ₁ (sNorm (sinS J (angleZD L m)))
+          + μ₁ - μ₀)
+      = (μ₀ + dispE μ₀ (sNorm (sinS J (angleZD L m))))
+          * (μ₁ + dispE μ₁ (sNorm (sinS J (angleZD L m))))
+        + sNorm (sinS J (angleZD L m)) ^ 2 := by
+    linear_combination hd0
+  have ha : (L : ℝ) ^ Fintype.card ι * (Real.sqrt ((L : ℝ) ^ Fintype.card ι))⁻¹
+      * (Real.sqrt ((L : ℝ) ^ Fintype.card ι))⁻¹ = 1 := by
+    rw [mul_assoc, ← mul_inv, Real.mul_self_sqrt hL.le, mul_inv_cancel₀ hL.ne']
+  have key : (L : ℝ) ^ Fintype.card ι
+      * (flatAmpD lo Nw m * (Real.sqrt ((L : ℝ) ^ Fintype.card ι))⁻¹
+        * (Real.sqrt (modeNormSqD L J μ₀ m))⁻¹)
+      * (flatAmpD lo Nw m * (Real.sqrt ((L : ℝ) ^ Fintype.card ι))⁻¹
+        * (Real.sqrt (modeNormSqD L J μ₁ m))⁻¹)
+      * ((μ₀ + dispE μ₀ (sNorm (sinS J (angleZD L m))))
+          * (μ₁ + dispE μ₁ (sNorm (sinS J (angleZD L m))))
+        + sNorm (sinS J (angleZD L m)) ^ 2)
+      = flatAmpD lo Nw m ^ 2
+        * ((μ₀ + dispE μ₀ (sNorm (sinS J (angleZD L m))))
+            * (μ₁ + dispE μ₁ (sNorm (sinS J (angleZD L m))))
+          + sNorm (sinS J (angleZD L m)) ^ 2)
+        / (Real.sqrt (modeNormSqD L J μ₀ m) * Real.sqrt (modeNormSqD L J μ₁ m)) := by
+    calc _ = ((L : ℝ) ^ Fintype.card ι * (Real.sqrt ((L : ℝ) ^ Fintype.card ι))⁻¹
+          * (Real.sqrt ((L : ℝ) ^ Fintype.card ι))⁻¹)
+          * (flatAmpD lo Nw m ^ 2
+            * ((μ₀ + dispE μ₀ (sNorm (sinS J (angleZD L m))))
+                * (μ₁ + dispE μ₁ (sNorm (sinS J (angleZD L m))))
+              + sNorm (sinS J (angleZD L m)) ^ 2)
+            * ((Real.sqrt (modeNormSqD L J μ₀ m))⁻¹
+              * (Real.sqrt (modeNormSqD L J μ₁ m))⁻¹)) := by ring
+      _ = _ := by
+          rw [ha, one_mul, ← mul_inv, div_eq_mul_inv]
+  refine ⟨flatAmpD lo Nw m ^ 2
+      * ((μ₀ + dispE μ₀ (sNorm (sinS J (angleZD L m))))
+          * (μ₁ + dispE μ₁ (sNorm (sinS J (angleZD L m))))
+        + sNorm (sinS J (angleZD L m)) ^ 2)
+      / (Real.sqrt (modeNormSqD L J μ₀ m) * Real.sqrt (modeNormSqD L J μ₁ m)), ?_, ?_, ?_⟩
+  · rw [← key, levelWeightD, levelSpinOverlapD_eq h he hn, dispE_modeSD_castZ,
+      dispE_modeSD_castZ, hE0, hE1, hov, unitAmpD, unitAmpD, Complex.star_def,
+      Complex.conj_ofReal]
+    push_cast
+    ring
+  · rw [le_div_iff₀ (mul_pos hS0 hS1)]
+    have h2 := mul_le_mul_of_nonneg_left hlo (sq_nonneg (flatAmpD lo Nw m))
+    calc (1 - ((μ₁ - μ₀) / μ₀) ^ 2) * flatAmpD lo Nw m ^ 2
+          * (Real.sqrt (modeNormSqD L J μ₀ m) * Real.sqrt (modeNormSqD L J μ₁ m))
+        = flatAmpD lo Nw m ^ 2 * ((1 - ((μ₁ - μ₀) / μ₀) ^ 2)
+          * (Real.sqrt (modeNormSqD L J μ₀ m) * Real.sqrt (modeNormSqD L J μ₁ m))) := by ring
+      _ ≤ _ := h2
+  · rw [div_le_iff₀ (mul_pos hS0 hS1)]
+    exact mul_le_mul_of_nonneg_left hhi (sq_nonneg _)
+
+/-- ★★ **The two levels of the flat device are nearly aligned**:
+`1 − ((μ₁ − μ₀)/μ₀)² ≤ A₀ ≤ 1`. -/
+theorem flatAlignD_mem (h : IsCliffordFamily α β) {e₀ : S → ℂ} (he : β *ᵥ e₀ = e₀)
+    (hn : star e₀ ⬝ᵥ e₀ = 1) {J μ₀ μ₁ : ℝ} (h0 : 0 < μ₀) (h01 : μ₀ ≤ μ₁) (lo : ι → ℤ)
+    {Nw : ι → ℕ} (hN : ∀ j, 0 < Nw j) (hNL : ∀ j, Nw j < L) :
+    1 - ((μ₁ - μ₀) / μ₀) ^ 2 ≤ flatAlignD α β L J μ₀ μ₁ e₀ lo Nw
+      ∧ flatAlignD α β L J μ₀ μ₁ e₀ lo Nw ≤ 1 := by
+  classical
+  obtain ⟨-, hD⟩ := noWrapD_distinctD_of_box (L := L) (W := boxWindowD lo Nw) (lo := lo)
+    (fun m hm j => by
+      have a := (Fintype.mem_piFinset.1 hm) j
+      have b := hNL j
+      simp only [Finset.mem_Ico] at a
+      omega)
+  choose r hr hrlo hrhi using fun m =>
+    levelWeightD_flat_mem (L := L) h he hn (J := J) h0 h01 lo Nw m
+  have hA : flatAlignD α β L J μ₀ μ₁ e₀ lo Nw = ∑ m ∈ boxWindowD lo Nw, r m := by
+    rw [flatAlignD, levelCoherenceD_eq α β J μ₀ μ₁ e₀ hD]
+    simp only [Complex.ofReal_zero, mul_zero, Complex.exp_zero, mul_one, hr]
+    rw [← Complex.ofReal_sum, Complex.ofReal_re]
+  have hs := sum_flatAmpD_sq lo hN
+  rw [hA]
+  constructor
+  · calc 1 - ((μ₁ - μ₀) / μ₀) ^ 2
+        = ∑ m ∈ boxWindowD lo Nw, (1 - ((μ₁ - μ₀) / μ₀) ^ 2) * flatAmpD lo Nw m ^ 2 := by
+          rw [← Finset.mul_sum, hs, mul_one]
+      _ ≤ _ := Finset.sum_le_sum fun m _ => hrlo m
+  · calc ∑ m ∈ boxWindowD lo Nw, r m ≤ ∑ m ∈ boxWindowD lo Nw, flatAmpD lo Nw m ^ 2 :=
+          Finset.sum_le_sum fun m _ => hrhi m
+      _ = 1 := hs
 
 end Swing
 
