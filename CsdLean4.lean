@@ -955,6 +955,7 @@ public import CsdLean4.RecordLayer.UnifiedWallSecondRelay
 public import CsdLean4.RecordLayer.UnifiedTorusGate
 public import CsdLean4.RecordLayer.UnifiedTorusMovingGate
 public import CsdLean4.RecordLayer.UnifiedTorusDevice
+public import CsdLean4.RecordLayer.UnifiedTorusDeviceSwing
 public import CsdLean4.RecordLayer.UnifiedTorusPinnedClock
 public import CsdLean4.RecordLayer.UnifiedTorusChart
 public import CsdLean4.RecordLayer.UnifiedTorusChartInstance

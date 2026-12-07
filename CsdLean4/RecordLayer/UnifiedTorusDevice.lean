@@ -31,8 +31,10 @@ moving box; one larger box about any centre holds both while the centre is near 
   `sum_arenaObs_siteSel_deviceD_mk`, ★★ `sum_arenaObs_siteSel_free_devicePacketD` — **along
   the free orbit of the device's ray the occupancy of a set of sites is the sum of the two
   levels' weights on it over the norm**;
-* `flatDeviceAmpD`, `norm_sq_flatDevicePacketD`, `flatDevicePacketD_ne_zero` — the flat device:
-  each level the flat packet of UD-222 with its own normalisation; its squared norm is `2`;
+* `packetD_const_mul`, `regionWeightD_I_smul`, `re_chainInnerD_I_smul`, `flatDeviceAmpD`,
+  `norm_sq_flatDevicePacketD`, `flatDevicePacketD_ne_zero` — the flat device: each level the
+  flat packet of UD-222 with its own normalisation, level `1` with the phase `i` (since
+  UD-327, for the swing); its squared norm is `2`;
 * ★★★ `one_sub_sum_arenaObs_torusArcBox_flatDevice_le` — **the flat device keeps all but the
   mean of the two levels' `flatTailD` of its weight in the box of half-angles `δ'` about `y`**,
   at a flow time `s ≥ 0` at which each level's predicted angle `(2π/L) v^l_i s` is within
@@ -279,10 +281,46 @@ theorem one_sub_regionWeightD_flatPacket_le (h : IsCliffordFamily α β) {e₀ :
   rw [flatTailD]
   linarith
 
+omit [DecidableEq ι] in
+/-- A constant factor of the amplitudes is a factor of the packet. -/
+theorem packetD_const_mul (J μ : ℝ) (e₀ : S → ℂ) (W : Finset (ι → ℤ)) (c : ℂ)
+    (a : (ι → ℤ) → ℂ) (t : ℝ) :
+    packetD (L := L) α β J μ e₀ W (fun m => c * a m) t
+      = c • packetD (L := L) α β J μ e₀ W a t := by
+  unfold packetD
+  rw [Finset.smul_sum]
+  refine Finset.sum_congr rfl fun m _ => ?_
+  rw [smul_smul, mul_assoc]
+
+omit [Fintype ι] [DecidableEq ι] [DecidableEq S] [NeZero L] in
+/-- The phase `i` does not change the weight of a set of sites. -/
+theorem regionWeightD_I_smul (ψ : (ι → ZMod L) × S → ℂ) (A : Finset (ι → ZMod L)) :
+    regionWeightD (Complex.I • ψ) A = regionWeightD ψ A := by
+  simp only [regionWeightD, siteWeightD, Pi.smul_apply, smul_eq_mul, norm_mul, Complex.norm_I,
+    one_mul]
+
+omit [DecidableEq S] in
+/-- The phase `i` does not change the norm. -/
+theorem re_chainInnerD_I_smul (ψ : (ι → ZMod L) × S → ℂ) :
+    (chainInnerD (Complex.I • ψ) (Complex.I • ψ)).re = (chainInnerD ψ ψ).re := by
+  rw [re_chainInnerD_self, re_chainInnerD_self]
+  simp only [Pi.smul_apply, smul_eq_mul, norm_mul, Complex.norm_I, one_mul]
+
 /-- **The flat device's amplitudes**: each level the flat packet of UD-222 on the box of
-momenta, with its own level's normalisation. -/
+momenta, with its own level's normalisation, and level `1` with the phase `i`, so that the
+coherence between the levels starts imaginary. -/
 def flatDeviceAmpD (L : ℕ) (J μ₀ μ₁ : ℝ) (lo : ι → ℤ) (Nw : ι → ℕ) :
-    Fin 2 → (ι → ℤ) → ℂ := fun l => unitAmpD L J (levelMass μ₀ μ₁ l) (flatAmpD lo Nw)
+    Fin 2 → (ι → ℤ) → ℂ :=
+  ![unitAmpD L J μ₀ (flatAmpD lo Nw), fun m => Complex.I * unitAmpD L J μ₁ (flatAmpD lo Nw) m]
+
+omit [NeZero L] in
+theorem flatDeviceAmpD_zero (J μ₀ μ₁ : ℝ) (lo : ι → ℤ) (Nw : ι → ℕ) :
+    flatDeviceAmpD L J μ₀ μ₁ lo Nw 0 = unitAmpD L J μ₀ (flatAmpD lo Nw) := rfl
+
+omit [NeZero L] in
+theorem flatDeviceAmpD_one (J μ₀ μ₁ : ℝ) (lo : ι → ℤ) (Nw : ι → ℕ) :
+    flatDeviceAmpD L J μ₀ μ₁ lo Nw 1
+      = fun m => Complex.I * unitAmpD L J μ₁ (flatAmpD lo Nw) m := rfl
 
 /-- The flat device has squared norm `2`: each level has norm `1`. -/
 theorem norm_sq_flatDevicePacketD (h : IsCliffordFamily α β) {e₀ : S → ℂ}
@@ -301,9 +339,9 @@ theorem norm_sq_flatDevicePacketD (h : IsCliffordFamily α β) {e₀ : S → ℂ
   have hm0 : levelMass μ₀ μ₁ 0 = μ₀ := by simp [levelMass]
   have hm1 : levelMass μ₀ μ₁ 1 = μ₁ := by simp [levelMass]
   rw [norm_sq_toLp_deviceD]
-  simp only [devicePacketD, flatDeviceAmpD, hm0, hm1]
-  rw [chainInnerD_packetD_unitAmpD h he hn h0 hD, chainInnerD_packetD_unitAmpD h he hn h1 hD,
-    sum_flatAmpD_sq lo hN, Complex.ofReal_re]
+  simp only [devicePacketD, flatDeviceAmpD_zero, flatDeviceAmpD_one, hm0, hm1]
+  rw [packetD_const_mul, re_chainInnerD_I_smul, chainInnerD_packetD_unitAmpD h he hn h0 hD,
+    chainInnerD_packetD_unitAmpD h he hn h1 hD, sum_flatAmpD_sq lo hN, Complex.ofReal_re]
   norm_num
 
 /-- The flat device is not the zero vector. -/
@@ -347,7 +385,8 @@ theorem one_sub_sum_arenaObs_torusArcBox_flatDevice_le (h : IsCliffordFamily α 
     hδ hγ hδ' hπ hs hy1
   rw [sum_arenaObs_siteSel_free_devicePacketD h,
     norm_sq_flatDevicePacketD (L := L) (J := J) h he hn h0 h1 lo hN hNL 0]
-  simp only [flatDeviceAmpD, hm0, hm1]
+  simp only [flatDeviceAmpD_zero, flatDeviceAmpD_one]
+  rw [packetD_const_mul, regionWeightD_I_smul]
   linarith
 
 end Device

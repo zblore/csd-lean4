@@ -27656,4 +27656,22 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.one_sub_sum_arenaObs_torusArcBox_flatDevice_le
 
+/-! #444, fifteenth brick: a clock packet on the torus swings at the splitting of its levels (`RecordLayer/UnifiedTorusDeviceSwing.lean`). -/
+
+/-- info: 'CSD.RecordLayer.flatCoherenceD_zero_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flatCoherenceD_zero_eq
+
+/-- info: 'CSD.RecordLayer.arenaObs_levelSwap_flatDevice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_levelSwap_flatDevice
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_levelSwap_flatDevice_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_levelSwap_flatDevice_sub_le
+
+/-- info: 'CSD.RecordLayer.flatDevice_swing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flatDevice_swing
+
 end CSD.Tests.AxiomAudit
