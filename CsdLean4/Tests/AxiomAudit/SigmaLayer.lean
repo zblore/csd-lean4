@@ -27674,4 +27674,14 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.flatDevice_swing
 
+/-! #444, sixteenth brick: a moving clock on the torus reads an arrival as a count (`RecordLayer/UnifiedTorusMovingClock.lean`). -/
+
+/-- info: 'CSD.RecordLayer.sum_arenaObs_siteSel_shiftedDeviceSiteD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sum_arenaObs_siteSel_shiftedDeviceSiteD
+
+/-- info: 'CSD.RecordLayer.torus_moving_clock_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moving_clock_reading
+
 end CSD.Tests.AxiomAudit
