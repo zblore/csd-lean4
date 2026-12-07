@@ -48,7 +48,11 @@ Two things replace the return.
   corrected by `v ⟪n, q i⟫`; the only consistent time and place are the boosted event's);
 * ★★★ `reception_charts_boost` (**two groups, one transformation**: a resting group and a moving
   group each chart the event from receptions, and the moving group's time and place are the
-  boost of the resting group's, for every event).
+  boost of the resting group's, for every event);
+* `minkowskiInner_comm`, ★★ `exists_reception_const` (the geometry constant),
+  `abs_sq_sub_sq_le_left`, ★★★ `reception_stable` (**a time and place that fit the readings
+  within `δ i` are within `K Σ (…)` of the event; the event itself fits with `δ = 0`**),
+  ★★★ `reception_chart_boostD_stable` (the same for the moving group against the boosted event).
 
 ## Honest scope
 
@@ -61,8 +65,11 @@ at a reception on the torus is owed.
 groups, and that the moving clocks were started together in the resting frame. The offsets are
 computed from the first two.
 
-⚠️ **Exact, with no errors.** A bound on the consistent point when the readings are within errors
-of these is owed; `trilateration_stable` does not give it, because here the time is found too.
+⚠️ **The error bound is in the candidate's own distances.** `reception_stable` bounds the distance
+of a candidate from the event by the misfits `δ i` and the candidate's distances from the
+observers, which the observers have. The geometry constant `K` exists in finite dimension
+(`exists_reception_const`) and is a hypothesis of the bound; no value of it is computed. The
+bound is in the supremum norm of `ℝ × E`, so it bounds the time and the place.
 
 ⚠️ **General position is a condition on the readings as well as the places.** It can be checked
 from the records, and it is a hypothesis here.
@@ -230,5 +237,93 @@ theorem reception_charts_boost {κ : Type*} {n : E} (hn : ‖n‖ = 1) {v : ℝ}
   have he : (T₀, y₀) = e := reception_unique hG₀ hr₀ h₀
   rw [he]
   exact (reception_chart_boostD hn hv hnull hfut hG).2 T y h
+
+/-! ### With errors -/
+
+theorem minkowskiInner_comm (e f : ℝ × E) : minkowskiInner e f = minkowskiInner f e := by
+  simp only [minkowskiInner, real_inner_comm f.2 e.2]
+  ring
+
+/-- ★★ **The geometry constant of a reception chart.** In finite dimension, a spanning family
+bounds every vector of spacetime by its Minkowski products with the family. -/
+theorem exists_reception_const [Fintype ι] [FiniteDimensional ℝ E] {w : ι → ℝ × E}
+    (hG : Submodule.span ℝ (Set.range w) = ⊤) :
+    ∃ K : ℝ, 0 < K ∧ ∀ z : ℝ × E, ‖z‖ ≤ K * ∑ i, |minkowskiInner z (w i)| := by
+  set f : ℝ × E →ₗ[ℝ] (ι → ℝ) := LinearMap.pi fun i => minkowskiFunctional (w i) with hf
+  have hfa : ∀ z i, f z i = minkowskiInner z (w i) := fun z i => by
+    simp only [hf, LinearMap.pi_apply]
+    exact minkowskiInner_comm _ _
+  have hinj : Function.Injective f := by
+    rw [injective_iff_map_eq_zero]
+    intro z hz0
+    exact eq_zero_of_minkowskiInner_eq_zero hG fun i => by rw [← hfa, hz0, Pi.zero_apply]
+  obtain ⟨K, hK, hA⟩ := (LinearMap.injective_iff_antilipschitz f).1 hinj
+  refine ⟨K, by exact_mod_cast hK, fun z => ?_⟩
+  have h1 := hA.le_mul_norm (map_zero f) z
+  have h2 : ‖f z‖ ≤ ∑ i, |minkowskiInner z (w i)| := by
+    refine (pi_norm_le_iff_of_nonneg (Finset.sum_nonneg fun i _ => abs_nonneg _)).2 fun i => ?_
+    rw [Real.norm_eq_abs, hfa]
+    exact Finset.single_le_sum (f := fun i => |minkowskiInner z (w i)|)
+      (fun i _ => abs_nonneg _) (Finset.mem_univ i)
+  exact h1.trans (mul_le_mul_of_nonneg_left h2 K.coe_nonneg)
+
+/-- The squares of two close numbers are close, in terms of the nonnegative one. -/
+theorem abs_sq_sub_sq_le_left {a b δ : ℝ} (ha : 0 ≤ a) (h : |a - b| ≤ δ) :
+    |b ^ 2 - a ^ 2| ≤ δ * (2 * a + δ) := by
+  have hab := abs_le.1 h
+  have h2 : |b + a| ≤ 2 * a + δ := by
+    rw [abs_le]
+    constructor <;> linarith [hab.1, hab.2]
+  rw [show b ^ 2 - a ^ 2 = (b - a) * (b + a) by ring, abs_mul, abs_sub_comm b a]
+  exact mul_le_mul h h2 (abs_nonneg _) ((abs_nonneg _).trans h)
+
+/-- ★★★ **The reception chart is stable.** The event is at `(T, y)`: `‖y − q i‖ = s i − T`. A
+candidate `(T', y')` that fits the readings within `δ i`, `|‖y' − q i‖ − (s i − T')| ≤ δ i`, is
+within `K Σ_i (δ i (2a_i + δ i) + δ i₀ (2a_{i₀} + δ i₀))/2` of the event in time and in place,
+where `a_i = ‖y' − q i‖` are the candidate's own distances and `K` is the geometry constant. The
+event itself is a candidate with every `δ i = 0`. -/
+theorem reception_stable [Fintype ι] {s : ι → ℝ} {q : ι → E} {i₀ : ι} {K : ℝ} (hK0 : 0 ≤ K)
+    (hK : ∀ z : ℝ × E, ‖z‖ ≤ K * ∑ i, |minkowskiInner z (s i - s i₀, q i - q i₀)|)
+    {T T' : ℝ} {y y' : E} (h : ∀ i, ‖y - q i‖ = s i - T) {δ : ι → ℝ}
+    (h' : ∀ i, |‖y' - q i‖ - (s i - T')| ≤ δ i) :
+    ‖((T' - T, y' - y) : ℝ × E)‖
+      ≤ K * ∑ i, (δ i * (2 * ‖y' - q i‖ + δ i) + δ i₀ * (2 * ‖y' - q i₀‖ + δ i₀)) / 2 := by
+  refine (hK _).trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ => ?_) hK0)
+  have he := two_inner_sub_eq y y' (q i₀) (q i)
+  rw [h i₀, h i] at he
+  have h1 := abs_sq_sub_sq_le_left (norm_nonneg (y' - q i₀)) (h' i₀)
+  have h2 := abs_sq_sub_sq_le_left (norm_nonneg (y' - q i)) (h' i)
+  have e2 : 2 * minkowskiInner ((T' - T, y' - y) : ℝ × E) (s i - s i₀, q i - q i₀)
+      = ((s i₀ - T') ^ 2 - ‖y' - q i₀‖ ^ 2) - ((s i - T') ^ 2 - ‖y' - q i‖ ^ 2) := by
+    simp only [minkowskiInner]
+    linear_combination (-1 : ℝ) * he
+  have h3 : |2 * minkowskiInner ((T' - T, y' - y) : ℝ × E) (s i - s i₀, q i - q i₀)|
+      ≤ δ i * (2 * ‖y' - q i‖ + δ i) + δ i₀ * (2 * ‖y' - q i₀‖ + δ i₀) := by
+    rw [e2]
+    exact (abs_sub _ _).trans (by linarith)
+  rw [abs_mul, abs_two] at h3
+  linarith
+
+/-- ★★★ **A moving group's chart from receptions, with errors.** In the setting of
+`reception_chart_boostD`, a time and place `(T, y)` that fit the corrected readings within
+`δ i` are within the bound of `reception_stable` of the boost of the event. -/
+theorem reception_chart_boostD_stable [Fintype ι] {n : E} (hn : ‖n‖ = 1) {v : ℝ}
+    (hv : |v| < 1) {p : ι → E} {t : ι → ℝ} {e : ℝ × E}
+    (hnull : ∀ i, minkowskiSqD ((t i, p i + (v * t i) • n) - e) = 0)
+    (hfut : ∀ i, 0 ≤ ((t i, p i + (v * t i) • n) - e).1) {i₀ : ι} {K : ℝ} (hK0 : 0 ≤ K)
+    (hK : ∀ z : ℝ × E, ‖z‖ ≤ K * ∑ i, |minkowskiInner z
+      ((t i / boostGamma v - v * ⟪n, comovingPlace n v (p i)⟫)
+        - (t i₀ / boostGamma v - v * ⟪n, comovingPlace n v (p i₀)⟫),
+        comovingPlace n v (p i) - comovingPlace n v (p i₀))|)
+    {T : ℝ} {y : E} {δ : ι → ℝ}
+    (h : ∀ i, |‖y - comovingPlace n v (p i)‖
+      - (t i / boostGamma v - v * ⟪n, comovingPlace n v (p i)⟫ - T)| ≤ δ i) :
+    ‖((T - (boostD n v e).1, y - (boostD n v e).2) : ℝ × E)‖
+      ≤ K * ∑ i, (δ i * (2 * ‖y - comovingPlace n v (p i)‖ + δ i)
+        + δ i₀ * (2 * ‖y - comovingPlace n v (p i₀)‖ + δ i₀)) / 2 :=
+  reception_stable (s := fun i => t i / boostGamma v - v * ⟪n, comovingPlace n v (p i)⟫)
+    (q := fun i => comovingPlace n v (p i)) hK0 hK
+    (fun i => reception_boostD hn hv (boostD_started_worldline hn hv (p i) (t i)) (hnull i)
+      (hfut i)) h
 
 end CSD.RecordLayer

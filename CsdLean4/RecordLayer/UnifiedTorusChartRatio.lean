@@ -24,7 +24,10 @@ speed, no tick length and no flow time enters the chart: one length and four cou
 * ★★★ `torus_fast_chart_from_counts` — **for the four observers of UD-321: the distance
   `24576 Q` over each count times the tick length is `4` within `1/250`; and every point
   whose distance to each observer's site is `24576 Q · N j / N 0` is within `703 Q` of the
-  origin.** The clocks are `24576 Q` away.
+  origin.** The clocks are `24576 Q` away. Since UD-324 the theorem also has the chart with a
+  tolerance: **the origin's distances are within `39 Q` of those from the counts, and every
+  point whose distances are within `39 Q` of them is within `2813 Q` of the origin.** So the
+  set of points the chart speaks of is not empty.
 
 ## Exact scope
 
@@ -39,7 +42,9 @@ speed, no tick length and no flow time enters the chart: one length and four cou
   speed each would read is the lattice's `2J` within `1/250`. The chart does not use it.
 * **Equal clocks.** The four clocks have one rate, so the ratio of two counts is a ratio of
   times. That the rates are equal is supplied.
-* **A point with the read distances is supposed; four flows, not put in one arena here; fixed
+* **The exact form supposes a point with the read distances**, and four distances in three
+  dimensions need not have one; the form with a tolerance does not suppose it, and its bound
+  is four times as wide. **Four flows, not put in one arena here; fixed
   clocks; one fibre and one start for each pointer; one accuracy; nearly massless, not
   massless**, as in UD-321. All times are flow times (UA-7). UO-17 and UO-29 are not met.
 
@@ -72,6 +77,9 @@ times within `fastT Q/46000` of the arrival time there are tick counts `N j`, ea
 own flow, such that: the distance `24576 Q` of each clock from the origin, over
 `N j · 2π/(50/Q)`, is the lattice's speed `4` within `1/250`; and every point `y` of space
 whose distance to each observer's site is `24576 Q · N j / N 0` is within `703 Q` of the
+origin. Four distances in three dimensions need not be the distances of any point, so the chart
+is also stated with a tolerance: the origin's own distances are within `39 Q` of those from the
+counts, and every point whose distances are within `39 Q` of them is within `2813 Q` of the
 origin. -/
 theorem torus_fast_chart_from_counts {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 ≤ Q)
     (e₁ : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) ≃ Fin (a + 1)) (t : Fin 4 → ℝ)
@@ -95,6 +103,12 @@ theorem torus_fast_chart_from_counts {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 4
               ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ)))))
           (t j) (N j))
       ∧ (∀ j, |24576 * (Q : ℝ) / ((N j : ℝ) * (2 * Real.pi / (50 / (Q : ℝ)))) - 4| ≤ 1 / 250)
+      ∧ (∀ j, |‖(0 : EuclideanSpace ℝ (Fin 3)) - isoPlace (8192 * Q) j‖
+          - 24576 * (Q : ℝ) * ((N j : ℝ) / (N 0 : ℝ))| ≤ 39 * Q)
+      ∧ (∀ y : EuclideanSpace ℝ (Fin 3),
+          (∀ j, |‖y - isoPlace (8192 * Q) j‖
+            - 24576 * (Q : ℝ) * ((N j : ℝ) / (N 0 : ℝ))| ≤ 39 * Q) →
+          ‖y‖ ≤ 2813 * Q)
       ∧ ∀ y : EuclideanSpace ℝ (Fin 3),
           (∀ j, ‖y - isoPlace (8192 * Q) j‖ = 24576 * (Q : ℝ) * ((N j : ℝ) / (N 0 : ℝ))) →
           ‖y‖ ≤ 703 * Q := by
@@ -125,7 +139,45 @@ theorem torus_fast_chart_from_counts {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 4
     rw [not_lt] at h
     have := mul_nonpos_of_nonpos_of_nonneg h hτ0.le
     linarith [hlow j]
-  refine ⟨N, fun j => (hNb j).1, fun j => ?_, fun y hy => ?_⟩
+  have hD0 : (0 : ℝ) < 8192 * Q := by positivity
+  have hK0 : (0 : ℝ) ≤ 3 / (2 * (8192 * (Q : ℝ))) := by positivity
+  have hkey : ∀ j, |(N j : ℝ) - (N 0 : ℝ)| * 6138 ≤ 48 / 5 * (N 0 : ℝ) := fun j => by
+    have h3 := abs_sub_le ((N j : ℝ) * (2 * (Real.pi * Q) / 50)) (6143 * (Q : ℝ))
+      ((N 0 : ℝ) * (2 * (Real.pi * Q) / 50))
+    rw [abs_sub_comm (6143 * (Q : ℝ))] at h3
+    have e : (N j : ℝ) * (2 * (Real.pi * Q) / 50) - (N 0 : ℝ) * (2 * (Real.pi * Q) / 50)
+        = ((N j : ℝ) - (N 0 : ℝ)) * (2 * (Real.pi * Q) / 50) := by ring
+    rw [e, abs_mul, abs_of_pos hτ0] at h3
+    refine le_of_mul_le_mul_right ?_ hτ0
+    have h4 := mul_le_mul_of_nonneg_left (hlow 0) (show (0 : ℝ) ≤ 48 / 5 by norm_num)
+    have h5 := hw j
+    have h6 := hw 0
+    have e2 : |(N j : ℝ) - (N 0 : ℝ)| * 6138 * (2 * (Real.pi * Q) / 50)
+        = 6138 * (|(N j : ℝ) - (N 0 : ℝ)| * (2 * (Real.pi * Q) / 50)) := by ring
+    have e3 : 48 / 5 * (N 0 : ℝ) * (2 * (Real.pi * Q) / 50)
+        = 48 / 5 * ((N 0 : ℝ) * (2 * (Real.pi * Q) / 50)) := by ring
+    rw [e2, e3]
+    linarith
+  -- each distance from the ratio of counts is the true distance within `39 Q`
+  have hrat : ∀ j, |24576 * (Q : ℝ) * ((N j : ℝ) / (N 0 : ℝ)) - 3 * (8192 * (Q : ℝ))|
+      ≤ 39 * Q := fun j => by
+    have hn := (hN0 0).ne'
+    have e : 24576 * (Q : ℝ) * ((N j : ℝ) / (N 0 : ℝ)) - 3 * (8192 * (Q : ℝ))
+        = 24576 * Q * (((N j : ℝ) - (N 0 : ℝ)) / (N 0 : ℝ)) := by
+      field_simp
+      ring
+    rw [e, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 24576 * Q), abs_div,
+      abs_of_pos (hN0 0)]
+    have h1 : |(N j : ℝ) - (N 0 : ℝ)| / (N 0 : ℝ) ≤ 48 / 5 / 6138 := by
+      rw [div_le_div_iff₀ (hN0 0) (by norm_num)]
+      exact hkey j
+    have h2 := mul_le_mul_of_nonneg_left h1 (show (0 : ℝ) ≤ 24576 * Q by positivity)
+    linarith
+  have horig : ∀ j, |‖(0 : EuclideanSpace ℝ (Fin 3)) - isoPlace (8192 * Q) j‖
+      - 24576 * (Q : ℝ) * ((N j : ℝ) / (N 0 : ℝ))| ≤ 39 * Q := fun j => by
+    rw [zero_sub, norm_neg, norm_isoPlace hD0.le, abs_sub_comm]
+    exact hrat j
+  refine ⟨N, fun j => (hNb j).1, fun j => ?_, horig, fun y hy => ?_, fun y hy => ?_⟩
   · -- the speed each observer would read
     rw [hτ]
     have hc0 : 0 < (N j : ℝ) * (2 * (Real.pi * Q) / 50) := mul_pos (hN0 j) hτ0
@@ -138,41 +190,32 @@ theorem torus_fast_chart_from_counts {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 4
     have h2 := hlow j
     rw [abs_le]
     constructor <;> linarith [h.1, h.2]
-  · -- the chart
-    have hD0 : (0 : ℝ) < 8192 * Q := by positivity
-    have hK0 : (0 : ℝ) ≤ 3 / (2 * (8192 * (Q : ℝ))) := by positivity
-    have hkey : ∀ j, |(N j : ℝ) - (N 0 : ℝ)| * 6138 ≤ 48 / 5 * (N 0 : ℝ) := fun j => by
-      have h3 := abs_sub_le ((N j : ℝ) * (2 * (Real.pi * Q) / 50)) (6143 * (Q : ℝ))
-        ((N 0 : ℝ) * (2 * (Real.pi * Q) / 50))
-      rw [abs_sub_comm (6143 * (Q : ℝ))] at h3
-      have e : (N j : ℝ) * (2 * (Real.pi * Q) / 50) - (N 0 : ℝ) * (2 * (Real.pi * Q) / 50)
-          = ((N j : ℝ) - (N 0 : ℝ)) * (2 * (Real.pi * Q) / 50) := by ring
-      rw [e, abs_mul, abs_of_pos hτ0] at h3
-      refine le_of_mul_le_mul_right ?_ hτ0
-      have h4 := mul_le_mul_of_nonneg_left (hlow 0) (show (0 : ℝ) ≤ 48 / 5 by norm_num)
-      have h5 := hw j
-      have h6 := hw 0
-      have e2 : |(N j : ℝ) - (N 0 : ℝ)| * 6138 * (2 * (Real.pi * Q) / 50)
-          = 6138 * (|(N j : ℝ) - (N 0 : ℝ)| * (2 * (Real.pi * Q) / 50)) := by ring
-      have e3 : 48 / 5 * (N 0 : ℝ) * (2 * (Real.pi * Q) / 50)
-          = 48 / 5 * ((N 0 : ℝ) * (2 * (Real.pi * Q) / 50)) := by ring
-      rw [e2, e3]
-      linarith
+  · -- the chart for points that fit within the tolerance
+    have hread : ∀ j, |‖y - isoPlace (8192 * Q) j‖ - ‖(0 : EuclideanSpace ℝ (Fin 3))
+        - isoPlace (8192 * Q) j‖| ≤ 78 * Q := fun j => by
+      have h3 := abs_sub_le ‖y - isoPlace (8192 * Q) j‖
+        (24576 * (Q : ℝ) * ((N j : ℝ) / (N 0 : ℝ)))
+        ‖(0 : EuclideanSpace ℝ (Fin 3)) - isoPlace (8192 * Q) j‖
+      have h4 := horig j
+      rw [abs_sub_comm] at h4
+      linarith [hy j]
+    have H := trilateration_stable (o := isoPlace (8192 * Q) 0)
+      (p := fun j => isoPlace (8192 * Q) j) hK0 (iso_geometry_const hD0)
+      (x := (0 : EuclideanSpace ℝ (Fin 3))) (y := y) (δ₀ := 78 * Q) (δ := fun _ => 78 * Q)
+      (hread 0) hread
+    simp only [zero_sub, norm_neg, norm_isoPlace hD0.le, sub_zero, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at H
+    calc ‖y‖ ≤ _ := H
+      _ = 2879955 / 1024 * Q := by
+          push_cast
+          field_simp
+          ring
+      _ ≤ 2813 * Q := by linarith
+  · -- the chart for points with the distances exactly
     have hread : ∀ j, |‖y - isoPlace (8192 * Q) j‖ - ‖(0 : EuclideanSpace ℝ (Fin 3))
         - isoPlace (8192 * Q) j‖| ≤ 39 * Q := fun j => by
       rw [hy j, zero_sub, norm_neg, norm_isoPlace hD0.le]
-      have hn := (hN0 0).ne'
-      have e : 24576 * (Q : ℝ) * ((N j : ℝ) / (N 0 : ℝ)) - 3 * (8192 * (Q : ℝ))
-          = 24576 * Q * (((N j : ℝ) - (N 0 : ℝ)) / (N 0 : ℝ)) := by
-        field_simp
-        ring
-      rw [e, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 24576 * Q), abs_div,
-        abs_of_pos (hN0 0)]
-      have h1 : |(N j : ℝ) - (N 0 : ℝ)| / (N 0 : ℝ) ≤ 48 / 5 / 6138 := by
-        rw [div_le_div_iff₀ (hN0 0) (by norm_num)]
-        exact hkey j
-      have h2 := mul_le_mul_of_nonneg_left h1 (show (0 : ℝ) ≤ 24576 * Q by positivity)
-      linarith
+      exact hrat j
     have H := trilateration_stable (o := isoPlace (8192 * Q) 0)
       (p := fun j => isoPlace (8192 * Q) j) hK0 (iso_geometry_const hD0)
       (x := (0 : EuclideanSpace ℝ (Fin 3))) (y := y) (δ₀ := 0) (δ := fun _ => 39 * Q)

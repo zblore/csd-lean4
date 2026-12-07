@@ -27606,4 +27606,18 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.reception_charts_boost
 
+/-! #444, twelfth brick: the charts with a tolerance (`RecordLayer/ReceptionChart.lean`). -/
+
+/-- info: 'CSD.RecordLayer.exists_reception_const' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_reception_const
+
+/-- info: 'CSD.RecordLayer.reception_stable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reception_stable
+
+/-- info: 'CSD.RecordLayer.reception_chart_boostD_stable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reception_chart_boostD_stable
+
 end CSD.Tests.AxiomAudit
