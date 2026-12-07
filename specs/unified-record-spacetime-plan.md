@@ -1691,6 +1691,7 @@ fibres where the profiles vanish (`RecordLayer/UnifiedRadarRun.lean`, BACKLOG ~~
 | UD-320 | **Messengers of one speed, on and off the axes (no new assumption; UO-17 and UO-29; S1, eighth brick).** (i) For `μ > 0` and `|k_j| ≤ 1/2`, with `S = Σ_j k_j²`: `|groupVelD J μ k i − 4J² k_i/√(μ² + 4J² S)| ≤ |k_i| (4J² S/μ + 4J⁴ S²/μ³)`, and the speed is `4J² √S/√(μ² + 4J² S)` within `√S (4J² S/μ + 4J⁴ S²/μ³)`. (ii) Instance: three axes, `L = 8192 Q`, `Q ≥ 10³⁴`, `J = 2`, `μ = 1`; momenta `(π/4096) n̂`, `n̂ = (3,0,0), (0,3,0), (0,0,3), (2,2,1)`, of the one size `κ = 3π/4096`; the four speeds are `u = 16κ/√(1 + 16κ²)` within `u/10⁵`; clocks of rate `3/Q` at the sites `1024 Q n̂`, all `3072 Q` from the origin; each box is within `π/200000` of its clock's angles at the time `3072 Q/u`. (iii) At reading times within `1/46000` of that time: the four counts are at least `39000`, any two differ by at most `63`, and every point whose distance to each site is `u N j · 2π/(3/Q)` is within `110 Q` of the origin. | `RecordLayer/UnifiedTorusChartIsotropic.lean`: ★★ `abs_groupVelD_sub_cont_le`, ★★ `abs_norm_groupVelVec_sub_le`, ★ `abs_norm_groupVelVec_iso_sub_le`, `iso_angle_le`, ★ `iso_geometry_const`, ★★ `torus_iso_counts`, ★★★ `torus_iso_chart_instance` | proved from UD-314 and UD-207's definitions; **one speed for one size of momentum: the carrier has a rest energy and its speed depends on the size of its momentum, so this is not a signal speed the same for every momentum; every direction in (i), four directions in (ii), none with a negative component; the anisotropy is bounded and falls inside the gate's tolerance, it is not removed; the counts agree within `63`, they are not shown equal; the speed, the places, the rate and the geometry constant are supplied; one accuracy; four flows, not one arena; UO-17 and UO-29 are not met** |
 | UD-321 | **Messengers of one speed, whatever the size of the momentum (no new assumption; UO-17 and UO-29; S1, ninth brick).** (i) For `J > 0`, any `μ`, `|k_j| ≤ 1/2` and `S = Σ_j k_j² > 0`: `|groupVelD J μ k i − 2J k_i/√S| ≤ (|k_i|/√S)(4J S + 2μ²/(3J S))`, and the speed is `2J` within `4J S + 2μ²/(3J S)`. (ii) Instance: three axes, `L = 65536 Q`, `Q ≥ 10⁴⁰`, `J = 2`, `μ = 10⁻⁶`; momenta `(π/32768) m n̂`, `n̂ = (3,0,0), (0,3,0), (0,0,3), (2,2,1)`, `m = 1, 2, 3, 4`, of the sizes `κ, 2κ, 3κ, 4κ`, `κ = 3π/32768`; the four speeds are `4` within `148/10⁷`; clocks of rate `50/Q` at the sites `8192 Q n̂`, all `24576 Q` from the origin; each box is within `π/200000` of its clock's angles at the time `6144 Q`. (iii) At reading times within `1/46000` of that time: the four counts are at least `48800`, any two differ by at most `76`, and every point whose distance to each site is `4 N j · 2π/(50/Q)` is within `865 Q` of the origin. | `RecordLayer/UnifiedTorusChartFast.lean`: ★★ `abs_groupVelD_sub_light_le`, ★★ `abs_norm_groupVelVec_sub_light_le`, ★ `abs_norm_groupVelVec_fast_sub_le`, `fast_angle_le`, `flatTailD_fast_le`, ★★ `torus_fast_counts`, ★★★ `torus_fast_chart_instance` | proved from UD-314, UD-320 and UD-207's definitions; **nearly massless, not massless: the packet estimates need `μ > 0`, and the speed is `2J` only for momenta with `μ²/J² ≪ S ≪ 1` (a much smaller momentum is slower, a much larger one meets the anisotropy); (i) holds at `μ = 0`, no packet is run there; four sizes spanning a factor `4` and four directions in (ii), none with a negative component; the speed `2J` is a constant of the dynamics and is supplied to the chart, the observers do not find it from their records; the counts agree within `76`, they are not shown equal; the places, the rate and the geometry constant are supplied; one accuracy; four flows, not one arena; UO-17 and UO-29 are not met** |
 | UD-322 | **The chart from ratios of counts: no speed supplied (no new assumption; UO-17 and UO-29; S1, tenth brick).** For the lattice, clocks, messengers and reading times of UD-321 there are tick counts `N j`, each of its own flow, such that (i) `|24576 Q/(N j · 2π/(50/Q)) − 4| ≤ 1/250` for each observer, and (ii) every point whose distance to each observer's site is `24576 Q · N j / N 0` is within `703 Q` of the origin. | `RecordLayer/UnifiedTorusChartRatio.lean`: ★★★ `torus_fast_chart_from_counts` | proved from UD-321; **one length is supplied, the distance of the observer `0` from the source, read off the lattice's labelling of its sites; a one-way speed from records alone is not obtained; the same event calibrates and is located; (i) uses each observer's own distance and the tick length and is not used by (ii); the four clocks have one rate, which is supplied; the places and the geometry constant are supplied; a point with the read distances is supposed; one accuracy; four flows, not one arena; nearly massless; UO-17 and UO-29 are not met** |
+| UD-323 | **A moving group's chart from receptions alone (no arena; no new assumption, UA-11; UO-29 and UO-30; §9.5, the second form).** In `ℝ × E`, `E` any real inner product space, messengers at speed `1`. (i) If observers at `q i` receive at readings `s i` and the differences of the reception events `(s i, q i)` from one of them span `ℝ × E`, then at most one `(T, y)` has `‖y − q i‖ = s i − T` for all `i`. (ii) The event `(t, p + v t n)` is, in the frame boosted by `(n, v)`, at the time `t/γ − v ⟪n, q⟫` and the place `q = p + (γ − 1) ⟪n, p⟫ n`. (iii) For a group moving at `(n, v)` whose clocks start at the resting time `0`, with messengers future null from an event `e` to each observer, the readings `t i/γ` less `v ⟪n, q i⟫` satisfy (i)'s equations at the boost of `e`, and under general position only there. (iv) With a resting group that also only receives: a point consistent with the resting receptions and a point consistent with the moving group's are related by the boost. | `RecordLayer/ReceptionChart.lean`: ★★★ `reception_unique`, ★★ `reception_boostD`, ★★ `boostD_started_worldline`, ★★★ `reception_chart_boostD`, ★★★ `reception_charts_boost` | proved; **exact kinematics: no flow, no count, no error; the velocity, the observers' places in their groups and the common start of the moving clocks are supplied; general position is a hypothesis on the readings and the places and no instance is exhibited; `d + 2` observers a group, not `d + 1`; UO-29 and UO-30 are not met** |
 
 Exact scope of UD-89 to UD-91. What they give. The records of UD-85 and UD-88 are written by fast
 detectors on a carrier that is at the detector from the start. Here the carrier starts away from
@@ -4359,6 +4360,18 @@ is that length times a ratio of counts, and the origin is located within `703 Q`
 supplied. A calibration on one emission used to locate another. Clocks whose equal rates
 are found, not supplied. One arena, a limit, a moving group.
 
+Exact scope of UD-323 (BACKLOG #444, eleventh brick; no new assumption, kinematics under
+UA-11; obligations UO-29 and UO-30). What it gives. The second form of §9.5 as exact
+kinematics in any dimension: a group whose observers only receive finds the time and the
+place of the event, with one observer more than radar needs and with no return. For a
+moving group whose clocks were started together in the resting frame, each reading is
+corrected by `v ⟪n, q⟫`, and the chart is the boost of the event. A resting group's chart
+and a moving group's chart of one event are related by one boost, for every event. So
+the moving group's chart does not wait for UO-26. What it does not give. Any record: no
+flow and no count is in it, and a moving clock's count at a reception on the torus is
+owed. Errors. The velocity or the places from readings (UO-28). An instance in general
+position. One arena.
+
 
 ### 4.2 On other arenas — infrastructure, not yet properties of `Σ_*`
 
@@ -6182,6 +6195,12 @@ UD-313; the others have no Lean statement. UO-32 was added on 2026-11-28 with §
   distance from the source and the ratios of the counts locate the origin
   (`torus_fast_chart_from_counts`). One length is supplied; the same event calibrates
   and is located.
+  *Since UD-323 (2026-12-07), as kinematics only:* the moving group's chart does not
+  need UO-26. A group whose observers only receive, `d + 2` of them, finds the time and
+  the place (`reception_unique`), and for a moving group started in the resting frame
+  the chart from readings corrected by `v ⟪n, q⟫` is the boost of the event
+  (`reception_chart_boostD`). The moving clocks' counts on the torus, and errors, are
+  owed.
 * **UO-30. A shared operational geometry.** Two groups of observers in relative motion
   reconstruct one collection of encounters, in one run or in a family of runs from one
   preparation family, and one transformation carries the first group's coordinates to the
@@ -6208,6 +6227,10 @@ UD-313; the others have no Lean statement. UO-32 was added on 2026-11-28 with §
   Since UD-312 the rest clock's pointer on the walled chain has that history when the
   messenger's predicted angle is apart, near, apart and near `A`'s place on four stretches
   of the flow time (`wall_relay_second_reading`); values meeting the conditions are owed.
+  Since UD-323 (2026-12-07), as kinematics in `d + 1` and with no arena: a resting group
+  and a moving group that each only receive are related by one boost on every event
+  (`reception_charts_boost`). The velocity and the places are supplied; no readings of a
+  flow.
 * **UO-31. An effective flat spacetime along a family.** Along a family of experiments of
   improving resolution, the charts of UO-30 stay compatible on a stated domain. To be
   stated before it is proved: which data converge (the intervals between pairs of events,

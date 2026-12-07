@@ -27588,4 +27588,22 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_fast_chart_from_counts
 
+/-! #444, eleventh brick: a moving group's chart from receptions alone (`RecordLayer/ReceptionChart.lean`). -/
+
+/-- info: 'CSD.RecordLayer.reception_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reception_unique
+
+/-- info: 'CSD.RecordLayer.boostD_started_worldline' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boostD_started_worldline
+
+/-- info: 'CSD.RecordLayer.reception_chart_boostD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reception_chart_boostD
+
+/-- info: 'CSD.RecordLayer.reception_charts_boost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reception_charts_boost
+
 end CSD.Tests.AxiomAudit
