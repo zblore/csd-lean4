@@ -27716,4 +27716,14 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_moving_and_resting_counts
 
+/-! #444, nineteenth brick: a moving clock against the resting clock it passes (`RecordLayer/UnifiedTorusPassedClock.lean`). -/
+
+/-- info: 'CSD.RecordLayer.torus_meet_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_meet_count
+
+/-- info: 'CSD.RecordLayer.torus_moving_clock_passes_resting' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moving_clock_passes_resting
+
 end CSD.Tests.AxiomAudit
