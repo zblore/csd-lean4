@@ -32,7 +32,7 @@ chart of UD-334 holds for them.
 * ★★★ `torus_moving_group_chart_one_run` — **the five pointers of one flow line have tick
   counts whose corrected readings locate the event in the moving group's frame**: the origin
   fits them within `52 Q` (`68 Q` for the fifth), and every `(T, y)` that fits has
-  `‖y‖ ≤ 1536 Q` and `|T| ≤ 1741 Q`.
+  `‖y‖ ≤ 537 Q` and `|T| ≤ 264 Q` (since UD-338).
 
 ## Exact scope
 
@@ -46,8 +46,8 @@ chart of UD-334 holds for them.
 * **Only the fibre where all five profiles vanish, and only product starts**: a null set,
   as in UD-317. Each count is read at its own flow time.
 * **Everything UD-334 leaves open stays open**: the event is the common origin; the velocity,
-  the places, the common start, the rest tick and the speed are supplied; the bound is `8%`
-  to `20%` of the distances. UO-17, UO-29 and UO-30 are not met.
+  the places, the common start, the rest tick and the speed are supplied; the bound is `3%`
+  to `7%` of the distances (since UD-338). UO-17, UO-29 and UO-30 are not met.
 
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #444;
 `specs/unified-record-spacetime-plan.md` (UA-18, UO-17, UO-29, UO-30, UD-317, UD-330, UD-334);
@@ -242,7 +242,7 @@ UD-334 with their messengers in one run (`fiveClockRun`). For reading times `t j
 that one flow line have tick counts `N j`, `NE`, and with the corrected readings
 `movReading Q (N · 2π/(16/Q)) c₀`: the origin at the time `0` fits the five readings within
 `52 Q` (`68 Q` for the fifth), and every `T` and `y` of the group's frame that fit them
-within those tolerances have `‖y‖ ≤ 1536 Q` and `|T| ≤ 1741 Q`. -/
+within those tolerances have `‖y‖ ≤ 537 Q` and `|T| ≤ 264 Q`. -/
 theorem torus_moving_group_chart_one_run {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 ≤ Q)
     {n : ℕ} (e : ((MovIdx L × MovIdx L) × (MovIdx L × MovIdx L)) × MovIdx L ≃ Fin (n + 1))
     (t : Fin 4 → ℝ) (ht1 : ∀ j, 3840 * (Q : ℝ) - 3840 * Q / 32000 ≤ t j)
@@ -281,7 +281,7 @@ theorem torus_moving_group_chart_one_run {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10
             - (movReading Q ((N 3 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 1 - T)| ≤ 52 * Q →
           |‖y - fivePlace Q 10 0 0‖
             - (movReading Q ((NE : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 8 - T)| ≤ 68 * Q →
-          ‖y‖ ≤ 1536 * Q ∧ |T| ≤ 1741 * Q := by
+          ‖y‖ ≤ 537 * Q ∧ |T| ≤ 264 * Q := by
   obtain ⟨a, ha⟩ := Nat.exists_eq_succ_of_ne_zero
     (Fintype.card_ne_zero (α := (Fin 3 → ZMod L) × (Fin 2 × Fin 2)))
   obtain ⟨b, hb⟩ := Nat.exists_eq_succ_of_ne_zero

@@ -31,21 +31,26 @@ differ.
 * `five_receptions_core_later`, ★★ `five_receptions_chart_later` — the chart of
   `ReceptionChartFive.lean` with the tolerances `64 Q` and `76 Q`, about the event `(3U, 0)`;
 * ★ `boostD_second_event` — **the boost of the second event is `(3U, 0)`**;
+* `galileoD`, `galileoD_second_event` (since UD-338) — the Galilean change of frame, which
+  carries the second event to `(15U/4, 0)`;
 * `laterStart`, `movLaterStart`;
 * ★★★ `torus_two_events_one_boost` — **the five clocks, with their messengers prepared at the
   starts of either event, have tick counts; for each event the boost of its resting time and
   place fits the corrected readings, and every time and place of the group's frame that fits
-  them is near the boost: within `1536 Q` and `1741 Q` for the first event, `1880 Q` and
-  `1994 Q` for the second.**
+  them is near the boost: within `537 Q` and `264 Q` for the first event, `715 Q` and
+  `362 Q` for the second (since UD-338; `1536 Q`, `1741 Q`, `1880 Q`, `1994 Q` before), and the
+  Galilean image `(3840 Q, 0)` of the second event does not fit its readings.**
 
 ## Exact scope
 
-* **The charts do not tell the boost from a Galilean change of frame.** For the second event
-  the Galilean frame gives the place `0` too and the time `15U/4 = 3840 Q`, which is within the
-  time bound `1994 Q` of `3072 Q`. The bounds are `5%` to `20%` of the clocks' distances, from
-  reading errors of about `0.4%`; an accuracy that separates the two is owed (an improving
-  family). What does tell them apart in the records is the slowed count itself (UD-329 to
-  UD-331), which the readings contain.
+* **The chart of the second event tells the boost from a Galilean change of frame, with the
+  boost's corrections** (since UD-338). The Galilean frame gives the place `0` too and the
+  time `15U/4 = 3840 Q`, `768 Q` from `3072 Q`, outside the time bound `362 Q`: so
+  `(3840 Q, 0)` does not fit the corrected readings. The corrections, the offsets
+  `(3/5) · q₀` of `movReading`, are the boost's and supplied; an observer who corrected the
+  counts otherwise is not considered. The slowed count itself (UD-329 to UD-331) also tells
+  the two apart. Until UD-338 the time bound was `1994 Q` and did not separate them. The
+  bounds are not an improving family: one lattice, one set of tolerances.
 * **The events are where five messenger packets cross**, prepared so, and their resting times
   and places are those of the preparation, supplied; the resting group does not chart them
   here.
@@ -234,7 +239,8 @@ theorem five_receptions_core_later {Q T y₀ y₁ y₂ Y aA aB aC aD aE σA σB 
 /-- ★★ **The chart of the second event.** The five places of `five_receptions_chart`; if each
 corrected reading less `3072 Q` is within `64 Q` (`76 Q` for the fifth) of its value there,
 then `(3072 Q, 0)` fits the five readings within those tolerances, and every `(T, y)` that
-fits them has `‖y‖ ≤ 1880 Q` and `|T − 3072 Q| ≤ 1994 Q`. -/
+fits them has `‖y‖ ≤ 715 Q` and `|T − 3072 Q| ≤ 362 Q` (`five_receptions_core_later` gives
+`1880 Q` and `1994 Q`, and `five_receptions_sharpen_later` the rest). -/
 theorem five_receptions_chart_later {Q σA σB σC σD σE : ℝ} (hQ : 0 < Q)
     (hσA : |σA - 3072 * Q - 1024 * Q * (15 / 2)| ≤ 64 * Q)
     (hσB : |σB - 3072 * Q - 1024 * Q * (75 / 4)| ≤ 64 * Q)
@@ -255,7 +261,7 @@ theorem five_receptions_chart_later {Q σA σB σC σD σE : ℝ} (hQ : 0 < Q)
         |‖y - fivePlace Q (-45 / 4) 0 15‖ - (σC - T)| ≤ 64 * Q →
         |‖y - fivePlace Q (5 / 4) 10 5‖ - (σD - T)| ≤ 64 * Q →
         |‖y - fivePlace Q 10 0 0‖ - (σE - T)| ≤ 76 * Q →
-        ‖y‖ ≤ 1880 * Q ∧ |T - 3072 * Q| ≤ 1994 * Q := by
+        ‖y‖ ≤ 715 * Q ∧ |T - 3072 * Q| ≤ 362 * Q := by
   have nA : ‖fivePlace Q (15 / 2) 0 0‖ = 1024 * Q * (15 / 2) :=
     norm_fivePlace hQ.le (by norm_num) (by norm_num)
   have nB : ‖fivePlace Q (-45 / 4) 15 0‖ = 1024 * Q * (75 / 4) :=
@@ -278,29 +284,37 @@ theorem five_receptions_chart_later {Q σA σB σC σD σE : ℝ} (hQ : 0 < Q)
     exact hσD
   · rw [zero_sub, norm_neg, nE, abs_sub_comm]
     exact hσE
-  · rw [sh σA T] at hA
-    rw [sh σB T] at hB
-    rw [sh σC T] at hC
-    rw [sh σD T] at hD
-    rw [sh σE T] at hE
-    refine five_receptions_core_later (y₀ := y 0) (y₁ := y 1) (y₂ := y 2) hQ
-      (norm_le_sum_abs_three y) (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
-      (norm_nonneg _) (norm_nonneg _) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ hσA hσB hσC hσD hσE hA hB
-      hC hD hE
-    · rw [norm_sub_sq_three, fivePlace_zero, fivePlace_one, fivePlace_two]
-      ring
-    · rw [norm_sub_sq_three, fivePlace_zero, fivePlace_one, fivePlace_two]
-      ring
-    · rw [norm_sub_sq_three, fivePlace_zero, fivePlace_one, fivePlace_two]
-      ring
-    · rw [norm_sub_sq_three, fivePlace_zero, fivePlace_one, fivePlace_two]
-    · rw [norm_sub_sq_three, fivePlace_zero, fivePlace_one, fivePlace_two]
-      ring
-    · exact (norm_sub_le _ _).trans_eq (by rw [nA])
-    · exact (norm_sub_le _ _).trans_eq (by rw [nB])
-    · exact (norm_sub_le _ _).trans_eq (by rw [nC])
-    · exact (norm_sub_le _ _).trans_eq (by rw [nD])
-    · exact (norm_sub_le _ _).trans_eq (by rw [nE])
+  · have hA' := hA
+    have hB' := hB
+    have hC' := hC
+    have hD' := hD
+    have hE' := hE
+    rw [sh σA T] at hA'
+    rw [sh σB T] at hB'
+    rw [sh σC T] at hC'
+    rw [sh σD T] at hD'
+    rw [sh σE T] at hE'
+    have hcrude : ‖y‖ ≤ 1880 * Q ∧ |T - 3072 * Q| ≤ 1994 * Q := by
+      refine five_receptions_core_later (y₀ := y 0) (y₁ := y 1) (y₂ := y 2) hQ
+        (norm_le_sum_abs_three y) (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
+        (norm_nonneg _) (norm_nonneg _) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ hσA hσB hσC hσD hσE hA' hB'
+        hC' hD' hE'
+      · rw [norm_sub_sq_three, fivePlace_zero, fivePlace_one, fivePlace_two]
+        ring
+      · rw [norm_sub_sq_three, fivePlace_zero, fivePlace_one, fivePlace_two]
+        ring
+      · rw [norm_sub_sq_three, fivePlace_zero, fivePlace_one, fivePlace_two]
+        ring
+      · rw [norm_sub_sq_three, fivePlace_zero, fivePlace_one, fivePlace_two]
+      · rw [norm_sub_sq_three, fivePlace_zero, fivePlace_one, fivePlace_two]
+        ring
+      · exact (norm_sub_le _ _).trans_eq (by rw [nA])
+      · exact (norm_sub_le _ _).trans_eq (by rw [nB])
+      · exact (norm_sub_le _ _).trans_eq (by rw [nC])
+      · exact (norm_sub_le _ _).trans_eq (by rw [nD])
+      · exact (norm_sub_le _ _).trans_eq (by rw [nE])
+    exact five_receptions_sharpen_later (T₀ := 3072 * Q) hQ hcrude.1 hσA hσB hσC hσD hA hB hC
+      hD
 
 /-- ★ **The boost of the second event.** In units where the messengers' speed is `1`, the
 event at the resting time `1024 Q · 15/4` and the place `1024 Q · (9/4, 0, 0)` is carried by
@@ -314,6 +328,23 @@ theorem boostD_second_event (Q : ℝ) :
   · simp only [boostD, hn, boostGamma_three_fifths]
     ring
   · simp only [boostD, hn, boostGamma_three_fifths]
+    ext k
+    fin_cases k <;> (simp [fivePlace, fiveDir]; try ring)
+
+/-- **The Galilean change of frame** by the velocity `v` along `n`: the time is kept and the
+place moves back by `v t n`. The `3 + 1` form of `galileo` (`GalileanTransformation.lean`). -/
+def galileoD (n : EuclideanSpace ℝ (Fin 3)) (v : ℝ) (e : ℝ × EuclideanSpace ℝ (Fin 3)) :
+    ℝ × EuclideanSpace ℝ (Fin 3) :=
+  (e.1, e.2 - (v * e.1) • n)
+
+/-- The Galilean change of frame by `3/5` along the first axis carries the second event to the
+time `1024 Q · 15/4 = 3840 Q` and the place `0`: the boost's place, `768 Q` later. -/
+theorem galileoD_second_event (Q : ℝ) :
+    galileoD fiveDir (3 / 5) (1024 * Q * (15 / 4), fivePlace Q (9 / 4) 0 0) = (3840 * Q, 0) := by
+  refine Prod.ext ?_ ?_
+  · simp only [galileoD]
+    ring
+  · simp only [galileoD]
     ext k
     fin_cases k <;> (simp [fivePlace, fiveDir]; try ring)
 
@@ -338,8 +369,9 @@ that they cross at the second event. For reading times `t' j` within `4800 Q/480
 `4800 Q` and `tE'` within `6080 Q/24000` of `6080 Q` there are tick counts `N j`, `NE`, each of
 its own flow, whose corrected readings `movReading Q (N · 2π/(16/Q)) c₀`, with the same
 offsets as for the first event, are fitted by the boost `(3072 Q, 0)` of the second event
-within `64 Q` (`76 Q` for the fifth); and every `T` and `y` that fit them have
-`‖y‖ ≤ 1880 Q` and `|T − 3072 Q| ≤ 1994 Q`. -/
+within `64 Q` (`76 Q` for the fifth); every `T` and `y` that fit them have
+`‖y‖ ≤ 715 Q` and `|T − 3072 Q| ≤ 362 Q`; and the Galilean image `(3840 Q, 0)` of the event
+does not fit them. -/
 theorem torus_second_event_chart {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 ≤ Q)
     (e₁ : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) ≃ Fin (a + 1))
     (e₂ : ((Fin 3 → ZMod L) × (Fin 2 × Fin 2)) × Fin 2 ≃ Fin (b + 1)) (t' : Fin 4 → ℝ)
@@ -392,7 +424,7 @@ theorem torus_second_event_chart {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 �
             - (movReading Q ((N 3 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 1 - 3072 * Q)| ≤ 64 * Q
         ∧ |‖(0 : EuclideanSpace ℝ (Fin 3)) - fivePlace Q 10 0 0‖
             - (movReading Q ((NE : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 8 - 3072 * Q)| ≤ 76 * Q)
-      ∧ ∀ (T : ℝ) (y : EuclideanSpace ℝ (Fin 3)),
+      ∧ (∀ (T : ℝ) (y : EuclideanSpace ℝ (Fin 3)),
         |‖y - fivePlace Q (15 / 2) 0 0‖
           - (movReading Q ((N 0 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 6 - T)| ≤ 64 * Q →
         |‖y - fivePlace Q (-45 / 4) 15 0‖
@@ -403,7 +435,17 @@ theorem torus_second_event_chart {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 �
           - (movReading Q ((N 3 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 1 - T)| ≤ 64 * Q →
         |‖y - fivePlace Q 10 0 0‖
           - (movReading Q ((NE : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 8 - T)| ≤ 76 * Q →
-        ‖y‖ ≤ 1880 * Q ∧ |T - 3072 * Q| ≤ 1994 * Q := by
+        ‖y‖ ≤ 715 * Q ∧ |T - 3072 * Q| ≤ 362 * Q)
+      ∧ ¬ (|‖(0 : EuclideanSpace ℝ (Fin 3)) - fivePlace Q (15 / 2) 0 0‖
+            - (movReading Q ((N 0 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 6 - 3840 * Q)| ≤ 64 * Q
+        ∧ |‖(0 : EuclideanSpace ℝ (Fin 3)) - fivePlace Q (-45 / 4) 15 0‖
+            - (movReading Q ((N 1 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) (-9) - 3840 * Q)| ≤ 64 * Q
+        ∧ |‖(0 : EuclideanSpace ℝ (Fin 3)) - fivePlace Q (-45 / 4) 0 15‖
+            - (movReading Q ((N 2 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) (-9) - 3840 * Q)| ≤ 64 * Q
+        ∧ |‖(0 : EuclideanSpace ℝ (Fin 3)) - fivePlace Q (5 / 4) 10 5‖
+            - (movReading Q ((N 3 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 1 - 3840 * Q)| ≤ 64 * Q
+        ∧ |‖(0 : EuclideanSpace ℝ (Fin 3)) - fivePlace Q 10 0 0‖
+            - (movReading Q ((NE : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 8 - 3840 * Q)| ≤ 76 * Q) := by
   have hQr : (10 ^ 40 : ℝ) ≤ Q := by exact_mod_cast hQ
   have hQ0 : (0 : ℝ) < Q := by linarith [show (0 : ℝ) < 10 ^ 40 by positivity]
   choose N hN hX using fun j =>
@@ -435,7 +477,11 @@ theorem torus_second_event_chart {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 �
     rw [movReading, abs_le]
     constructor <;> linarith [hE.1, hE.2]
   obtain ⟨hfit, hchart⟩ := five_receptions_chart_later hQ0 hσA hσB hσC hσD hσE
-  refine ⟨N, NE, fun j => ?_, ?_, hfit, hchart⟩
+  refine ⟨N, NE, fun j => ?_, ?_, hfit, hchart, ?_⟩
+  rotate_left 2
+  · rintro ⟨gA, gB, gC, gD, gE⟩
+    have h := abs_le.1 (hchart (3840 * Q) 0 gA gB gC gD gE).2
+    linarith [h.2]
   · rw [gateOp_translate _ _ (show recSite L Q j = recSiteLater L Q j + laterStart L Q j by
       simp [laterStart])]
     exact hN j
@@ -446,9 +492,11 @@ theorem torus_second_event_chart {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 �
 set_option maxHeartbeats 1600000 in
 /-- ★★★ **Two events, one boost.** The boost by `3/5` along the first axis carries the first
 event (the origin) to the origin and the second (the resting time `1024 Q · 15/4`, the place
-`1024 Q · (9/4, 0, 0)`) to `(3072 Q, 0)`; and the five clocks of the moving group chart each
+`1024 Q · (9/4, 0, 0)`) to `(3072 Q, 0)`, where the Galilean change of frame gives
+`(3840 Q, 0)`; and the five clocks of the moving group chart each
 event from tick counts within bounds of its boost: `torus_moving_group_chart` for the first,
-`torus_second_event_chart` for the second, with the same clocks, places and offsets. -/
+`torus_second_event_chart` for the second, with the same clocks, places and offsets; the
+Galilean image of the second event does not fit its readings. -/
 theorem torus_two_events_one_boost {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 ≤ Q)
     (e₁ : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) ≃ Fin (a + 1))
     (e₂ : ((Fin 3 → ZMod L) × (Fin 2 × Fin 2)) × Fin 2 ≃ Fin (b + 1)) (t t' : Fin 4 → ℝ)
@@ -463,6 +511,8 @@ theorem torus_two_events_one_boost {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 
     boostD fiveDir (3 / 5) 0 = 0
       ∧ boostD fiveDir (3 / 5) (1024 * (Q : ℝ) * (15 / 4), fivePlace (Q : ℝ) (9 / 4) 0 0)
         = (3072 * (Q : ℝ), 0)
+      ∧ galileoD fiveDir (3 / 5) (1024 * (Q : ℝ) * (15 / 4), fivePlace (Q : ℝ) (9 / 4) 0 0)
+        = (3840 * (Q : ℝ), 0)
       ∧ (∃ (N : Fin 4 → ℕ) (NE : ℕ),
       (∀ j, IsTickCount {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ readyArc 2}
         {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ displayArc}
@@ -519,7 +569,7 @@ theorem torus_two_events_one_boost {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 
           - (movReading Q ((N 3 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 1 - T)| ≤ 52 * Q →
         |‖y - fivePlace Q 10 0 0‖
           - (movReading Q ((NE : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 8 - T)| ≤ 68 * Q →
-        ‖y‖ ≤ 1536 * Q ∧ |T| ≤ 1741 * Q)
+        ‖y‖ ≤ 537 * Q ∧ |T| ≤ 264 * Q)
       ∧ (∃ (N : Fin 4 → ℕ) (NE : ℕ),
       (∀ j, IsTickCount {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ readyArc 2}
         {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ displayArc}
@@ -565,7 +615,7 @@ theorem torus_two_events_one_boost {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 
             - (movReading Q ((N 3 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 1 - 3072 * Q)| ≤ 64 * Q
         ∧ |‖(0 : EuclideanSpace ℝ (Fin 3)) - fivePlace Q 10 0 0‖
             - (movReading Q ((NE : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 8 - 3072 * Q)| ≤ 76 * Q)
-      ∧ ∀ (T : ℝ) (y : EuclideanSpace ℝ (Fin 3)),
+      ∧ (∀ (T : ℝ) (y : EuclideanSpace ℝ (Fin 3)),
         |‖y - fivePlace Q (15 / 2) 0 0‖
           - (movReading Q ((N 0 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 6 - T)| ≤ 64 * Q →
         |‖y - fivePlace Q (-45 / 4) 15 0‖
@@ -576,8 +626,18 @@ theorem torus_two_events_one_boost {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 
           - (movReading Q ((N 3 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 1 - T)| ≤ 64 * Q →
         |‖y - fivePlace Q 10 0 0‖
           - (movReading Q ((NE : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 8 - T)| ≤ 76 * Q →
-        ‖y‖ ≤ 1880 * Q ∧ |T - 3072 * Q| ≤ 1994 * Q) :=
-  ⟨boostD_fiveDir_zero, boostD_second_event (Q : ℝ),
+        ‖y‖ ≤ 715 * Q ∧ |T - 3072 * Q| ≤ 362 * Q)
+      ∧ ¬ (|‖(0 : EuclideanSpace ℝ (Fin 3)) - fivePlace Q (15 / 2) 0 0‖
+            - (movReading Q ((N 0 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 6 - 3840 * Q)| ≤ 64 * Q
+        ∧ |‖(0 : EuclideanSpace ℝ (Fin 3)) - fivePlace Q (-45 / 4) 15 0‖
+            - (movReading Q ((N 1 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) (-9) - 3840 * Q)| ≤ 64 * Q
+        ∧ |‖(0 : EuclideanSpace ℝ (Fin 3)) - fivePlace Q (-45 / 4) 0 15‖
+            - (movReading Q ((N 2 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) (-9) - 3840 * Q)| ≤ 64 * Q
+        ∧ |‖(0 : EuclideanSpace ℝ (Fin 3)) - fivePlace Q (5 / 4) 10 5‖
+            - (movReading Q ((N 3 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 1 - 3840 * Q)| ≤ 64 * Q
+        ∧ |‖(0 : EuclideanSpace ℝ (Fin 3)) - fivePlace Q 10 0 0‖
+            - (movReading Q ((NE : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 8 - 3840 * Q)| ≤ 76 * Q)) :=
+  ⟨boostD_fiveDir_zero, boostD_second_event (Q : ℝ), galileoD_second_event (Q : ℝ),
     torus_moving_group_chart hL hQ e₁ e₂ t ht1 ht2 htE1 htE2,
     torus_second_event_chart hL hQ e₁ e₂ t' ht1' ht2' htE1' htE2'⟩
 

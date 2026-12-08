@@ -31,7 +31,8 @@ readings locate it there within stated bounds.
 * ★★★ `torus_moving_group_chart` — **there are five tick counts, each of its own flow, such
   that the origin at the time `0` fits the five corrected readings within `52 Q` (`68 Q` for
   the fifth), and every time `T` and place `y` of the group's frame that fit them within
-  those tolerances have `‖y‖ ≤ 1536 Q` and `|T| ≤ 1741 Q`.** The clocks rest in the group's
+  those tolerances have `‖y‖ ≤ 537 Q` and `|T| ≤ 264 Q`** (since UD-338; `1536 Q` and
+  `1741 Q` before). The clocks rest in the group's
   frame between `7680 Q` and `19200 Q` from the origin.
 
 ## Exact scope
@@ -46,8 +47,8 @@ readings locate it there within stated bounds.
   places and the ideal readings that the chart's tolerances are about are those of the boost
   of the resting frame's starts and arrival times (`five_receptions_frame`).
 * **Five runs.** Each clock has its own flow; the five are not put in one arena here.
-* **The bound is about `8%` to `20%` of the clocks' distances**, from reading errors of
-  about `0.4%`. No estimator is computed: the statement is about every point that fits.
+* **The bound is about `3%` to `7%` of the clocks' distances** (since UD-338), from reading
+  errors of `52 Q` (`68 Q` for the fifth). No estimator is computed: the statement is about every point that fits.
 * **Each clock's own velocity is along the first axis; flow times (UA-7).** UO-17, UO-29 and
   UO-30 are not met.
 
@@ -87,7 +88,7 @@ one started at `(8192 Q, 0, 0)`, met by the messenger `0` at `5120 Q`. For readi
 the windows there are tick counts `N j` and `NE`, each of its own flow, such that, with the
 corrected readings `σ = movReading Q (N · 2π/(16/Q)) c₀`: the origin at the time `0` fits the
 five readings within `52 Q` (`68 Q` for the fifth), and every `T` and `y` that fit them
-within those tolerances have `‖y‖ ≤ 1536 Q` and `|T| ≤ 1741 Q`. -/
+within those tolerances have `‖y‖ ≤ 537 Q` and `|T| ≤ 264 Q`. -/
 theorem torus_moving_group_chart {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 ≤ Q)
     (e₁ : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) ≃ Fin (a + 1))
     (e₂ : ((Fin 3 → ZMod L) × (Fin 2 × Fin 2)) × Fin 2 ≃ Fin (b + 1)) (t : Fin 4 → ℝ)
@@ -151,7 +152,7 @@ theorem torus_moving_group_chart {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 �
           - (movReading Q ((N 3 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 1 - T)| ≤ 52 * Q →
         |‖y - fivePlace Q 10 0 0‖
           - (movReading Q ((NE : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 8 - T)| ≤ 68 * Q →
-        ‖y‖ ≤ 1536 * Q ∧ |T| ≤ 1741 * Q := by
+        ‖y‖ ≤ 537 * Q ∧ |T| ≤ 264 * Q := by
   have hQr : (10 ^ 40 : ℝ) ≤ Q := by exact_mod_cast hQ
   have hQ0 : (0 : ℝ) < Q := by linarith [show (0 : ℝ) < 10 ^ 40 by positivity]
   choose N hN hX using fun j =>

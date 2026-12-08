@@ -27818,4 +27818,40 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_two_events_one_boost
 
+/-- info: 'CSD.RecordLayer.norm_sub_sub_first_order_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_sub_sub_first_order_mem
+
+/-- info: 'CSD.RecordLayer.inner_fivePlace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.inner_fivePlace
+
+/-- info: 'CSD.RecordLayer.fivePlace_first_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fivePlace_first_order
+
+/-- info: 'CSD.RecordLayer.norm_le_of_abs_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_le_of_abs_three
+
+/-- info: 'CSD.RecordLayer.four_receptions_first_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.four_receptions_first_order
+
+/-- info: 'CSD.RecordLayer.five_receptions_sharpen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.five_receptions_sharpen
+
+/-- info: 'CSD.RecordLayer.five_receptions_sharpen_later' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.five_receptions_sharpen_later
+
+/-- info: 'CSD.RecordLayer.galileoD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.galileoD
+
+/-- info: 'CSD.RecordLayer.galileoD_second_event' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.galileoD_second_event
+
 end CSD.Tests.AxiomAudit
