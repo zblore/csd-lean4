@@ -35,6 +35,12 @@ equations give is solved outright, so the geometry constant is explicit.
   tolerances, and every `(T, y)` that fits them within those tolerances has
   `‖y‖ ≤ 1536 Q` and `|T| ≤ 1741 Q`.** The observers are between `7680 Q` and `19200 Q` from
   the origin.
+* `fiveDir`, `norm_fiveDir`, `inner_fiveDir_fivePlace`, `boostGamma_three_fifths`,
+  ★★ `five_reception_frame`, `boostD_fiveDir_zero`, ★★★ `five_receptions_frame` (since
+  UD-335) — **the places and readings above are the boost's**: from the starts in the resting
+  frame and the resting arrival times, each reception is future null from the origin, the
+  group-frame places are `comovingPlace` of the starts, the corrected readings are those of
+  `boostD_started_worldline`, and the boosted event is the origin at the read distances.
 
 ## Exact scope
 
@@ -47,9 +53,9 @@ equations give is solved outright, so the geometry constant is explicit.
   reading errors of `0.4%` give through this configuration; no better configuration is
   sought.
 * **No estimator**: the statement is about every point that fits.
-* **The places and readings of the group's frame are entered as numbers.** That they are
-  `comovingPlace` of the starts and the corrected readings of `boostD_started_worldline` for
-  the velocity `3/5` is the arithmetic of the paragraph above and is not a theorem here.
+* **The places and readings of the group's frame are the boost's** (`five_receptions_frame`,
+  since UD-335): computed from the starts in the resting frame, the arrival times and the
+  velocity `3/5`, which are supplied.
 
 References: `specs/BACKLOG.md` #444; `specs/unified-record-spacetime-plan.md` (UO-29, UO-30,
 UD-323, UD-324, UD-329, UD-333); `RecordLayer/ReceptionChart.lean` (`reception_unique`,
@@ -291,5 +297,129 @@ theorem five_receptions_chart {Q σA σB σC σD σE : ℝ} (hQ : 0 < Q)
     · exact (norm_sub_le _ _).trans_eq (by rw [nC])
     · exact (norm_sub_le _ _).trans_eq (by rw [nD])
     · exact (norm_sub_le _ _).trans_eq (by rw [nE])
+
+/-! ### The numbers of the group's frame from the boost -/
+
+/-- The direction of motion: the first axis. -/
+def fiveDir : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 0 1
+
+theorem norm_fiveDir : ‖fiveDir‖ = 1 := by
+  simp [fiveDir]
+
+theorem inner_fiveDir_fivePlace (Q a b c : ℝ) : ⟪fiveDir, fivePlace Q a b c⟫ = 1024 * Q * a := by
+  simp [fiveDir, fivePlace, EuclideanSpace.inner_single_left]
+
+/-- The Lorentz factor of the speed `3/5` is `5/4`. -/
+theorem boostGamma_three_fifths : boostGamma (3 / 5) = 5 / 4 := by
+  rw [boostGamma, show (1 : ℝ) - (3 / 5) ^ 2 = (4 / 5) ^ 2 by norm_num,
+    Real.sqrt_sq (by norm_num)]
+  norm_num
+
+/-- ★★ **One reception, from the boost.** An observer of the group moving along the first
+axis at `3/5` starts at `1024 Q · (a, b, c)` with the others. A messenger from the origin at
+the start reaches it at the resting time `1024 Q · t` exactly when
+`(a + 3t/5)² + b² + c² = t²`, `t ≥ 0`. Then the reception is future null from the origin; the
+observer rests in the group's frame at `1024 Q · (5a/4, b, c)`; and its reading, corrected
+for the common start, is `1024 Q · (4t/5 − 3a/4)`. -/
+theorem five_reception_frame {Q a b c t : ℝ} (ht : 0 ≤ t) (hQ : 0 ≤ Q)
+    (h : (a + 3 / 5 * t) ^ 2 + b ^ 2 + c ^ 2 = t ^ 2) :
+    minkowskiSqD (((1024 * Q * t, fivePlace Q a b c + (3 / 5 * (1024 * Q * t)) • fiveDir)
+        : ℝ × EuclideanSpace ℝ (Fin 3)) - 0) = 0
+      ∧ 0 ≤ (((1024 * Q * t, fivePlace Q a b c + (3 / 5 * (1024 * Q * t)) • fiveDir)
+        : ℝ × EuclideanSpace ℝ (Fin 3)) - 0).1
+      ∧ comovingPlace fiveDir (3 / 5) (fivePlace Q a b c) = fivePlace Q (5 / 4 * a) b c
+      ∧ 1024 * Q * t / boostGamma (3 / 5)
+          - 3 / 5 * ⟪fiveDir, comovingPlace fiveDir (3 / 5) (fivePlace Q a b c)⟫
+        = 1024 * Q * (4 / 5 * t - 3 / 4 * a) := by
+  have hplace : comovingPlace fiveDir (3 / 5) (fivePlace Q a b c)
+      = fivePlace Q (5 / 4 * a) b c := by
+    rw [comovingPlace, inner_fiveDir_fivePlace, boostGamma_three_fifths]
+    ext k
+    fin_cases k <;> (simp [fivePlace, fiveDir]; try ring)
+  refine ⟨?_, ?_, hplace, ?_⟩
+  · rw [sub_zero, minkowskiSqD_eq]
+    have h2 := norm_sub_sq_three (fivePlace Q a b c + (3 / 5 * (1024 * Q * t)) • fiveDir) 0
+    rw [sub_zero] at h2
+    dsimp only
+    rw [h2]
+    simp [fivePlace, fiveDir]
+    linear_combination (-(1024 * Q) ^ 2) * h
+  · rw [sub_zero]
+    exact mul_nonneg (by positivity) ht
+  · rw [hplace, inner_fiveDir_fivePlace, boostGamma_three_fifths]
+    ring
+
+/-- The boost of the common start is the common start. -/
+theorem boostD_fiveDir_zero :
+    boostD fiveDir (3 / 5) (0 : ℝ × EuclideanSpace ℝ (Fin 3)) = 0 := by
+  simp [boostD]
+
+/-- ★★★ **The five numbers of the chart are the boost's.** For the five observers of the
+group moving at `3/5` along the first axis, started with the others at `1024 Q` times
+`(6, 0, 0)`, `(−9, 15, 0)`, `(−9, 0, 15)`, `(1, 10, 5)`, `(8, 0, 0)`, and messengers from the
+origin at the start reaching them at the resting times `1024 Q` times `15, 15, 15, 15, 20`:
+each reception is future null from the origin; the observers rest in the group's frame at the
+places of `five_receptions_chart`; their corrected readings are its values; and the boost of
+the event is the origin, at the distance from each place that the reading less its time
+gives (`reception_chart_boostD`). -/
+theorem five_receptions_frame {Q : ℝ} (hQ : 0 ≤ Q) :
+    comovingPlace fiveDir (3 / 5) (fivePlace Q 6 0 0) = fivePlace Q (15 / 2) 0 0
+      ∧ comovingPlace fiveDir (3 / 5) (fivePlace Q (-9) 15 0) = fivePlace Q (-45 / 4) 15 0
+      ∧ comovingPlace fiveDir (3 / 5) (fivePlace Q (-9) 0 15) = fivePlace Q (-45 / 4) 0 15
+      ∧ comovingPlace fiveDir (3 / 5) (fivePlace Q 1 10 5) = fivePlace Q (5 / 4) 10 5
+      ∧ comovingPlace fiveDir (3 / 5) (fivePlace Q 8 0 0) = fivePlace Q 10 0 0
+      ∧ boostD fiveDir (3 / 5) 0 = 0
+      ∧ ‖(boostD fiveDir (3 / 5) 0).2 - fivePlace Q (15 / 2) 0 0‖
+          = 1024 * Q * (15 / 2) - (boostD fiveDir (3 / 5) 0).1
+      ∧ ‖(boostD fiveDir (3 / 5) 0).2 - fivePlace Q (-45 / 4) 15 0‖
+          = 1024 * Q * (75 / 4) - (boostD fiveDir (3 / 5) 0).1
+      ∧ ‖(boostD fiveDir (3 / 5) 0).2 - fivePlace Q (-45 / 4) 0 15‖
+          = 1024 * Q * (75 / 4) - (boostD fiveDir (3 / 5) 0).1
+      ∧ ‖(boostD fiveDir (3 / 5) 0).2 - fivePlace Q (5 / 4) 10 5‖
+          = 1024 * Q * (45 / 4) - (boostD fiveDir (3 / 5) 0).1
+      ∧ ‖(boostD fiveDir (3 / 5) 0).2 - fivePlace Q 10 0 0‖
+          = 1024 * Q * 10 - (boostD fiveDir (3 / 5) 0).1 := by
+  have hn := norm_fiveDir
+  have hv : |(3 / 5 : ℝ)| < 1 := by norm_num [abs_of_pos]
+  obtain ⟨nA, fA, pA, rA⟩ := five_reception_frame (a := 6) (b := 0) (c := 0) (t := 15)
+    (by norm_num) hQ (by norm_num)
+  obtain ⟨nB, fB, pB, rB⟩ := five_reception_frame (a := -9) (b := 15) (c := 0) (t := 15)
+    (by norm_num) hQ (by norm_num)
+  obtain ⟨nC, fC, pC, rC⟩ := five_reception_frame (a := -9) (b := 0) (c := 15) (t := 15)
+    (by norm_num) hQ (by norm_num)
+  obtain ⟨nD, fD, pD, rD⟩ := five_reception_frame (a := 1) (b := 10) (c := 5) (t := 15)
+    (by norm_num) hQ (by norm_num)
+  obtain ⟨nE, fE, pE, rE⟩ := five_reception_frame (a := 8) (b := 0) (c := 0) (t := 20)
+    (by norm_num) hQ (by norm_num)
+  have rd : ∀ {a b c t : ℝ} {q : EuclideanSpace ℝ (Fin 3)} {r : ℝ},
+      minkowskiSqD (((1024 * Q * t, fivePlace Q a b c + (3 / 5 * (1024 * Q * t)) • fiveDir)
+        : ℝ × EuclideanSpace ℝ (Fin 3)) - 0) = 0 →
+      0 ≤ (((1024 * Q * t, fivePlace Q a b c + (3 / 5 * (1024 * Q * t)) • fiveDir)
+        : ℝ × EuclideanSpace ℝ (Fin 3)) - 0).1 →
+      comovingPlace fiveDir (3 / 5) (fivePlace Q a b c) = q →
+      1024 * Q * t / boostGamma (3 / 5)
+          - 3 / 5 * ⟪fiveDir, comovingPlace fiveDir (3 / 5) (fivePlace Q a b c)⟫ = r →
+      ‖(boostD fiveDir (3 / 5) 0).2 - q‖ = r - (boostD fiveDir (3 / 5) 0).1 :=
+    fun hnull hfut hq hr => by
+      have h := reception_boostD hn hv
+        (boostD_started_worldline hn hv (fivePlace Q _ _ _) (1024 * Q * _)) hnull hfut
+      rw [hr, hq] at h
+      exact h
+  have pA' : comovingPlace fiveDir (3 / 5) (fivePlace Q 6 0 0) = fivePlace Q (15 / 2) 0 0 :=
+    pA.trans (by norm_num)
+  have pB' : comovingPlace fiveDir (3 / 5) (fivePlace Q (-9) 15 0)
+      = fivePlace Q (-45 / 4) 15 0 := pB.trans (by norm_num)
+  have pC' : comovingPlace fiveDir (3 / 5) (fivePlace Q (-9) 0 15)
+      = fivePlace Q (-45 / 4) 0 15 := pC.trans (by norm_num)
+  have pD' : comovingPlace fiveDir (3 / 5) (fivePlace Q 1 10 5) = fivePlace Q (5 / 4) 10 5 :=
+    pD.trans (by norm_num)
+  have pE' : comovingPlace fiveDir (3 / 5) (fivePlace Q 8 0 0) = fivePlace Q 10 0 0 :=
+    pE.trans (by norm_num)
+  refine ⟨pA', pB', pC', pD', pE', boostD_fiveDir_zero, ?_, ?_, ?_, ?_, ?_⟩
+  · exact (rd nA fA pA' rA).trans (by ring)
+  · exact (rd nB fB pB' rB).trans (by ring)
+  · exact (rd nC fC pC' rC).trans (by ring)
+  · exact (rd nD fD pD' rD).trans (by ring)
+  · exact (rd nE fE pE' rE).trans (by ring)
 
 end CSD.RecordLayer

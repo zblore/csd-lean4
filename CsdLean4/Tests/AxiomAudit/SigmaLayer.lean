@@ -27768,4 +27768,14 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_moving_group_chart
 
+/-! #444, twenty-fourth brick: the numbers of the five-clock chart from the boost (`RecordLayer/ReceptionChartFive.lean`). -/
+
+/-- info: 'CSD.RecordLayer.five_reception_frame' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.five_reception_frame
+
+/-- info: 'CSD.RecordLayer.five_receptions_frame' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.five_receptions_frame
+
 end CSD.Tests.AxiomAudit

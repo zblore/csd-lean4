@@ -42,7 +42,9 @@ readings locate it there within stated bounds.
   exhibited, so the transformation is tested at one event only.
 * **Supplied to the observers**: the group's velocity `3/5`, the places of the five clocks in
   the group's frame, that they were started together in the lattice's frame, the rest tick
-  and the lattice's speed `4`. The offsets are computed from the first two.
+  and the lattice's speed `4`. The offsets are computed from the first two. Since UD-335 the
+  places and the ideal readings that the chart's tolerances are about are those of the boost
+  of the resting frame's starts and arrival times (`five_receptions_frame`).
 * **Five runs.** Each clock has its own flow; the five are not put in one arena here.
 * **The bound is about `8%` to `20%` of the clocks' distances**, from reading errors of
   about `0.4%`. No estimator is computed: the statement is about every point that fits.
