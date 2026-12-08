@@ -27788,4 +27788,34 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_moving_group_chart_one_run
 
+/-! #444, twenty-sixth brick: two events, one boost (`RecordLayer/UnifiedTorusLaterEvent.lean`, `RecordLayer/UnifiedTorusTwoEvents.lean`). -/
+
+/-- info: 'CSD.RecordLayer.torus_reception_clock_later' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_reception_clock_later
+
+/-- info: 'CSD.RecordLayer.torus_moving_clock_later' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moving_clock_later
+
+/-- info: 'CSD.RecordLayer.gateOp_translate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gateOp_translate
+
+/-- info: 'CSD.RecordLayer.five_receptions_chart_later' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.five_receptions_chart_later
+
+/-- info: 'CSD.RecordLayer.boostD_second_event' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boostD_second_event
+
+/-- info: 'CSD.RecordLayer.torus_second_event_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_second_event_chart
+
+/-- info: 'CSD.RecordLayer.torus_two_events_one_boost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_two_events_one_boost
+
 end CSD.Tests.AxiomAudit
