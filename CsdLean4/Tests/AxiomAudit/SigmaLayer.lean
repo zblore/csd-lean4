@@ -27854,4 +27854,84 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.galileoD_second_event
 
+/-- info: 'CSD.RecordLayer.fivePlace_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fivePlace_add
+
+/-- info: 'CSD.RecordLayer.fivePlace_first_order_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fivePlace_first_order_far
+
+/-- info: 'CSD.RecordLayer.rest_four_first_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rest_four_first_order
+
+/-- info: 'CSD.RecordLayer.rest_receptions_core_first' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rest_receptions_core_first
+
+/-- info: 'CSD.RecordLayer.rest_receptions_core_second' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rest_receptions_core_second
+
+/-- info: 'CSD.RecordLayer.rest_receptions_fit_first' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rest_receptions_fit_first
+
+/-- info: 'CSD.RecordLayer.rest_receptions_fit_second' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rest_receptions_fit_second
+
+/-- info: 'CSD.RecordLayer.rest_receptions_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rest_receptions_chart
+
+/-- info: 'CSD.RecordLayer.rest_receptions_chart_later' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rest_receptions_chart_later
+
+/-- info: 'CSD.RecordLayer.boostD_fiveDir_coords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boostD_fiveDir_coords
+
+/-- info: 'CSD.RecordLayer.boostD_fiveDir_chart_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boostD_fiveDir_chart_near
+
+/-- info: 'CSD.RecordLayer.gateOp_translate_sites' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gateOp_translate_sites
+
+/-- info: 'CSD.RecordLayer.restLaterSite' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.restLaterSite
+
+/-- info: 'CSD.RecordLayer.meetLaterSite' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.meetLaterSite
+
+/-- info: 'CSD.RecordLayer.restReading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.restReading
+
+/-- info: 'CSD.RecordLayer.fast_reading_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fast_reading_le
+
+/-- info: 'CSD.RecordLayer.meet_reading_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.meet_reading_le
+
+/-- info: 'CSD.RecordLayer.torus_rest_first_event_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_rest_first_event_chart
+
+/-- info: 'CSD.RecordLayer.torus_rest_second_event_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_rest_second_event_chart
+
+/-- info: 'CSD.RecordLayer.torus_two_groups_second_event' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_two_groups_second_event
+
 end CSD.Tests.AxiomAudit

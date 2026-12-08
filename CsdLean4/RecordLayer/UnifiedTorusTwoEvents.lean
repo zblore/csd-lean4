@@ -445,7 +445,8 @@ theorem torus_second_event_chart {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 �
         ∧ |‖(0 : EuclideanSpace ℝ (Fin 3)) - fivePlace Q (5 / 4) 10 5‖
             - (movReading Q ((N 3 : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 1 - 3840 * Q)| ≤ 64 * Q
         ∧ |‖(0 : EuclideanSpace ℝ (Fin 3)) - fivePlace Q 10 0 0‖
-            - (movReading Q ((NE : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 8 - 3840 * Q)| ≤ 76 * Q) := by
+            - (movReading Q ((NE : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 8 - 3840 * Q)| ≤ 76 * Q)
+      := by
   have hQr : (10 ^ 40 : ℝ) ≤ Q := by exact_mod_cast hQ
   have hQ0 : (0 : ℝ) < Q := by linarith [show (0 : ℝ) < 10 ^ 40 by positivity]
   choose N hN hX using fun j =>

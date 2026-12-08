@@ -61,8 +61,8 @@ equations give is solved outright, so the geometry constant is explicit.
   the places above are already those of the group's frame and the readings are already
   corrected.
 * **The bound is `3%` to `7%` of the observers' distances** (since UD-338; it was `8%` to
-  `20%`), from reading errors of `52 Q` (`68 Q` for the fifth). No better configuration is sought, and the
-  passes are not iterated to their limit (about `518 Q` and `250 Q`).
+  `20%`), from reading errors of `52 Q` (`68 Q` for the fifth). No better configuration is
+  sought, and the passes are not iterated to their limit (about `518 Q` and `250 Q`).
 * **No estimator**: the statement is about every point that fits.
 * **The places and readings of the group's frame are the boost's** (`five_receptions_frame`,
   since UD-335): computed from the starts in the resting frame, the arrival times and the
