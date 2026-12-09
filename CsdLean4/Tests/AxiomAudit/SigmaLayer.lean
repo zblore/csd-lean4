@@ -28258,4 +28258,36 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_moving_family_chart
 
+/-- info: 'CSD.RecordLayer.famMovB_later_reception' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_later_reception
+
+/-- info: 'CSD.RecordLayer.famMovB_later_fifth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_later_fifth
+
+/-- info: 'CSD.RecordLayer.famLaterStart' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famLaterStart
+
+/-- info: 'CSD.RecordLayer.famMovLaterStart' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovLaterStart
+
+/-- info: 'CSD.RecordLayer.famRestLaterSite' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famRestLaterSite
+
+/-- info: 'CSD.RecordLayer.famMeetLaterSite' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMeetLaterSite
+
+/-- info: 'CSD.RecordLayer.torus_moving_family_second_event' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moving_family_second_event
+
+/-- info: 'CSD.RecordLayer.torus_rest_family_second_event' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_rest_family_second_event
+
 end CSD.Tests.AxiomAudit

@@ -32,9 +32,11 @@ places of UD-334 and are met at the flow times `3840 Q k` and `5120 Q k`.
   `151/(10⁷ k)`;
 * `famDevN`, `famDevN_lt`, ★ `flatTailD_famDev_le` — the clock's packets keep their tails below
   `10⁻⁶/k`; `famMovDevice_ne_zero`, `famMovSite`;
-* `fam_near_bound`, `fam_apart_bound` — the gate's geometry along the family;
+* `fam_near_bound`, `fam_apart_bound` — the gate's geometry along the family, for a clock
+  started at any site `Q k · c` and a reading window `T/(W k)`;
 * `famMovB`, ★★ `torus_family_moving_count` — **one moving clock of the family: its count
-  times the rest tick is within `Q · famMovB τ D` of `(4/5) τ Q k`**;
+  times the rest tick is within `Q · famMovB τ D W` of `(4/5) τ Q k`** (generalised to any
+  start and window for the second event, UD-345);
 * `family_mov_reading_le`;
 * ★★★ `torus_moving_family_chart` — **the moving group's chart of the first event along the
   family: five readings within `52 Q` of distances `k` times UD-334's, and every point that
@@ -486,45 +488,43 @@ theorem flatTailD_famDev_le {L Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 �
 
 /-! ### The gate's geometry along the family -/
 
-/-- **Near the meeting** every axis is within the inner gate: the relative angle
-`d y + r (y − τ)` (in units of `π/32768`) is at most `π/(60000 k)` when `|y − τ| ≤ τ/(32000 k)`,
-`r τ = 1024 s` and `2000 |s| + τ ≤ 34000`. -/
-theorem fam_near_bound {k d r s τ y : ℝ} (hk : 1 ≤ k) (hd : |d| ≤ 151 / (10 ^ 7 * k))
-    (hr : r * τ = 1024 * s) (hτ0 : 0 < τ) (hs : 2000 * |s| + τ ≤ 34000)
-    (hy : |y - τ| ≤ τ / (32000 * k)) :
+/-- **Near the meeting** every axis is within the inner gate. In units of `Q k` sites and of
+the angle `π/32768` per unit: if the clock's relative start is `c = r τ`, the reading time `y`
+is within `τ/(W k)` of the meeting time `τ`, the velocity's error is `d`, and
+`60000 (|c|/W + 152 τ/10⁷) ≤ 32768`, then the relative angle is at most `π/(60000 k)`. -/
+theorem fam_near_bound {k d r c τ y W : ℝ} (hk : 1 ≤ k) (hd : |d| ≤ 151 / (10 ^ 7 * k))
+    (hr : r * τ = c) (hτ0 : 0 < τ) (hW : 1000 ≤ W)
+    (hc : 60000 * (|c| / W + 152 * τ / 10 ^ 7) ≤ 32768) (hy : |y - τ| ≤ τ / (W * k)) :
     |d * (Real.pi / 32768 * y) + r * (Real.pi / 32768 * (y - τ))|
       ≤ Real.pi / (20000 * k) - 2 * (Real.pi / (60000 * k)) := by
   have hk0 : 0 < k := by linarith
+  have hW0 : 0 < W := by linarith
   have hπ := Real.pi_pos
-  have hτk : τ / (32000 * k) ≤ τ / 32000 :=
+  have hτk : τ / (W * k) ≤ τ / 1000 :=
     div_le_div_of_nonneg_left hτ0.le (by norm_num) (by nlinarith)
-  have hy1 : y ≤ τ + τ / 32000 := by linarith [(abs_le.1 hy).2]
+  have hy1 : y ≤ τ + τ / 1000 := by linarith [(abs_le.1 hy).2]
   have hy0 : 0 ≤ y := by linarith [(abs_le.1 hy).1]
   have hA : |d * (Real.pi / 32768 * y)|
-      ≤ 151 / (10 ^ 7 * k) * (Real.pi / 32768 * (τ + τ / 32000)) := by
+      ≤ 151 / (10 ^ 7 * k) * (Real.pi / 32768 * (τ + τ / 1000)) := by
     rw [abs_mul, abs_of_nonneg (by positivity : 0 ≤ Real.pi / 32768 * y)]
     exact mul_le_mul hd (mul_le_mul_of_nonneg_left hy1 (by positivity)) (by positivity)
       (by positivity)
-  have hrτ : |r| * τ = 1024 * |s| := by
-    rw [← abs_of_pos hτ0, ← abs_mul, hr, abs_mul]
-    norm_num
-  have hB : |r * (Real.pi / 32768 * (y - τ))| ≤ Real.pi * |s| / (1024000 * k) := by
+  have hrτ : |r| * τ = |c| := by
+    rw [← abs_of_pos hτ0, ← abs_mul, hr]
+  have hB : |r * (Real.pi / 32768 * (y - τ))| ≤ Real.pi * |c| / (32768 * W * k) := by
     rw [abs_mul, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < Real.pi / 32768)]
-    calc |r| * (Real.pi / 32768 * |y - τ|) ≤ |r| * (Real.pi / 32768 * (τ / (32000 * k))) :=
+    calc |r| * (Real.pi / 32768 * |y - τ|) ≤ |r| * (Real.pi / 32768 * (τ / (W * k))) :=
           mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hy (by positivity))
             (abs_nonneg _)
-      _ = Real.pi * (|r| * τ) / (32768 * 32000 * k) := by
+      _ = Real.pi * (|r| * τ) / (32768 * W * k) := by
           field_simp
-      _ = Real.pi * |s| / (1024000 * k) := by
-          rw [hrτ]
-          field_simp
-          ring
+      _ = Real.pi * |c| / (32768 * W * k) := by rw [hrτ]
   refine (abs_add_le _ _).trans ?_
-  have e1 : 151 / (10 ^ 7 * k) * (Real.pi / 32768 * (τ + τ / 32000))
-      = Real.pi / k * (151 * 32001 / (10 ^ 7 * 32768 * 32000) * τ) := by
+  have e1 : 151 / (10 ^ 7 * k) * (Real.pi / 32768 * (τ + τ / 1000))
+      = Real.pi / k * (151 * 1001 / (10 ^ 7 * 32768 * 1000) * τ) := by
     field_simp
     ring
-  have e2 : Real.pi * |s| / (1024000 * k) = Real.pi / k * (|s| / 1024000) := by
+  have e2 : Real.pi * |c| / (32768 * W * k) = Real.pi / k * (|c| / W / 32768) := by
     field_simp
   have e3 : Real.pi / (20000 * k) - 2 * (Real.pi / (60000 * k)) = Real.pi / k * (1 / 60000) := by
     field_simp
@@ -532,62 +532,60 @@ theorem fam_near_bound {k d r s τ y : ℝ} (hk : 1 ≤ k) (hd : |d| ≤ 151 / (
   rw [e1] at hA
   rw [e2] at hB
   rw [e3]
-  have hnum : 151 * 32001 / (10 ^ 7 * 32768 * 32000) * τ + |s| / 1024000 ≤ 1 / 60000 := by
+  have hnum : 151 * 1001 / (10 ^ 7 * 32768 * 1000) * τ + |c| / W / 32768 ≤ 1 / 60000 := by
     linarith
   have := mul_le_mul_of_nonneg_left hnum (by positivity : 0 ≤ Real.pi / k)
   linarith
 
-/-- **Before the meeting** one axis is outside the outer gate: for `0 ≤ y ≤ τ − τ/(D k)` with
-`1 ≤ D ≤ 350 |s|`, the relative angle is more than `π/(12000 k)` and at most `π`. -/
-theorem fam_apart_bound {k d r s τ y D : ℝ} (hk : 1 ≤ k) (hd : |d| ≤ 151 / (10 ^ 7 * k))
-    (hr : r * τ = 1024 * s) (hτ0 : 0 < τ) (hτ : τ ≤ 5120) (hs15 : |s| ≤ 15) (hD1 : 1 ≤ D)
-    (hD : D ≤ 350 * |s|) (hy0 : 0 ≤ y) (hy : y ≤ τ - τ / (D * k)) :
+/-- **Before the meeting** one axis is outside the outer gate: for `0 ≤ y ≤ τ − τ/(D k)`,
+`|c| ≤ 30000` and `32768 < 12000 (|c|/D − 151 τ/10⁷)`, the relative angle is more than
+`π/(12000 k)` and at most `π`. -/
+theorem fam_apart_bound {k d r c τ y D : ℝ} (hk : 1 ≤ k) (hd : |d| ≤ 151 / (10 ^ 7 * k))
+    (hr : r * τ = c) (hτ0 : 0 < τ) (hτ : τ ≤ 6144) (hc : |c| ≤ 30000) (hD1 : 1 ≤ D)
+    (hap : 32768 < 12000 * (|c| / D - 151 * τ / 10 ^ 7)) (hy0 : 0 ≤ y)
+    (hy : y ≤ τ - τ / (D * k)) :
     Real.pi / (20000 * k) + 2 * (Real.pi / (60000 * k))
         < |d * (Real.pi / 32768 * y) + r * (Real.pi / 32768 * (y - τ))|
       ∧ |d * (Real.pi / 32768 * y) + r * (Real.pi / 32768 * (y - τ))| ≤ Real.pi := by
   have hk0 : 0 < k := by linarith
   have hπ := Real.pi_pos
-  have hs0 : 0 < |s| := by linarith
+  have hD0 : 0 < D := by linarith
   have hDk : 0 < D * k := by positivity
   have hyτ : y ≤ τ := hy.trans (by
     have : 0 ≤ τ / (D * k) := by positivity
     linarith)
-  have hA : |d * (Real.pi / 32768 * y)| ≤ 151 / (10 ^ 7 * k) * (Real.pi / 32768 * 5120) := by
+  have hA : |d * (Real.pi / 32768 * y)| ≤ 151 / (10 ^ 7 * k) * (Real.pi / 32768 * τ) := by
     rw [abs_mul, abs_of_nonneg (by positivity : 0 ≤ Real.pi / 32768 * y)]
-    exact mul_le_mul hd (mul_le_mul_of_nonneg_left (hyτ.trans hτ) (by positivity))
+    exact mul_le_mul hd (mul_le_mul_of_nonneg_left hyτ (by positivity))
       (by positivity) (by positivity)
-  have hrτ : |r| * τ = 1024 * |s| := by
-    rw [← abs_of_pos hτ0, ← abs_mul, hr, abs_mul]
-    norm_num
+  have hrτ : |r| * τ = |c| := by
+    rw [← abs_of_pos hτ0, ← abs_mul, hr]
   have hBe : |r * (Real.pi / 32768 * (y - τ))| = |r| * (Real.pi / 32768 * (τ - y)) := by
     rw [abs_mul, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < Real.pi / 32768), abs_sub_comm,
       abs_of_nonneg (by linarith : (0 : ℝ) ≤ τ - y)]
-  have hB0 : Real.pi / k * (|s| / (32 * D)) ≤ |r| * (Real.pi / 32768 * (τ - y)) := by
-    calc Real.pi / k * (|s| / (32 * D)) = Real.pi * (|r| * τ) / (32768 * (D * k)) := by
+  have hB0 : Real.pi / k * (|c| / D / 32768) ≤ |r| * (Real.pi / 32768 * (τ - y)) := by
+    calc Real.pi / k * (|c| / D / 32768) = Real.pi * (|r| * τ) / (32768 * (D * k)) := by
           rw [hrτ]
           field_simp
-          ring
       _ = |r| * (Real.pi / 32768 * (τ / (D * k))) := by
           field_simp
       _ ≤ |r| * (Real.pi / 32768 * (τ - y)) :=
           mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (by linarith) (by positivity))
             (abs_nonneg _)
-  have hB1 : |r| * (Real.pi / 32768 * (τ - y)) ≤ Real.pi * 15 / 32 := by
+  have hB1 : |r| * (Real.pi / 32768 * (τ - y)) ≤ Real.pi * 30000 / 32768 := by
     calc |r| * (Real.pi / 32768 * (τ - y)) ≤ |r| * (Real.pi / 32768 * τ) :=
           mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (by linarith) (by positivity))
             (abs_nonneg _)
       _ = Real.pi / 32768 * (|r| * τ) := by ring
-      _ = Real.pi / 32 * |s| := by rw [hrτ]; ring
-      _ ≤ Real.pi / 32 * 15 := mul_le_mul_of_nonneg_left hs15 (by positivity)
-      _ = Real.pi * 15 / 32 := by ring
-  have hsD : 1 / 11200 ≤ |s| / (32 * D) := by
-    rw [div_le_div_iff₀ (by norm_num) (by positivity)]
-    linarith
+      _ = Real.pi / 32768 * |c| := by rw [hrτ]
+      _ ≤ Real.pi / 32768 * 30000 := mul_le_mul_of_nonneg_left hc (by positivity)
+      _ = Real.pi * 30000 / 32768 := by ring
   have hlow := abs_sub_abs_le_abs_sub (r * (Real.pi / 32768 * (y - τ)))
     (-(d * (Real.pi / 32768 * y)))
   rw [abs_neg, sub_neg_eq_add, add_comm (r * (Real.pi / 32768 * (y - τ)))] at hlow
   have hup := abs_add_le (d * (Real.pi / 32768 * y)) (r * (Real.pi / 32768 * (y - τ)))
-  have eA : 151 / (10 ^ 7 * k) * (Real.pi / 32768 * 5120) = Real.pi / k * (151 * 5120 / (10 ^ 7 * 32768)) := by
+  have eA : 151 / (10 ^ 7 * k) * (Real.pi / 32768 * τ)
+      = Real.pi / k * (151 * τ / (10 ^ 7 * 32768)) := by
     field_simp
   have eW : Real.pi / (20000 * k) + 2 * (Real.pi / (60000 * k)) = Real.pi / k * (1 / 12000) := by
     field_simp
@@ -595,20 +593,23 @@ theorem fam_apart_bound {k d r s τ y D : ℝ} (hk : 1 ≤ k) (hd : |d| ≤ 151 
   rw [eA] at hA
   rw [hBe] at hlow hup
   have hπk : 0 < Real.pi / k := by positivity
-  have h1 := mul_le_mul_of_nonneg_left hsD hπk.le
-  have h2 : Real.pi / k * (1 / 12000) < Real.pi / k * (1 / 11200 - 151 * 5120 / (10 ^ 7 * 32768)) :=
-    mul_lt_mul_of_pos_left (by norm_num) hπk
-  have h3 : Real.pi / k * (151 * 5120 / (10 ^ 7 * 32768)) ≤ Real.pi * (151 * 5120 / (10 ^ 7 * 32768)) := by
-    have : Real.pi / k ≤ Real.pi := div_le_self hπ.le hk
-    exact mul_le_mul_of_nonneg_right this (by norm_num)
+  have hX : 1 / 12000 < (|c| / D - 151 * τ / 10 ^ 7) / 32768 := by
+    rw [lt_div_iff₀ (by norm_num)]
+    linarith
+  have h2 := mul_lt_mul_of_pos_left hX hπk
+  have e2 : Real.pi / k * ((|c| / D - 151 * τ / 10 ^ 7) / 32768)
+      = Real.pi / k * (|c| / D / 32768) - Real.pi / k * (151 * τ / (10 ^ 7 * 32768)) := by ring
+  have h3 : Real.pi / k * (151 * τ / (10 ^ 7 * 32768))
+      ≤ Real.pi * (151 * 6144 / (10 ^ 7 * 32768)) :=
+    mul_le_mul (div_le_self hπ.le hk) (by
+      have : 151 * τ ≤ 151 * 6144 := by linarith
+      exact div_le_div_of_nonneg_right this (by norm_num)) (by positivity) hπ.le
   refine ⟨?_, ?_⟩
   · rw [eW]
-    have e : Real.pi / k * (1 / 11200 - 151 * 5120 / (10 ^ 7 * 32768))
-        = Real.pi / k * (1 / 11200) - Real.pi / k * (151 * 5120 / (10 ^ 7 * 32768)) := by ring
     linarith
-  · have h4 : Real.pi * 15 / 32 + Real.pi * (151 * 5120 / (10 ^ 7 * 32768)) ≤ Real.pi := by
-      have e : Real.pi * 15 / 32 + Real.pi * (151 * 5120 / (10 ^ 7 * 32768))
-          = Real.pi * (15 / 32 + 151 * 5120 / (10 ^ 7 * 32768)) := by ring
+  · have h4 : Real.pi * 30000 / 32768 + Real.pi * (151 * 6144 / (10 ^ 7 * 32768)) ≤ Real.pi := by
+      have e : Real.pi * 30000 / 32768 + Real.pi * (151 * 6144 / (10 ^ 7 * 32768))
+          = Real.pi * (30000 / 32768 + 151 * 6144 / (10 ^ 7 * 32768)) := by ring
       rw [e]
       exact mul_le_of_le_one_right hπ.le (by norm_num)
     linarith
@@ -617,17 +618,17 @@ theorem fam_apart_bound {k d r s τ y D : ℝ} (hk : 1 ≤ k) (hd : |d| ≤ 151 
 
 /-- The bound, in units of `Q`, on a moving clock's count of the family: the gate's crossing,
 three and a half ticks, the window before the meeting and the rate's error. -/
-def famMovB (τ D : ℝ) : ℝ :=
-  2 * Real.pi * (6 * (16 / 10) * τ * (1 / D - 1 / 32000) + 7 / 2) / 16 + 4 / 5 * τ / D
+def famMovB (τ D W : ℝ) : ℝ :=
+  2 * Real.pi * (6 * (16 / 10) * τ * (1 / D - 1 / W) + 7 / 2) / 16 + 4 / 5 * τ / D
     + τ / 10 ^ 6
 
-theorem famMovB_reception : famMovB 3840 1500 ≤ 13 := by
+theorem famMovB_reception : famMovB 3840 1500 32000 ≤ 13 := by
   have hπ := Real.pi_lt_d2
   unfold famMovB
   norm_num
   linarith
 
-theorem famMovB_fifth : famMovB 5120 2800 ≤ 13 := by
+theorem famMovB_fifth : famMovB 5120 2800 32000 ≤ 13 := by
   have hπ := Real.pi_lt_d2
   unfold famMovB
   norm_num
@@ -637,9 +638,9 @@ section Count
 
 variable {L : ℕ} [NeZero L] {a b : ℕ}
 
-/-- The site `1024 Q k · s` of a moving clock of the family. -/
-def famMovSite (L Q k : ℕ) (sv : Fin 3 → ℤ) : Fin 3 → ZMod L :=
-  fun l => ((((1024 * Q * k : ℕ) : ℤ) * sv l : ℤ) : ZMod L)
+/-- The site `Q k · c` of a moving clock of the family. -/
+def famMovSite (L Q k : ℕ) (c : Fin 3 → ℤ) : Fin 3 → ZMod L :=
+  fun l => ((((Q * k : ℕ) : ℤ) * c l : ℤ) : ZMod L)
 
 /-- The family's moving clock's packet is not zero. -/
 theorem famMovDevice_ne_zero {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 ≤ Q)
@@ -658,18 +659,20 @@ set_option maxHeartbeats 4000000 in
 /-- ★★ **One moving clock of the family.** The lattice `L = 65536 Q k`, `Q ≥ 10⁴⁰ k⁸`; the
 messenger `j` of the family (UD-343); the moving clock of UD-329 rescaled (momentum `κ/k`, rest
 energies `π/(2048 k)` and `π/(2048 k) + 16/Q`, `10²⁰ k³` momenta per axis), started at
-`1024 Q k · sv` where `famRelV j · τ = 1024 sv`, so the messenger meets it at `T = τ Q k`; the
-gate "not within `π/(20000 k)` on every axis" times the level swap. At every reading time
-within `T/(32000 k)` of `T` the pointer has a tick count `N` whose product with the rest tick
-`2π/(16/Q)` is within `Q · famMovB τ D` of `(4/5) T`. -/
-theorem torus_family_moving_count {Q k τ D : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 ≤ Q)
+`Q k · c` where `famRelV j · τ = c`, so the messenger meets it at `T = τ Q k`; the gate "not
+within `π/(20000 k)` on every axis" times the level swap. The window `W` and the lead `D` are
+constrained by the gate's geometry (`fam_near_bound`, `fam_apart_bound`). At every reading time
+within `T/(W k)` of `T` the pointer has a tick count `N` whose product with the rest tick
+`2π/(16/Q)` is within `Q · famMovB τ D W` of `(4/5) T`. -/
+theorem torus_family_moving_count {Q k τ D W : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 ≤ Q)
     (hL : L = 65536 * Q * k) (j : Fin 4) (e₁ : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) ≃ Fin (a + 1))
-    (e₂ : ((Fin 3 → ZMod L) × (Fin 2 × Fin 2)) × Fin 2 ≃ Fin (b + 1)) (sv : Fin 3 → ℤ)
-    (hτ0 : 0 < τ) (hτ : τ ≤ 5120) (hsv : ∀ l, famRelV j l * τ = 1024 * (sv l : ℝ))
-    (hs15 : ∀ l, |(sv l : ℝ)| ≤ 15) (hsn : ∀ l, 2000 * |(sv l : ℝ)| + τ ≤ 34000)
-    (i₀ : Fin 3) (hD1 : 1 ≤ D) (hD : (D : ℝ) ≤ 350 * |(sv i₀ : ℝ)|) {t : ℝ}
-    (ht1 : (τ : ℝ) * Q * k - (τ : ℝ) * Q * k / (32000 * k) ≤ t)
-    (ht2 : t ≤ (τ : ℝ) * Q * k + (τ : ℝ) * Q * k / (32000 * k)) :
+    (e₂ : ((Fin 3 → ZMod L) × (Fin 2 × Fin 2)) × Fin 2 ≃ Fin (b + 1)) (cv : Fin 3 → ℤ)
+    (hτ0 : 0 < τ) (hτ : τ ≤ 6144) (hcv : ∀ l, famRelV j l * τ = (cv l : ℝ))
+    (hsn : ∀ l, 60000 * (|(cv l : ℝ)| / W + 152 * τ / 10 ^ 7) ≤ 32768)
+    (i₀ : Fin 3) (hci : |(cv i₀ : ℝ)| ≤ 30000) (hD1 : 1 ≤ D) (hDW : D ≤ W) (hW : 1000 ≤ W)
+    (hap : 32768 < 12000 * (|(cv i₀ : ℝ)| / D - 151 * τ / 10 ^ 7)) {t : ℝ}
+    (ht1 : (τ : ℝ) * Q * k - (τ : ℝ) * Q * k / (W * k) ≤ t)
+    (ht2 : t ≤ (τ : ℝ) * Q * k + (τ : ℝ) * Q * k / (W * k)) :
     ∃ N : ℕ, IsTickCount {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ readyArc 2}
         {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ displayArc}
         (fun s => coincFlow e₁ e₂
@@ -679,7 +682,7 @@ theorem torus_family_moving_count {Q k τ D : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 
             (pauli 2 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) 2 (famMovMu k)
             (famMovMu k + 16 / (Q : ℝ))) 0
           (gateOp (Prod.fst : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) → Fin 3 → ZMod L)
-            (shiftedDeviceSiteD (S := Fin 2 × Fin 2) (famMovSite L Q k sv))
+            (shiftedDeviceSiteD (S := Fin 2 × Fin 2) (famMovSite L Q k cv))
             (fun k' k'' => ¬ torusNear L (fun _ => Real.pi / (20000 * k)) k' k'')
             (levelSwap ((Fin 3 → ZMod L) × (Fin 2 × Fin 2))))
           trainF_periodic (scaledTrainF_periodic (16 / (10 * (Q : ℝ)))) contDiff_trainF
@@ -689,7 +692,7 @@ theorem torus_family_moving_count {Q k τ D : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 
               (Projectivization.mk ℂ _ (famMovDevice_ne_zero hk hQ hL))), arrivalFibre),
             ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ))))) t N
       ∧ |(N : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))) - 4 / 5 * ((τ : ℝ) * Q * k)|
-          ≤ Q * famMovB τ D := by
+          ≤ Q * famMovB τ D W := by
   have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
   have hk0 : (0 : ℝ) < k := by linarith
   have hQr : (10 : ℝ) ^ 40 * (k : ℝ) ^ 8 ≤ Q := by exact_mod_cast hQ
@@ -704,12 +707,13 @@ theorem torus_family_moving_count {Q k τ D : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 
   have hπ := Real.pi_lt_d2
   have hπ1 := Real.pi_gt_d2
   have hπ0 := Real.pi_pos
-  have hτr : (τ : ℝ) ≤ 5120 := by exact_mod_cast hτ
+  have hτr : (τ : ℝ) ≤ 6144 := by exact_mod_cast hτ
   have hτ0r : (0 : ℝ) < τ := by exact_mod_cast hτ0
   have hD1r : (1 : ℝ) ≤ D := by exact_mod_cast hD1
   have hDk : (0 : ℝ) < D * k := by positivity
-  have hs0 : (0 : ℝ) < |(sv i₀ : ℝ)| := by linarith
-  have hD5 : (D : ℝ) ≤ 5250 := by linarith [hs15 i₀]
+  have hWr : (1000 : ℝ) ≤ W := by exact_mod_cast hW
+  have hDWr : (D : ℝ) ≤ W := by exact_mod_cast hDW
+  have hWk : (1000 : ℝ) ≤ W * k := by nlinarith
   set T : ℝ := (τ : ℝ) * Q * k with hT
   have hT0 : 0 < T := by positivity
   have hμ := famMovMu_pos hk
@@ -822,25 +826,25 @@ theorem torus_family_moving_count {Q k τ D : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 
     nlinarith
   -- the relative velocity and the site
   have hcosval : ∀ (θ : ℝ) (i : Fin 3),
-      Real.cos (θ - 2 * Real.pi * ((famMovSite L Q k sv i).val : ℝ) / L)
-        = Real.cos (θ - 2 * Real.pi * ((((1024 * Q * k : ℕ) : ℤ) * sv i : ℤ) : ℝ) / L) :=
+      Real.cos (θ - 2 * Real.pi * ((famMovSite L Q k cv i).val : ℝ) / L)
+        = Real.cos (θ - 2 * Real.pi * ((((Q * k : ℕ) : ℤ) * cv i : ℤ) : ℝ) / L) :=
     fun θ i => cos_sub_intCast_val _ θ
   have hrel : ∀ (s : ℝ) (i : Fin 3),
       2 * Real.pi / L * groupVelD 2 (famMu k) (famMom k j) i * s
         - 2 * Real.pi / L * groupVelD 2 (famMovMu k) (famMom k 0) i * s
-        - 2 * Real.pi * ((((1024 * Q * k : ℕ) : ℤ) * sv i : ℤ) : ℝ) / L
+        - 2 * Real.pi * ((((Q * k : ℕ) : ℤ) * cv i : ℤ) : ℝ) / L
       = (groupVelD 2 (famMu k) (famMom k j) i - groupVelD 2 (famMovMu k) (famMom k 0) i
             - famRelV j i) * (Real.pi / 32768 * (s / (Q * k)))
         + famRelV j i * (Real.pi / 32768 * (s / (Q * k) - τ)) := fun s i => by
-    have e1a : 2 * Real.pi * ((((1024 * Q * k : ℕ) : ℤ) * sv i : ℤ) : ℝ) / L
-        = Real.pi / 32768 * (1024 * (sv i : ℝ)) := by
+    have e1a : 2 * Real.pi * ((((Q * k : ℕ) : ℤ) * cv i : ℤ) : ℝ) / L
+        = Real.pi / 32768 * (cv i : ℝ) := by
       rw [hLr]
       push_cast
       field_simp
       ring
-    have e1 : 2 * Real.pi * ((((1024 * Q * k : ℕ) : ℤ) * sv i : ℤ) : ℝ) / L
+    have e1 : 2 * Real.pi * ((((Q * k : ℕ) : ℤ) * cv i : ℤ) : ℝ) / L
         = famRelV j i * (Real.pi / 32768 * τ) := by
-      rw [e1a, ← hsv i]
+      rw [e1a, ← hcv i]
       ring
     rw [e1]
     linear_combination (groupVelD 2 (famMu k) (famMom k j) i
@@ -848,32 +852,25 @@ theorem torus_family_moving_count {Q k τ D : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 
   have hsplit : ∀ (s : ℝ) (i : Fin 3),
       2 * Real.pi / L * groupVelD 2 (famMu k) (famMom k j) i * s
         - (2 * Real.pi / L * groupVelD 2 (famMovMu k) (famMom k 0) i * s
-          + 2 * Real.pi * ((famMovSite L Q k sv i).val : ℝ) / L)
+          + 2 * Real.pi * ((famMovSite L Q k cv i).val : ℝ) / L)
       = 2 * Real.pi / L * groupVelD 2 (famMu k) (famMom k j) i * s
         - 2 * Real.pi / L * groupVelD 2 (famMovMu k) (famMom k 0) i * s
-        - 2 * Real.pi * ((famMovSite L Q k sv i).val : ℝ) / L := fun s i => by ring
+        - 2 * Real.pi * ((famMovSite L Q k cv i).val : ℝ) / L := fun s i => by ring
   -- the times
-  have hTD0 : T / (32000 * k) ≤ T / (D * k) :=
+  have hTD0 : T / (W * k) ≤ T / (D * k) :=
     div_le_div_of_nonneg_left hT0.le hDk (by nlinarith)
   have hTDT : T / (D * k) ≤ T := div_le_self hT0.le (by nlinarith)
   have hta0 : (0 : ℝ) ≤ T - T / (D * k) := by linarith
-  have htc7 : T + T / (32000 * k) ≤ 7000 * Q * k := by
-    have h1 : T / (32000 * k) ≤ T := div_le_self hT0.le (by nlinarith)
-    have h2 : T ≤ 5120 * Q * k := by
-      rw [hT]
-      have := mul_le_mul_of_nonneg_right hτr hQk.le
-      linarith [show (τ : ℝ) * Q * k = τ * (Q * k) by ring,
-        show (5120 : ℝ) * Q * k = 5120 * (Q * k) by ring]
-    have h3 : T / (32000 * k) ≤ 5120 * Q * k / 32000 := by
-      rw [div_le_div_iff₀ (by positivity) (by norm_num)]
-      nlinarith [mul_le_mul_of_nonneg_right h2 (by norm_num : (0 : ℝ) ≤ 32000)]
-    nlinarith
-  have hTle : T ≤ 5120 * (Q * k) := by
+  have hTle : T ≤ 6144 * (Q * k) := by
     rw [hT]
     have := mul_le_mul_of_nonneg_right hτr hQk.le
     linarith [show (τ : ℝ) * Q * k = τ * (Q * k) by ring]
+  have hTW : T / (W * k) ≤ T / 1000 := div_le_div_of_nonneg_left hT0.le (by norm_num) hWk
+  have htc7 : T + T / (W * k) ≤ 7000 * Q * k := by
+    have : (7000 : ℝ) * Q * k = 7000 * (Q * k) := by ring
+    linarith
   -- the clock's drift error
-  have hεta : 2 * (16 / (10 * (Q : ℝ))) * (2 / (10 ^ 6 * k)) * (T - T / (D * k)) ≤ 33 / 1000 := by
+  have hεta : 2 * (16 / (10 * (Q : ℝ))) * (2 / (10 ^ 6 * k)) * (T - T / (D * k)) ≤ 40 / 1000 := by
     have e : 2 * (16 / (10 * (Q : ℝ))) * (2 / (10 ^ 6 * k)) * T = 64 / 10 ^ 7 * τ := by
       rw [hT]
       field_simp
@@ -920,7 +917,7 @@ theorem torus_family_moving_count {Q k τ D : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 
     (fun m hm => by
       rw [Fin.sum_univ_three]
       linarith [hwd m hm 0, hwd m hm 1, hwd m hm 2])
-    (famMovSite L Q k sv) hR
+    (famMovSite L Q k cv) hR
     (θ := arrivalFibre) (ψ := ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ))))
     trainF_lift_zero (scaledTrainF_lift_zero _)
     (by rw [scaledTrainF_deriv_lift_zero]; linarith)
@@ -930,7 +927,7 @@ theorem torus_family_moving_count {Q k τ D : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 
     (fun _ => by positivity) (fun _ => hγd) (fun _ => hδ'd) (fun _ => hγ)
     (fun _ => hw2) (fun _ => hwπ)
     (δ₀ := 1 / 1000) (ε := 2 / (10 ^ 6 * k)) (ta := T - T / (D * k))
-    (tb := T - T / (32000 * k)) (tc := T + T / (32000 * k))
+    (tb := T - T / (W * k)) (tc := T + T / (W * k))
     (by positivity)
     (by
       have a1 := flatTailD_fam_le hk hQ hL (by positivity) htc7
@@ -941,7 +938,7 @@ theorem torus_family_moving_count {Q k τ D : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 
       rw [e]
       linarith)
     hta0 (by linarith) (by
-      have : 0 ≤ T / (32000 * k) := by positivity
+      have : 0 ≤ T / (W * k) := by positivity
       linarith)
     (by
       rw [scaledTrainF_deriv_lift_zero, abs_neg, abs_of_pos hg0, add_sub_cancel_left]
@@ -983,7 +980,7 @@ theorem torus_family_moving_count {Q k τ D : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 
       have h7 : 2 * Real.pi / L * (k : ℝ) ^ 7 ≤ 1 / 10 ^ 44 := by
         have : (k : ℝ) ^ 7 ≤ (k : ℝ) ^ 9 := pow_le_pow_right₀ hk1 (by norm_num)
         nlinarith
-      have h8 : (τ : ℝ) ^ 2 ≤ 5120 ^ 2 := pow_le_pow_left₀ hτ0r.le hτr 2
+      have h8 : (τ : ℝ) ^ 2 ≤ 6144 ^ 2 := pow_le_pow_left₀ hτ0r.le hτr 2
       have h9 := mul_le_mul h8 h7 (by positivity) (by positivity)
       nlinarith)
     (fun s _ _ i => by
@@ -1038,11 +1035,11 @@ theorem torus_family_moving_count {Q k τ D : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 
           rw [hT]
           ring
         linarith
-      obtain ⟨h1, h2⟩ := fam_apart_bound hk1 (fam_rel_le hk j i₀) (hsv i₀) hτ0r hτr
-        (hs15 i₀) hD1r hD hy0 hy
+      obtain ⟨h1, h2⟩ := fam_apart_bound hk1 (fam_rel_le hk j i₀) (hcv i₀) hτ0r hτr
+        hci hD1r hap hy0 hy
       show Real.cos (2 * Real.pi / L * groupVelD 2 (famMu k) (famMom k j) i₀ * s
           - (2 * Real.pi / L * groupVelD 2 (famMovMu k) (famMom k 0) i₀ * s
-            + 2 * Real.pi * ((famMovSite L Q k sv i₀).val : ℝ) / L))
+            + 2 * Real.pi * ((famMovSite L Q k cv i₀).val : ℝ) / L))
         < Real.cos (Real.pi / (20000 * k) + 2 * (Real.pi / (60000 * k)))
       rw [hsplit, hcosval, hrel s i₀, ← Real.cos_abs
         ((groupVelD 2 (famMu k) (famMom k j) i₀ - groupVelD 2 (famMovMu k) (famMom k 0) i₀
@@ -1050,20 +1047,20 @@ theorem torus_family_moving_count {Q k τ D : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 
           + famRelV j i₀ * (Real.pi / 32768 * (s / (Q * k) - τ)))]
       exact Real.cos_lt_cos_of_nonneg_of_le_pi (by positivity) h2 h1⟩)
     (fun s hbs hs i => by
-      have hy : |s / ((Q : ℝ) * k) - τ| ≤ τ / (32000 * k) := by
+      have hy : |s / ((Q : ℝ) * k) - τ| ≤ τ / (W * k) := by
         have e : s / ((Q : ℝ) * k) - τ = (s - T) / (Q * k) := by
           rw [hT]
           field_simp
-        have e2 : (τ : ℝ) / (32000 * k) * (Q * k) = T / (32000 * k) := by
+        have e2 : (τ : ℝ) / (W * k) * (Q * k) = T / (W * k) := by
           rw [hT]
           ring
         rw [e, abs_div, abs_of_pos hQk, div_le_iff₀ hQk, e2, abs_le]
         constructor <;> linarith
-      have h1 := fam_near_bound hk1 (fam_rel_le hk j i) (hsv i) hτ0r (hsn i) hy
+      have h1 := fam_near_bound hk1 (fam_rel_le hk j i) (hcv i) hτ0r hWr (hsn i) hy
       show Real.cos (Real.pi / (20000 * k) - 2 * (Real.pi / (60000 * k)))
         ≤ Real.cos (2 * Real.pi / L * groupVelD 2 (famMu k) (famMom k j) i * s
           - (2 * Real.pi / L * groupVelD 2 (famMovMu k) (famMom k 0) i * s
-            + 2 * Real.pi * ((famMovSite L Q k sv i).val : ℝ) / L))
+            + 2 * Real.pi * ((famMovSite L Q k cv i).val : ℝ) / L))
       rw [hsplit, hcosval, hrel s i, ← Real.cos_abs
         ((groupVelD 2 (famMu k) (famMom k j) i - groupVelD 2 (famMovMu k) (famMom k 0) i
             - famRelV j i) * (Real.pi / 32768 * (s / (Q * k)))
@@ -1072,8 +1069,8 @@ theorem torus_family_moving_count {Q k τ D : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 
     (by
       rw [scaledTrainF_deriv_lift_zero, abs_neg, abs_of_pos hg0]
       have e : 2 * (16 / (10 * (Q : ℝ))) * (2 / (10 ^ 6 * k))
-            * (T + T / (32000 * k) - (T - T / (32000 * k)))
-          = 128 / 10 ^ 7 * τ / (32000 * (k : ℝ)) := by
+            * (T + T / (W * k) - (T - T / (W * k)))
+          = 128 / 10 ^ 7 * τ / (W * (k : ℝ)) := by
         rw [hT]
         field_simp
         ring
@@ -1112,13 +1109,13 @@ theorem torus_family_moving_count {Q k τ D : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 
   have hr2 : R / (16 / (Q : ℝ)) ≤ 4 / 5 + 1 / (10 ^ 6 * k) := by
     rw [div_le_iff₀ hΔ0]; linarith
   have k1 : |((N : ℝ) * (2 * Real.pi) - R * ta) / (16 / (Q : ℝ))|
-      ≤ 2 * Real.pi * (6 * (16 / (10 * (Q : ℝ))) * (T - T / (32000 * k) - ta) + 7 / 2)
+      ≤ 2 * Real.pi * (6 * (16 / (10 * (Q : ℝ))) * (T - T / (W * k) - ta) + 7 / 2)
         / (16 / (Q : ℝ)) := by
     rw [abs_div, abs_of_pos hΔ0]
     exact div_le_div_of_nonneg_right hb hΔ0.le
-  have hB1 : 2 * Real.pi * (6 * (16 / (10 * (Q : ℝ))) * (T - T / (32000 * k) - ta) + 7 / 2)
+  have hB1 : 2 * Real.pi * (6 * (16 / (10 * (Q : ℝ))) * (T - T / (W * k) - ta) + 7 / 2)
         / (16 / (Q : ℝ))
-      = Q * (2 * Real.pi * (6 * (16 / 10) * τ * (1 / D - 1 / 32000) + 7 / 2) / 16) := by
+      = Q * (2 * Real.pi * (6 * (16 / 10) * τ * (1 / D - 1 / W) + 7 / 2) / 16) := by
     rw [hta, hT]
     field_simp
     ring
@@ -1141,8 +1138,8 @@ theorem torus_family_moving_count {Q k τ D : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 
     ring
   rw [eX]
   refine (abs_add_le _ _).trans ?_
-  have eB : (Q : ℝ) * famMovB τ D
-      = Q * (2 * Real.pi * (6 * (16 / 10) * τ * (1 / D - 1 / 32000) + 7 / 2) / 16)
+  have eB : (Q : ℝ) * famMovB τ D W
+      = Q * (2 * Real.pi * (6 * (16 / 10) * τ * (1 / D - 1 / W) + 7 / 2) / 16)
         + (4 / 5 * (τ * Q / D) + τ * Q / 10 ^ 6) := by
     unfold famMovB
     field_simp
@@ -1151,11 +1148,11 @@ theorem torus_family_moving_count {Q k τ D : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 
   linarith
 
 /-- **A moving reading of the family, as a length**: within `52 Q` of
-`4 · (4/5) τ Q k − (3/4) c₀ · 1024 Q k` when `famMovB τ D ≤ 13`. -/
-theorem family_mov_reading_le {Q k τ D N : ℕ} (hQ : 0 < (Q : ℝ)) (c₀ : ℝ)
-    (hB : famMovB τ D ≤ 13)
+`4 · (4/5) τ Q k − (3/4) c₀ · 1024 Q k` when `famMovB τ D W ≤ 13`. -/
+theorem family_mov_reading_le {Q k τ D W N : ℕ} (hQ : 0 < (Q : ℝ)) (c₀ : ℝ)
+    (hB : famMovB τ D W ≤ 13)
     (h : |(N : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))) - 4 / 5 * ((τ : ℝ) * Q * k)|
-      ≤ Q * famMovB τ D) :
+      ≤ Q * famMovB τ D W) :
     |movReading ((Q : ℝ) * k) ((N : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) c₀
       - (16 / 5 * ((τ : ℝ) * Q * k) - 3 / 4 * c₀ * (1024 * ((Q : ℝ) * k)))| ≤ 52 * Q := by
   have e : movReading ((Q : ℝ) * k) ((N : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) c₀
@@ -1197,7 +1194,7 @@ theorem torus_moving_family_chart {L : ℕ} [NeZero L] {a b Q k : ℕ} (hk : 1 �
             (pauli 2 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) 2 (famMovMu k)
             (famMovMu k + 16 / (Q : ℝ))) 0
           (gateOp (Prod.fst : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) → Fin 3 → ZMod L)
-            (shiftedDeviceSiteD (S := Fin 2 × Fin 2) (famMovSite L Q k (recC j)))
+            (shiftedDeviceSiteD (S := Fin 2 × Fin 2) (famMovSite L Q k (fun l => 1024 * recC j l)))
             (fun k' k'' => ¬ torusNear L (fun _ => Real.pi / (20000 * k)) k' k'')
             (levelSwap ((Fin 3 → ZMod L) × (Fin 2 × Fin 2))))
           trainF_periodic (scaledTrainF_periodic (16 / (10 * (Q : ℝ)))) contDiff_trainF
@@ -1216,7 +1213,7 @@ theorem torus_moving_family_chart {L : ℕ} [NeZero L] {a b Q k : ℕ} (hk : 1 �
             (famMovMu k + 16 / (Q : ℝ))) 0
           (gateOp (Prod.fst : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) → Fin 3 → ZMod L)
             (shiftedDeviceSiteD (S := Fin 2 × Fin 2)
-              (famMovSite L Q k (![8, 0, 0] : Fin 3 → ℤ)))
+              (famMovSite L Q k (![8192, 0, 0] : Fin 3 → ℤ)))
             (fun k' k'' => ¬ torusNear L (fun _ => Real.pi / (20000 * k)) k' k'')
             (levelSwap ((Fin 3 → ZMod L) × (Fin 2 × Fin 2))))
           trainF_periodic (scaledTrainF_periodic (16 / (10 * (Q : ℝ)))) contDiff_trainF
@@ -1245,32 +1242,45 @@ theorem torus_moving_family_chart {L : ℕ} [NeZero L] {a b Q k : ℕ} (hk : 1 �
   have hk8 : (1 : ℝ) ≤ (k : ℝ) ^ 8 := one_le_pow₀ hk1
   have hQ0 : (0 : ℝ) < Q := lt_of_lt_of_le (by positivity) hQr
   have hQk : (0 : ℝ) < Q * k := by positivity
-  have hrec : ∀ j l, famRelV j l * ((3840 : ℕ) : ℝ) = 1024 * ((recC j l : ℤ) : ℝ) := by
+  have hrec : ∀ j l, famRelV j l * ((3840 : ℕ) : ℝ) = (((1024 * recC j l : ℤ)) : ℝ) := by
     intro j l
     fin_cases j <;> fin_cases l <;> norm_num [famRelV, recC, isoDir]
-  have hc15 : ∀ j l, |((recC j l : ℤ) : ℝ)| ≤ 15 := fun j l => by
-    exact_mod_cast abs_recC_le j l
-  have hc5 : ∀ j, (5 : ℝ) ≤ |((recC j (recAx j) : ℤ) : ℝ)| := fun j => by
-    exact_mod_cast le_abs_recC_recAx j
-  have hcount := fun j => torus_family_moving_count (τ := 3840) (D := 1500) hk hQ hL j e₁ e₂
-    (recC j) (by norm_num) (by norm_num) (hrec j) (hc15 j)
+  have hcl : ∀ j l, |(((1024 * recC j l : ℤ)) : ℝ)| ≤ 15360 := fun j l => by
+    have := abs_recC_le j l
+    have h : |((recC j l : ℤ) : ℝ)| ≤ 15 := by exact_mod_cast this
+    push_cast
+    rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 1024)]
+    linarith
+  have hc5 : ∀ j, (5120 : ℝ) ≤ |(((1024 * recC j (recAx j) : ℤ)) : ℝ)| := fun j => by
+    have := le_abs_recC_recAx j
+    have h : (5 : ℝ) ≤ |((recC j (recAx j) : ℤ) : ℝ)| := by exact_mod_cast this
+    push_cast
+    rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 1024)]
+    linarith
+  have hcount := fun j => torus_family_moving_count (τ := 3840) (D := 1500) (W := 32000)
+    hk hQ hL j e₁ e₂ (fun l => 1024 * recC j l) (by norm_num) (by norm_num) (hrec j)
     (fun l => by
-      have := hc15 j l
-      push_cast
+      have := hcl j l
+      push_cast at this ⊢
       linarith)
-    (recAx j) (by norm_num) (by
+    (recAx j) ((hcl j _).trans (by norm_num)) (by norm_num) (by norm_num) (by norm_num)
+    (by
       have := hc5 j
-      push_cast
-      linarith) (ht1 j) (ht2 j)
+      push_cast at this ⊢
+      linarith)
+    (by have := ht1 j; push_cast at this ⊢; exact this)
+    (by have := ht2 j; push_cast at this ⊢; exact this)
   choose N hN using hcount
-  have hE8 : ∀ l, famRelV 0 l * ((5120 : ℕ) : ℝ) = 1024 * (((![8, 0, 0] : Fin 3 → ℤ) l : ℤ) : ℝ) := by
+  have hE8 : ∀ l, famRelV 0 l * ((5120 : ℕ) : ℝ)
+      = (((![8192, 0, 0] : Fin 3 → ℤ) l : ℤ) : ℝ) := by
     intro l
     fin_cases l <;> norm_num [famRelV, isoDir]
-  obtain ⟨NE, hNE, hNEb⟩ := torus_family_moving_count (τ := 5120) (D := 2800) hk hQ hL 0 e₁ e₂
-    (![8, 0, 0] : Fin 3 → ℤ) (by norm_num) (by norm_num) hE8
+  obtain ⟨NE, hNE, hNEb⟩ := torus_family_moving_count (τ := 5120) (D := 2800) (W := 32000)
+    hk hQ hL 0 e₁ e₂ (![8192, 0, 0] : Fin 3 → ℤ) (by norm_num) (by norm_num) hE8
     (fun l => by fin_cases l <;> norm_num)
-    (fun l => by fin_cases l <;> norm_num)
-    0 (by norm_num) (by norm_num) htE1 htE2
+    0 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by have := htE1; push_cast at this ⊢; exact this)
+    (by have := htE2; push_cast at this ⊢; exact this)
   have hr : ∀ (j : Fin 4) (c₀ : ℝ),
       |movReading ((Q : ℝ) * k) ((N j : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) c₀
         - (16 / 5 * (((3840 : ℕ) : ℝ) * Q * k) - 3 / 4 * c₀ * (1024 * ((Q : ℝ) * k)))|
