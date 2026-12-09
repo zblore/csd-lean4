@@ -28058,4 +28058,56 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.fivePlace_second_event
 
+/-- info: 'CSD.RecordLayer.FiveReadingsNear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.FiveReadingsNear
+
+/-- info: 'CSD.RecordLayer.FitsFive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.FitsFive
+
+/-- info: 'CSD.RecordLayer.movPlaces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.movPlaces
+
+/-- info: 'CSD.RecordLayer.movDists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.movDists
+
+/-- info: 'CSD.RecordLayer.restPlacesFirst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.restPlacesFirst
+
+/-- info: 'CSD.RecordLayer.restDistsFirst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.restDistsFirst
+
+/-- info: 'CSD.RecordLayer.restPlacesSecond' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.restPlacesSecond
+
+/-- info: 'CSD.RecordLayer.restDistsSecond' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.restDistsSecond
+
+/-- info: 'CSD.RecordLayer.moving_chart_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.moving_chart_linear
+
+/-- info: 'CSD.RecordLayer.rest_chart_linear_first' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rest_chart_linear_first
+
+/-- info: 'CSD.RecordLayer.rest_chart_linear_second' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rest_chart_linear_second
+
+/-- info: 'CSD.RecordLayer.interval_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.interval_near
+
+/-- info: 'CSD.RecordLayer.two_groups_charts_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.two_groups_charts_linear
+
 end CSD.Tests.AxiomAudit

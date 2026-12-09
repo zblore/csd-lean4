@@ -969,6 +969,7 @@ public import CsdLean4.RecordLayer.UnifiedTorusTwoEvents
 public import CsdLean4.RecordLayer.ReceptionChartRest
 public import CsdLean4.RecordLayer.UnifiedTorusRestCharts
 public import CsdLean4.RecordLayer.UnifiedTorusTwoEventsOneArena
+public import CsdLean4.RecordLayer.ReceptionChartLinear
 public import CsdLean4.RecordLayer.UnifiedTorusPinnedClock
 public import CsdLean4.RecordLayer.UnifiedTorusChart
 public import CsdLean4.RecordLayer.UnifiedTorusChartInstance
