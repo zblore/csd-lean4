@@ -38,11 +38,18 @@ the four charts and their comparisons hold for them.
 * `twoEventsRun_ptr_movFirst`, `twoEventsRun_tick_movFirst` and the same for `restFirst`,
   `movSecond`, `restSecond` — a factor's pointer, and its tick counts, on the one run;
 * `MovFit`, `RestFitFirst`, `RestFitSecond` — a point fits a group's five corrected readings;
+* ★★ `velocity_read_of_charts`, `fivePlace_second_event` — **a velocity read from two charted
+  events**: the displacement of two chart points over their elapsed time is near the
+  velocity that joins the events (since UD-341);
 * ★★★ `torus_two_events_one_arena` — **the twenty pointers of one flow line have tick counts;
   for the first event the moving chart is within `537 Q`/`264 Q` of the origin, the resting
   chart within `286 Q`/`197 Q`, and the boost of every resting-chart point is within `725 Q`
   in time and `1043 Q` in place of every moving-chart point; for the second event the charts
-  and the comparison of UD-339, with the Galilean image `206 Q` later.**
+  and the comparison of UD-339, with the Galilean image `206 Q` later; and the velocity read
+  by the resting group from its charts of the two events, which the moving group's charts put
+  at its own origin: for every pair of resting-chart points, at least `3443 Q` apart in time,
+  the displacement over the elapsed time is within `1/4` of `3/5` along the first axis
+  (since UD-341).**
 
 ## Exact scope
 
@@ -61,6 +68,12 @@ the four charts and their comparisons hold for them.
   separation is the Galilean conjunct; at the first event the boost and the Galilean change of
   frame agree (both fix the origin), so the first comparison tests neither against the other.
   One instance (UO-31 open).
+* **The velocity read (UD-341) is loose and is not used.** It is within `1/4` of `3/5`, so the
+  speed read lies between `0.35` and `0.85`. That the two events are on the moving group's
+  origin is read from the moving group's charts only to within `537 Q` and `715 Q`, and that
+  error is not folded into the velocity's bound. The boost, the moving readings' offsets and
+  the moving clocks' places still use the supplied `3/5`; the offsets and places within the
+  group are not read from radar between its members. UO-28 is not met.
 
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #444;
 `specs/unified-record-spacetime-plan.md` (UA-18, UO-17, UO-29, UO-30, UD-336, UD-337, UD-339);
@@ -226,6 +239,61 @@ theorem fourFiveFlow_apply (h₁ : ContMDiff 𝓘(ℝ, PentaModel n) 𝓘(ℝ, �
     hamiltonianFlow_prodEnergy (pentaForm_isSymplectic n) (pentaForm_isSymplectic m) h₃ h₄]
 
 end Joint
+
+/-! ### A velocity read from two charted events -/
+
+/-- ★★ **A velocity read from two charted events.** Two events `(T₀₁, p₁)` and `(T₀₂, p₂)` with
+`p₂ − p₁ = v (T₀₂ − T₀₁) d`, `‖d‖ = 1`, and points `(T₁, y₁)`, `(T₂, y₂)` of a chart within
+`τ₁`, `R₁` and `τ₂`, `R₂` of them. If `T₀₂ − T₀₁ > τ₁ + τ₂`, the read velocity
+`(y₂ − y₁)/(T₂ − T₁)` is within `(R₁ + R₂ + |v| (τ₁ + τ₂))/(T₀₂ − T₀₁ − τ₁ − τ₂)` of `v d`. -/
+theorem velocity_read_of_charts {T₀₁ T₀₂ T₁ T₂ R₁ R₂ τ₁ τ₂ v : ℝ}
+    {p₁ p₂ y₁ y₂ d : EuclideanSpace ℝ (Fin 3)} (hd : ‖d‖ = 1)
+    (hp : p₂ - p₁ = (v * (T₀₂ - T₀₁)) • d) (hy₁ : ‖y₁ - p₁‖ ≤ R₁) (hT₁ : |T₁ - T₀₁| ≤ τ₁)
+    (hy₂ : ‖y₂ - p₂‖ ≤ R₂) (hT₂ : |T₂ - T₀₂| ≤ τ₂) (hgap : τ₁ + τ₂ < T₀₂ - T₀₁) :
+    T₀₂ - T₀₁ - (τ₁ + τ₂) ≤ T₂ - T₁
+      ∧ ‖(T₂ - T₁)⁻¹ • (y₂ - y₁) - v • d‖
+        ≤ (R₁ + R₂ + |v| * (τ₁ + τ₂)) / (T₀₂ - T₀₁ - (τ₁ + τ₂)) := by
+  have a1 := abs_le.1 hT₁
+  have a2 := abs_le.1 hT₂
+  have hΔ : T₀₂ - T₀₁ - (τ₁ + τ₂) ≤ T₂ - T₁ := by linarith
+  have hpos : 0 < T₀₂ - T₀₁ - (τ₁ + τ₂) := by linarith
+  have hΔpos : 0 < T₂ - T₁ := lt_of_lt_of_le hpos hΔ
+  have hdiff : |(T₀₂ - T₀₁) - (T₂ - T₁)| ≤ τ₁ + τ₂ := abs_le.2 ⟨by linarith, by linarith⟩
+  have hsplit : (y₂ - y₁) - (v * (T₂ - T₁)) • d
+      = (y₂ - p₂) - (y₁ - p₁) + (v * ((T₀₂ - T₀₁) - (T₂ - T₁))) • d := by
+    have : (v * ((T₀₂ - T₀₁) - (T₂ - T₁))) • d
+        = (v * (T₀₂ - T₀₁)) • d - (v * (T₂ - T₁)) • d := by
+      rw [← sub_smul]; ring_nf
+    rw [this, ← hp]
+    abel
+  have hB : ‖(y₂ - y₁) - (v * (T₂ - T₁)) • d‖ ≤ R₁ + R₂ + |v| * (τ₁ + τ₂) := by
+    rw [hsplit]
+    have e3 : ‖(v * ((T₀₂ - T₀₁) - (T₂ - T₁))) • d‖ ≤ |v| * (τ₁ + τ₂) := by
+      rw [norm_smul, hd, mul_one, Real.norm_eq_abs, abs_mul]
+      exact mul_le_mul_of_nonneg_left hdiff (abs_nonneg v)
+    calc ‖(y₂ - p₂) - (y₁ - p₁) + (v * ((T₀₂ - T₀₁) - (T₂ - T₁))) • d‖
+        ≤ ‖(y₂ - p₂) - (y₁ - p₁)‖ + ‖(v * ((T₀₂ - T₀₁) - (T₂ - T₁))) • d‖ := norm_add_le _ _
+      _ ≤ (‖y₂ - p₂‖ + ‖y₁ - p₁‖) + |v| * (τ₁ + τ₂) := add_le_add (norm_sub_le _ _) e3
+      _ ≤ R₁ + R₂ + |v| * (τ₁ + τ₂) := by linarith
+  refine ⟨hΔ, ?_⟩
+  have heq : (T₂ - T₁)⁻¹ • (y₂ - y₁) - v • d
+      = (T₂ - T₁)⁻¹ • ((y₂ - y₁) - (v * (T₂ - T₁)) • d) := by
+    have hv : (T₂ - T₁)⁻¹ * (v * (T₂ - T₁)) = v := by field_simp
+    simp only [smul_sub, smul_smul, hv]
+  rw [heq, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hΔpos, inv_mul_eq_div]
+  calc ‖(y₂ - y₁) - (v * (T₂ - T₁)) • d‖ / (T₂ - T₁)
+      ≤ (R₁ + R₂ + |v| * (τ₁ + τ₂)) / (T₂ - T₁) := div_le_div_of_nonneg_right hB hΔpos.le
+    _ ≤ (R₁ + R₂ + |v| * (τ₁ + τ₂)) / (T₀₂ - T₀₁ - (τ₁ + τ₂)) :=
+        div_le_div_of_nonneg_left ((norm_nonneg _).trans hB) hpos hΔ
+
+/-- The second event's resting place is `3/5` of its resting time along `fiveDir`. -/
+theorem fivePlace_second_event (Q : ℝ) :
+    fivePlace Q (9 / 4) 0 0 - 0 = (3 / 5 * (3840 * Q - 0)) • fiveDir := by
+  ext k
+  fin_cases k
+  · simp [fivePlace, fiveDir]; ring
+  · simp [fivePlace, fiveDir]
+  · simp [fivePlace, fiveDir]
 
 /-! ### Fits of a group's readings -/
 
@@ -570,7 +638,10 @@ pointers of that one flow line have tick counts, and with them:
   `(3840 Q, 0)` does not; it fits the resting readings; the charts are within
   `715 Q`/`362 Q` and `289 Q`/`200 Q`; and the boost of every resting-chart point is within
   `829 Q` in time and `1227 Q` in place of every moving-chart point, while its Galilean image is
-  at least `206 Q` later. -/
+  at least `206 Q` later;
+* the velocity: for every resting-chart point of the first event and every one of the second,
+  the second is at least `3443 Q` later, and their displacement over the elapsed time is within
+  `1/4` of `3/5` along the first axis. -/
 theorem torus_two_events_one_arena {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 ≤ Q) {n m : ℕ}
     (en : ((MovIdx L × MovIdx L) × (MovIdx L × MovIdx L)) × MovIdx L ≃ Fin (n + 1))
     (em : ((ChartIdx L × ChartIdx L) × (ChartIdx L × ChartIdx L)) × ChartIdx L ≃ Fin (m + 1))
@@ -648,7 +719,9 @@ theorem torus_two_events_one_arena {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 
           MovFit Q N' NE' (64 * Q) (76 * Q) T' y' →
           |(boostD fiveDir (3 / 5) (T, y)).1 - T'| ≤ 829 * Q
             ∧ ‖(boostD fiveDir (3 / 5) (T, y)).2 - y'‖ ≤ 1227 * Q
-            ∧ T' + 206 * Q ≤ (galileoD fiveDir (3 / 5) (T, y)).1) := by
+            ∧ T' + 206 * Q ≤ (galileoD fiveDir (3 / 5) (T, y)).1)
+      ∧ ∀ T₁ y₁ T₂ y₂, RestFitFirst Q M MF T₁ y₁ → RestFitSecond Q M' MF' T₂ y₂ →
+        3443 * Q ≤ T₂ - T₁ ∧ ‖(T₂ - T₁)⁻¹ • (y₂ - y₁) - (3 / 5 : ℝ) • fiveDir‖ ≤ 1 / 4 := by
   have hQr : (10 ^ 40 : ℝ) ≤ Q := by exact_mod_cast hQ
   have hQ0 : (0 : ℝ) < Q := by linarith [show (0 : ℝ) < 10 ^ 40 by positivity]
   obtain ⟨a, ha⟩ := Nat.exists_eq_succ_of_ne_zero
@@ -739,7 +812,19 @@ theorem torus_two_events_one_arena {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 
     ⟨hb2, hg2, hmfit', hgal', fun T y h => hmchart' T y h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2,
       hrfit', fun T y h => hrchart' T y h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2,
       fun T y T' y' fr fm => hcmp' T y T' y' fr.1 fr.2.1 fr.2.2.1 fr.2.2.2.1 fr.2.2.2.2 fm.1
-        fm.2.1 fm.2.2.1 fm.2.2.2.1 fm.2.2.2.2⟩⟩
+        fm.2.1 fm.2.2.1 fm.2.2.2.1 fm.2.2.2.2⟩, ?_⟩
+  rotate_left
+  -- the velocity read by the resting group
+  · intro T₁ y₁ T₂ y₂ f1 f2
+    obtain ⟨hy₁, hT₁⟩ := hrchart T₁ y₁ f1.1 f1.2.1 f1.2.2.1 f1.2.2.2.1 f1.2.2.2.2
+    obtain ⟨hy₂, hT₂⟩ := hrchart' T₂ y₂ f2.1 f2.2.1 f2.2.2.1 f2.2.2.2.1 f2.2.2.2.2
+    have hy₁' : ‖y₁ - 0‖ ≤ 286 * (Q : ℝ) := by rw [sub_zero]; exact hy₁
+    have hT₁' : |T₁ - 0| ≤ 197 * (Q : ℝ) := by rw [sub_zero]; exact hT₁
+    obtain ⟨v1, v2⟩ := velocity_read_of_charts norm_fiveDir (fivePlace_second_event (Q : ℝ))
+      hy₁' hT₁' hy₂ hT₂ (by linarith)
+    refine ⟨by linarith, v2.trans ?_⟩
+    rw [div_le_iff₀ (by linarith), abs_of_pos (by norm_num : (0 : ℝ) < 3 / 5)]
+    linarith
   -- the first event's comparison
   intro T y T' y' fr fm
   obtain ⟨hy, hT⟩ := hrchart T y fr.1 fr.2.1 fr.2.2.1 fr.2.2.2.1 fr.2.2.2.2
