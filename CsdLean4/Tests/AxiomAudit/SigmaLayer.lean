@@ -28110,4 +28110,68 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.two_groups_charts_linear
 
+/-- info: 'CSD.RecordLayer.famMu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMu
+
+/-- info: 'CSD.RecordLayer.famMom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMom
+
+/-- info: 'CSD.RecordLayer.famN' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famN
+
+/-- info: 'CSD.RecordLayer.famSite' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famSite
+
+/-- info: 'CSD.RecordLayer.famMu_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMu_pos
+
+/-- info: 'CSD.RecordLayer.famMom_sq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMom_sq_sum
+
+/-- info: 'CSD.RecordLayer.abs_groupVelD_fam_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_groupVelD_fam_sub_le
+
+/-- info: 'CSD.RecordLayer.famMom_eq_angle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMom_eq_angle
+
+/-- info: 'CSD.RecordLayer.fam_angle_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fam_angle_le
+
+/-- info: 'CSD.RecordLayer.flatTailD_two_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flatTailD_two_eq
+
+/-- info: 'CSD.RecordLayer.flatTailD_fam_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flatTailD_fam_le
+
+/-- info: 'CSD.RecordLayer.famN_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famN_lt
+
+/-- info: 'CSD.RecordLayer.famPacket_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famPacket_ne_zero
+
+/-- info: 'CSD.RecordLayer.torus_family_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_count
+
+/-- info: 'CSD.RecordLayer.family_reading_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.family_reading_le
+
+/-- info: 'CSD.RecordLayer.torus_rest_family_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_rest_family_chart
+
 end CSD.Tests.AxiomAudit
