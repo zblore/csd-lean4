@@ -27934,4 +27934,120 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_two_groups_second_event
 
+/-- info: 'CSD.RecordLayer.ptrStart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ptrStart
+
+/-- info: 'CSD.RecordLayer.pentaPtr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pentaPtr
+
+/-- info: 'CSD.RecordLayer.pairFiveEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairFiveEnergy
+
+/-- info: 'CSD.RecordLayer.contMDiff_pairFiveEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_pairFiveEnergy
+
+/-- info: 'CSD.RecordLayer.pairFiveStart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairFiveStart
+
+/-- info: 'CSD.RecordLayer.pairFiveRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairFiveRun
+
+/-- info: 'CSD.RecordLayer.pairFiveRun_ptr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairFiveRun_ptr
+
+/-- info: 'CSD.RecordLayer.pairFiveRun_tickCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairFiveRun_tickCount
+
+/-- info: 'CSD.RecordLayer.fourFiveFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fourFiveFlow
+
+/-- info: 'CSD.RecordLayer.fourFiveFlow_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fourFiveFlow_apply
+
+/-- info: 'CSD.RecordLayer.MovFit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.MovFit
+
+/-- info: 'CSD.RecordLayer.RestFitFirst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RestFitFirst
+
+/-- info: 'CSD.RecordLayer.RestFitSecond' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RestFitSecond
+
+/-- info: 'CSD.RecordLayer.movGatesFirst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.movGatesFirst
+
+/-- info: 'CSD.RecordLayer.movGatesSecond' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.movGatesSecond
+
+/-- info: 'CSD.RecordLayer.restGatesFirst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.restGatesFirst
+
+/-- info: 'CSD.RecordLayer.restGatesSecond' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.restGatesSecond
+
+/-- info: 'CSD.RecordLayer.msgRays' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.msgRays
+
+/-- info: 'CSD.RecordLayer.twoEventsRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoEventsRun
+
+/-- info: 'CSD.RecordLayer.twoEventsRun_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoEventsRun_eq
+
+/-- info: 'CSD.RecordLayer.twoEventsRun_ptr_movFirst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoEventsRun_ptr_movFirst
+
+/-- info: 'CSD.RecordLayer.twoEventsRun_tick_movFirst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoEventsRun_tick_movFirst
+
+/-- info: 'CSD.RecordLayer.twoEventsRun_ptr_restFirst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoEventsRun_ptr_restFirst
+
+/-- info: 'CSD.RecordLayer.twoEventsRun_tick_restFirst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoEventsRun_tick_restFirst
+
+/-- info: 'CSD.RecordLayer.twoEventsRun_ptr_movSecond' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoEventsRun_ptr_movSecond
+
+/-- info: 'CSD.RecordLayer.twoEventsRun_tick_movSecond' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoEventsRun_tick_movSecond
+
+/-- info: 'CSD.RecordLayer.twoEventsRun_ptr_restSecond' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoEventsRun_ptr_restSecond
+
+/-- info: 'CSD.RecordLayer.twoEventsRun_tick_restSecond' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoEventsRun_tick_restSecond
+
+/-- info: 'CSD.RecordLayer.torus_two_events_one_arena' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_two_events_one_arena
+
 end CSD.Tests.AxiomAudit
