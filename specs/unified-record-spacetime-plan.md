@@ -6503,6 +6503,31 @@ UD-313; the others have no Lean statement. UO-32 was added on 2026-11-28 with §
   constant times `e` of its value (`two_groups_charts_linear`). Still owed: the dynamical
   half, a family of runs whose tick counts give readings with `e/Q → 0`; what the limit
   keeps of the lattice.
+  *The readings' error in the instance, by source (2026-12-09, read off
+  `torus_fast_counts` and `torus_fast_chart_instance`; the moving counts of UD-329 and UD-333
+  have the same structure):* each resting count is within `19 Q/4` in flow time, made of
+  (a) the gate-crossing window `(3π/2)(T/5900 − T/46000) ≈ 4.32 Q`, set by the gate's
+  half-width `π/20000` and the box tolerance `π/60000` against the angle `3π/4` the messenger
+  travels; (b) three and a half ticks of the clock of rate `50/Q`, `7πQ/50 ≈ 0.44 Q`; (c) the
+  count being of `t_a = T(1 − 1/5900)`, `≈ 1.04 Q`. The reading is `4` times a count, so
+  `24 Q`. Beneath these is a floor that none of them sets: the messengers' speed is `2J = 4`
+  only within `148/10⁷` at the momenta used (UD-321 (i): within `4JS + 2μ²/(3JS)`), which
+  enters as the box angle tolerance `π/200000` and is the lattice's direction term (UD-207).
+  *The family, stated before it is proved:* index `k ≥ 1`; the gate's half-width
+  `π/(20000 k)`, the box tolerance `π/(60000 k)`, the windows `T/(5900 k)` and
+  `T/(46000 k)`, the clocks' rate `k` times as fast. This divides (a), (b) and (c) by `k`, so
+  the readings' error is about `24 Q/k`, but only while the floor stays below the box
+  tolerance; with the momenta fixed that fails from `k ≈ 3`. So the momenta and rest energy
+  go with the family too, `κ/k` and `μ/k²`, which divides the speed's defect by `k²`. The
+  lattice `L = 65536 Q` and the places are kept. The family is to hold for
+  `k ≤ k_max(Q)`, with `k_max(Q) → ∞` as `Q → ∞`; `k_max` is to be computed from the packets'
+  windows and tails.
+  *What the limit keeps of the lattice (the third question):* along this family the readings
+  converge to the distances at the continuum speed `2J`; the direction term and the
+  `μ²/S` term of the speed's defect go to zero as `1/k²`; the reading windows shrink in the
+  flow time as `1/k`. The lattice spacing is not sent to zero: what goes to zero is the
+  messengers' momentum in its units, at fixed `L/Q`, with `Q` growing. The doublers and
+  Register 1 are not yet examined for this family.
 * **UO-32. The limiting speed, from the dynamics (added 2026-11-28, §9.7).** Two halves,
   on one arena and in one scaling family. (a) *A bound.* Two preparations that differ
   only at one place (the meeting and no meeting of UO-26 are such a pair) give a remote
