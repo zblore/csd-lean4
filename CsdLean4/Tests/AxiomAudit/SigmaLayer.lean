@@ -28174,4 +28174,88 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_rest_family_chart
 
+/-- info: 'CSD.RecordLayer.famMovMu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovMu
+
+/-- info: 'CSD.RecordLayer.famMovMu_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovMu_eq
+
+/-- info: 'CSD.RecordLayer.one_div_le_famMovMu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_div_le_famMovMu
+
+/-- info: 'CSD.RecordLayer.latticeED_famMom_zero_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeED_famMom_zero_sq
+
+/-- info: 'CSD.RecordLayer.abs_groupVelD_famMov_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_groupVelD_famMov_sub_le
+
+/-- info: 'CSD.RecordLayer.famMovRate_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovRate_mem
+
+/-- info: 'CSD.RecordLayer.famRelV' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famRelV
+
+/-- info: 'CSD.RecordLayer.fam_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fam_rel_le
+
+/-- info: 'CSD.RecordLayer.famDevN' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famDevN
+
+/-- info: 'CSD.RecordLayer.famDevN_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famDevN_lt
+
+/-- info: 'CSD.RecordLayer.flatTailD_famDev_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flatTailD_famDev_le
+
+/-- info: 'CSD.RecordLayer.fam_near_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fam_near_bound
+
+/-- info: 'CSD.RecordLayer.fam_apart_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fam_apart_bound
+
+/-- info: 'CSD.RecordLayer.famMovB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB
+
+/-- info: 'CSD.RecordLayer.famMovB_reception' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_reception
+
+/-- info: 'CSD.RecordLayer.famMovB_fifth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_fifth
+
+/-- info: 'CSD.RecordLayer.famMovSite' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovSite
+
+/-- info: 'CSD.RecordLayer.famMovDevice_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovDevice_ne_zero
+
+/-- info: 'CSD.RecordLayer.torus_family_moving_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_moving_count
+
+/-- info: 'CSD.RecordLayer.family_mov_reading_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.family_mov_reading_le
+
+/-- info: 'CSD.RecordLayer.torus_moving_family_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moving_family_chart
+
 end CSD.Tests.AxiomAudit
