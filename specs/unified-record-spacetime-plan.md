@@ -6328,7 +6328,16 @@ UD-313; the others have no Lean statement. UO-32 was added on 2026-11-28 with §
   place near its own origin: within `1/4` of `3/5` along the first axis
   (`torus_two_events_one_arena`, last conjunct). Still wanted: a bound tight enough to use;
   the read velocity in place of the supplied one in the boost and in the moving readings'
-  offsets; the offsets and places within the group from radar between its members.
+  offsets.
+  *Settled 2026-12-09 by the author ("remember geometry! why do signals need to pass between
+  anything? that implies energy transfer. Instead the landscape of the fabric determine
+  this."):* a group's places and its clocks' offsets are not owed as readings of signals
+  exchanged between its members. A clock's place in the group's frame is its site on the
+  fabric carried by the boost, and its offset is the boost applied to the fabric's common
+  start in the flow time; the moving charts of UD-334 to UD-341 use exactly these. The demand
+  above for "the offsets within a group from radar between its members" is withdrawn, and so
+  is the demand for the unit and the offsets "from radar" earlier in this entry. What stays
+  owed is the velocity, as a reading tight enough to use and used in place of the supplied one.
 * **UO-29. The spatial chart of an encounter from records, for `d ≥ 2`.** The hypotheses
   of `trilateration_chart_boostD` (§9.5), each within an error derived from the readings,
   for a return that the encounter causes (UO-26), on one arena. This is the form that
