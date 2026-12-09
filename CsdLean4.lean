@@ -973,6 +973,7 @@ public import CsdLean4.RecordLayer.ReceptionChartLinear
 public import CsdLean4.RecordLayer.UnifiedTorusRestFamily
 public import CsdLean4.RecordLayer.UnifiedTorusMovingFamily
 public import CsdLean4.RecordLayer.UnifiedTorusFamilySecondEvent
+public import CsdLean4.RecordLayer.UnifiedTorusFamilyTwoGroups
 public import CsdLean4.RecordLayer.UnifiedTorusPinnedClock
 public import CsdLean4.RecordLayer.UnifiedTorusChart
 public import CsdLean4.RecordLayer.UnifiedTorusChartInstance
