@@ -6559,6 +6559,12 @@ UD-313; the others have no Lean statement. UO-32 was added on 2026-11-28 with §
   `k` (`torus_two_groups_family`). Still owed for UO-31: what the limit keeps of the lattice
   (the direction term, the doublers, the flow-time windows) and of Register 1; a limit
   statement proper; `k = 1, 2`.
+  *Since 2026-12-09 (after UD-346), the third question is stated in full* (the paragraph
+  "What the limit keeps of the lattice" below). In short: the direction and rest-energy terms
+  vanish as `1/k²`; the Lorentz form is UA-8's, now read from records; the doublers are kept
+  but unprepared; the flow-time windows are kept; the lattice's frame is not singled out
+  within `1/k`. Still owed for UO-31: a limit statement proper; `k = 1, 2`; the test of
+  UO-18 (alternative carriers), which this statement names but does not run.
   *The readings' error in the instance, by source (2026-12-09, read off
   `torus_fast_counts` and `torus_fast_chart_instance`; the moving counts of UD-329 and UD-333
   have the same structure):* each resting count is within `19 Q/4` in flow time, made of
@@ -6578,12 +6584,59 @@ UD-313; the others have no Lean statement. UO-32 was added on 2026-11-28 with §
   lattice `L = 65536 Q` and the places are kept. The family is to hold for
   `k ≤ k_max(Q)`, with `k_max(Q) → ∞` as `Q → ∞`; `k_max` is to be computed from the packets'
   windows and tails.
-  *What the limit keeps of the lattice (the third question):* along this family the readings
-  converge to the distances at the continuum speed `2J`; the direction term and the
-  `μ²/S` term of the speed's defect go to zero as `1/k²`; the reading windows shrink in the
-  flow time as `1/k`. The lattice spacing is not sent to zero: what goes to zero is the
-  messengers' momentum in its units, at fixed `L/Q`, with `Q` growing. The doublers and
-  Register 1 are not yet examined for this family.
+  *What the limit keeps of the lattice (the third question; stated in full 2026-12-09, after
+  UD-346; prose, no Lean statement).* The family is the one UD-343 to UD-346 prove things
+  about, for `3 ≤ k ≤ (Q/10⁴⁰)^{1/8}`. Its unit is `Q k` sites. In that unit each run's
+  lattice is fixed (`L = 65536 Q k` sites, the hop `J = 2`), and the spacing, `1/(Q k)` of
+  the unit, goes to zero along the family. This replaces the sentence of the first draft
+  ("the lattice spacing is not sent to zero"), which was true of each run and not of the
+  family. Against the messengers' momenta (`1/k` of UD-321's in the lattice's units), the
+  moving clock's rest energy is fixed (`movMu/fastK = 16/3`, `famMovMu_eq`) and the
+  messengers' rest energy falls as `1/k`. The limit is therefore the
+  long-wavelength, massless-messenger regime of UA-8's carrier. It is reached by choosing
+  larger experiments with slower preparations (UA-4), not by a hypothesis on the
+  Hamiltonian. Item by item:
+  (1) *The direction term (UD-207) and the rest-energy term.* Both lie inside one bound on
+  each messenger's velocity, `148/(10⁷ k²)` (`abs_groupVelD_fam_sub_le`). Both go to zero,
+  and no reading along the family keeps a trace of the lattice's axes. By UO-18's test the
+  direction term is a prediction only if a physical scale is held fixed independently. Along
+  this family none is, so here it is the regulator's artefact. The family does not compute
+  the term separately; it only bounds it.
+  (2) *The continuum speed and the Lorentz form.* The readings converge to distances at the
+  speed `2J = 4` and to the boost of speed `3/5`. That speed, and the form
+  `E² = μ² + Σ (2J sin θ_i)²` whose long-wavelength limit is Lorentz, are UA-8's choice
+  (§1's first distinction). What the family adds is that the kinematics UA-11 idealised are
+  now bounds from the dynamics of the runs. These are the messengers' speed, within `1/k²`,
+  and the moving clock's rate, `4/5` of its meeting time within `10⁻⁶/k` of the rate. They
+  are not hypotheses of the statement. So the limit restates UA-8's continuum limit as a
+  fact about records. It does not derive Lorentz kinematics from anything weaker than UA-8.
+  (3) *The doublers.* They stay in every run's spectrum (UD-206 does not remove the modes at
+  `θ_i = π`). No reading sees them: every messenger is a finite sum of upper-band modes in a
+  window of angles below `π/2000` on each axis. On the fibres the theorems use, where both
+  profiles vanish, the carrier's flow is the free one, so no other mode gains weight. This
+  is a fact about the preparation (UA-4), not about the dynamics. A preparation with weight
+  near `θ_i = π` would put messengers moving the other way on that axis into the runs, and
+  nothing here bounds what they would do to the counts.
+  (4) *The reading windows in the flow time.* They are kept. Every count is a number of tick
+  records (UA-12) taken inside a window located in the flow time (UA-7). The windows'
+  widths are fixed in `Q` and shrink as `1/k` of the events' times, so the location
+  hypothesis gets weaker along the family. It never goes away: no theorem of the family
+  reads a window's ends from records.
+  (5) *The lattice's frame.* The resting group's clocks do not hop (UD-314), so that group
+  rests in the lattice's frame. The two groups' squared intervals agree within `2.8/k` of
+  the interval itself (UD-346). So within errors that fall as `1/k` the readings do not
+  single out the lattice's frame. Whether a residue that does survives at higher precision
+  is not computed.
+  (6) *Register 1 along the family.* Used: the arena and couplings of UA-18 and the clock of
+  UA-12; UA-8's carrier, its rest energy changing with `k` (so the family is a family of
+  carriers as well as of preparations); UA-4's preparations, windows, gate widths and
+  pointer starts, all changing with `k`; UA-7. Not used: the measure and the cell law
+  (UA-2, UA-3, UA-5, UA-6, UA-10), since every statement holds at each point of the fibres
+  named. Still supplied rather than read: the velocity `3/5` in the boost comparisons, and
+  the clocks' places and offsets. Those are the fabric's, by the author's decision under
+  UO-28 and the rule of 2026-12-09 that the landscape of the fabric fixes them, not
+  signals.
+  The limit is not yet taken in Lean, and `k = 1, 2` are outside the family.
 * **UO-32. The limiting speed, from the dynamics (added 2026-11-28, §9.7).** Two halves,
   on one arena and in one scaling family. (a) *A bound.* Two preparations that differ
   only at one place (the meeting and no meeting of UO-26 are such a pair) give a remote
