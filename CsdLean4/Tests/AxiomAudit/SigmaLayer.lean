@@ -28342,4 +28342,60 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_two_groups_family_tendsto
 
+/-- info: 'CSD.RecordLayer.IsEtherArrival' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsEtherArrival
+
+/-- info: 'CSD.RecordLayer.fivePlace_axis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fivePlace_axis
+
+/-- info: 'CSD.RecordLayer.etherArrival_axis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.etherArrival_axis
+
+/-- info: 'CSD.RecordLayer.etherArrival_mov_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.etherArrival_mov_zero
+
+/-- info: 'CSD.RecordLayer.etherArrival_mov_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.etherArrival_mov_four
+
+/-- info: 'CSD.RecordLayer.norm_movPlaces_four_sub_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_movPlaces_four_sub_zero
+
+/-- info: 'CSD.RecordLayer.not_fitsFive_of_spread' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_fitsFive_of_spread
+
+/-- info: 'CSD.RecordLayer.moving_ether_no_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.moving_ether_no_chart
+
+/-- info: 'CSD.RecordLayer.norm_movPlaces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_movPlaces
+
+/-- info: 'CSD.RecordLayer.norm_restPlacesFirst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_restPlacesFirst
+
+/-- info: 'CSD.RecordLayer.norm_restPlacesSecond' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_restPlacesSecond
+
+/-- info: 'CSD.RecordLayer.fits_event_of_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fits_event_of_near
+
+/-- info: 'CSD.RecordLayer.moving_spread_vs_ether' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.moving_spread_vs_ether
+
+/-- info: 'CSD.RecordLayer.torus_family_events_fit_not_ether' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_events_fit_not_ether
+
 end CSD.Tests.AxiomAudit
