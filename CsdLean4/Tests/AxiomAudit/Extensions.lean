@@ -6375,4 +6375,64 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.CV.norm_transPhaseD_schr_ge
 
+/-- info: 'CSD.CV.schrMovedDir' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrMovedDir
+
+/-- info: 'CSD.CV.norm_schrMovedDir' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.norm_schrMovedDir
+
+/-- info: 'CSD.CV.re_schrMovedDir_transPhaseD_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.re_schrMovedDir_transPhaseD_ge
+
+/-- info: 'CSD.CV.regionWeightD_schrPacket_compl_box_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.regionWeightD_schrPacket_compl_box_le
+
+/-- info: 'CSD.CV.schrMovedBox' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrMovedBox
+
+/-- info: 'CSD.CV.regionWeightD_schrPacket_compl_movedBox_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.regionWeightD_schrPacket_compl_movedBox_le
+
+/-- info: 'CSD.CV.schrUnitAmp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrUnitAmp
+
+/-- info: 'CSD.CV.schrTransWeight_unitAmp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrTransWeight_unitAmp
+
+/-- info: 'CSD.CV.chainInnerD_schrPacketD_unitAmp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.chainInnerD_schrPacketD_unitAmp
+
+/-- info: 'CSD.CV.re_transPhaseD_schrUnitAmp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.re_transPhaseD_schrUnitAmp
+
+/-- info: 'CSD.CV.schrDriftError_unitAmp_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrDriftError_unitAmp_le
+
+/-- info: 'CSD.CV.regionWeightD_schrUnitPacket_compl_movedBox_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.regionWeightD_schrUnitPacket_compl_movedBox_le
+
+/-- info: 'CSD.CV.schrStepErr_le_of_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrStepErr_le_of_window
+
+/-- info: 'CSD.CV.schrFlatTail' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrFlatTail
+
+/-- info: 'CSD.CV.regionWeightD_schrFlatPacket_compl_movedBox_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.regionWeightD_schrFlatPacket_compl_movedBox_le
+
 end CSD.Tests.AxiomAudit
