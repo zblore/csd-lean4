@@ -28490,4 +28490,64 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.schr_clock_count
 
+/-- info: 'CSD.RecordLayer.schrMovedBox_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schrMovedBox_one_eq
+
+/-- info: 'CSD.RecordLayer.schrFlatTail_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schrFlatTail_mono
+
+/-- info: 'CSD.RecordLayer.one_sub_regionWeightD_schrFlat_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_sub_regionWeightD_schrFlat_le
+
+/-- info: 'CSD.RecordLayer.arenaObs_siteSetProj_schrPacketD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_siteSetProj_schrPacketD
+
+/-- info: 'CSD.RecordLayer.one_sub_sum_arenaObs_torusArcBox_schrFlat_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_sub_sum_arenaObs_torusArcBox_schrFlat_le
+
+/-- info: 'CSD.RecordLayer.schrDevice_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schrDevice_zero
+
+/-- info: 'CSD.RecordLayer.schrPacketD_level_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schrPacketD_level_one
+
+/-- info: 'CSD.RecordLayer.regionWeightD_schrDevice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.regionWeightD_schrDevice
+
+/-- info: 'CSD.RecordLayer.re_chainInnerD_schrPacket_level' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.re_chainInnerD_schrPacket_level
+
+/-- info: 'CSD.RecordLayer.one_sub_sum_arenaObs_torusArcBox_schrDevice_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_sub_sum_arenaObs_torusArcBox_schrDevice_le
+
+/-- info: 'CSD.RecordLayer.schrDeviceSite' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schrDeviceSite
+
+/-- info: 'CSD.RecordLayer.siteSel_schrDeviceSite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteSel_schrDeviceSite
+
+/-- info: 'CSD.RecordLayer.sum_arenaObs_siteSel_schrDeviceSite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sum_arenaObs_siteSel_schrDeviceSite
+
+/-- info: 'CSD.RecordLayer.torus_schr_gate_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_schr_gate_reading
+
+/-- info: 'CSD.RecordLayer.torus_schr_clock_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_schr_clock_reading
+
 end CSD.Tests.AxiomAudit
