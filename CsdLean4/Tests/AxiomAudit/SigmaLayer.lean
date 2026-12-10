@@ -28666,4 +28666,36 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_schr_route_rejected
 
+/-- info: 'CSD.RecordLayer.pshift_sub_int' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pshift_sub_int
+
+/-- info: 'CSD.RecordLayer.cos_two_pi_mul_ge_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cos_two_pi_mul_ge_half
+
+/-- info: 'CSD.RecordLayer.cos_two_pi_mul_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cos_two_pi_mul_lt_half
+
+/-- info: 'CSD.RecordLayer.fract_mem_of_cos_lt_neg_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fract_mem_of_cos_lt_neg_half
+
+/-- info: 'CSD.RecordLayer.rep_pshift_eq_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rep_pshift_eq_sub
+
+/-- info: 'CSD.RecordLayer.isSwing_of_linear_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isSwing_of_linear_shift
+
+/-- info: 'CSD.RecordLayer.gated_pointer_count_of_swing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gated_pointer_count_of_swing
+
+/-- info: 'CSD.RecordLayer.coincFlow_gated_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincFlow_gated_identity
+
 end CSD.Tests.AxiomAudit
