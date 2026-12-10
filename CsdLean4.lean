@@ -982,6 +982,7 @@ public import CsdLean4.RecordLayer.UnifiedTorusFamilyEther
 public import CsdLean4.RecordLayer.UnifiedTorusFamilyEmission
 public import CsdLean4.RecordLayer.SchrodingerClockCount
 public import CsdLean4.RecordLayer.SchrodingerGate
+public import CsdLean4.RecordLayer.SchrodingerAxisRun
 public import CsdLean4.RecordLayer.UnifiedTorusPinnedClock
 public import CsdLean4.RecordLayer.UnifiedTorusChart
 public import CsdLean4.RecordLayer.UnifiedTorusChartInstance
