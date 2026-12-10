@@ -28398,4 +28398,56 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_events_fit_not_ether
 
+/-- info: 'CSD.RecordLayer.IsEmissionArrival' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsEmissionArrival
+
+/-- info: 'CSD.RecordLayer.emissionArrival_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.emissionArrival_sq
+
+/-- info: 'CSD.RecordLayer.emission_rest_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.emission_rest_zero
+
+/-- info: 'CSD.RecordLayer.emission_rest_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.emission_rest_one
+
+/-- info: 'CSD.RecordLayer.emission_rest_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.emission_rest_two
+
+/-- info: 'CSD.RecordLayer.emission_rest_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.emission_rest_four
+
+/-- info: 'CSD.RecordLayer.emission_rest_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.emission_rest_three
+
+/-- info: 'CSD.RecordLayer.emission_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.emission_core
+
+/-- info: 'CSD.RecordLayer.scaled_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.scaled_sq
+
+/-- info: 'CSD.RecordLayer.div_unit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.div_unit_bounds
+
+/-- info: 'CSD.RecordLayer.rest_emission_no_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rest_emission_no_chart
+
+/-- info: 'CSD.RecordLayer.moving_emission_fits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.moving_emission_fits
+
+/-- info: 'CSD.RecordLayer.family_rest_emission_no_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.family_rest_emission_no_chart
+
 end CSD.Tests.AxiomAudit

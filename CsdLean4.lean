@@ -976,6 +976,7 @@ public import CsdLean4.RecordLayer.UnifiedTorusFamilySecondEvent
 public import CsdLean4.RecordLayer.UnifiedTorusFamilyTwoGroups
 public import CsdLean4.RecordLayer.UnifiedTorusFamilyLimit
 public import CsdLean4.RecordLayer.UnifiedTorusFamilyEther
+public import CsdLean4.RecordLayer.UnifiedTorusFamilyEmission
 public import CsdLean4.RecordLayer.UnifiedTorusPinnedClock
 public import CsdLean4.RecordLayer.UnifiedTorusChart
 public import CsdLean4.RecordLayer.UnifiedTorusChartInstance
