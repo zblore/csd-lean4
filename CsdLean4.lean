@@ -776,6 +776,7 @@ public import CsdLean4.CV.LocalLiebRobinson
 public import CsdLean4.CV.SigmaSlicing
 public import CsdLean4.CV.DiracClockChain
 public import CsdLean4.CV.DiracLatticeD
+public import CsdLean4.CV.SchrodingerLatticeD
 public import CsdLean4.CV.DiracAnisotropy
 public import CsdLean4.CV.DiracPacketD
 public import CsdLean4.CV.DiracPacketBoxD

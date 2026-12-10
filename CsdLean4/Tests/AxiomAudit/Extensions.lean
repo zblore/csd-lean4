@@ -6255,4 +6255,68 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.CV.levelCoherenceD_rate_width
 
+/-- info: 'CSD.CV.schrHop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrHop
+
+/-- info: 'CSD.CV.latticeSchrHam' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.latticeSchrHam
+
+/-- info: 'CSD.CV.latticeSchrHam_apply_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.latticeSchrHam_apply_eq_zero
+
+/-- info: 'CSD.CV.latticeSchrHam_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.latticeSchrHam_isHermitian
+
+/-- info: 'CSD.CV.schrE' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrE
+
+/-- info: 'CSD.CV.exp_add_exp_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.exp_add_exp_neg
+
+/-- info: 'CSD.CV.sum_schrHop_planeWaveD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.sum_schrHop_planeWaveD
+
+/-- info: 'CSD.CV.latticeSchrHam_mulVec_spinorWave' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.latticeSchrHam_mulVec_spinorWave
+
+/-- info: 'CSD.CV.latticeSchrHam_mulVec_spinorWave_of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.latticeSchrHam_mulVec_spinorWave_of_eigen
+
+/-- info: 'CSD.CV.schrBand' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrBand
+
+/-- info: 'CSD.CV.hasDerivAt_schrBand' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.hasDerivAt_schrBand
+
+/-- info: 'CSD.CV.levelDiag' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.levelDiag
+
+/-- info: 'CSD.CV.levelDiag_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.levelDiag_isHermitian
+
+/-- info: 'CSD.CV.levelDiag_mulVec_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.levelDiag_mulVec_zero
+
+/-- info: 'CSD.CV.levelDiag_mulVec_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.levelDiag_mulVec_one
+
+/-- info: 'CSD.CV.lattice_schr_clock' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.lattice_schr_clock
+
 end CSD.Tests.AxiomAudit
