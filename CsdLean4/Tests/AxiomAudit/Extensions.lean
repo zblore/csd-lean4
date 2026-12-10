@@ -6319,4 +6319,60 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.CV.lattice_schr_clock
 
+/-- info: 'CSD.CV.latticeAngle_intCast_cos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.latticeAngle_intCast_cos
+
+/-- info: 'CSD.CV.schrEk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrEk
+
+/-- info: 'CSD.CV.schrE_castZ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrE_castZ
+
+/-- info: 'CSD.CV.schrPacketD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrPacketD
+
+/-- info: 'CSD.CV.hasDerivAt_schrPacketD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.hasDerivAt_schrPacketD
+
+/-- info: 'CSD.CV.schrTransWeight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrTransWeight
+
+/-- info: 'CSD.CV.transPhaseD_schrPacketD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.transPhaseD_schrPacketD
+
+/-- info: 'CSD.CV.chainInnerD_schrPacketD_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.chainInnerD_schrPacketD_self
+
+/-- info: 'CSD.CV.schrStepErr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrStepErr
+
+/-- info: 'CSD.CV.schrEk_update' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrEk_update
+
+/-- info: 'CSD.CV.abs_schrEk_step_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.abs_schrEk_step_sub_le
+
+/-- info: 'CSD.CV.schrDriftError' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.schrDriftError
+
+/-- info: 'CSD.CV.transPhaseD_schrDrift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.transPhaseD_schrDrift
+
+/-- info: 'CSD.CV.norm_transPhaseD_schr_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.CV.norm_transPhaseD_schr_ge
+
 end CSD.Tests.AxiomAudit
