@@ -28450,4 +28450,44 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.family_rest_emission_no_chart
 
+/-- info: 'CSD.RecordLayer.exp_mulVec_schrPacketD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exp_mulVec_schrPacketD
+
+/-- info: 'CSD.RecordLayer.schrDevice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schrDevice
+
+/-- info: 'CSD.RecordLayer.exp_mulVec_schrDevice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exp_mulVec_schrDevice
+
+/-- info: 'CSD.RecordLayer.schrDevice_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schrDevice_one
+
+/-- info: 'CSD.RecordLayer.norm_sq_toLp_of_level' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_sq_toLp_of_level
+
+/-- info: 'CSD.RecordLayer.arenaObs_levelSwap_free_schrDevice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_levelSwap_free_schrDevice
+
+/-- info: 'CSD.RecordLayer.integral_sin_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.integral_sin_mul
+
+/-- info: 'CSD.RecordLayer.idxPointerShift_schrDevice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idxPointerShift_schrDevice
+
+/-- info: 'CSD.RecordLayer.isSwing_of_shift_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isSwing_of_shift_eq
+
+/-- info: 'CSD.RecordLayer.schr_clock_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schr_clock_count
+
 end CSD.Tests.AxiomAudit
