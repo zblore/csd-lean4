@@ -28302,4 +28302,44 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_two_groups_family
 
+/-- info: 'CSD.RecordLayer.FamilyWindows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.FamilyWindows
+
+/-- info: 'CSD.RecordLayer.FamilyTickCounts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.FamilyTickCounts
+
+/-- info: 'CSD.RecordLayer.FamilyReadingsNear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.FamilyReadingsNear
+
+/-- info: 'CSD.RecordLayer.torus_family_counts_readings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_counts_readings
+
+/-- info: 'CSD.RecordLayer.tendsto_of_norm_sub_le_div_nat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_of_norm_sub_le_div_nat
+
+/-- info: 'CSD.RecordLayer.norm_div_unit_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_div_unit_sub_le
+
+/-- info: 'CSD.RecordLayer.norm_smul_unit_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_smul_unit_le
+
+/-- info: 'CSD.RecordLayer.TwoGroupsLimits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.TwoGroupsLimits
+
+/-- info: 'CSD.RecordLayer.two_groups_family_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.two_groups_family_tendsto
+
+/-- info: 'CSD.RecordLayer.torus_two_groups_family_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_two_groups_family_tendsto
+
 end CSD.Tests.AxiomAudit
