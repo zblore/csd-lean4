@@ -28938,4 +28938,12 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_moving_clock_law_instance
 
+/-- info: 'CSD.RecordLayer.torus_reception_clock_law_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_reception_clock_law_instance
+
+/-- info: 'CSD.RecordLayer.torus_moving_group_law_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moving_group_law_chart
+
 end CSD.Tests.AxiomAudit

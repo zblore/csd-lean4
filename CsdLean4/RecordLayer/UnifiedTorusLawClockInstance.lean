@@ -19,8 +19,8 @@ linear coupling, for the rate-law comparison of obligation UO-18. No new assumpt
 The lattice, the messenger, the clock, the gate and the times are those of
 `torus_moving_clock_instance` (UD-329). The last pointer is coupled through the law
 `halfSqLaw x = sqLaw (x/2)`: the squares law `2y/(1 + y²)` of the swap reading normalised to
-`[−1, 1]`. Its profile has the strength `(11/100) · 16/Q`, it starts at `13/100` of a turn, and
-the thresholds are `43/100` and `−9/10`.
+`[−1, 1]`. Its profile has the strength `(1/10) · 16/Q`, the linear run's, it starts at
+`1339/10000` of a turn, and the thresholds are `2/5` and `−19/20`.
 
 * `halfSqLaw`, `contDiff_halfSqLaw`, `halfSqLaw_neg`, `halfSqLaw_nonneg`,
   `halfSqLaw_lipschitz` — the law is `C^∞`, odd, nonnegative on `[0, ∞)`, and Lipschitz with
@@ -30,12 +30,12 @@ the thresholds are `43/100` and `−9/10`.
 * ★★★ `torus_moving_clock_law_instance` — **the moving clock read through the squares law
   counts `4/5` of the flow time**: at any reading time within `5120 Q/20000` of the arrival at
   `5120 Q`, the pointer has a tick count `N` whose product with the rest tick `2π/(16/Q)` is
-  within `18 Q` of `4096 Q = (4/5) · 5120 Q`.
+  within `17 Q` of `4096 Q = (4/5) · 5120 Q`, the linear law's bound.
 
 ## Exact scope
 
 * **One run, one clock, one messenger, motion along one axis**, as UD-329. The linear law's
-  run gives `17 Q` in place of `18 Q`, with another profile strength and start.
+  run gives the same `17 Q`, with the same profile strength and another start.
 * **One law, at one normalisation.** `sqLaw (x/2)`; the law's argument is the swap reading,
   not a difference of the moment map's coordinates, so this is not `sqContext`'s cell law.
   Bounds on its profile, no closed form.
@@ -128,10 +128,10 @@ variable {L : ℕ} [NeZero L] {a b : ℕ}
 set_option maxHeartbeats 1600000 in
 /-- ★★★ **A moving clock read through the squares law counts `4/5` of the flow time.** The
 lattice, the messenger, the clock, the gate and the times of `torus_moving_clock_instance`.
-The last pointer has the profile `(44/(25 Q)) · trainF`, starts at `(13/100, 0)` and is coupled
+The last pointer has the profile `(16/(10 Q)) · trainF`, starts at `(1339/10000, 0)` and is coupled
 through the law `halfSqLaw` to the gate "not within `π/20000` on every axis" times the level
 swap. At any reading time within `5120 Q/20000` of the arrival at `5120 Q` the pointer has a
-tick count `N` whose product with the rest tick `2π/(16/Q)` is within `18 Q` of
+tick count `N` whose product with the rest tick `2π/(16/Q)` is within `17 Q` of
 `4096 Q = (4/5) · 5120 Q`. -/
 theorem torus_moving_clock_law_instance {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 ≤ Q)
     (e₁ : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) ≃ Fin (a + 1))
@@ -150,13 +150,13 @@ theorem torus_moving_clock_law_instance {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 
             (fun k k' => ¬ torusNear L (fun _ => Real.pi / 20000) k k')
             (levelSwap ((Fin 3 → ZMod L) × (Fin 2 × Fin 2))))
           contDiff_halfSqLaw
-          trainF_periodic (scaledTrainF_periodic (44 / (25 * (Q : ℝ)))) contDiff_trainF
-          (contDiff_scaledTrainF (44 / (25 * (Q : ℝ)))) s
+          trainF_periodic (scaledTrainF_periodic (16 / (10 * (Q : ℝ)))) contDiff_trainF
+          (contDiff_scaledTrainF (16 / (10 * (Q : ℝ)))) s
           ((idxArenaEquiv (prodIdx e₁ e₂)
             (prodRay (Projectivization.mk ℂ _ (fastPacket_ne_zero hQ hL 0))
               (Projectivization.mk ℂ _ (movDevice_ne_zero hQ hL))), arrivalFibre),
-            ((((13 / 100 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ))))) t N
-      ∧ |(N : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))) - 4096 * Q| ≤ 18 * Q := by
+            ((((1339 / 10000 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ))))) t N
+      ∧ |(N : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))) - 4096 * Q| ≤ 17 * Q := by
   have hQr : (10 ^ 40 : ℝ) ≤ Q := by exact_mod_cast hQ
   have hQ0 : (0 : ℝ) < Q := by linarith [show (0 : ℝ) < 10 ^ 40 by positivity]
   have hLr : (L : ℝ) = 65536 * Q := by rw [hL, Nat.cast_mul]; norm_num
@@ -175,10 +175,9 @@ theorem torus_moving_clock_law_instance {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 
     have h2 : (1 : ℝ) / 1000 / 10 ^ 9 ≤ movMu / 10 ^ 9 :=
       div_le_div_of_nonneg_right hμlo (by positivity)
     linarith
-  have hg0 : (0 : ℝ) < 44 / (25 * (Q : ℝ)) := by positivity
-  have hgΔ : 44 / (25 * (Q : ℝ)) = 16 / (Q : ℝ) * (11 / 100) := by
-    rw [div_mul_div_comm, div_eq_div_iff (by positivity) (by positivity)]
-    ring
+  have hg0 : (0 : ℝ) < 16 / (10 * (Q : ℝ)) := by positivity
+  have hgΔ : 16 / (10 * (Q : ℝ)) = 16 / (Q : ℝ) / 10 := by
+    field_simp
   obtain ⟨hRlo, hRhi⟩ := movRate_mem hΔ0 hΔ
   have hR : 0 < latticeED 2 (movMu + 16 / (Q : ℝ)) (fastMom 0)
       - latticeED 2 movMu (fastMom 0) := by linarith
@@ -262,16 +261,16 @@ theorem torus_moving_clock_law_instance {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 
     rw [← hxQ]
     field_simp
   -- the profile's strength against the rate
-  have hkq1 : 1374 / 10000
-      ≤ - -(44 / (25 * (Q : ℝ))) / (latticeED 2 (movMu + 16 / (Q : ℝ)) (fastMom 0)
+  have hkq1 : 1249 / 10000
+      ≤ - -(16 / (10 * (Q : ℝ))) / (latticeED 2 (movMu + 16 / (Q : ℝ)) (fastMom 0)
         - latticeED 2 movMu (fastMom 0)) := by
     rw [neg_neg, le_div_iff₀ hR, hgΔ]
     nlinarith
-  have hkq2 : - -(44 / (25 * (Q : ℝ))) / (latticeED 2 (movMu + 16 / (Q : ℝ)) (fastMom 0)
-        - latticeED 2 movMu (fastMom 0)) ≤ 11 / 80 := by
+  have hkq2 : - -(16 / (10 * (Q : ℝ))) / (latticeED 2 (movMu + 16 / (Q : ℝ)) (fastMom 0)
+        - latticeED 2 movMu (fastMom 0)) ≤ 1 / 8 := by
     rw [neg_neg, div_le_iff₀ hR, hgΔ]
     nlinarith
-  have hkq0 : 0 ≤ - -(44 / (25 * (Q : ℝ))) / (latticeED 2 (movMu + 16 / (Q : ℝ)) (fastMom 0)
+  have hkq0 : 0 ≤ - -(16 / (10 * (Q : ℝ))) / (latticeED 2 (movMu + 16 / (Q : ℝ)) (fastMom 0)
         - latticeED 2 movMu (fastMom 0)) := le_trans (by norm_num) hkq1
   -- the profile
   have hA0' : 0 ≤ flatAlignD
@@ -296,8 +295,8 @@ theorem torus_moving_clock_law_instance {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 
     · exact (mul_le_mul_of_nonneg_right hA99 hc0).trans hlo
     · refine hhi.trans ?_
       nlinarith [mul_le_mul_of_nonneg_right hAhi hc0]
-  obtain ⟨hPc1, hPc2⟩ := hprof (43 / 100) (by norm_num) (by norm_num)
-  obtain ⟨hPd1, -⟩ := hprof (-9 / 10) (by norm_num) (by norm_num)
+  obtain ⟨hPc1, hPc2⟩ := hprof (2 / 5) (by norm_num) (by norm_num)
+  obtain ⟨hPd1, -⟩ := hprof (-19 / 20) (by norm_num) (by norm_num)
   obtain ⟨-, hPe2⟩ := hprof (-1) (by norm_num) (by norm_num)
   have m3 := mul_le_mul hkq1 hPc1 (by norm_num) hkq0
   have m4 := mul_le_mul hkq2 hPc2 (le_trans (by norm_num) hPc1) (by norm_num)
@@ -305,9 +304,9 @@ theorem torus_moving_clock_law_instance {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 
   have m6 := mul_le_mul hkq2 hPe2 (le_trans (by norm_num) (hprof (-1) (by norm_num)
     (by norm_num)).1) (by norm_num)
   -- the reading's error
-  have hδe : 44 / (25 * (Q : ℝ)) * 1 * (2 * (2 / 10 ^ 6) + 1 / 10 ^ 9)
+  have hδe : 16 / (10 * (Q : ℝ)) * 1 * (2 * (2 / 10 ^ 6) + 1 / 10 ^ 9)
         * (5120 * Q - 5120 * Q / 1500)
-      = 16 / (Q : ℝ) * Q * (11 / 100 * 1 * (2 * (2 / 10 ^ 6) + 1 / 10 ^ 9)
+      = 16 / (Q : ℝ) * Q * (1 / 10 * 1 * (2 * (2 / 10 ^ 6) + 1 / 10 ^ 9)
         * (5120 * 1499 / 1500)) := by
     rw [hgΔ]
     ring
@@ -316,8 +315,8 @@ theorem torus_moving_clock_law_instance {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 
     (μ₁ := movMu + 16 / (Q : ℝ)) hμ (by linarith) (G₁ := 0) Matrix.isHermitian_zero
     contDiff_halfSqLaw halfSqLaw_neg (K := 1) halfSqLaw_lipschitz
     (fun x hx => halfSqLaw_nonneg hx)
-    trainF_periodic (scaledTrainF_periodic (44 / (25 * (Q : ℝ)))) contDiff_trainF
-    (contDiff_scaledTrainF (44 / (25 * (Q : ℝ))))
+    trainF_periodic (scaledTrainF_periodic (16 / (10 * (Q : ℝ)))) contDiff_trainF
+    (contDiff_scaledTrainF (16 / (10 * (Q : ℝ))))
     (fastLo Q 0) (Nw := fun _ => 10 ^ 16) (fun _ => by positivity)
     (fun _ => by
       have : 10 ^ 16 < 10 ^ 40 := by norm_num
@@ -335,7 +334,8 @@ theorem torus_moving_clock_law_instance {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 
       rw [Fin.sum_univ_three]
       linarith [hwd m hm 0, hwd m hm 1, hwd m hm 2])
     (movSite L Q) hR
-    (θ := arrivalFibre) (ψ := ((((13 / 100 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ))))
+    (θ := arrivalFibre)
+    (ψ := ((((1339 / 10000 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ))))
     trainF_lift_zero (scaledTrainF_lift_zero _)
     (by rw [scaledTrainF_deriv_lift_zero]; linarith)
     (w := fun _ => Real.pi / 20000) (δ' := fun _ => Real.pi / 60000)
@@ -343,7 +343,7 @@ theorem torus_moving_clock_law_instance {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 
     (c := fun s i => 2 * Real.pi / L * groupVelD 2 movMu (fastMom 0) i * s)
     (fun _ => by positivity) (fun _ => hγd) (fun _ => by linarith) (fun _ => hγ)
     (fun _ => by linarith) (fun _ => by linarith)
-    (c₁ := 43 / 100) (d₁ := -9 / 10) (η := 1 / 10 ^ 9) (ε := 2 / 10 ^ 6)
+    (c₁ := 2 / 5) (d₁ := -19 / 20) (η := 1 / 10 ^ 9) (ε := 2 / 10 ^ 6)
     (ta := 5120 * Q - 5120 * Q / 1500)
     (tb := 5120 * Q - 5120 * Q / 20000) (tc := 5120 * Q + 5120 * Q / 20000)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -502,9 +502,9 @@ theorem torus_moving_clock_law_instance {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 
         exact Real.cos_le_one _)
     (by
       rw [scaledTrainF_deriv_lift_zero, abs_neg, abs_of_pos hg0]
-      have e : 2 * 1 * (44 / (25 * (Q : ℝ))) * (2 / 10 ^ 6)
+      have e : 2 * 1 * (16 / (10 * (Q : ℝ))) * (2 / 10 ^ 6)
             * (5120 * Q + 5120 * Q / 20000 - (5120 * Q - 5120 * Q / 20000))
-          = 16 / (Q : ℝ) * Q * (2 * (11 / 100) * (2 / 10 ^ 6) * (5120 / 10000)) := by
+          = 16 / (Q : ℝ) * Q * (2 / 10 * (2 / 10 ^ 6) * (2 * 5120 / 20000)) := by
         rw [hgΔ]
         ring
       rw [e, hΔQ]
@@ -542,11 +542,11 @@ theorem torus_moving_clock_law_instance {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 
   have hRt0 := mul_le_mul_of_nonneg_right hRlo hta0
   have hRt1 := mul_le_mul_of_nonneg_right hRhi hta0
   rw [mul_assoc, hΔta] at hRt0 hRt1
-  have hbnd : 2 * Real.pi * (6 * 1 * (44 / (25 * (Q : ℝ)))
-        * (5120 * Q - 5120 * Q / 20000 - (5120 * Q - 5120 * Q / 1500)) + 7 / 2) ≤ 233 := by
-    have e : 6 * 1 * (44 / (25 * (Q : ℝ)))
+  have hbnd : 2 * Real.pi * (6 * 1 * (16 / (10 * (Q : ℝ)))
+        * (5120 * Q - 5120 * Q / 20000 - (5120 * Q - 5120 * Q / 1500)) + 7 / 2) ≤ 214 := by
+    have e : 6 * 1 * (16 / (10 * (Q : ℝ)))
           * (5120 * Q - 5120 * Q / 20000 - (5120 * Q - 5120 * Q / 1500))
-        = 16 / (Q : ℝ) * Q * (6 * (11 / 100) * 5120 * (1 / 1500 - 1 / 20000)) := by
+        = 16 / (Q : ℝ) * Q * (6 / 10 * 5120 * (1 / 1500 - 1 / 20000)) := by
       rw [hgΔ]
       ring
     rw [e, hΔQ]
@@ -557,10 +557,10 @@ theorem torus_moving_clock_law_instance {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 
     field_simp
     ring
   rw [e, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < Q / 16)]
-  have h277 : |(N : ℝ) * (2 * Real.pi) - 65536| ≤ 277 := by
+  have h258 : |(N : ℝ) * (2 * Real.pi) - 65536| ≤ 258 := by
     rw [abs_le]
     constructor <;> nlinarith [hb2.1, hb2.2, hRt0, hRt1]
-  nlinarith [mul_le_mul_of_nonneg_right h277 (by positivity : (0 : ℝ) ≤ Q / 16)]
+  nlinarith [mul_le_mul_of_nonneg_right h258 (by positivity : (0 : ℝ) ≤ Q / 16)]
 
 end Instance
 
