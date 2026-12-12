@@ -28862,4 +28862,40 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.lawFlow_sqLaw_count
 
+/-- info: 'CSD.RecordLayer.abs_law_integral_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_law_integral_sub_le
+
+/-- info: 'CSD.RecordLayer.abs_lawShift_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_lawShift_sub_le
+
+/-- info: 'CSD.RecordLayer.sqLaw_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqLaw_lipschitz
+
+/-- info: 'CSD.RecordLayer.coincLawFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincLawFlow
+
+/-- info: 'CSD.RecordLayer.coincLawFlow_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincLawFlow_id
+
+/-- info: 'CSD.RecordLayer.coincLawShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincLawShift
+
+/-- info: 'CSD.RecordLayer.coincLawShift_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincLawShift_id
+
+/-- info: 'CSD.RecordLayer.coincLawFlow_prodRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincLawFlow_prodRay
+
+/-- info: 'CSD.RecordLayer.coincLawFlow_gated_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincLawFlow_gated_reading
+
 end CSD.Tests.AxiomAudit
