@@ -2514,4 +2514,32 @@ bridge in the corpus — the abstract `measure_bridge` and the
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.LF4.echoVolume_ne_zero
 
+/-- info: 'CSD.LF4.hamiltonianFlow_stepEnergy_of_lift_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hamiltonianFlow_stepEnergy_of_lift_eq_zero
+
+/-- info: 'CSD.LF4.contMDiff_law_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.contMDiff_law_comp
+
+/-- info: 'CSD.LF4.lawEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.lawEnergy
+
+/-- info: 'CSD.LF4.lawEnergy_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.lawEnergy_id
+
+/-- info: 'CSD.LF4.contMDiff_lawEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.contMDiff_lawEnergy
+
+/-- info: 'CSD.LF4.lawFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.lawFlow
+
+/-- info: 'CSD.LF4.lawFlow_of_lift_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.lawFlow_of_lift_eq_zero
+
 end CSD.Tests.AxiomAudit
