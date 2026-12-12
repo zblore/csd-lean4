@@ -1066,8 +1066,18 @@ isSymplectic"
 #   #437 LF4/EchoLiouville.lean (UD-292): echoVolume_map_hamiltonianFlow is
 #   IsSymplectic.map_hamiltonianFlow_topFormMeasure_wedgePow for stepForm (arenaForm N) on
 #   (CP^N x T^2) x T^2, the top-form measure of its (N+2)nd power — EARNED for that measure;
-#   it is NOT identified with mu_FS (x) vol (x) vol and NOT shown nonzero (module header).)
+#   it is NOT identified with mu_FS (x) vol (x) vol and NOT shown nonzero (module header);
+#   #444 LF4/LawStepFlow.lean (UD-360): hamiltonianFlow_stepEnergy_of_lift_eq_zero is
+#   hamiltonianFlow_stepEnergy on a fibre where the new profile vanishes, for any compact
+#   symplectic base and any smooth G (the base then moves by its own flow of H) — EARNED
+#   through it, no closed form off those fibres;
+#   #444 RecordLayer/UnifiedLawFlowInstance.lean (UD-361): schrodingerHamiltonian_swapRead_orbit
+#   evaluates the function schrodingerHamiltonian (= -2<B>) of the swap along a diagonal
+#   unitary's orbit on CP^1; the word names that function, it asserts no flow — EARNED as
+#   schrodingerHamiltonian_reindex is.)
 DECLARED_VOCAB_THEOREMS="arenaLiouville_cylinder
+hamiltonianFlow_stepEnergy_of_lift_eq_zero
+schrodingerHamiltonian_swapRead_orbit
 hamiltonianFlow_coupledEnergy_reindex
 schrodingerHamiltonian_reindex
 diracPointer_hamiltonian
