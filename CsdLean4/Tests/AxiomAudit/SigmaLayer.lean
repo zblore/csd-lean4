@@ -28946,4 +28946,52 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_moving_group_law_chart
 
+/-- info: 'CSD.RecordLayer.squareLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.squareLaw
+
+/-- info: 'CSD.RecordLayer.contDiff_squareLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contDiff_squareLaw
+
+/-- info: 'CSD.RecordLayer.squareLaw_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.squareLaw_neg
+
+/-- info: 'CSD.RecordLayer.abs_integral_sq_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_integral_sq_sub_le
+
+/-- info: 'CSD.RecordLayer.abs_integral_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_integral_sq_le
+
+/-- info: 'CSD.RecordLayer.abs_integral_sin_sq_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_integral_sin_sq_sub_le
+
+/-- info: 'CSD.RecordLayer.coincLawFlow_gated_square' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincLawFlow_gated_square
+
+/-- info: 'CSD.RecordLayer.torus_square_clock_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_square_clock_reading
+
+/-- info: 'CSD.RecordLayer.sqTick' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqTick
+
+/-- info: 'CSD.RecordLayer.sqRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqRun
+
+/-- info: 'CSD.RecordLayer.torus_square_clock_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_square_clock_instance
+
+/-- info: 'CSD.RecordLayer.torus_square_route_rejected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_square_route_rejected
+
 end CSD.Tests.AxiomAudit
