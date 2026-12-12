@@ -629,6 +629,9 @@ public import CsdLean4.RecordLayer.SkewBasinReroute
 public import CsdLean4.RecordLayer.SkewRerouteObstruction
 public import CsdLean4.RecordLayer.CellLawFreedom
 public import CsdLean4.RecordLayer.CellLawForced
+public import CsdLean4.RecordLayer.CompositeCellLawFreedom
+public import CsdLean4.RecordLayer.ScalarCellLawUniqueness
+public import CsdLean4.RecordLayer.CompositeCellLawUniqueness
 public import CsdLean4.RecordLayer.NStepChain
 public import CsdLean4.RecordLayer.MacroProjection
 public import CsdLean4.RecordLayer.RecordMacrostate

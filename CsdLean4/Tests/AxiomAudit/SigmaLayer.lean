@@ -29086,4 +29086,376 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.coincCellFlow_gated_reading
 
+/-- info: 'CSD.RecordLayer.cellWeights' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cellWeights
+
+/-- info: 'CSD.RecordLayer.aliceFirst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aliceFirst
+
+/-- info: 'CSD.RecordLayer.bobAct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bobAct
+
+/-- info: 'CSD.RecordLayer.bobAct_eq_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bobAct_eq_kronecker
+
+/-- info: 'CSD.RecordLayer.hadamard2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hadamard2
+
+/-- info: 'CSD.RecordLayer.hadamard2_unitary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hadamard2_unitary
+
+/-- info: 'CSD.RecordLayer.norm_sq_mulVec_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_sq_mulVec_two
+
+/-- info: 'CSD.RecordLayer.rowWeight_bobAct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rowWeight_bobAct
+
+/-- info: 'CSD.RecordLayer.rowWeight_bobAct'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rowWeight_bobAct'
+
+/-- info: 'CSD.RecordLayer.sum_cellWeights_bobAct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sum_cellWeights_bobAct
+
+/-- info: 'CSD.RecordLayer.toLp_ne_zero_of_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.toLp_ne_zero_of_sum
+
+/-- info: 'CSD.RecordLayer.unitRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.unitRay
+
+/-- info: 'CSD.RecordLayer.momentMap_unitRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.momentMap_unitRay
+
+/-- info: 'CSD.RecordLayer.aliceBasin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aliceBasin
+
+/-- info: 'CSD.RecordLayer.aliceBasin_prob' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aliceBasin_prob
+
+/-- info: 'CSD.RecordLayer.aliceBasin_momentContext_bobAct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aliceBasin_momentContext_bobAct
+
+/-- info: 'CSD.RecordLayer.compAmp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.compAmp
+
+/-- info: 'CSD.RecordLayer.compAmp'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.compAmp'
+
+/-- info: 'CSD.RecordLayer.bobAct_hadamard2_compAmp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bobAct_hadamard2_compAmp
+
+/-- info: 'CSD.RecordLayer.cellWeights_compAmp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cellWeights_compAmp
+
+/-- info: 'CSD.RecordLayer.cellWeights_compAmp'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cellWeights_compAmp'
+
+/-- info: 'CSD.RecordLayer.sum_cellWeights_compAmp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sum_cellWeights_compAmp
+
+/-- info: 'CSD.RecordLayer.sum_cellWeights_compAmp'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sum_cellWeights_compAmp'
+
+/-- info: 'CSD.RecordLayer.compRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.compRay
+
+/-- info: 'CSD.RecordLayer.compRay'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.compRay'
+
+/-- info: 'CSD.RecordLayer.aliceBasin_sqContext_compRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aliceBasin_sqContext_compRay
+
+/-- info: 'CSD.RecordLayer.aliceBasin_sqContext_compRay'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aliceBasin_sqContext_compRay'
+
+/-- info: 'CSD.RecordLayer.aliceBasin_momentContext_compRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aliceBasin_momentContext_compRay
+
+/-- info: 'CSD.RecordLayer.aliceBasin_momentContext_compRay'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aliceBasin_momentContext_compRay'
+
+/-- info: 'CSD.RecordLayer.sqContext_signals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqContext_signals
+
+/-- info: 'CSD.RecordLayer.eq_mul_of_add_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eq_mul_of_add_of_nonneg
+
+/-- info: 'CSD.RecordLayer.scalarLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.scalarLaw
+
+/-- info: 'CSD.RecordLayer.NoSignalAlice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.NoSignalAlice
+
+/-- info: 'CSD.RecordLayer.realRotation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.realRotation
+
+/-- info: 'CSD.RecordLayer.cellWeights_bobAct_realRotation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cellWeights_bobAct_realRotation
+
+/-- info: 'CSD.RecordLayer.scalarLaw_add_of_noSignal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.scalarLaw_add_of_noSignal
+
+/-- info: 'CSD.RecordLayer.scalarLaw_eq_self_of_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.scalarLaw_eq_self_of_linear
+
+/-- info: 'CSD.RecordLayer.scalarLaw_eq_self_of_noSignal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.scalarLaw_eq_self_of_noSignal
+
+/-- info: 'CSD.RecordLayer.scalarLaw_eq_mul_of_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.scalarLaw_eq_mul_of_continuousOn
+
+/-- info: 'CSD.RecordLayer.jumpFn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.jumpFn
+
+/-- info: 'CSD.RecordLayer.jumpLaw_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.jumpLaw_eq_self
+
+/-- info: 'CSD.RecordLayer.jumpLaw_one_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.jumpLaw_one_ne
+
+/-- info: 'CSD.RecordLayer.noSignal_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.noSignal_id
+
+/-- info: 'CSD.RecordLayer.sqLaw_signals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqLaw_signals
+
+/-- info: 'CSD.RecordLayer.scalarLaw_snoc_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.scalarLaw_snoc_zero
+
+/-- info: 'CSD.RecordLayer.scalarLaw_snoc_zero_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.scalarLaw_snoc_zero_last
+
+/-- info: 'CSD.RecordLayer.IsWeightVec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsWeightVec
+
+/-- info: 'CSD.RecordLayer.mixWeight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixWeight
+
+/-- info: 'CSD.RecordLayer.mixLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixLaw
+
+/-- info: 'CSD.RecordLayer.le_one_of_isWeightVec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_one_of_isWeightVec
+
+/-- info: 'CSD.RecordLayer.mixWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixWeight_nonneg
+
+/-- info: 'CSD.RecordLayer.mixWeight_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixWeight_le_one
+
+/-- info: 'CSD.RecordLayer.isWeightVec_mixLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isWeightVec_mixLaw
+
+/-- info: 'CSD.RecordLayer.aliceFirst_mixLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aliceFirst_mixLaw
+
+/-- info: 'CSD.RecordLayer.bobFirst_mixLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bobFirst_mixLaw
+
+/-- info: 'CSD.RecordLayer.continuous_mixLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_mixLaw
+
+/-- info: 'CSD.RecordLayer.mixLaw_eq_self_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixLaw_eq_self_of_zero
+
+/-- info: 'CSD.RecordLayer.prodDist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prodDist
+
+/-- info: 'CSD.RecordLayer.mixLaw_prodDist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixLaw_prodDist
+
+/-- info: 'CSD.RecordLayer.mixWit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixWit
+
+/-- info: 'CSD.RecordLayer.isWeightVec_mixWit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isWeightVec_mixWit
+
+/-- info: 'CSD.RecordLayer.mixLaw_mixWit_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixLaw_mixWit_ne
+
+/-- info: 'CSD.RecordLayer.rowSwap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rowSwap
+
+/-- info: 'CSD.RecordLayer.colSwap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.colSwap
+
+/-- info: 'CSD.RecordLayer.partySwap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.partySwap
+
+/-- info: 'CSD.RecordLayer.condSwap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.condSwap
+
+/-- info: 'CSD.RecordLayer.mixLaw_rowSwap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixLaw_rowSwap
+
+/-- info: 'CSD.RecordLayer.mixLaw_colSwap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixLaw_colSwap
+
+/-- info: 'CSD.RecordLayer.mixLaw_partySwap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixLaw_partySwap
+
+/-- info: 'CSD.RecordLayer.mixLaw_not_permCovariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixLaw_not_permCovariant
+
+/-- info: 'CSD.RecordLayer.noSignal_mixLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.noSignal_mixLaw
+
+/-- info: 'CSD.RecordLayer.mixLaw_regression' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixLaw_regression
+
+/-- info: 'CSD.RecordLayer.cellWeights_phaseAmp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cellWeights_phaseAmp
+
+/-- info: 'CSD.RecordLayer.cellWeights_bobAct_hadamard2_phaseAmp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cellWeights_bobAct_hadamard2_phaseAmp
+
+/-- info: 'CSD.RecordLayer.exists_amp_of_isWeightVec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_amp_of_isWeightVec
+
+/-- info: 'CSD.RecordLayer.exists_perm_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_perm_zero_one
+
+/-- info: 'CSD.RecordLayer.isWeightVec_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isWeightVec_mk
+
+/-- info: 'CSD.RecordLayer.isWeightVec_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isWeightVec_comp
+
+/-- info: 'CSD.RecordLayer.isWeightVec_cellWeights' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isWeightVec_cellWeights
+
+/-- info: 'CSD.RecordLayer.relabelLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relabelLaw
+
+/-- info: 'CSD.RecordLayer.rowRate_of_noSignal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rowRate_of_noSignal
+
+/-- info: 'CSD.RecordLayer.pairRate_of_noSignal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairRate_of_noSignal
+
+/-- info: 'CSD.RecordLayer.compositeCellLaw_eq_self_of_factorisations' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.compositeCellLaw_eq_self_of_factorisations
+
+/-- info: 'CSD.RecordLayer.noSignal_relabelLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.noSignal_relabelLaw
+
+/-- info: 'CSD.RecordLayer.compositeCellLaw_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.compositeCellLaw_eq_self
+
+/-- info: 'CSD.RecordLayer.mixLaw_signals_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixLaw_signals_diagonal
+
+/-- info: 'CSD.RecordLayer.contextField_eq_momentMap_of_composite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contextField_eq_momentMap_of_composite
+
+/-- info: 'CSD.RecordLayer.uniformLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.uniformLaw
+
+/-- info: 'CSD.RecordLayer.uniformLaw_meets_ACD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.uniformLaw_meets_ACD
+
+/-- info: 'CSD.RecordLayer.uniformLaw_not_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.uniformLaw_not_zero
+
+/-- info: 'CSD.RecordLayer.scalarLaw_comp_perm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.scalarLaw_comp_perm
+
+/-- info: 'CSD.RecordLayer.sqLaw_meets_ABC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqLaw_meets_ABC
+
+/-- info: 'CSD.RecordLayer.mixLaw_meets_ABD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixLaw_meets_ABD
+
 end CSD.Tests.AxiomAudit

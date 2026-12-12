@@ -66,6 +66,14 @@ argument, or agreement with a target. *What would discharge it* is the concrete 
     `ContextField` structure is used, so the simplex axioms are visibly not what does the work —
     the additive constant dies by homogeneity. `torusGenerated_eq_momentMap` is the `ContextField`
     corollary; `sqContext_not_torusGenerated` shows the rival fails the generating condition.
+  * ⚠️ *Updated 2026-12-12 (composite route):* a second characterisation, from records on two
+    qubits. `RecordLayer/CompositeCellLawUniqueness.lean`,
+    `compositeCellLaw_eq_self_of_factorisations`: a joint law of the four weights that gives a zero
+    weight rate zero and does not signal in any of the three ways of sharing the four cells between
+    two parties is the Born law. `sqContext` signals (`sqContext_signals`,
+    `RecordLayer/CompositeCellLawFreedom.lean`). The premise that a context's law does not depend on
+    how its cells are shared between devices is assumed (`specs/cell-law-scoping.md`, argument D;
+    `mixLaw_regression` is the law that fails only it). **The posit stands as written.**
 
   **The posit count is unchanged; its quality is not.** `IsTorusGenerated` is extensionally
   equivalent to the conclusion, so this is a *characterisation*, not a discharge. What it buys is

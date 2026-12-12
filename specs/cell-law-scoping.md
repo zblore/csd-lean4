@@ -5,6 +5,8 @@ is done (`CsdLean4/RecordLayer/CellLawFreedom.lean`); the characterisation lande
 route** — argument A below, formalised at the linear level in
 `CsdLean4/RecordLayer/CellLawForced.lean` (`torusGenerated_eq_momentMap`). The frame-function
 stage 2 was **declined, not attempted**, and its cost analysis is kept below as the record of why.
+**2026-12-12:** a third route, argument D (composite consistency), is proved as a characterisation;
+its premise is audited in its own section and is not derived.
 
 ## The question
 
@@ -20,6 +22,7 @@ Three candidate forcing arguments, and they have very different standing.
 | A | Symplectic: a rate field **generating** the torus is the moment map | ✅ **PROVED** at the linear level — `torusGenerated_eq_momentMap` |
 | B | Symmetry: the rates are torus-**invariant** and normalised, hence the moment map | ❌ **Invalid** — refuted, stage 1 |
 | C | Cross-basis consistency: a rate field additive under merging outcomes is a frame function | ⛔ **DECLINED** — costs noncontextuality; not needed once A landed |
+| D | Composite consistency: a joint law on two qubits that does not signal however the four cells are shared between two parties is the Born law | ✅ **PROVED** as a characterisation (2026-12-12) — `compositeCellLaw_eq_self_of_factorisations`; its premise is audited below and is **not** derived |
 
 The prose sites were, in effect, asserting A while citing Lean lemmas that only support B — and B is
 false. That is the defect: not the claim, but its attribution.
@@ -113,10 +116,114 @@ and Gleason's theorem would then force the rates to be `tr(ρ Pᵢ)` — the Bor
 `ContextField` family is `momentContext`, or an honest no-go showing what such a family would have
 to assume. Either outcome closes the question; neither should be started without settling (2) first.
 
+## Argument D — composite consistency (2026-12-12)
+
+The author's programme of 2026-12-12 asked whether the Born cell law is forced by the consistency
+of records in composite systems. This is not stage 2 above: no family of bases is used, nothing is
+assumed additive under merging outcomes, and Gleason's theorem does not enter. One basis is fixed,
+the product basis of two qubits.
+
+**The composition rule tested.** The four joint cells are indexed by `Fin 4`, cell `2a + b` is
+"first party reads `a`, second reads `b`", and the joint cell law is one law on the four joint
+weights. A party's marginal is the sum of the rates of its two cells. Other ways of composing a
+single-system law are not tested.
+
+**What is proved.**
+
+* `RecordLayer/CompositeCellLawFreedom.lean` — ★★ `sqContext_signals`: the stage-1 rival signals.
+  At `ψ = (√2, 0, 1, 1)/2` the first party's fibre basin has measure `2/3` under `sqContext 4`, and
+  `1/3` at `(1 ⊗ H)ψ`. Under the moment map it is `1/2` at both
+  (`aliceBasin_momentContext_bobAct` for every unitary and state).
+* `RecordLayer/ScalarCellLawUniqueness.lean` — ★★ `scalarLaw_eq_self_of_noSignal`: a scalar law
+  `f(pᵢ)/∑ⱼ f(pⱼ)` with `f(0) = 0` and `f > 0` on `(0, 1]` that does not signal under real
+  rotations of the second qubit is the Born law, for every finite number of outcomes. Continuity is
+  not assumed. It cannot be derived either (`jumpLaw_one_ne`: `f(1)` is free), and it is not needed,
+  because `f(1)` enters only at a vertex of the simplex.
+* `RecordLayer/CompositeCellLawUniqueness.lean` — ★★ `compositeCellLaw_eq_self_of_factorisations`:
+  a law `F` of the four weights with (B) a zero weight gets rate zero and (D₃) no signalling under
+  the Hadamard matrix in each of the three ways of sharing the four cells between two parties, is
+  the Born law. `compositeCellLaw_eq_self` is the corollary with (C) covariance under every
+  permutation of the cells and (D) no signalling in one factorisation.
+  `contextField_eq_momentMap_of_composite` states the corollary for a `ContextField 4` with
+  fibre-basin measures.
+
+**The regression counterexample.** ★ `mixLaw_regression`: `Q(p) = (1 − w)p + w(r ⊗ c)` with
+`w = p₀₀p₀₁p₁₀p₁₁` keeps both marginals, so it does not signal under **any** local unitary; it is
+continuous, the identity when a weight vanishes and on product distributions, and commutes with
+relabelling by either party and with exchange of the parties. It is not the Born law at
+`(1/2, 1/8, 1/8, 1/4)`. So no-signalling in the given factorisation, with every passive
+relabelling, does not force the Born law. It fails (C) at the exchange of cells `10` and `11`
+(`mixLaw_not_permCovariant`) and (D₃) in the diagonal factorisation (`mixLaw_signals_diagonal`).
+Every later uniqueness claim has to exclude it.
+
+**Each hypothesis is needed.** Without (B): the uniform law (`uniformLaw_meets_ACD`). Without (D):
+the squares law (`sqLaw_meets_ABC`, `sqLaw_signals`). Without (C), or with two of the three
+factorisations: `mixLaw` (`mixLaw_meets_ABD`).
+
+### What the premises cost
+
+| Premise | What it says | Standing |
+|---------|--------------|----------|
+| (A) the law is a function of the weights | torus invariance of the rate field | shared with every candidate in this note; argument A has it as a consequence, here it is assumed |
+| (B) zero weight, zero rate | the support condition | `sqRate_eq_zero_iff` holds of the rival too; needed (`uniformLaw`) |
+| (D) no signalling | a party's record statistics do not depend on the other party's choice of basis | proved **of** the moment map in the corpus (`LF6/NudgeLocality.lean`); here it is a requirement on records, not derived from Σ |
+| (D₃) or (C) | the law of a four-cell context does not depend on how the cells are shared between two devices | **assumed.** See below |
+
+The last row is where the weight sits. Six possible justifications were examined.
+
+1. *Rewiring of record channels.* For one device with four outcomes every relabelling is passive, and
+   (C) is free. For two devices only relabelling by each party and exchange of the parties are
+   passive, and `mixLaw` commutes with all of them. Rewiring does not give (C).
+2. *Reversible permutation of pointer registers.* A permutation that takes `{00, 01}` to `{00, 11}`
+   is a controlled-NOT. Applied to the carrier before the reading it is a different measurement.
+   Applied to the registers afterwards it needs both records in one place. It is not passive.
+3. *Independence of grouping.* (D₃) is a statement of this kind: no signalling however the cells
+   are grouped into two parties. It is not additivity under merging; that (`Fᵢ + Fⱼ = pᵢ + pⱼ`) is
+   a conclusion of the proof. It is still a premise about several device arrangements sharing one law.
+4. *The corpus's own types.* `ContextField N` is a rate field on `ℂℙ^{N−1}` and carries no
+   factorisation, and the composite sector is `ℂℙ^{nA·nB−1}` itself (`RecordLayer/OnticComposite.lean`).
+   A law written as one `ContextField 4` and used for every split meets (D₃) or signals. That is a
+   property of the formalisation. Nothing proves that two local devices are one `ContextField 4`
+   whatever the split.
+5. *Spectator systems.* Not examined.
+6. *Context-independent identification of the same record.* This is what (D₃) and (C) amount to:
+   the same four cells with the same weights get the same rates in whichever arrangement of devices
+   they are read. It is single-basis, so it is weaker than the frame-function hypothesis of stage 2,
+   and "Gleason-free" stays true of the proof. It is still a noncontextuality premise about the
+   apparatus, and it must be reported as one.
+
+So the result is a **characterisation**, like argument A. Each package is equivalent to its
+conclusion (the identity law meets it). Posit 1 is not discharged.
+
+### Against argument A
+
+| | Argument A (`torusGenerated_eq_momentMap`) | Argument D |
+|---|---|---|
+| System | one | two qubits |
+| Premise | the rates generate the coordinate phase rotations | (B) and no signalling in three factorisations |
+| Regularity | differentiable rates | none |
+| Torus invariance | a consequence | assumed (A) |
+| Mentions probability | no | yes: marginals of rates |
+| Derived from dynamics | no | no |
+
+Neither premise implies the other except through the common conclusion. The pointer step of the
+arena accepts any law of the ray (`hamiltonianFlow_stepEnergy_of_lift_eq_zero` is generic; UD-360
+and UD-366 of `unified-record-spacetime-plan.md` run laws that are not the moment map), so the
+dynamics as built supplies neither premise.
+
+**Open on this route.** (i) Derive or refute factorisation-independence for records written on the
+arena. The first test is whether a law flow with a non-Born cell law on a composite carrier signals
+in pointer drift, the dynamical form of `sqContext_signals`. (ii) The general theorem beyond two
+qubits; degenerate and generalised measurements. Zero-weight outcomes are consistent for scalar laws
+(`scalarLaw_snoc_zero`). (iii) A spectator-system form of the premise. (iv) The fibre-basin form of
+the three-factorisation theorem.
+
 ## References
 
 `RecordLayer/CellLawFreedom.lean` (stage 1, the refutation of B);
 `RecordLayer/CellLawForced.lean` (argument A, the characterisation);
+`RecordLayer/CompositeCellLawFreedom.lean`, `RecordLayer/ScalarCellLawUniqueness.lean`,
+`RecordLayer/CompositeCellLawUniqueness.lean` (argument D);
 `Mathlib/Analysis/InnerProductSpace/HamiltonianVectorField.lean`
 (`quadraticEnergy_hamiltonian_duality`, the linear machinery A instantiates);
 `specs/POSITS.md` (Posit 1, restated);

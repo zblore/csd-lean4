@@ -6125,6 +6125,13 @@ time. It is not a statement about every dynamics on `Σ`.
 
 * **UO-20.** Derive `IsTorusGenerated` from the dynamics that writes the record (Posit 1's discharge
   line; §6).
+  *Since 2026-12-12, the composite route (BACKLOG #19):* a second characterisation of the cell law
+  exists beside `torusGenerated_eq_momentMap`: a joint law on two qubits that gives a zero weight
+  rate zero and does not signal in any of the three ways of sharing the four cells between two
+  parties is the Born law (`compositeCellLaw_eq_self_of_factorisations`,
+  `RecordLayer/CompositeCellLawUniqueness.lean`), and `sqContext` signals (`sqContext_signals`). No
+  dynamics is used and no flow of this plan is involved. Its premise is assumed
+  (`cell-law-scoping.md`, argument D). UO-20 is unchanged and not met.
 * **UO-21.** Residue R-016: arena-level Hamiltonian generation of the shear and joint-lift
   propagators.
 * **UO-22.** Residue R-019: relaxation of the fibre distribution, and on `Σ_*` any account of the law
