@@ -73,7 +73,11 @@ argument, or agreement with a target. *What would discharge it* is the concrete 
     two parties is the Born law. `sqContext` signals (`sqContext_signals`,
     `RecordLayer/CompositeCellLawFreedom.lean`). The premise that a context's law does not depend on
     how its cells are shared between devices is assumed (`specs/cell-law-scoping.md`, argument D;
-    `mixLaw_regression` is the law that fails only it). **The posit stands as written.**
+    `mixLaw_regression` is the law that fails only it). The author's decision of 2026-12-12 (UA-23,
+    a party's pointer reads a function of the party's own point) gives no signalling as a
+    consequence and, applied in all three splits, the moment map
+    (`contextField_eq_momentMap_of_partyPoint`, `RecordLayer/CompositeCellLawGeometry.lean`); it is
+    an assumption and no flow derives it. **The posit stands as written.**
 
   **The posit count is unchanged; its quality is not.** `IsTorusGenerated` is extensionally
   equivalent to the conclusion, so this is a *characterisation*, not a discharge. What it buys is

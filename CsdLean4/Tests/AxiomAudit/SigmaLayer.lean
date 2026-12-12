@@ -29530,4 +29530,52 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.partyFlow_moment_noSignal
 
+/-- info: 'CSD.RecordLayer.aliceRow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aliceRow
+
+/-- info: 'CSD.RecordLayer.alicePoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.alicePoint
+
+/-- info: 'CSD.RecordLayer.aliceRow_bobAct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aliceRow_bobAct
+
+/-- info: 'CSD.RecordLayer.alicePoint_bobAct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.alicePoint_bobAct
+
+/-- info: 'CSD.RecordLayer.IsPartyPointFn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsPartyPointFn
+
+/-- info: 'CSD.RecordLayer.IsPartyPointFn.bobAct_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsPartyPointFn.bobAct_eq
+
+/-- info: 'CSD.RecordLayer.partyFlow_noSignal_of_partyPoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.partyFlow_noSignal_of_partyPoint
+
+/-- info: 'CSD.RecordLayer.aliceMomentRate_unitRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aliceMomentRate_unitRay
+
+/-- info: 'CSD.RecordLayer.isPartyPointFn_aliceMomentRate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isPartyPointFn_aliceMomentRate
+
+/-- info: 'CSD.RecordLayer.not_isPartyPointFn_aliceSqRate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_isPartyPointFn_aliceSqRate
+
+/-- info: 'CSD.RecordLayer.noSignal_relabelLaw_of_partyPoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.noSignal_relabelLaw_of_partyPoint
+
+/-- info: 'CSD.RecordLayer.contextField_eq_momentMap_of_partyPoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contextField_eq_momentMap_of_partyPoint
+
 end CSD.Tests.AxiomAudit

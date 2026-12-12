@@ -915,6 +915,25 @@ what would discharge or constrain it.
   preparation. (vi) Nothing here is weaker than a record: if the event's pointer does not
   display there is no return, which is the control of R4 and also a way to fail.
 
+### UA-23 — a party's pointer reads the party's own point (the author's decision, 2026-12-12)
+
+* **Assumed.** BACKLOG #19, composite route; obligation UO-20. The author's sentence (2026-12-12):
+  "Geometry. The same point in the fabric can't have multiple values." It was given as the reason a
+  pointer that signals cannot be built. It is taken here as: on a carrier shared by two parties,
+  each party has its own point, the carrier's state with the other party traced out, and the
+  function of the ray that a party's pointer is coupled to is a function of that point. Two rays
+  that are one point for the party give one value. The clause is to be struck if that was not meant.
+* **Lean form.** `alicePoint`, `IsPartyPointFn` (`RecordLayer/CompositeCellLawGeometry.lean`). It is
+  a hypothesis of each theorem that uses it and is not an axiom.
+* **What it gives.** A pointer driven by such a function does not signal
+  (`partyFlow_noSignal_of_partyPoint`). The moment map's party rate meets it and the squares law's
+  does not. Applied in each of the three splits of four cells it forces the moment map
+  (`contextField_eq_momentMap_of_partyPoint`).
+* **Not covered.** Whether it holds for a split in which the party is not one of the two carriers'
+  subsystems (the parity split). No flow derives it: the pointer step of #368 accepts a coupling
+  that breaks it (`partyFlow_sq_signals`). A theorem with `IsPartyPointFn` among its hypotheses
+  restates UA-23 and may not be reported as dynamical.
+
 ## 4. Register 2 — derived properties
 
 
@@ -6138,6 +6157,10 @@ time. It is not a statement about every dynamics on `Σ`.
   `RecordLayer/CompositeCellLawDrift.lean`; idle carrier, fibres with `g(ψ₂) = 0`). With the squares
   law it signals (`partyFlow_sq_signals`), with the moment map it does not. The step runs both, so
   nothing in the flow selects the law. UO-20 is unchanged.
+  *Since UA-23 (2026-12-12):* with a party's pointer assumed to read a function of the party's own
+  point, no signalling follows (`partyFlow_noSignal_of_partyPoint`), and the assumption in all three
+  splits forces the moment map (`contextField_eq_momentMap_of_partyPoint`). UA-23 is assumed, so
+  UO-20 is unchanged and not met.
 * **UO-21.** Residue R-016: arena-level Hamiltonian generation of the shear and joint-lift
   propagators.
 * **UO-22.** Residue R-019: relaxation of the fibre distribution, and on `Σ_*` any account of the law

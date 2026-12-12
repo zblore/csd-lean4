@@ -221,9 +221,32 @@ every time exactly when the first party's fibre basin has the same measure at th
 laws. So the criterion of argument D is now a statement about pointer angles, and it is still a
 requirement, not a consequence of the flow.
 
-**Open on this route.** (i) A reason in the dynamics why a signalling pointer cannot be built; the
-pointer step builds one. Also the same test with the local operation done by a flow, the carrier
-moving, and the pointer acting back. (ii) The general theorem beyond two
+**The author's decision (2026-12-12): geometry.** "The same point in the fabric can't have multiple
+values." It is assumption UA-23 of `unified-record-spacetime-plan.md`.
+`RecordLayer/CompositeCellLawGeometry.lean` takes it in this form: a party of the carrier has its
+own point, the carrier's state with the other party traced out (`alicePoint`), and what the party's
+pointer is coupled to is a function of that point (`IsPartyPointFn`). Two rays that are one point
+for the party then give one value. Under this reading:
+
+* no signalling is a consequence, not a requirement: `partyFlow_noSignal_of_partyPoint`, for every
+  unitary on the other qubit;
+* the moment map's party rate is a function of the party's point
+  (`isPartyPointFn_aliceMomentRate`), and the squares law's is not
+  (`not_isPartyPointFn_aliceSqRate`: the values `2/3` and `1/3` at one point);
+* with the reading applied in each of the three splits, a context field that is a function of the
+  moment coordinates and gives a zero weight rate zero is the moment map
+  (`contextField_eq_momentMap_of_partyPoint`).
+
+So row (D) of the cost table is now carried by UA-23 for the given split. Row (D₃) is carried by it
+only if the reading holds for all three splits, and in two of them the party is not one of the two
+qubits: its outcome is the parity of the two outcomes, or the second qubit's outcome. Whether a
+parity party has a point in the fabric is **not decided**. `mixLaw` meets the reading for the given
+split and fails it for the parity split. UA-23 is an assumption; no flow derives it, and the pointer
+step still builds a pointer that breaks it.
+
+**Open on this route.** (i) Whether UA-23 covers the parity split; and a derivation of UA-23 from a
+flow. Also the same test with the local operation done by a flow, the carrier moving, and the
+pointer acting back. (ii) The general theorem beyond two
 qubits; degenerate and generalised measurements. Zero-weight outcomes are consistent for scalar laws
 (`scalarLaw_snoc_zero`). (iii) A spectator-system form of the premise. (iv) The fibre-basin form of
 the three-factorisation theorem.
