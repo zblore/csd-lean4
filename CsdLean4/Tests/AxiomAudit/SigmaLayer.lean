@@ -28802,4 +28802,64 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.isSwing_lawFlow
 
+/-- info: 'CSD.RecordLayer.contDiff_sqLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contDiff_sqLaw
+
+/-- info: 'CSD.RecordLayer.le_sqLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_sqLaw
+
+/-- info: 'CSD.RecordLayer.sqLaw_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqLaw_le
+
+/-- info: 'CSD.RecordLayer.lawProfile_sqLaw_one_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lawProfile_sqLaw_one_bounds
+
+/-- info: 'CSD.RecordLayer.levelMatrix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.levelMatrix
+
+/-- info: 'CSD.RecordLayer.levelMatrix_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.levelMatrix_isHermitian
+
+/-- info: 'CSD.RecordLayer.swapRead' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapRead
+
+/-- info: 'CSD.RecordLayer.levelVec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.levelVec
+
+/-- info: 'CSD.RecordLayer.levelVec_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.levelVec_ne_zero
+
+/-- info: 'CSD.RecordLayer.levelRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.levelRay
+
+/-- info: 'CSD.RecordLayer.exp_levelMatrix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exp_levelMatrix
+
+/-- info: 'CSD.RecordLayer.exp_neg_I_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exp_neg_I_mul
+
+/-- info: 'CSD.RecordLayer.schrodingerHamiltonian_swapRead_orbit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schrodingerHamiltonian_swapRead_orbit
+
+/-- info: 'CSD.RecordLayer.isSwing_lawFlow_sqLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isSwing_lawFlow_sqLaw
+
+/-- info: 'CSD.RecordLayer.lawFlow_sqLaw_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lawFlow_sqLaw_count
+
 end CSD.Tests.AxiomAudit
