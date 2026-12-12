@@ -6132,6 +6132,12 @@ time. It is not a statement about every dynamics on `Σ`.
   `RecordLayer/CompositeCellLawUniqueness.lean`), and `sqContext` signals (`sqContext_signals`). No
   dynamics is used and no flow of this plan is involved. Its premise is assumed
   (`cell-law-scoping.md`, argument D). UO-20 is unchanged and not met.
+  *The test on the arena (2026-12-12):* a party's pointer added by the pointer step of #368 and
+  driven by that party's rate has the same angle in two runs exactly when the party's fibre basin
+  has the same measure at the two starting rays (`partyFlow_pointer_eq_iff_aliceBasin`,
+  `RecordLayer/CompositeCellLawDrift.lean`; idle carrier, fibres with `g(ψ₂) = 0`). With the squares
+  law it signals (`partyFlow_sq_signals`), with the moment map it does not. The step runs both, so
+  nothing in the flow selects the law. UO-20 is unchanged.
 * **UO-21.** Residue R-016: arena-level Hamiltonian generation of the shear and joint-lift
   propagators.
 * **UO-22.** Residue R-019: relaxation of the fibre distribution, and on `Σ_*` any account of the law

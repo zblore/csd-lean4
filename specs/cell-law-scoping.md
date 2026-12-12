@@ -211,9 +211,19 @@ arena accepts any law of the ray (`hamiltonianFlow_stepEnergy_of_lift_eq_zero` i
 and UD-366 of `unified-record-spacetime-plan.md` run laws that are not the moment map), so the
 dynamics as built supplies neither premise.
 
-**Open on this route.** (i) Derive or refute factorisation-independence for records written on the
-arena. The first test is whether a law flow with a non-Born cell law on a composite carrier signals
-in pointer drift, the dynamical form of `sqContext_signals`. (ii) The general theorem beyond two
+**The test on the arena (2026-12-12).** `RecordLayer/CompositeCellLawDrift.lean` puts the first
+party's pointer on `ℂℙ³ × T² × T²` by the pointer step, driven by that party's rate, with the
+carrier idle. On a fibre where the pointer does not act back, two runs have the same pointer angle at
+every time exactly when the first party's fibre basin has the same measure at the two starting rays
+(`partyFlow_pointer_eq_iff_aliceBasin`). With the squares law the pointer signals
+(`partyFlow_sq_signals`: the angle advances by `(2/3) g' t` from `ψ` and `(1/3) g' t` from
+`(1 ⊗ H)ψ`). With the moment map it does not (`partyFlow_moment_noSignal`). The arena runs both
+laws. So the criterion of argument D is now a statement about pointer angles, and it is still a
+requirement, not a consequence of the flow.
+
+**Open on this route.** (i) A reason in the dynamics why a signalling pointer cannot be built; the
+pointer step builds one. Also the same test with the local operation done by a flow, the carrier
+moving, and the pointer acting back. (ii) The general theorem beyond two
 qubits; degenerate and generalised measurements. Zero-weight outcomes are consistent for scalar laws
 (`scalarLaw_snoc_zero`). (iii) A spectator-system form of the premise. (iv) The fibre-basin form of
 the three-factorisation theorem.

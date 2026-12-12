@@ -29458,4 +29458,76 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.mixLaw_meets_ABD
 
+/-- info: 'CSD.RecordLayer.schrodingerUnitary_of_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schrodingerUnitary_of_eq_zero
+
+/-- info: 'CSD.RecordLayer.partyEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.partyEnergy
+
+/-- info: 'CSD.RecordLayer.contMDiff_partyEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_partyEnergy
+
+/-- info: 'CSD.RecordLayer.partyFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.partyFlow
+
+/-- info: 'CSD.RecordLayer.partyFlow_of_lift_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.partyFlow_of_lift_eq_zero
+
+/-- info: 'CSD.RecordLayer.partyFlow_pointer_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.partyFlow_pointer_eq_iff
+
+/-- info: 'CSD.RecordLayer.partyFlow_pointer_eq_iff_aliceBasin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.partyFlow_pointer_eq_iff_aliceBasin
+
+/-- info: 'CSD.RecordLayer.contMDiff_momentMap_coord' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_momentMap_coord
+
+/-- info: 'CSD.RecordLayer.aliceMomentRate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aliceMomentRate
+
+/-- info: 'CSD.RecordLayer.aliceSqRate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aliceSqRate
+
+/-- info: 'CSD.RecordLayer.contMDiff_aliceMomentRate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_aliceMomentRate
+
+/-- info: 'CSD.RecordLayer.contMDiff_aliceSqRate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_aliceSqRate
+
+/-- info: 'CSD.RecordLayer.aliceSqRate_compRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aliceSqRate_compRay
+
+/-- info: 'CSD.RecordLayer.aliceSqRate_compRay'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.aliceSqRate_compRay'
+
+/-- info: 'CSD.RecordLayer.partyFlow_sq_compRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.partyFlow_sq_compRay
+
+/-- info: 'CSD.RecordLayer.partyFlow_sq_compRay'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.partyFlow_sq_compRay'
+
+/-- info: 'CSD.RecordLayer.partyFlow_sq_signals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.partyFlow_sq_signals
+
+/-- info: 'CSD.RecordLayer.partyFlow_moment_noSignal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.partyFlow_moment_noSignal
+
 end CSD.Tests.AxiomAudit
