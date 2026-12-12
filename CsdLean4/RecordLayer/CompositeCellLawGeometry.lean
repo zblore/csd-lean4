@@ -36,13 +36,18 @@ the same value. UA-23 says that what a party's pointer is coupled to is such a f
   three ways of sharing the four cells between two parties the first party's rate is a
   function of that party's point, then `c.rate = momentMap`.
 
-Exact scope: the first theorems use UA-23 for the two physical parties only. The last one
-uses it three times, and in two of them the "party" is not one of the two qubits: its
-outcome is the parity of the two qubits' outcomes, or the second qubit's outcome. Whether
-UA-23 covers those is not decided here and is recorded as open in
-`specs/cell-law-scoping.md`. `mixLaw` is the law that meets the reading for the given split
-and fails it for the parity split (`mixLaw_signals_diagonal`). Posit 1 and UO-20 are not
-discharged: nothing here derives UA-23 from a flow.
+* ★★ `mixContext_partyPoint_not_momentMap`: the reading for the two qubits alone does not
+  force the cell law. `mixContext`, the marginal-preserving law as a context field, meets it
+  for each qubit, gives a zero weight rate zero, and is not the moment map.
+
+Exact scope: UA-23 holds for the two qubits. The three-split theorem uses the reading a
+third time, for a party whose outcome is the parity of the two qubits' outcomes. The author
+decided on 2026-12-12 that a device reporting the parity is a composite of two readings at
+two points and has no point of its own, so that hypothesis is **not** granted by UA-23 and
+the three-split theorem stays conditional. What UA-23 gives is no signalling, and
+`mixContext_partyPoint_not_momentMap` shows that is all. Posit 1 and UO-20 are not
+discharged: UA-23 does not single out the moment map, and nothing here derives UA-23 from a
+flow.
 
 ## References
 
@@ -217,6 +222,72 @@ theorem contextField_eq_momentMap_of_partyPoint (c : ContextField 4)
     (noSignal_relabelLaw_of_partyPoint c L hL _ h2)
     (noSignal_relabelLaw_of_partyPoint c L hL _ h3) (momentMap p)
     ⟨momentMap_nonneg p, momentMap_sum_eq_one p⟩
+
+/-! ### The reading for the two physical parties does not force the cell law
+
+The author's decision of 2026-12-12: a device that reports whether the two outcomes agree is
+a composite of two readings at two points and has no point of its own. So UA-23 holds for
+the two qubits and says nothing about the parity split. -/
+
+/-- The first diagonal entry of a party's point is the weight of the party's outcome `0`. -/
+lemma alicePoint_zero_zero_re (χ : Fin 4 → ℂ) :
+    (alicePoint χ 0 0).re = cellWeights χ 0 + cellWeights χ 1 := by
+  simp [alicePoint, aliceRow, dotProduct, Fin.sum_univ_two, cellWeights, Complex.sq_norm,
+    Complex.normSq_apply]
+
+/-- **`mixLaw` as a context field** on `ℂℙ³`: the marginal-preserving law of the moment
+coordinates. -/
+noncomputable def mixContext : ContextField 4 where
+  rate p := mixLaw (momentMap p)
+  measurable_rate i := by
+    have m0 : Measurable fun p : CPN 4 => momentMap p 0 := measurable_momentMap 0
+    have m1 : Measurable fun p : CPN 4 => momentMap p 1 := measurable_momentMap 1
+    have m2 : Measurable fun p : CPN 4 => momentMap p 2 := measurable_momentMap 2
+    have m3 : Measurable fun p : CPN 4 => momentMap p 3 := measurable_momentMap 3
+    fin_cases i <;> simp only [mixLaw, mixWeight, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
+      Matrix.tail_cons, Matrix.cons_val_three] <;> fun_prop
+  nonneg p := (isWeightVec_mixLaw ⟨momentMap_nonneg p, momentMap_sum_eq_one p⟩).1
+  sum_one p := (isWeightVec_mixLaw ⟨momentMap_nonneg p, momentMap_sum_eq_one p⟩).2
+
+/-- ★★ **UA-23 for the two qubits does not force the cell law.** `mixContext` is a context
+field, a function of the moment coordinates, that gives a zero weight rate zero. Each
+qubit's rate under it is a function of that qubit's point, so neither party's pointer
+signals. It is not the moment map. -/
+theorem mixContext_partyPoint_not_momentMap :
+    IsPartyPointFn 1 (fun p => mixContext.rate p 0 + mixContext.rate p 1) ∧
+    IsPartyPointFn (Equiv.swap 1 2) (fun p => mixContext.rate p 0 + mixContext.rate p 2) ∧
+    (∀ p i, momentMap p i = 0 → mixContext.rate p i = 0) ∧
+    ∃ p, mixContext.rate p ≠ momentMap p := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro ψ φ h h' he
+    have he' : alicePoint ψ = alicePoint φ := by simpa using he
+    have e : cellWeights ψ 0 + cellWeights ψ 1 = cellWeights φ 0 + cellWeights φ 1 := by
+      rw [← alicePoint_zero_zero_re, ← alicePoint_zero_zero_re, he']
+    show mixLaw (momentMap (unitRay ψ h)) 0 + mixLaw (momentMap (unitRay ψ h)) 1
+      = mixLaw (momentMap (unitRay φ h')) 0 + mixLaw (momentMap (unitRay φ h')) 1
+    rw [momentMap_unitRay, momentMap_unitRay]
+    have a := aliceFirst_mixLaw h
+    have b := aliceFirst_mixLaw h'
+    simp only [aliceFirst] at a b
+    rw [a, b, e]
+  · intro ψ φ h h' he
+    have e : cellWeights ψ 0 + cellWeights ψ 2 = cellWeights φ 0 + cellWeights φ 2 := by
+      have := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => (M 0 0).re) he
+      simp only [alicePoint_zero_zero_re] at this
+      exact this
+    show mixLaw (momentMap (unitRay ψ h)) 0 + mixLaw (momentMap (unitRay ψ h)) 2
+      = mixLaw (momentMap (unitRay φ h')) 0 + mixLaw (momentMap (unitRay φ h')) 2
+    rw [momentMap_unitRay, momentMap_unitRay, bobFirst_mixLaw h, bobFirst_mixLaw h', e]
+  · intro p i hi
+    show mixLaw (momentMap p) i = 0
+    rw [mixLaw_eq_self_of_zero ⟨i, hi⟩, hi]
+  · obtain ⟨ψ, hψ⟩ := exists_amp_of_isWeightVec isWeightVec_mixWit
+    have h : ∑ k, cellWeights ψ k = 1 := by rw [hψ]; exact isWeightVec_mixWit.2
+    refine ⟨unitRay ψ h, ?_⟩
+    show mixLaw (momentMap (unitRay ψ h)) ≠ momentMap (unitRay ψ h)
+    rw [momentMap_unitRay, hψ]
+    exact mixLaw_mixWit_ne
 
 end RecordLayer
 end CSD

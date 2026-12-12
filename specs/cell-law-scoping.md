@@ -237,15 +237,20 @@ for the party then give one value. Under this reading:
   moment coordinates and gives a zero weight rate zero is the moment map
   (`contextField_eq_momentMap_of_partyPoint`).
 
-So row (D) of the cost table is now carried by UA-23 for the given split. Row (D₃) is carried by it
-only if the reading holds for all three splits, and in two of them the party is not one of the two
-qubits: its outcome is the parity of the two outcomes, or the second qubit's outcome. Whether a
-parity party has a point in the fabric is **not decided**. `mixLaw` meets the reading for the given
-split and fails it for the parity split. UA-23 is an assumption; no flow derives it, and the pointer
-step still builds a pointer that breaks it.
+So row (D) of the cost table is now carried by UA-23, for each of the two qubits. Row (D₃) would
+need the reading a third time, for a party whose outcome is the parity of the two outcomes.
 
-**Open on this route.** (i) Whether UA-23 covers the parity split; and a derivation of UA-23 from a
-flow. Also the same test with the local operation done by a flow, the carrier moving, and the
+**The author's second decision (2026-12-12): the parity reading is composite.** A device that
+reports whether the two outcomes agree is two readings at two points and has no point of its own.
+So UA-23 does not grant the parity split, and the three-split theorem stays conditional. What UA-23
+gives is no signalling and no more: `mixContext_partyPoint_not_momentMap` — `mixContext`, the
+marginal-preserving law as a `ContextField 4`, meets UA-23 for each qubit, gives a zero weight rate
+zero, and is not the moment map. Argument D therefore does not single out the moment map from the
+author's geometry. UA-23 is an assumption; no flow derives it, and the pointer step still builds a
+pointer that breaks it.
+
+**Open on this route.** (i) What rules out `mixContext`, since UA-23 does not; and a derivation of
+UA-23 from a flow. Also the same test with the local operation done by a flow, the carrier moving, and the
 pointer acting back. (ii) The general theorem beyond two
 qubits; degenerate and generalised measurements. Zero-weight outcomes are consistent for scalar laws
 (`scalarLaw_snoc_zero`). (iii) A spectator-system form of the premise. (iv) The fibre-basin form of

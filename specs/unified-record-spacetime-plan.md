@@ -929,8 +929,11 @@ what would discharge or constrain it.
   (`partyFlow_noSignal_of_partyPoint`). The moment map's party rate meets it and the squares law's
   does not. Applied in each of the three splits of four cells it forces the moment map
   (`contextField_eq_momentMap_of_partyPoint`).
-* **Not covered.** Whether it holds for a split in which the party is not one of the two carriers'
-  subsystems (the parity split). No flow derives it: the pointer step of #368 accepts a coupling
+* **Not covered.** A split in which the party is not one of the carrier's two subsystems. The
+  author decided on 2026-12-12 that a device reporting whether the two outcomes agree is a composite
+  of two readings at two points and has no point of its own. So UA-23 gives no signalling for the
+  two subsystems and does not single out the moment map: `mixContext_partyPoint_not_momentMap`
+  exhibits a context field that meets it and is not the moment map. No flow derives it: the pointer step of #368 accepts a coupling
   that breaks it (`partyFlow_sq_signals`). A theorem with `IsPartyPointFn` among its hypotheses
   restates UA-23 and may not be reported as dynamical.
 
@@ -6159,8 +6162,10 @@ time. It is not a statement about every dynamics on `Σ`.
   nothing in the flow selects the law. UO-20 is unchanged.
   *Since UA-23 (2026-12-12):* with a party's pointer assumed to read a function of the party's own
   point, no signalling follows (`partyFlow_noSignal_of_partyPoint`), and the assumption in all three
-  splits forces the moment map (`contextField_eq_momentMap_of_partyPoint`). UA-23 is assumed, so
-  UO-20 is unchanged and not met.
+  splits forces the moment map (`contextField_eq_momentMap_of_partyPoint`). The third split is
+  not granted (the parity reading is composite, the author's decision of the same day), and
+  UA-23 for the two subsystems is met by a law that is not the moment map
+  (`mixContext_partyPoint_not_momentMap`). UO-20 is unchanged and not met.
 * **UO-21.** Residue R-016: arena-level Hamiltonian generation of the shear and joint-lift
   propagators.
 * **UO-22.** Residue R-019: relaxation of the fibre distribution, and on `Σ_*` any account of the law

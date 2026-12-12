@@ -29578,4 +29578,16 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.contextField_eq_momentMap_of_partyPoint
 
+/-- info: 'CSD.RecordLayer.alicePoint_zero_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.alicePoint_zero_zero_re
+
+/-- info: 'CSD.RecordLayer.mixContext' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixContext
+
+/-- info: 'CSD.RecordLayer.mixContext_partyPoint_not_momentMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixContext_partyPoint_not_momentMap
+
 end CSD.Tests.AxiomAudit
