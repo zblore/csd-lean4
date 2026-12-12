@@ -28722,4 +28722,80 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_identity_route_rejected
 
+/-- info: 'CSD.RecordLayer.isSwing_of_profile_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isSwing_of_profile_shift
+
+/-- info: 'CSD.RecordLayer.lawPhase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lawPhase
+
+/-- info: 'CSD.RecordLayer.lawProfile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lawProfile
+
+/-- info: 'CSD.RecordLayer.continuous_law_sin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_law_sin
+
+/-- info: 'CSD.RecordLayer.lawPhase_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lawPhase_neg
+
+/-- info: 'CSD.RecordLayer.lawPhase_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lawPhase_periodic
+
+/-- info: 'CSD.RecordLayer.lawPhase_eq_lawProfile_cos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lawPhase_eq_lawProfile_cos
+
+/-- info: 'CSD.RecordLayer.lawPhase_le_lawPhase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lawPhase_le_lawPhase
+
+/-- info: 'CSD.RecordLayer.lawProfile_antitoneOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lawProfile_antitoneOn
+
+/-- info: 'CSD.RecordLayer.lawProfile_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lawProfile_one
+
+/-- info: 'CSD.RecordLayer.integral_law_sin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.integral_law_sin
+
+/-- info: 'CSD.RecordLayer.lawProfile_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lawProfile_id
+
+/-- info: 'CSD.RecordLayer.isSwing_of_oddLaw_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isSwing_of_oddLaw_shift
+
+/-- info: 'CSD.RecordLayer.oddLaw_gated_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oddLaw_gated_count
+
+/-- info: 'CSD.RecordLayer.sqLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqLaw
+
+/-- info: 'CSD.RecordLayer.continuous_sqLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_sqLaw
+
+/-- info: 'CSD.RecordLayer.sqLaw_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqLaw_neg
+
+/-- info: 'CSD.RecordLayer.sqLaw_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqLaw_nonneg
+
+/-- info: 'CSD.RecordLayer.sqRate_two_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqRate_two_sub
+
 end CSD.Tests.AxiomAudit
