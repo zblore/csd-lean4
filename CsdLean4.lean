@@ -995,6 +995,7 @@ public import CsdLean4.RecordLayer.UnifiedTorusLawClockInstance
 public import CsdLean4.RecordLayer.UnifiedTorusLawChart
 public import CsdLean4.RecordLayer.UnifiedSquareLaw
 public import CsdLean4.RecordLayer.UnifiedSquareRoute
+public import CsdLean4.RecordLayer.UnifiedCellLawGate
 public import CsdLean4.RecordLayer.UnifiedTorusPinnedClock
 public import CsdLean4.RecordLayer.UnifiedTorusChart
 public import CsdLean4.RecordLayer.UnifiedTorusChartInstance

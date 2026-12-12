@@ -28994,4 +28994,96 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_square_route_rejected
 
+/-- info: 'CSD.RecordLayer.cellLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cellLaw
+
+/-- info: 'CSD.RecordLayer.cellLaw_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cellLaw_one
+
+/-- info: 'CSD.RecordLayer.abs_cellLaw_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_cellLaw_le_one
+
+/-- info: 'CSD.RecordLayer.abs_cellLaw_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_cellLaw_le
+
+/-- info: 'CSD.RecordLayer.abs_cellLaw_sub_sqLaw_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_cellLaw_sub_sqLaw_le
+
+/-- info: 'CSD.RecordLayer.contDiff_cellLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contDiff_cellLaw
+
+/-- info: 'CSD.RecordLayer.sqRate_three_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqRate_three_sub
+
+/-- info: 'CSD.RecordLayer.cellRead' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cellRead
+
+/-- info: 'CSD.RecordLayer.gateCell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gateCell
+
+/-- info: 'CSD.RecordLayer.gateCell_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gateCell_mul_self
+
+/-- info: 'CSD.RecordLayer.gateCell_one_mul_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gateCell_one_mul_neg_one
+
+/-- info: 'CSD.RecordLayer.gateCell_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gateCell_add
+
+/-- info: 'CSD.RecordLayer.arenaObs_gateCell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_gateCell
+
+/-- info: 'CSD.RecordLayer.cellRead_gate_eq_sqRate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cellRead_gate_eq_sqRate
+
+/-- info: 'CSD.RecordLayer.cellEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cellEnergy
+
+/-- info: 'CSD.RecordLayer.cellFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cellFlow
+
+/-- info: 'CSD.RecordLayer.cellFlow_of_lift_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cellFlow_of_lift_eq_zero
+
+/-- info: 'CSD.RecordLayer.coincCellFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincCellFlow
+
+/-- info: 'CSD.RecordLayer.coincCellShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincCellShift
+
+/-- info: 'CSD.RecordLayer.coincCellFlow_prodRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincCellFlow_prodRay
+
+/-- info: 'CSD.RecordLayer.abs_integral_sub_le_of_abs_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_integral_sub_le_of_abs_sub_le
+
+/-- info: 'CSD.RecordLayer.abs_mul_integral_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_mul_integral_sub_le
+
+/-- info: 'CSD.RecordLayer.coincCellFlow_gated_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincCellFlow_gated_reading
+
 end CSD.Tests.AxiomAudit
