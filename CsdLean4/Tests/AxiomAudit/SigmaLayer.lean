@@ -28698,4 +28698,28 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.coincFlow_gated_identity
 
+/-- info: 'CSD.RecordLayer.torus_identity_clock_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_identity_clock_reading
+
+/-- info: 'CSD.RecordLayer.idSite' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idSite
+
+/-- info: 'CSD.RecordLayer.idTick' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idTick
+
+/-- info: 'CSD.RecordLayer.idRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idRun
+
+/-- info: 'CSD.RecordLayer.torus_identity_clock_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_identity_clock_instance
+
+/-- info: 'CSD.RecordLayer.torus_identity_route_rejected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_identity_route_rejected
+
 end CSD.Tests.AxiomAudit

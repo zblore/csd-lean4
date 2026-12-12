@@ -985,6 +985,7 @@ public import CsdLean4.RecordLayer.SchrodingerGate
 public import CsdLean4.RecordLayer.SchrodingerAxisRun
 public import CsdLean4.RecordLayer.SchrodingerAxisInstance
 public import CsdLean4.RecordLayer.UnifiedIdentityReadout
+public import CsdLean4.RecordLayer.UnifiedIdentityRoute
 public import CsdLean4.RecordLayer.UnifiedTorusPinnedClock
 public import CsdLean4.RecordLayer.UnifiedTorusChart
 public import CsdLean4.RecordLayer.UnifiedTorusChartInstance
