@@ -990,6 +990,8 @@ public import CsdLean4.RecordLayer.UnifiedOddRateLaw
 public import CsdLean4.RecordLayer.UnifiedLawFlow
 public import CsdLean4.RecordLayer.UnifiedLawFlowInstance
 public import CsdLean4.RecordLayer.UnifiedLawGate
+public import CsdLean4.RecordLayer.UnifiedTorusLawClock
+public import CsdLean4.RecordLayer.UnifiedTorusLawClockInstance
 public import CsdLean4.RecordLayer.UnifiedTorusPinnedClock
 public import CsdLean4.RecordLayer.UnifiedTorusChart
 public import CsdLean4.RecordLayer.UnifiedTorusChartInstance

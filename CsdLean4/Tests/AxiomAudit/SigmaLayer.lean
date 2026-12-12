@@ -28898,4 +28898,44 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.coincLawFlow_gated_reading
 
+/-- info: 'CSD.RecordLayer.torus_moving_gate_law_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moving_gate_law_reading
+
+/-- info: 'CSD.RecordLayer.torus_moving_clock_law_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moving_clock_law_reading
+
+/-- info: 'CSD.RecordLayer.halfSqLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.halfSqLaw
+
+/-- info: 'CSD.RecordLayer.contDiff_halfSqLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contDiff_halfSqLaw
+
+/-- info: 'CSD.RecordLayer.halfSqLaw_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.halfSqLaw_neg
+
+/-- info: 'CSD.RecordLayer.halfSqLaw_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.halfSqLaw_nonneg
+
+/-- info: 'CSD.RecordLayer.halfSqLaw_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.halfSqLaw_lipschitz
+
+/-- info: 'CSD.RecordLayer.lawProfile_sqLaw_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lawProfile_sqLaw_bounds
+
+/-- info: 'CSD.RecordLayer.lawProfile_halfSqLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lawProfile_halfSqLaw
+
+/-- info: 'CSD.RecordLayer.torus_moving_clock_law_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moving_clock_law_instance
+
 end CSD.Tests.AxiomAudit
