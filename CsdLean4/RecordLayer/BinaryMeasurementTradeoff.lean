@@ -60,7 +60,8 @@ the fraction `R_ε(q)` of its ready pairs (`volume_freshYes`). The repeat **fail
   fresh pointer on a second copy of the arena.
 * **The way out that the obstruction leaves.** Exact repetition needs a response that is not
   continuous in the first pointer, or a set of first pointers excluded by the preparation: a gap
-  of zero preparation weight around the threshold. Neither is supplied here.
+  of zero preparation weight around the threshold. Neither is supplied here;
+  `BinaryPreparationGap.lean` shows that a gap is excluded by the weight law for all carriers.
 
 ## References
 

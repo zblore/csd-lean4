@@ -30018,4 +30018,40 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.binaryMeasurement_tradeoff_threeQubit
 
+/-- info: 'CSD.RecordLayer.binaryYesSet_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryYesSet_eq
+
+/-- info: 'CSD.RecordLayer.binaryCorridorSet_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryCorridorSet_eq
+
+/-- info: 'CSD.RecordLayer.measurableSet_binaryReady' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurableSet_binaryReady
+
+/-- info: 'CSD.RecordLayer.measurableSet_binaryYesSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurableSet_binaryYesSet
+
+/-- info: 'CSD.RecordLayer.measure_binaryYesSet_eq_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measure_binaryYesSet_eq_of_gap
+
+/-- info: 'CSD.RecordLayer.expectation_eq_of_gap_of_calibrated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_eq_of_gap_of_calibrated
+
+/-- info: 'CSD.RecordLayer.measure_binaryCorridorSet_of_calibrated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measure_binaryCorridorSet_of_calibrated
+
+/-- info: 'CSD.RecordLayer.measure_binaryCorridorSet_threeQubit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measure_binaryCorridorSet_threeQubit
+
+/-- info: 'CSD.RecordLayer.binaryCorridorSet_threeQubit_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryCorridorSet_threeQubit_ne_zero
+
 end CSD.Tests.AxiomAudit
