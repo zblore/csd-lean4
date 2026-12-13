@@ -721,6 +721,7 @@ public import CsdLean4.RecordLayer.DiracPointerClick
 public import CsdLean4.RecordLayer.DiracPointerClickEnsemble
 public import CsdLean4.RecordLayer.HamiltonianBinaryMeasurement
 public import CsdLean4.RecordLayer.PointerControlledExchange
+public import CsdLean4.RecordLayer.BinaryMeasurementTradeoff
 public import CsdLean4.RecordLayer.RepeatableBinaryInstance
 public import CsdLean4.RecordLayer.RepeatableBinaryMeasurement
 public import CsdLean4.RecordLayer.DiracPointerHamiltonian

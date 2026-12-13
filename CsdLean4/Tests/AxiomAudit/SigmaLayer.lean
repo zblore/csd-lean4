@@ -29962,4 +29962,60 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.exists_deriv_exchangeCtrl_eq
 
+/-- info: 'CSD.RecordLayer.continuous_binaryFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_binaryFlow
+
+/-- info: 'CSD.RecordLayer.continuous_exchangeFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_exchangeFlow
+
+/-- info: 'CSD.RecordLayer.arenaVolume_map_exchangeFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaVolume_map_exchangeFlow
+
+/-- info: 'CSD.RecordLayer.continuous_repeatProtocol' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_repeatProtocol
+
+/-- info: 'CSD.RecordLayer.arenaVolume_map_repeatProtocol' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaVolume_map_repeatProtocol
+
+/-- info: 'CSD.RecordLayer.continuous_repeatResponse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_repeatResponse
+
+/-- info: 'CSD.RecordLayer.rampF_hramp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rampF_hramp
+
+/-- info: 'CSD.RecordLayer.volume_freshYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_freshYes
+
+/-- info: 'CSD.RecordLayer.volume_repeatFailure_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_repeatFailure_le
+
+/-- info: 'CSD.RecordLayer.volume_repeatPartial_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_repeatPartial_pos
+
+/-- info: 'CSD.RecordLayer.volume_repeatFailure_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_repeatFailure_pos
+
+/-- info: 'CSD.RecordLayer.tendsto_volume_repeatFailure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_volume_repeatFailure
+
+/-- info: 'CSD.RecordLayer.binaryMeasurement_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryMeasurement_tradeoff
+
+/-- info: 'CSD.RecordLayer.binaryMeasurement_tradeoff_threeQubit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryMeasurement_tradeoff_threeQubit
+
 end CSD.Tests.AxiomAudit
