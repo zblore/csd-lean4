@@ -45,8 +45,8 @@ exhibits one, and runs the protocol with both branches updated.
 
 * Three flows of three energies in sequence. It is not the flow of one energy.
 * `S_y`, `S_n` are Hermitian involutions with `S P S` commuting with `P`, and the calibrations are
-  hypotheses on the entering carrier. No carrier, projector and pair of exchanges meeting them
-  together is exhibited here; a system with two registers is the intended case and is owed.
+  hypotheses on the entering carrier. A carrier, projector and pair of exchanges meeting them
+  together (a system with two registers) is in `RepeatableBinaryInstance.lean`.
 * The repeat is a fresh pointer pair, uniform on the ready rectangle, on a second copy of the
   detector's arena. Nothing is said about the fresh outcome when the first pointer is in the
   corridor, so the statement is "agreement outside a set of volume `≤ 2ε/32`", and the limit

@@ -29858,4 +29858,96 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.repeatableBinaryMeasurement
 
+/-- info: 'CSD.RecordLayer.bitProj_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bitProj_isHermitian
+
+/-- info: 'CSD.RecordLayer.bitProj_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bitProj_mul_self
+
+/-- info: 'CSD.RecordLayer.bitProj_mul_comm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bitProj_mul_comm
+
+/-- info: 'CSD.RecordLayer.expectation_bitProj_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_bitProj_mk
+
+/-- info: 'CSD.RecordLayer.permMatrix_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.permMatrix_isHermitian
+
+/-- info: 'CSD.RecordLayer.permMatrix_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.permMatrix_mul_self
+
+/-- info: 'CSD.RecordLayer.permMatrix_mul_bitProj_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.permMatrix_mul_bitProj_mul
+
+/-- info: 'CSD.RecordLayer.mem_sysYes_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_sysYes_iff
+
+/-- info: 'CSD.RecordLayer.swapSY_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapSY_val
+
+/-- info: 'CSD.RecordLayer.swapSN_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapSN_val
+
+/-- info: 'CSD.RecordLayer.swapSY_swapSY' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapSY_swapSY
+
+/-- info: 'CSD.RecordLayer.swapSN_swapSN' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapSN_swapSN
+
+/-- info: 'CSD.RecordLayer.swapSY_mem_sysYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapSY_mem_sysYes
+
+/-- info: 'CSD.RecordLayer.swapSN_mem_sysYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapSN_mem_sysYes
+
+/-- info: 'CSD.RecordLayer.swapSY_conj_sysYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapSY_conj_sysYes
+
+/-- info: 'CSD.RecordLayer.swapSN_conj_sysYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapSN_conj_sysYes
+
+/-- info: 'CSD.RecordLayer.norm_regVec_apply_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_regVec_apply_sq
+
+/-- info: 'CSD.RecordLayer.norm_regVec_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_regVec_sq
+
+/-- info: 'CSD.RecordLayer.regVec_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.regVec_ne_zero
+
+/-- info: 'CSD.RecordLayer.expectation_sysYes_regRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_sysYes_regRay
+
+/-- info: 'CSD.RecordLayer.expectation_swapSY_regRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_swapSY_regRay
+
+/-- info: 'CSD.RecordLayer.expectation_swapSN_regRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_swapSN_regRay
+
+/-- info: 'CSD.RecordLayer.repeatableBinaryMeasurement_threeQubit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.repeatableBinaryMeasurement_threeQubit
+
 end CSD.Tests.AxiomAudit
