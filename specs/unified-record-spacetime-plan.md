@@ -940,6 +940,24 @@ what would discharge or constrain it.
   fabric of Σ, whose volume covers the joint cells; these are records, and the weight is not
   derived again at the record level. UA-23 stays recorded; nothing further is owed under it.
 
+### UA-24 — the calibration of the smooth binary detector (admitted 2026-12-13, the author's instruction)
+
+* **Assumed.** BACKLOG #445, Task 2 of the programme "Physical origin of quantum measurement". For a
+  Hermitian projector `P` with expectation `p`, four choices are matched to one another: (a) the
+  coupling matrix `−1 − P/2`, so the energy is `(2 + p) f(θ₂)` and the pointer's rate has gain `1`
+  in `p`; (b) a profile `f` with slope `1` on the ready fibres `0 < θ₂ ≤ 1/32`; (c) a flow time
+  equal to the width `L` of the ready interval of `θ₁`; (d) fixed readout regions `(2L, 3L]` and
+  `(3L, 4L]`. The preparation is uniform (Haar) on the ready rectangle.
+* **Lean form.** `binaryB`, `rampF`, `binaryReady`, and the hypotheses `hramp`, `0 < L < 1/4` of
+  `RecordLayer/HamiltonianBinaryMeasurement.lean`. No axiom.
+* **What it gives.** The ready pointer pairs carried into `(3L, 4L]` have Haar volume `p` times
+  that of the ready pairs (`volume_binaryYes`); `p` is conserved along the flow
+  (`expectation_binaryFlow`); the flow preserves the arena's volume.
+* **Not covered.** Why these four choices are matched, and why the preparation is uniform. With
+  another gain, time or density the same computation gives another function of `p`. The result is
+  a property of the calibration and derives no weight from the arena: Posit 1 and UO-20 are
+  unchanged. No record persistence, conditional update or repeat is shown.
+
 ## 4. Register 2 — derived properties
 
 

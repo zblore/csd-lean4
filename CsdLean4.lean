@@ -719,6 +719,7 @@ public import CsdLean4.RecordLayer.DiracPointerBasin
 public import CsdLean4.RecordLayer.DiracPointerBorn
 public import CsdLean4.RecordLayer.DiracPointerClick
 public import CsdLean4.RecordLayer.DiracPointerClickEnsemble
+public import CsdLean4.RecordLayer.HamiltonianBinaryMeasurement
 public import CsdLean4.RecordLayer.DiracPointerHamiltonian
 public import CsdLean4.RecordLayer.DiracPointerRecord
 public import CsdLean4.RecordLayer.DiracPointerThreshold

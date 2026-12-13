@@ -29626,4 +29626,116 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.diracPointer_clickLaw_ensemble
 
+/-- info: 'CSD.RecordLayer.contDiff_rampG' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contDiff_rampG
+
+/-- info: 'CSD.RecordLayer.contDiff_rampF' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contDiff_rampF
+
+/-- info: 'CSD.RecordLayer.rampF_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rampF_periodic
+
+/-- info: 'CSD.RecordLayer.rampF_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rampF_eq_self
+
+/-- info: 'CSD.RecordLayer.deriv_rampF' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.deriv_rampF
+
+/-- info: 'CSD.RecordLayer.rampF_deriv_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rampF_deriv_lift
+
+/-- info: 'CSD.RecordLayer.inner_self_re_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.inner_self_re_eq
+
+/-- info: 'CSD.RecordLayer.expectation_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_one
+
+/-- info: 'CSD.RecordLayer.expectation_nonneg_of_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_nonneg_of_idempotent
+
+/-- info: 'CSD.RecordLayer.expectation_le_one_of_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_le_one_of_idempotent
+
+/-- info: 'CSD.RecordLayer.binaryB_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryB_isHermitian
+
+/-- info: 'CSD.RecordLayer.schrodingerHamiltonian_binaryB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schrodingerHamiltonian_binaryB
+
+/-- info: 'CSD.RecordLayer.coupledEnergy_binaryB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coupledEnergy_binaryB
+
+/-- info: 'CSD.RecordLayer.mul_coupledMatrix_binaryB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mul_coupledMatrix_binaryB
+
+/-- info: 'CSD.RecordLayer.expectation_binaryOrbit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_binaryOrbit
+
+/-- info: 'CSD.RecordLayer.coupledAccum_binaryB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coupledAccum_binaryB
+
+/-- info: 'CSD.RecordLayer.binaryFlow_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryFlow_apply
+
+/-- info: 'CSD.RecordLayer.expectation_binaryFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_binaryFlow
+
+/-- info: 'CSD.RecordLayer.arenaVolume_map_binaryFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaVolume_map_binaryFlow
+
+/-- info: 'CSD.RecordLayer.volume_binaryReady' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_binaryReady
+
+/-- info: 'CSD.RecordLayer.rep_binaryFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rep_binaryFlow
+
+/-- info: 'CSD.RecordLayer.binaryFlow_mem_yes_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryFlow_mem_yes_iff
+
+/-- info: 'CSD.RecordLayer.binaryFlow_mem_no_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryFlow_mem_no_iff
+
+/-- info: 'CSD.RecordLayer.binaryFlow_mem_no_or_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryFlow_mem_no_or_yes
+
+/-- info: 'CSD.RecordLayer.binaryFlow_not_no_and_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryFlow_not_no_and_yes
+
+/-- info: 'CSD.RecordLayer.volume_binaryYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_binaryYes
+
+/-- info: 'CSD.RecordLayer.volume_binaryNo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_binaryNo
+
+/-- info: 'CSD.RecordLayer.binaryMeasurement_ramp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryMeasurement_ramp
+
 end CSD.Tests.AxiomAudit
