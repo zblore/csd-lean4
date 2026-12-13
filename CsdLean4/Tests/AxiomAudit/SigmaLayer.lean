@@ -30126,4 +30126,44 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.expectation_repeatProtocol_no_of_commute
 
+/-- info: 'CSD.RecordLayer.holdsWeights_repeatProtocol_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.holdsWeights_repeatProtocol_yes
+
+/-- info: 'CSD.RecordLayer.holdsWeights_repeatProtocol_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.holdsWeights_repeatProtocol_no
+
+/-- info: 'CSD.RecordLayer.factorSwap_factorSwap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.factorSwap_factorSwap
+
+/-- info: 'CSD.RecordLayer.factorSwap_mem_factorYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.factorSwap_mem_factorYes
+
+/-- info: 'CSD.RecordLayer.factorSwap_mem_factorYes_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.factorSwap_mem_factorYes_of_ne
+
+/-- info: 'CSD.RecordLayer.chainCalibrated_chainStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainCalibrated_chainStep
+
+/-- info: 'CSD.RecordLayer.chainCalibrated_registerChain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainCalibrated_registerChain
+
+/-- info: 'CSD.RecordLayer.chainCalibrated_next' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainCalibrated_next
+
+/-- info: 'CSD.RecordLayer.chainCalibrated_regRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainCalibrated_regRay
+
+/-- info: 'CSD.RecordLayer.measurement_chain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurement_chain
+
 end CSD.Tests.AxiomAudit

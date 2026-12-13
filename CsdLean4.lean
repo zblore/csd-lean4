@@ -723,6 +723,7 @@ public import CsdLean4.RecordLayer.HamiltonianBinaryMeasurement
 public import CsdLean4.RecordLayer.PointerControlledExchange
 public import CsdLean4.RecordLayer.BinaryMeasurementTradeoff
 public import CsdLean4.RecordLayer.BinaryPreparationGap
+public import CsdLean4.RecordLayer.RegisterChain
 public import CsdLean4.RecordLayer.RegisterFromRecord
 public import CsdLean4.RecordLayer.RepeatableBinaryInstance
 public import CsdLean4.RecordLayer.RepeatableBinaryMeasurement
