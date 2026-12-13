@@ -30166,4 +30166,60 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.measurement_chain
 
+/-- info: 'CSD.RecordLayer.binaryFlow_snd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryFlow_snd
+
+/-- info: 'CSD.RecordLayer.exists_ready_binaryFlow_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_ready_binaryFlow_eq
+
+/-- info: 'CSD.RecordLayer.no_blind_pointerReset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.no_blind_pointerReset
+
+/-- info: 'CSD.RecordLayer.exchangeFlow_snd_of_flat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exchangeFlow_snd_of_flat
+
+/-- info: 'CSD.RecordLayer.repeatProtocol_snd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.repeatProtocol_snd
+
+/-- info: 'CSD.RecordLayer.arenaVolume_map_pointerReset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaVolume_map_pointerReset
+
+/-- info: 'CSD.RecordLayer.expectation_pointerReset_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_pointerReset_of_commute
+
+/-- info: 'CSD.RecordLayer.pointerReset_snd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pointerReset_snd
+
+/-- info: 'CSD.RecordLayer.pointerReset_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pointerReset_yes
+
+/-- info: 'CSD.RecordLayer.pointerReset_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pointerReset_no
+
+/-- info: 'CSD.RecordLayer.not_yes_after_yes_of_pointerReset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_yes_after_yes_of_pointerReset
+
+/-- info: 'CSD.RecordLayer.yes_after_no_of_pointerReset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.yes_after_no_of_pointerReset
+
+/-- info: 'CSD.RecordLayer.threeQubit_not_yes_after_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.threeQubit_not_yes_after_yes
+
+/-- info: 'CSD.RecordLayer.threeQubit_yes_after_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.threeQubit_yes_after_no
+
 end CSD.Tests.AxiomAudit
