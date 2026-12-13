@@ -29590,4 +29590,40 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.mixContext_partyPoint_not_momentMap
 
+/-- info: 'CSD.RecordLayer.eq_zero_or_eq_one_of_ae_mul_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eq_zero_or_eq_one_of_ae_mul_eq_zero
+
+/-- info: 'CSD.RecordLayer.not_ae_eq_indicator_of_continuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_ae_eq_indicator_of_continuous
+
+/-- info: 'CSD.RecordLayer.sub_le_integral_disagreement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sub_le_integral_disagreement
+
+/-- info: 'CSD.RecordLayer.inv_le_integral_disagreement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.inv_le_integral_disagreement
+
+/-- info: 'CSD.RecordLayer.not_ae_eq_indicator_echo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_ae_eq_indicator_echo
+
+/-- info: 'CSD.RecordLayer.arenaObs_pairRay_mixture' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_pairRay_mixture
+
+/-- info: 'CSD.RecordLayer.diracClickProb_mixture_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diracClickProb_mixture_gap
+
+/-- info: 'CSD.RecordLayer.exists_div_sixteen_le_abs_diracClickProb_sub_arenaObs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_div_sixteen_le_abs_diracClickProb_sub_arenaObs
+
+/-- info: 'CSD.RecordLayer.diracPointer_clickLaw_ensemble' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diracPointer_clickLaw_ensemble
+
 end CSD.Tests.AxiomAudit

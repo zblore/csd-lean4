@@ -718,6 +718,7 @@ public import CsdLean4.RecordLayer.DiracDetector
 public import CsdLean4.RecordLayer.DiracPointerBasin
 public import CsdLean4.RecordLayer.DiracPointerBorn
 public import CsdLean4.RecordLayer.DiracPointerClick
+public import CsdLean4.RecordLayer.DiracPointerClickEnsemble
 public import CsdLean4.RecordLayer.DiracPointerHamiltonian
 public import CsdLean4.RecordLayer.DiracPointerRecord
 public import CsdLean4.RecordLayer.DiracPointerThreshold
@@ -1276,6 +1277,7 @@ public import CsdLean4.RecordLayer.PointerWeights
 public import CsdLean4.RecordLayer.PovmDynamics
 public import CsdLean4.RecordLayer.PovmSectorBorn
 public import CsdLean4.RecordLayer.SharpenedNoGo
+public import CsdLean4.RecordLayer.ContinuousRepeatability
 public import CsdLean4.RecordLayer.SmoothProfile
 
 -- G8 (2026-08-06): the curated consumer facade over the 31 headline claims.
