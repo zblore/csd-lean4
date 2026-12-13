@@ -29738,4 +29738,64 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.binaryMeasurement_ramp
 
+/-- info: 'CSD.RecordLayer.exchangeQ_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exchangeQ_isHermitian
+
+/-- info: 'CSD.RecordLayer.exp_smul_exchangeQ_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exp_smul_exchangeQ_mulVec
+
+/-- info: 'CSD.RecordLayer.exp_neg_pi_I_smul_exchangeQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exp_neg_pi_I_smul_exchangeQ
+
+/-- info: 'CSD.RecordLayer.schrodingerUnitary_exchangeQ_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schrodingerUnitary_exchangeQ_pi
+
+/-- info: 'CSD.RecordLayer.expectation_exchange' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_exchange
+
+/-- info: 'CSD.RecordLayer.exchangeFlow_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exchangeFlow_apply
+
+/-- info: 'CSD.RecordLayer.exchangeFlow_pointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exchangeFlow_pointer
+
+/-- info: 'CSD.RecordLayer.exchangeFlow_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exchangeFlow_of_closed
+
+/-- info: 'CSD.RecordLayer.exchangeFlow_of_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exchangeFlow_of_open
+
+/-- info: 'CSD.RecordLayer.expectation_binaryOrbit_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_binaryOrbit_of_commute
+
+/-- info: 'CSD.RecordLayer.isHermitian_exchange_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isHermitian_exchange_conj
+
+/-- info: 'CSD.RecordLayer.expectation_exchange_after_binary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_exchange_after_binary
+
+/-- info: 'CSD.RecordLayer.pointer_exchange_after_binary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pointer_exchange_after_binary
+
+/-- info: 'CSD.RecordLayer.volume_binaryYes_after_exchange' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_binaryYes_after_exchange
+
+/-- info: 'CSD.RecordLayer.volume_binaryCorridor_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_binaryCorridor_le
+
 end CSD.Tests.AxiomAudit
