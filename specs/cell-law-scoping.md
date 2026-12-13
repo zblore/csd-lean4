@@ -7,6 +7,7 @@ route** — argument A below, formalised at the linear level in
 stage 2 was **declined, not attempted**, and its cost analysis is kept below as the record of why.
 **2026-12-12:** a third route, argument D (composite consistency), is proved as a characterisation;
 its premise is audited in its own section and is not derived.
+**2026-12-13:** the author closed argument D's route; nothing further is owed on it (see the end of its section).
 
 ## The question
 
@@ -249,12 +250,13 @@ zero, and is not the moment map. Argument D therefore does not single out the mo
 author's geometry. UA-23 is an assumption; no flow derives it, and the pointer step still builds a
 pointer that breaks it.
 
-**Open on this route.** (i) What rules out `mixContext`, since UA-23 does not; and a derivation of
-UA-23 from a flow. Also the same test with the local operation done by a flow, the carrier moving, and the
-pointer acting back. (ii) The general theorem beyond two
-qubits; degenerate and generalised measurements. Zero-weight outcomes are consistent for scalar laws
-(`scalarLaw_snoc_zero`). (iii) A spectator-system form of the premise. (iv) The fibre-basin form of
-the three-factorisation theorem.
+**Closed (2026-12-13).** The author closed this route: what belongs to the pair is the fabric
+of Σ, whose volume covers the joint cells; these are records, and the weight is not derived
+again at the record level. The items listed here on 2026-12-12 as open are withdrawn: what rules
+out `mixContext`, a derivation of UA-23 from a flow, the arena test with a flow-made local
+operation, the theorem beyond two qubits, degenerate and generalised measurements, the spectator
+form, and the fibre-basin form. The modules stay as proved statements about context fields.
+They derive no weight, and Posit 1 stands as written.
 
 ## References
 

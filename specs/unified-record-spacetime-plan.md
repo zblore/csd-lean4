@@ -936,6 +936,9 @@ what would discharge or constrain it.
   exhibits a context field that meets it and is not the moment map. No flow derives it: the pointer step of #368 accepts a coupling
   that breaks it (`partyFlow_sq_signals`). A theorem with `IsPartyPointFn` among its hypotheses
   restates UA-23 and may not be reported as dynamical.
+* **Closed.** On 2026-12-13 the author closed the composite route: what belongs to the pair is the
+  fabric of Σ, whose volume covers the joint cells; these are records, and the weight is not
+  derived again at the record level. UA-23 stays recorded; nothing further is owed under it.
 
 ## 4. Register 2 — derived properties
 
@@ -6166,6 +6169,9 @@ time. It is not a statement about every dynamics on `Σ`.
   not granted (the parity reading is composite, the author's decision of the same day), and
   UA-23 for the two subsystems is met by a law that is not the moment map
   (`mixContext_partyPoint_not_momentMap`). UO-20 is unchanged and not met.
+  *Closed 2026-12-13:* the author closed the composite route (the fabric of Σ, by its volume,
+  covers the joint cells; the weight is not derived again at the record level). Nothing further
+  is owed on that route.
 * **UO-21.** Residue R-016: arena-level Hamiltonian generation of the shear and joint-lift
   propagators.
 * **UO-22.** Residue R-019: relaxation of the fibre distribution, and on `Σ_*` any account of the law

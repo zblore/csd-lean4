@@ -79,7 +79,9 @@ argument, or agreement with a target. *What would discharge it* is the concrete 
     (`contextField_eq_momentMap_of_partyPoint`, `RecordLayer/CompositeCellLawGeometry.lean`). The
     third split is not granted (the parity reading is composite, decided the same day), and UA-23
     for the two qubits alone is met by a law that is not the moment map
-    (`mixContext_partyPoint_not_momentMap`). **The posit stands as written.**
+    (`mixContext_partyPoint_not_momentMap`). On 2026-12-13 the author closed the route: the
+    fabric of Σ, by its volume, covers the joint cells, and the weight is not derived again at
+    the record level. **The posit stands as written.**
 
   **The posit count is unchanged; its quality is not.** `IsTorusGenerated` is extensionally
   equivalent to the conclusion, so this is a *characterisation*, not a discharge. What it buys is
