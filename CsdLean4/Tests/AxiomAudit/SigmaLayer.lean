@@ -29798,4 +29798,64 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.volume_binaryCorridor_le
 
+/-- info: 'CSD.RecordLayer.contDiff_exchangeCtrl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contDiff_exchangeCtrl
+
+/-- info: 'CSD.RecordLayer.contDiff_exchangeCtrlNeg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contDiff_exchangeCtrlNeg
+
+/-- info: 'CSD.RecordLayer.exchangeCtrl_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exchangeCtrl_periodic
+
+/-- info: 'CSD.RecordLayer.exchangeCtrlNeg_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exchangeCtrlNeg_periodic
+
+/-- info: 'CSD.RecordLayer.cos_two_pi_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cos_two_pi_lt
+
+/-- info: 'CSD.RecordLayer.exchangeCtrl_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exchangeCtrl_eq_zero
+
+/-- info: 'CSD.RecordLayer.exchangeCtrl_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exchangeCtrl_eq_one
+
+/-- info: 'CSD.RecordLayer.deriv_exchangeCtrl_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.deriv_exchangeCtrl_of_lt
+
+/-- info: 'CSD.RecordLayer.deriv_exchangeCtrl_of_gt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.deriv_exchangeCtrl_of_gt
+
+/-- info: 'CSD.RecordLayer.deriv_exchangeCtrlNeg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.deriv_exchangeCtrlNeg
+
+/-- info: 'CSD.RecordLayer.lift_eq_rep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lift_eq_rep
+
+/-- info: 'CSD.RecordLayer.repeatProtocol_pointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.repeatProtocol_pointer
+
+/-- info: 'CSD.RecordLayer.expectation_repeatProtocol_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_repeatProtocol_yes
+
+/-- info: 'CSD.RecordLayer.expectation_repeatProtocol_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_repeatProtocol_no
+
+/-- info: 'CSD.RecordLayer.repeatableBinaryMeasurement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.repeatableBinaryMeasurement
+
 end CSD.Tests.AxiomAudit
