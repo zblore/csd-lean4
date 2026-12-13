@@ -219,15 +219,17 @@ theorem repeatProtocol_pointer (hSy : Sy.IsHermitian) (hSn : Sn.IsHermitian) (L 
   unfold repeatProtocol
   rw [exchangeFlow_pointer hSn, exchangeFlow_pointer hSy]
 
-/-- ★★ **The `Yes` branch.** For a pointer that the detector leaves in `(3L + ε, 4L]`, the final
-carrier has `⟨P⟩ = ⟨S_y P S_y⟩` of the carrier on entry. -/
-theorem expectation_repeatProtocol_yes (hP : P.IsHermitian) (hSy : Sy.IsHermitian)
+/-- **The `Yes` branch, any observable.** For a pointer that the detector leaves in
+`(3L + ε, 4L]`, the final carrier has `⟨M⟩ = ⟨S_y M S_y⟩` of the carrier on entry, for every
+Hermitian `M` with `S_y M S_y` commuting with `P`. -/
+theorem expectation_repeatProtocol_yes_of_commute {M : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ}
+    (hP : P.IsHermitian) (hM : M.IsHermitian) (hSy : Sy.IsHermitian)
     (hSyy : Sy * Sy = 1) (hSn : Sn.IsHermitian)
-    (hcomm : Sy * P * Sy * P = P * (Sy * P * Sy)) {L ε : ℝ} (hL : L < 1 / 8)
+    (hcomm : Sy * M * Sy * P = P * (Sy * M * Sy)) {L ε : ℝ} (hL : L < 1 / 8)
     (hε0 : 0 < ε) (hε : ε < L) (x : CPN (N + 1)) (q : KTorus)
     (hq : rep (binaryFlow P rampF_periodic contDiff_rampF L (x, q)).2.1
       ∈ Ioc (3 * L + ε) (4 * L)) :
-    expectation P (repeatProtocol P Sy Sn L ε (x, q)).1 = expectation (Sy * P * Sy) x := by
+    expectation M (repeatProtocol P Sy Sn L ε (x, q)).1 = expectation (Sy * M * Sy) x := by
   set y := binaryFlow P rampF_periodic contDiff_rampF L (x, q) with hy
   have hu : (0 : ℝ) ≤ 3 * L - ε / 2 := by linarith
   have huw : 3 * L - ε / 2 < 3 * L + ε / 2 := by linarith
@@ -252,18 +254,31 @@ theorem expectation_repeatProtocol_yes (hP : P.IsHermitian) (hSy : Sy.IsHermitia
   unfold repeatProtocol
   rw [← hy, hstage2, exchangeFlow_of_closed hSn _ _ _ _ h0' hd', expectation_exchange hSy hSyy,
     hy, binaryFlow_apply hP rampF_periodic contDiff_rampF L x q]
-  exact expectation_binaryOrbit_of_commute (isHermitian_exchange_conj hSy hP) hcomm hP
+  exact expectation_binaryOrbit_of_commute (isHermitian_exchange_conj hSy hM) hcomm hP
     rampF_periodic q.2 x L
 
-/-- ★★ **The `No` branch.** For a pointer that the detector leaves in `(2L, 3L − ε]`, the final
-carrier has `⟨P⟩ = ⟨S_n P S_n⟩` of the carrier on entry. -/
-theorem expectation_repeatProtocol_no (hP : P.IsHermitian) (hSy : Sy.IsHermitian)
+/-- ★★ **The `Yes` branch.** For a pointer that the detector leaves in `(3L + ε, 4L]`, the final
+carrier has `⟨P⟩ = ⟨S_y P S_y⟩` of the carrier on entry. -/
+theorem expectation_repeatProtocol_yes (hP : P.IsHermitian) (hSy : Sy.IsHermitian)
+    (hSyy : Sy * Sy = 1) (hSn : Sn.IsHermitian)
+    (hcomm : Sy * P * Sy * P = P * (Sy * P * Sy)) {L ε : ℝ} (hL : L < 1 / 8)
+    (hε0 : 0 < ε) (hε : ε < L) (x : CPN (N + 1)) (q : KTorus)
+    (hq : rep (binaryFlow P rampF_periodic contDiff_rampF L (x, q)).2.1
+      ∈ Ioc (3 * L + ε) (4 * L)) :
+    expectation P (repeatProtocol P Sy Sn L ε (x, q)).1 = expectation (Sy * P * Sy) x :=
+  expectation_repeatProtocol_yes_of_commute hP hP hSy hSyy hSn hcomm hL hε0 hε x q hq
+
+/-- **The `No` branch, any observable.** For a pointer that the detector leaves in
+`(2L, 3L − ε]`, the final carrier has `⟨M⟩ = ⟨S_n M S_n⟩` of the carrier on entry, for every
+Hermitian `M` with `S_n M S_n` commuting with `P`. -/
+theorem expectation_repeatProtocol_no_of_commute {M : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ}
+    (hP : P.IsHermitian) (hM : M.IsHermitian) (hSy : Sy.IsHermitian)
     (hSn : Sn.IsHermitian) (hSnn : Sn * Sn = 1)
-    (hcomm : Sn * P * Sn * P = P * (Sn * P * Sn)) {L ε : ℝ} (hL : L < 1 / 8)
+    (hcomm : Sn * M * Sn * P = P * (Sn * M * Sn)) {L ε : ℝ} (hL : L < 1 / 8)
     (hε0 : 0 < ε) (hε : ε < L) (x : CPN (N + 1)) (q : KTorus)
     (hq : rep (binaryFlow P rampF_periodic contDiff_rampF L (x, q)).2.1
       ∈ Ioc (2 * L) (3 * L - ε)) :
-    expectation P (repeatProtocol P Sy Sn L ε (x, q)).1 = expectation (Sn * P * Sn) x := by
+    expectation M (repeatProtocol P Sy Sn L ε (x, q)).1 = expectation (Sn * M * Sn) x := by
   set y := binaryFlow P rampF_periodic contDiff_rampF L (x, q) with hy
   have huw : 3 * L - ε / 2 < 3 * L + ε / 2 := by linarith
   have hw2 : 3 * L + ε / 2 ≤ 1 / 2 := by linarith
@@ -288,8 +303,19 @@ theorem expectation_repeatProtocol_no (hP : P.IsHermitian) (hSy : Sy.IsHermitian
   unfold repeatProtocol
   rw [← hy, hstage2, hyy, exchangeFlow_of_open hSn hSnn _ _ _ h1' hd',
     expectation_exchange hSn hSnn, hy, binaryFlow_apply hP rampF_periodic contDiff_rampF L x q]
-  exact expectation_binaryOrbit_of_commute (isHermitian_exchange_conj hSn hP) hcomm hP
+  exact expectation_binaryOrbit_of_commute (isHermitian_exchange_conj hSn hM) hcomm hP
     rampF_periodic q.2 x L
+
+/-- ★★ **The `No` branch.** For a pointer that the detector leaves in `(2L, 3L − ε]`, the final
+carrier has `⟨P⟩ = ⟨S_n P S_n⟩` of the carrier on entry. -/
+theorem expectation_repeatProtocol_no (hP : P.IsHermitian) (hSy : Sy.IsHermitian)
+    (hSn : Sn.IsHermitian) (hSnn : Sn * Sn = 1)
+    (hcomm : Sn * P * Sn * P = P * (Sn * P * Sn)) {L ε : ℝ} (hL : L < 1 / 8)
+    (hε0 : 0 < ε) (hε : ε < L) (x : CPN (N + 1)) (q : KTorus)
+    (hq : rep (binaryFlow P rampF_periodic contDiff_rampF L (x, q)).2.1
+      ∈ Ioc (2 * L) (3 * L - ε)) :
+    expectation P (repeatProtocol P Sy Sn L ε (x, q)).1 = expectation (Sn * P * Sn) x :=
+  expectation_repeatProtocol_no_of_commute hP hP hSy hSn hSnn hcomm hL hε0 hε x q hq
 
 /-- ★★★ **A binary measurement that repeats outside a corridor, the package.** `P` a Hermitian
 projector; `S_y`, `S_n` Hermitian involutions with `S P S` commuting with `P`; a carrier `x` on

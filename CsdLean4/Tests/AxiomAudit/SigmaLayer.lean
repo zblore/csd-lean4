@@ -30054,4 +30054,76 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.binaryCorridorSet_threeQubit_ne_zero
 
+/-- info: 'CSD.RecordLayer.expectation_bitProj_repeatProtocol_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_bitProj_repeatProtocol_yes
+
+/-- info: 'CSD.RecordLayer.expectation_bitProj_repeatProtocol_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_bitProj_repeatProtocol_no
+
+/-- info: 'CSD.RecordLayer.swapYN_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapYN_val
+
+/-- info: 'CSD.RecordLayer.swapYN_swapYN' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapYN_swapYN
+
+/-- info: 'CSD.RecordLayer.swapSY_mem_regYYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapSY_mem_regYYes
+
+/-- info: 'CSD.RecordLayer.swapSY_mem_regNYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapSY_mem_regNYes
+
+/-- info: 'CSD.RecordLayer.swapSN_mem_regNYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapSN_mem_regNYes
+
+/-- info: 'CSD.RecordLayer.swapSN_mem_regYYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapSN_mem_regYYes
+
+/-- info: 'CSD.RecordLayer.swapYN_mem_regYYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapYN_mem_regYYes
+
+/-- info: 'CSD.RecordLayer.swapYN_mem_regNYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapYN_mem_regNYes
+
+/-- info: 'CSD.RecordLayer.expectation_regYYes_regRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_regYYes_regRay
+
+/-- info: 'CSD.RecordLayer.expectation_regNYes_regRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_regNYes_regRay
+
+/-- info: 'CSD.RecordLayer.register_from_record_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.register_from_record_yes
+
+/-- info: 'CSD.RecordLayer.register_from_record_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.register_from_record_no
+
+/-- info: 'CSD.RecordLayer.second_measurement_after_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.second_measurement_after_yes
+
+/-- info: 'CSD.RecordLayer.second_measurement_after_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.second_measurement_after_no
+
+/-- info: 'CSD.RecordLayer.expectation_repeatProtocol_yes_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_repeatProtocol_yes_of_commute
+
+/-- info: 'CSD.RecordLayer.expectation_repeatProtocol_no_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_repeatProtocol_no_of_commute
+
 end CSD.Tests.AxiomAudit
