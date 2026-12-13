@@ -32,6 +32,8 @@ exhibits one, and runs the protocol with both branches updated.
 
 * `contDiff_exchangeCtrl`, `exchangeCtrl_periodic`, `exchangeCtrl_eq_zero`, `exchangeCtrl_eq_one`,
   `deriv_exchangeCtrl_of_lt`, `deriv_exchangeCtrl_of_gt` — the control.
+* ★ `exists_deriv_eq_inv_of_step`, `exists_deriv_eq_of_corridor`,
+  `exists_deriv_exchangeCtrl_eq` — the slope cost of the control.
 * ★ `repeatProtocol_pointer` — the detector's record `θ₁` survives both exchanges.
 * ★★ `expectation_repeatProtocol_yes`, `expectation_repeatProtocol_no` — for a ready pointer that
   the detector leaves in `(3L + ε, 4L]` the final carrier has `⟨P⟩ = ⟨S_y P S_y⟩` of the carrier on
@@ -51,9 +53,15 @@ exhibits one, and runs the protocol with both branches updated.
   detector's arena. Nothing is said about the fresh outcome when the first pointer is in the
   corridor, so the statement is "agreement outside a set of volume `≤ 2ε/32`", and the limit
   `ε → 0` of that bound is `0`.
-* The price of a narrow corridor is the control's slope, which must reach `1/ε` somewhere
-  (it rises by `1` across a width `ε`); that bound is not proved here. Inside the corridor
-  `ContinuousRepeatability.lean` forbids exact repetition for any continuous response.
+* The price of a narrow corridor is the control's slope. Any differentiable control that is `0`
+  at `a` and `1` at `b` has slope exactly `1/(b − a)` at some point between
+  (`exists_deriv_eq_inv_of_step`, the mean value theorem); `exchangeCtrl` here has slope `1/ε`
+  at a point of `(3L − ε/2, 3L + ε/2)` (`exists_deriv_exchangeCtrl_eq`), and any control closed
+  at `3L − ε` and open at `3L + ε` has slope `1/(2ε)` inside the corridor
+  (`exists_deriv_eq_of_corridor`). These are statements about the control's slope only; what
+  the slope does to the pointer `θ₂` and the carrier inside the corridor is not computed.
+  Inside the corridor `ContinuousRepeatability.lean` forbids exact repetition for any
+  continuous response.
 * `0 < L < 1/8` here, where the detector alone needs `L < 1/4`: the control is monotone in `x`
   only on `(0, 1/2)`.
 
@@ -152,6 +160,34 @@ theorem deriv_exchangeCtrlNeg (u w x : ℝ) :
     ((contDiff_exchangeCtrl u w).differentiable (by simp)).differentiableAt
   show deriv (fun y => 1 - exchangeCtrl u w y) x = _
   rw [deriv_const_sub]
+
+/-- ★ **The slope cost of a step.** A differentiable control that is `0` at `a` and `1` at `b`
+has slope exactly `1/(b − a)` at some point strictly between. -/
+theorem exists_deriv_eq_inv_of_step {g : ℝ → ℝ} (hg : Differentiable ℝ g) {a b : ℝ}
+    (hab : a < b) (h0 : g a = 0) (h1 : g b = 1) : ∃ c ∈ Ioo a b, deriv g c = 1 / (b - a) := by
+  obtain ⟨c, hc, hd⟩ := exists_deriv_eq_slope g hab hg.continuous.continuousOn
+    hg.differentiableOn
+  exact ⟨c, hc, by rw [hd, h1, h0, sub_zero]⟩
+
+/-- ★ **The slope cost of a corridor.** Any differentiable control that is closed at `3L − ε`
+and open at `3L + ε` has slope `1/(2ε)` at some point inside the corridor. -/
+theorem exists_deriv_eq_of_corridor {g : ℝ → ℝ} (hg : Differentiable ℝ g) {L ε : ℝ}
+    (hε0 : 0 < ε) (h0 : g (3 * L - ε) = 0) (h1 : g (3 * L + ε) = 1) :
+    ∃ c ∈ Ioo (3 * L - ε) (3 * L + ε), deriv g c = 1 / (2 * ε) := by
+  obtain ⟨c, hc, hd⟩ := exists_deriv_eq_inv_of_step hg (by linarith) h0 h1
+  exact ⟨c, hc, by rw [hd]; congr 1; ring⟩
+
+/-- ★ **The control of the protocol has slope `1/ε` somewhere in its rise.** -/
+theorem exists_deriv_exchangeCtrl_eq {L ε : ℝ} (hL : L < 1 / 8) (hε0 : 0 < ε) (hε : ε < L) :
+    ∃ c ∈ Ioo (3 * L - ε / 2) (3 * L + ε / 2),
+      deriv (exchangeCtrl (3 * L - ε / 2) (3 * L + ε / 2)) c = 1 / ε := by
+  have hu : (0 : ℝ) ≤ 3 * L - ε / 2 := by linarith
+  have huw : 3 * L - ε / 2 < 3 * L + ε / 2 := by linarith
+  have hw2 : 3 * L + ε / 2 ≤ 1 / 2 := by linarith
+  obtain ⟨c, hc, hd⟩ := exists_deriv_eq_inv_of_step
+    ((contDiff_exchangeCtrl (3 * L - ε / 2) (3 * L + ε / 2)).differentiable (by simp)) huw
+    (exchangeCtrl_eq_zero huw hw2 hu le_rfl) (exchangeCtrl_eq_one hu huw le_rfl hw2)
+  exact ⟨c, hc, by rw [hd]; congr 1; ring⟩
 
 /-- A periodic function's lift at an angle is its value at the representative. -/
 theorem lift_eq_rep {g : ℝ → ℝ} (hg : Function.Periodic g 1) (θ : AddCircle (1 : ℝ)) :

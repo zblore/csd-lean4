@@ -29950,4 +29950,16 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.repeatableBinaryMeasurement_threeQubit
 
+/-- info: 'CSD.RecordLayer.exists_deriv_eq_inv_of_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_deriv_eq_inv_of_step
+
+/-- info: 'CSD.RecordLayer.exists_deriv_eq_of_corridor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_deriv_eq_of_corridor
+
+/-- info: 'CSD.RecordLayer.exists_deriv_exchangeCtrl_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_deriv_exchangeCtrl_eq
+
 end CSD.Tests.AxiomAudit
