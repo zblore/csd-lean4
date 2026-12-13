@@ -1166,6 +1166,7 @@ public import CsdLean4.Mathlib.Geometry.Manifold.Instances.ProjectiveSpaceFubini
 public import CsdLean4.LF4.ProjectiveManifold
 public import CsdLean4.LF4.ArenaSymplectic
 public import CsdLean4.LF4.ArenaCoupledFlow
+public import CsdLean4.LF4.ArenaPointerCoupledFlow
 public import CsdLean4.LF4.EchoCoupledFlow
 public import CsdLean4.LF4.CrossCoupledFlow
 public import CsdLean4.LF4.ArenaStrokeFlux

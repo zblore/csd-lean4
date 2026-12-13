@@ -963,6 +963,9 @@ isSymplectic"
 #   kahler_structure_isometry_invariant were deleted — conjunction capstones, the conjuncts stay
 #   declared; contMDiff_omega_schrodingerHamiltonian / contMDiff_omega_torusHamiltonian merged into
 #   the order-generic contMDiff_schrodingerHamiltonian / contMDiff_torusHamiltonian, declared below.)
+#   (2026-12-13, #445: LF4/ArenaPointerCoupledFlow mirrors #195 for the first torus angle, by the
+#   same argument on the same symplectic arena: the five ...Fst names below are EARNED as #195's are;
+#   schrodingerHamiltonian_binaryB evaluates the existing schrodingerHamiltonian at one matrix.)
 #   (2026-10-24, #195: the coupled Hamiltonian flow on the arena. isHamiltonianVectorField_torusPotential /
 #   _coupledTerm / _coupled prove the vector-field equation ι_X ω = d𝓗 for the stated fields on arenaForm —
 #   symplectic-manifold level, the R-016′ arena — EARNED; coupledField_eq_hamiltonianVectorField,
@@ -1245,6 +1248,12 @@ hamiltonianFlow_coupledEnergy
 isHamiltonianVectorField_coupled
 isHamiltonianVectorField_coupledTerm
 isHamiltonianVectorField_torusPotential
+isHamiltonianVectorField_torusPotentialFst
+isHamiltonianVectorField_coupledTermFst
+isHamiltonianVectorField_coupledFst
+coupledFieldFst_eq_hamiltonianVectorField
+hamiltonianFlow_coupledEnergyFst
+schrodingerHamiltonian_binaryB
 mdifferentiableAt_schrodingerHamiltonian
 schrodingerHamiltonian_add
 schrodingerHamiltonian_hamA

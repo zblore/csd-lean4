@@ -2542,4 +2542,52 @@ bridge in the corpus — the abstract `measure_bridge` and the
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.LF4.lawFlow_of_lift_eq_zero
 
+/-- info: 'CSD.LF4.hasMFDerivAt_torusPotentialFst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hasMFDerivAt_torusPotentialFst
+
+/-- info: 'CSD.LF4.contMDiff_torusPotentialFst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.contMDiff_torusPotentialFst
+
+/-- info: 'CSD.LF4.isHamiltonianVectorField_torusPotentialFst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.isHamiltonianVectorField_torusPotentialFst
+
+/-- info: 'CSD.LF4.coupledEnergyFst_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.coupledEnergyFst_eq
+
+/-- info: 'CSD.LF4.contMDiff_torusPotentialFst_snd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.contMDiff_torusPotentialFst_snd
+
+/-- info: 'CSD.LF4.contMDiff_coupledEnergyFst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.contMDiff_coupledEnergyFst
+
+/-- info: 'CSD.LF4.isHamiltonianVectorField_coupledTermFst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.isHamiltonianVectorField_coupledTermFst
+
+/-- info: 'CSD.LF4.isHamiltonianVectorField_coupledFst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.isHamiltonianVectorField_coupledFst
+
+/-- info: 'CSD.LF4.coupledFieldFst_eq_hamiltonianVectorField' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.coupledFieldFst_eq_hamiltonianVectorField
+
+/-- info: 'CSD.LF4.isMIntegralCurve_coupledCurveFst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.isMIntegralCurve_coupledCurveFst
+
+/-- info: 'CSD.LF4.hamiltonianFlow_coupledEnergyFst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hamiltonianFlow_coupledEnergyFst
+
+/-- info: 'CSD.LF4.arenaVolume_map_coupledFlowFst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.arenaVolume_map_coupledFlowFst
+
 end CSD.Tests.AxiomAudit
