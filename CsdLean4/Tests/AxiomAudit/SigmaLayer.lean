@@ -30367,4 +30367,57 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.arenaVolume_chainCalibrated_null
 
+-- RecordLayer/NearCalibratedChain (#445 Task 5, nearly calibrated registers)
+/-- info: 'CSD.RecordLayer.volume_repeat_after_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_repeat_after_yes
+
+/-- info: 'CSD.RecordLayer.volume_repeat_after_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_repeat_after_no
+
+/-- info: 'CSD.RecordLayer.volume_yes_then_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_yes_then_no
+
+/-- info: 'CSD.RecordLayer.volume_no_then_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_no_then_yes
+
+/-- info: 'CSD.RecordLayer.chainHolds_next_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainHolds_next_yes
+
+/-- info: 'CSD.RecordLayer.chainHolds_repeat_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainHolds_repeat_le
+
+/-- info: 'CSD.RecordLayer.nearCalibrated_chain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.nearCalibrated_chain
+
+/-- info: 'CSD.RecordLayer.nearSet_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.nearSet_mono
+
+/-- info: 'CSD.RecordLayer.arenaVolume_fst_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaVolume_fst_pos
+
+/-- info: 'CSD.RecordLayer.arenaVolume_nearSet_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaVolume_nearSet_pos
+
+/-- info: 'CSD.RecordLayer.exists_arenaVolume_nearSet_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_arenaVolume_nearSet_lt
+
+/-- info: 'CSD.RecordLayer.arenaVolume_nearSet_threeQubit_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaVolume_nearSet_threeQubit_pos
+
+/-- info: 'CSD.RecordLayer.exists_arenaVolume_chainNear_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_arenaVolume_chainNear_lt
+
 end CSD.Tests.AxiomAudit
