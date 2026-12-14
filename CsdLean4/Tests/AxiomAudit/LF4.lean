@@ -2590,4 +2590,46 @@ bridge in the corpus — the abstract `measure_bridge` and the
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.LF4.arenaVolume_map_coupledFlowFst
 
+-- LF4/ClockedStage.lean (#445, Task 4: a stage switched by a clock torus)
+
+/-- info: 'CSD.LF4.clockEnergy_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.clockEnergy_eq
+
+/-- info: 'CSD.LF4.contMDiff_clockTerm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.contMDiff_clockTerm
+
+/-- info: 'CSD.LF4.contMDiff_windowTerm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.contMDiff_windowTerm
+
+/-- info: 'CSD.LF4.contMDiff_clockEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.contMDiff_clockEnergy
+
+/-- info: 'CSD.LF4.isHamiltonianVectorField_clockTerm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.isHamiltonianVectorField_clockTerm
+
+/-- info: 'CSD.LF4.isHamiltonianVectorField_windowTerm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.isHamiltonianVectorField_windowTerm
+
+/-- info: 'CSD.LF4.isHamiltonianVectorField_clockEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.isHamiltonianVectorField_clockEnergy
+
+/-- info: 'CSD.LF4.hamiltonianFlow_energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hamiltonianFlow_energy_eq
+
+/-- info: 'CSD.LF4.hamiltonianFlow_clockEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hamiltonianFlow_clockEnergy
+
+/-- info: 'CSD.LF4.hamiltonianFlow_clockEnergy_fst_eq_of_shut' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hamiltonianFlow_clockEnergy_fst_eq_of_shut
+
 end CSD.Tests.AxiomAudit

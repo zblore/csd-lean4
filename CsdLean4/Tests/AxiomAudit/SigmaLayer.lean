@@ -30567,4 +30567,102 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.twoPointer_repeat_threeQubit
 
+-- RecordLayer/ClockedDetector.lean (#445, Task 4: the detector on a clock)
+
+/-- info: 'CSD.RecordLayer.contDiff_lapShape' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contDiff_lapShape
+
+/-- info: 'CSD.RecordLayer.lapShape_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lapShape_periodic
+
+/-- info: 'CSD.RecordLayer.lapShape_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lapShape_nonneg
+
+/-- info: 'CSD.RecordLayer.lapShape_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lapShape_le_one
+
+/-- info: 'CSD.RecordLayer.lapShape_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lapShape_eq_one
+
+/-- info: 'CSD.RecordLayer.lapShape_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lapShape_eq_zero
+
+/-- info: 'CSD.RecordLayer.lapMass_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lapMass_ge
+
+/-- info: 'CSD.RecordLayer.lapMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lapMass_pos
+
+/-- info: 'CSD.RecordLayer.contDiff_lapWindow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contDiff_lapWindow
+
+/-- info: 'CSD.RecordLayer.lapWindow_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lapWindow_periodic
+
+/-- info: 'CSD.RecordLayer.lapWindow_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lapWindow_nonneg
+
+/-- info: 'CSD.RecordLayer.lapWindow_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lapWindow_le
+
+/-- info: 'CSD.RecordLayer.lapWindow_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lapWindow_eq_zero
+
+/-- info: 'CSD.RecordLayer.integral_lapWindow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.integral_lapWindow
+
+/-- info: 'CSD.RecordLayer.exposure_idle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exposure_idle
+
+/-- info: 'CSD.RecordLayer.exposure_done' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exposure_done
+
+/-- info: 'CSD.RecordLayer.detectorEnergy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.detectorEnergy_bounds
+
+/-- info: 'CSD.RecordLayer.clock_slope' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clock_slope
+
+/-- info: 'CSD.RecordLayer.clockedDetectorFlow_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockedDetectorFlow_apply
+
+/-- info: 'CSD.RecordLayer.clockedDetectorFlow_lap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockedDetectorFlow_lap
+
+/-- info: 'CSD.RecordLayer.clockedDetectorFlow_idle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockedDetectorFlow_idle
+
+/-- info: 'CSD.RecordLayer.clockedDetectorFlow_done' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockedDetectorFlow_done
+
+/-- info: 'CSD.RecordLayer.clockedDetector_yes_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockedDetector_yes_iff
+
+/-- info: 'CSD.RecordLayer.measurePreserving_clockedDetectorFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_clockedDetectorFlow
+
 end CSD.Tests.AxiomAudit
