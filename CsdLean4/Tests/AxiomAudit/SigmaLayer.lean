@@ -30665,4 +30665,38 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.measurePreserving_clockedDetectorFlow
 
+-- RecordLayer/TowerChain.lean (#445, Task 4: the chain on one arena)
+
+/-- info: 'CSD.RecordLayer.towerRun_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerRun_apply
+
+/-- info: 'CSD.RecordLayer.towerChain_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerChain_succ
+
+/-- info: 'CSD.RecordLayer.towerCarrier_towerChain_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerCarrier_towerChain_succ
+
+/-- info: 'CSD.RecordLayer.towerPointers_towerChain_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerPointers_towerChain_last
+
+/-- info: 'CSD.RecordLayer.towerPointers_towerChain_castSucc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerPointers_towerChain_castSucc
+
+/-- info: 'CSD.RecordLayer.isFlowComposite_towerChain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isFlowComposite_towerChain
+
+/-- info: 'CSD.RecordLayer.towerCarrier_chainOnTower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerCarrier_chainOnTower
+
+/-- info: 'CSD.RecordLayer.rep_towerPointers_chainOnTower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rep_towerPointers_chainOnTower
+
 end CSD.Tests.AxiomAudit

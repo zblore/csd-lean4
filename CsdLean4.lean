@@ -728,6 +728,7 @@ public import CsdLean4.RecordLayer.NearCalibratedChain
 public import CsdLean4.RecordLayer.ChainHistories
 public import CsdLean4.RecordLayer.TwoPointerRepeat
 public import CsdLean4.RecordLayer.ClockedDetector
+public import CsdLean4.RecordLayer.TowerChain
 public import CsdLean4.RecordLayer.PointerReset
 public import CsdLean4.RecordLayer.BinaryMeasurementTradeoff
 public import CsdLean4.RecordLayer.BinaryPreparationGap
@@ -1197,6 +1198,7 @@ public import CsdLean4.LF4.PentaPointerInert
 public import CsdLean4.LF4.ControlledStep
 public import CsdLean4.LF4.ReleasedFlow
 public import CsdLean4.LF4.ClockedStage
+public import CsdLean4.LF4.PointerTower
 public import CsdLean4.LF4.ProductFlow
 public import CsdLean4.LF4.PointerInert
 public import CsdLean4.Empirical.QM.Darwinism

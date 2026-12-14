@@ -2632,4 +2632,90 @@ bridge in the corpus — the abstract `measure_bridge` and the
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.LF4.hamiltonianFlow_clockEnergy_fst_eq_of_shut
 
+-- LF4/PointerTower.lean (#445, Task 4: the arena with n + 1 pointer tori)
+
+/-- info: 'CSD.LF4.contMDiff_fstEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.contMDiff_fstEnergy
+
+/-- info: 'CSD.LF4.zero_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.zero_periodic
+
+/-- info: 'CSD.LF4.stepEnergyFst_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.stepEnergyFst_eq
+
+/-- info: 'CSD.LF4.contMDiff_stepEnergyFst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.contMDiff_stepEnergyFst
+
+/-- info: 'CSD.LF4.isHamiltonianVectorField_stepFst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.isHamiltonianVectorField_stepFst
+
+/-- info: 'CSD.LF4.hamiltonianFlow_fstEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hamiltonianFlow_fstEnergy
+
+/-- info: 'CSD.LF4.hamiltonianFlow_stepEnergyFst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hamiltonianFlow_stepEnergyFst
+
+/-- info: 'CSD.LF4.IsFlowComposite.comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.IsFlowComposite.comp
+
+/-- info: 'CSD.LF4.IsFlowComposite.prodMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.IsFlowComposite.prodMap
+
+/-- info: 'CSD.LF4.towerForm_isSymplectic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerForm_isSymplectic
+
+/-- info: 'CSD.LF4.towerCarrier_setCarrier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerCarrier_setCarrier
+
+/-- info: 'CSD.LF4.setCarrier_setCarrier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.setCarrier_setCarrier
+
+/-- info: 'CSD.LF4.towerPointers_setCarrier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerPointers_setCarrier
+
+/-- info: 'CSD.LF4.carrierEnergy_setCarrier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.carrierEnergy_setCarrier
+
+/-- info: 'CSD.LF4.contMDiff_carrierEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.contMDiff_carrierEnergy
+
+/-- info: 'CSD.LF4.hamiltonianFlow_carrierEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hamiltonianFlow_carrierEnergy
+
+/-- info: 'CSD.LF4.carrierEnergy_add_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.carrierEnergy_add_smul
+
+/-- info: 'CSD.LF4.contMDiff_towerCoupledEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.contMDiff_towerCoupledEnergy
+
+/-- info: 'CSD.LF4.contMDiff_towerCoupledEnergyFst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.contMDiff_towerCoupledEnergyFst
+
+/-- info: 'CSD.LF4.hamiltonianFlow_towerCoupled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hamiltonianFlow_towerCoupled
+
+/-- info: 'CSD.LF4.hamiltonianFlow_towerCoupledFst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hamiltonianFlow_towerCoupledFst
+
 end CSD.Tests.AxiomAudit

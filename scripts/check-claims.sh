@@ -1328,7 +1328,14 @@ isHamiltonianVectorField_windowTerm
 isHamiltonianVectorField_clockEnergy
 hamiltonianFlow_energy_eq
 hamiltonianFlow_clockEnergy
-hamiltonianFlow_clockEnergy_fst_eq_of_shut"
+hamiltonianFlow_clockEnergy_fst_eq_of_shut
+isHamiltonianVectorField_stepFst
+hamiltonianFlow_fstEnergy
+hamiltonianFlow_stepEnergyFst
+towerForm_isSymplectic
+hamiltonianFlow_carrierEnergy
+hamiltonianFlow_towerCoupled
+hamiltonianFlow_towerCoupledFst"
 
 OPEN_SCOPE_PHRASES='remains open|recorded extension|not claimed here'
 
