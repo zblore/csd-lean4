@@ -986,6 +986,9 @@ isSymplectic"
 #   (2026-10-29, #208: abs_schrodingerHamiltonian_le, abs_schrodingerHamiltonian_hamB_le and
 #   exists_abs_schrodingerHamiltonian_hamB_eq are norm bounds on the already-declared energy function
 #   −2⟨H⟩, operator sense; no symplectic or Hamiltonian-flow claim.)
+#   (2026-12-14, #445: schrodingerHamiltonian_exchangeQ_mem is a range bound, in [-2, 0], on the
+#   already-declared energy function −2⟨H⟩ at an exchange's generator, operator sense; no symplectic or
+#   Hamiltonian-flow claim.)
 #   (2026-10-29, #225: the clock coupled to the echo on (ℂℙᴺ × T² × T²) × (ℂℙᴹ × T²). crossForm_isSymplectic
 #   is IsSymplectic.prodForm run once more — EARNED; isHamiltonianVectorField_crossCouplingTerm / _cross
 #   (with the namespaced lifts IsHamiltonianVectorField.prodForm_fst / _snd) prove ι_X ω = d𝓗 for the stated fields on crossForm —
@@ -1340,7 +1343,8 @@ hamiltonianFlow_ctrlDet
 hamiltonianFlow_ctrlEx
 towerVolume_map_hamiltonianFlow
 measurePreserving_tower_hamiltonianFlow
-towerMu_map_hamiltonianFlow"
+towerMu_map_hamiltonianFlow
+schrodingerHamiltonian_exchangeQ_mem"
 
 OPEN_SCOPE_PHRASES='remains open|recorded extension|not claimed here'
 
