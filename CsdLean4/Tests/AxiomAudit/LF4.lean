@@ -2864,4 +2864,44 @@ bridge in the corpus — the abstract `measure_bridge` and the
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.LF4.isOpenPosMeasure_towerVolume
 
+/-- info: 'CSD.LF4.setLIntegral_chartAt_target_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.setLIntegral_chartAt_target_fst
+
+/-- info: 'CSD.LF4.prod_volume_chartAt_source' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.prod_volume_chartAt_source
+
+/-- info: 'CSD.LF4.measurable_tmodelCarrier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.measurable_tmodelCarrier
+
+/-- info: 'CSD.LF4.measurable_towerDens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.measurable_towerDens
+
+/-- info: 'CSD.LF4.towerChartInt_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerChartInt_succ
+
+/-- info: 'CSD.LF4.towerVolume_chartAt_source' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerVolume_chartAt_source
+
+/-- info: 'CSD.LF4.towerMu_chartAt_source' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerMu_chartAt_source
+
+/-- info: 'CSD.LF4.towerVolume_univ_eq_chartInt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerVolume_univ_eq_chartInt
+
+/-- info: 'CSD.LF4.towerVolume_univ_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerVolume_univ_succ
+
+/-- info: 'CSD.LF4.towerVolume_univ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerVolume_univ
+
 end CSD.Tests.AxiomAudit

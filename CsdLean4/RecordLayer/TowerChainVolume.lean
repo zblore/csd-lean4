@@ -46,7 +46,7 @@ them.
   ★★ `measurePreserving_fixedChain`.
 * `measuredWeight`, `chainHolds_self`, `historySet`, `mem_historySet_iff`,
   `measurableSet_historySet`.
-* ★★★ `towerVolume_history`, `towerVolume_history_eq`.
+* ★★★ `towerVolume_history`, `towerVolume_history_eq`, `towerVolume_history_fraction`.
 * `chainStates_shift`, `chainHistory_states`, `towerCarrier_towerStart`,
   `towerPointers_towerStart`, `towerStart_eq`.
 * ★★★ `records_of_history`, `records_of_mem_history`.
@@ -56,8 +56,8 @@ them.
 * **The volume is an integral over the carriers, not a product.** At one carrier the joint
   volume is a product over the runs (`volume_chainHistory`). Over a set of carriers holding
   different weights it is the `μ_FS`-integral of those products.
-* **The total mass `towerVolume 7 n univ` is not computed.** It is finite and nonzero
-  (`LF4/TowerVolume.lean`).
+* The total mass is `towerVolume 7 n univ = (4π)⁷ (8 + n)! / 7!` (`towerVolume_univ`), so
+  `towerVolume_history_fraction` gives the volume with its constant.
 * The starts counted have every run outside its corridor. The starts with a run in its corridor
   are not described.
 * `records_of_mem_history` is one direction: a start that realises `b` ends with the records
@@ -234,6 +234,18 @@ theorem towerVolume_history_eq (hL0 : 0 < L) (hL : L < 1 / 8) (hε0 : 0 < ε) (h
   congr 1
   exact setLIntegral_congr_fun hK fun x hx => Finset.prod_congr rfl fun i _ =>
     volume_branchSet (by linarith) hε0.le (hfit x hx).1 (hfit x hx).2 (b i)
+
+/-- **The same with the total mass written out**: `(4π)⁷ (8 + n)! / 7!` times the
+`μ_FS`-integral. Since `μ_FS` and the Haar volumes are probability measures, the integral is the
+fraction of the arena's symplectic volume. -/
+theorem towerVolume_history_fraction (hL0 : 0 < L) (hL : L < 1 / 8) (hε0 : 0 < ε) (hε : ε < L)
+    (p₀ : CPN (7 + 1)) (n : ℕ) (r : Equiv.Perm (Fin 3)) {K : Set (CPN (7 + 1))}
+    (hK : MeasurableSet K) (b : Fin (n + 1) → Bool) :
+    towerVolume 7 n {z | towerCarrier 7 n z ∈ K
+        ∧ chainHistory L ε (n + 1) (r, towerCarrier 7 n z) (towerPointers 7 n z) b}
+      = ENNReal.ofReal ((4 * Real.pi) ^ 7 * (7 + 1 + n).factorial / (7 : ℕ).factorial)
+        * ∫⁻ x in K, ∏ i, volume (branchSet L ε (measuredWeight r x) (b i)) ∂fsMeasure p₀ := by
+  rw [towerVolume_history hL0 hL hε0 hε p₀ n r hK b, towerVolume_univ]
 
 end History
 

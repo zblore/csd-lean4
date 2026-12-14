@@ -46,15 +46,19 @@ public import CsdLean4.LF4.EchoLiouville
   of the torus is its marginal times Haar.
 * `towerSym`, `preservesLocalRep_towerForm`, `towerVolume_map_towerSym`.
 * `towerMu`, ★★★ `towerVolume_eq_smul_towerMu`, ★★ `towerMu_map_hamiltonianFlow`.
+* `towerDens`, `towerChartInt`, `towerVolume_chartAt_source`, ★★ `towerVolume_univ_succ`,
+  ★★★ `towerVolume_univ` — the total mass is `(4π)ᴺ (N + 1 + n)! / N!`; one more torus
+  multiplies it by `N + n + 2`.
 * `towerCoords`, ★★ `measurePreserving_towerCoords`, `map_towerCoords_towerMu`,
   ★★★ `towerVolume_coords_preimage`, `towerVolume_carrier_pointers`, `towerVolume_carrier_pi`.
 
 ## Exact scope
 
-* **The total mass `towerVolume N n univ` is not computed** above level `0`. It is proved finite
-  and nonzero. At level `0` it is `(N + 1)(4π)ᴺ` (`arenaVolume_univ`).
-* The identification is with the product of `μ_FS` and the Haar volumes, by uniqueness of the
-  invariant measure. No chart integral is evaluated.
+* The identification with the product of `μ_FS` and the Haar volumes is by uniqueness of the
+  invariant measure.
+* The total mass is read off one chart domain of full product measure, through the
+  identification. The chart integral of the density is not evaluated here: the step from level
+  `n` to level `n + 1` compares two chart integrals, and level `0` is `arenaVolume_univ`.
 * `towerVolume_coords_preimage` is the product formula for a measurable set. It says nothing
   about which sets are realised by which histories; that is the record layer's.
 * `towerVolume N 1` and `echoVolume N` (`LF4/EchoLiouville.lean`) are built from the same
@@ -82,7 +86,7 @@ noncomputable section
 
 open Projectivization DifferentialForm MeasureTheory ContinuousAlternatingMap
 open Matrix.UnitaryGroup
-open scoped Manifold ContDiff LinearAlgebra.Projectivization
+open scoped Manifold ContDiff LinearAlgebra.Projectivization ENNReal
 
 namespace CSD
 namespace LF4
@@ -642,6 +646,145 @@ theorem towerVolume_carrier_pi (p₀ : CPN (N + 1)) (n : ℕ) {K : Set (CPN (N +
     ext z
     exact and_congr_right fun _ => (Set.mem_univ_pi).symm
   rw [h, towerVolume_carrier_pointers N p₀ n hK (MeasurableSet.univ_pi hB), volume_pi_pi]
+
+/-! ### The total mass -/
+
+section MassStep
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+  {S : Type*} [TopologicalSpace S] [ChartedSpace E S]
+
+omit [NormedSpace ℝ E] in
+/-- A chart integral of a function of the base, over a chart with one more torus. -/
+theorem setLIntegral_chartAt_target_fst (μ : Measure E) [SFinite μ] {f : E → ℝ≥0∞}
+    (hf : Measurable f) (p : S × KTorus) :
+    ∫⁻ w in (chartAt (E × (ℝ × ℝ)) p).target, f w.1
+        ∂(μ.prod ((volume : Measure ℝ).prod (volume : Measure ℝ)))
+      = ∫⁻ w in (chartAt E p.1).target, f w ∂μ := by
+  rw [Prod.chartAt_prod_target, ← Measure.prod_restrict]
+  have hg : AEMeasurable (fun _ : ℝ × ℝ => (1 : ℝ≥0∞))
+      (((volume : Measure ℝ).prod volume).restrict (chartAt (ℝ × ℝ) p.2).target) :=
+    aemeasurable_const
+  have hprod := lintegral_prod_mul
+    (hf.aemeasurable (μ := μ.restrict (chartAt E p.1).target)) hg
+  simp only [mul_one] at hprod
+  rw [hprod, lintegral_one, Measure.restrict_apply_univ, volume_prod_chartAt_target,
+    ENNReal.ofReal_one, mul_one, mul_one]
+
+omit [NormedSpace ℝ E] [MeasurableSpace E] in
+/-- The chart domain with one more torus has the product measure of the base's chart domain. -/
+theorem prod_volume_chartAt_source [MeasurableSpace S] (μ : Measure S)
+    (p : S × KTorus) :
+    (μ.prod (volume : Measure KTorus)) (chartAt (E × (ℝ × ℝ)) p).source
+      = μ (chartAt E p.1).source := by
+  obtain ⟨x, y₁, y₂⟩ := p
+  rw [Prod.chartAt_prod_source, Measure.prod_prod, Prod.chartAt_prod_source,
+    Measure.volume_eq_prod, Measure.prod_prod, AddCircle.chartAt_eq, AddCircle.chartAt_eq,
+    AddCircle.translationChart_source, AddCircle.translationChart_source,
+    AddCircle.volume_compl_singleton, AddCircle.volume_compl_singleton, ENNReal.ofReal_one,
+    mul_one, mul_one]
+
+end MassStep
+
+theorem measurable_tmodelCarrier : ∀ n, Measurable (tmodelCarrier N n)
+  | 0 => measurable_fst
+  | n + 1 => (measurable_tmodelCarrier n).comp measurable_fst
+
+/-- The density of the symplectic volume in a chart, without the factorial: a function of the
+carrier's coordinate alone. -/
+def towerDens (v : Fin N → ℂ) : ℝ≥0∞ :=
+  ENNReal.ofReal ((4 : ℝ) ^ N * ((1 + ‖toLpCLM v‖ ^ 2)⁻¹) ^ (N + 1))
+
+theorem measurable_towerDens : Measurable (towerDens N) := by
+  have hc : Continuous fun v : Fin N → ℂ =>
+      (4 : ℝ) ^ N * ((1 + ‖toLpCLM v‖ ^ 2)⁻¹) ^ (N + 1) :=
+    continuous_const.mul (((continuous_const.add
+      ((toLpCLM (n := N)).continuous.norm.pow 2)).inv₀
+      fun v => (by positivity : (1 : ℝ) + ‖toLpCLM v‖ ^ 2 ≠ 0)).pow _)
+  exact ENNReal.measurable_ofReal.comp hc.measurable
+
+/-- The integral of the density over a chart's target. -/
+def towerChartInt (n : ℕ) (p : Tower N n) : ℝ≥0∞ :=
+  ∫⁻ w in (chartAt (TModel N n) p).target, towerDens N (tmodelCarrier N n w) ∂towerModelHaar N n
+
+/-- One more torus does not change the chart integral: the torus chart has area `1`. -/
+theorem towerChartInt_succ (n : ℕ) (p : Tower N n × KTorus) :
+    towerChartInt N (n + 1) p = towerChartInt N n p.1 :=
+  setLIntegral_chartAt_target_fst (towerModelHaar N n)
+    ((measurable_towerDens N).comp (measurable_tmodelCarrier N n)) p
+
+/-- **The symplectic volume of a chart domain**: `(N + 1 + n)!` times the chart integral of the
+density. -/
+theorem towerVolume_chartAt_source (n : ℕ) (p : Tower N n) :
+    towerVolume N n (chartAt (TModel N n) p).source
+      = ENNReal.ofReal (N + 1 + n).factorial * towerChartInt N n p := by
+  have hS : MeasurableSet (chartAt (TModel N n) p).source :=
+    (chartAt (TModel N n) p).open_source.measurableSet
+  have hT₀ : (chartAt (TModel N n) p).target
+      ∩ (chartAt (TModel N n) p).symm ⁻¹' (chartAt (TModel N n) p).source
+      = (chartAt (TModel N n) p).target :=
+    Set.inter_eq_left.2 fun w hw => (chartAt (TModel N n) p).map_target hw
+  unfold towerVolume
+  rw [topFormMeasure_apply_of_subset_source _ _ _ _ p hS subset_rfl,
+    chartMeasure_apply _ _ _ _ hS, hT₀, towerChartInt,
+    ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  refine setLIntegral_congr_fun (chartAt (TModel N n) p).open_target.measurableSet
+    fun w hw => ?_
+  show ENNReal.ofReal |localRep (fun x => wedgePow (towerForm N n) (N + 1 + n) x) p w
+      (towerBasis N n)| = _
+  rw [localRep_wedgePow _ _ hw, localRep_towerForm N n p hw,
+    wedgePow_towerModelForm_towerBasis, towerDens,
+    ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
+  congr 1
+  have hc : (0 : ℝ) ≤ ((1 + ‖toLpCLM (tmodelCarrier N n w)‖ ^ 2)⁻¹) ^ (N + 1) := by positivity
+  rw [abs_mul, abs_mul, abs_pow, abs_neg, abs_of_nonneg hc, Nat.abs_cast,
+    abs_of_pos (by norm_num : (0 : ℝ) < 4)]
+  ring
+
+/-- The chart domain at the origin has full product measure. -/
+theorem towerMu_chartAt_source (p₀ : CPN (N + 1)) : ∀ n,
+    towerMu N p₀ n (chartAt (TModel N n) (towerOrigin N n)).source = 1
+  | 0 => kMuL_chartAt_source N p₀ 0
+  | n + 1 =>
+    (prod_volume_chartAt_source (E := TModel N n) (towerMu N p₀ n)
+      ((towerOrigin N n, 0) : Tower N n × KTorus)).trans (towerMu_chartAt_source p₀ n)
+
+theorem towerVolume_univ_eq_chartInt (n : ℕ) :
+    towerVolume N n Set.univ
+      = ENNReal.ofReal (N + 1 + n).factorial * towerChartInt N n (towerOrigin N n) := by
+  have h := towerVolume_chartAt_source N n (towerOrigin N n)
+  rw [towerVolume_apply N (origin 0) n, towerMu_chartAt_source, mul_one] at h
+  exact h
+
+/-- ★★ **One more torus multiplies the total symplectic volume by `N + n + 2`.** -/
+theorem towerVolume_univ_succ (n : ℕ) :
+    towerVolume N (n + 1) Set.univ = ENNReal.ofReal (N + n + 2) * towerVolume N n Set.univ := by
+  rw [towerVolume_univ_eq_chartInt N (n + 1), towerVolume_univ_eq_chartInt N n,
+    show towerChartInt N (n + 1) (towerOrigin N (n + 1)) = towerChartInt N n (towerOrigin N n)
+      from towerChartInt_succ N n ((towerOrigin N n, 0) : Tower N n × KTorus),
+    ← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
+  congr 2
+  rw [show N + 1 + (n + 1) = (N + 1 + n) + 1 from rfl, Nat.factorial_succ]
+  push_cast
+  ring
+
+/-- ★★★ **The total symplectic volume of the arena with `n + 1` tori**:
+`(4π)ᴺ (N + 1 + n)! / N!`. -/
+theorem towerVolume_univ : ∀ n, towerVolume N n Set.univ
+    = ENNReal.ofReal ((4 * Real.pi) ^ N * (N + 1 + n).factorial / N.factorial)
+  | 0 => by
+    refine (arenaVolume_univ N).trans ?_
+    congr 1
+    have hN : (N.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero N)
+    rw [show N + 1 + 0 = N + 1 from rfl, Nat.factorial_succ]
+    push_cast
+    field_simp
+  | n + 1 => by
+    rw [towerVolume_univ_succ, towerVolume_univ n, ← ENNReal.ofReal_mul (by positivity)]
+    congr 1
+    rw [show N + 1 + (n + 1) = (N + 1 + n) + 1 from rfl, Nat.factorial_succ]
+    push_cast
+    ring
 
 end LF4
 end CSD
