@@ -726,6 +726,7 @@ public import CsdLean4.RecordLayer.OutcomeJointLaw
 public import CsdLean4.RecordLayer.FirstLink
 public import CsdLean4.RecordLayer.NearCalibratedChain
 public import CsdLean4.RecordLayer.ChainHistories
+public import CsdLean4.RecordLayer.TwoPointerRepeat
 public import CsdLean4.RecordLayer.PointerReset
 public import CsdLean4.RecordLayer.BinaryMeasurementTradeoff
 public import CsdLean4.RecordLayer.BinaryPreparationGap

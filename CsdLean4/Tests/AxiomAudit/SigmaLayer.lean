@@ -30498,4 +30498,73 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.arenaVolume_chainCalibrated_after_measurePreserving_null
 
+-- RecordLayer/TwoPointerRepeat (#445 Task 4, both measurements on one arena)
+/-- info: 'CSD.RecordLayer.schrodingerHamiltonian_zero_matrix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schrodingerHamiltonian_zero_matrix
+
+/-- info: 'CSD.RecordLayer.contMDiff_zeroEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_zeroEnergy
+
+/-- info: 'CSD.RecordLayer.hamiltonianFlow_sectorEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hamiltonianFlow_sectorEnergy
+
+/-- info: 'CSD.RecordLayer.hamiltonianFlow_stepEnergy_inert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hamiltonianFlow_stepEnergy_inert
+
+/-- info: 'CSD.RecordLayer.secondEnergy_base_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.secondEnergy_base_eq
+
+/-- info: 'CSD.RecordLayer.coupledEnergy_binaryB_sector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coupledEnergy_binaryB_sector
+
+/-- info: 'CSD.RecordLayer.secondFlow_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.secondFlow_apply
+
+/-- info: 'CSD.RecordLayer.liftFlow_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.liftFlow_apply
+
+/-- info: 'CSD.RecordLayer.firstRun_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.firstRun_apply
+
+/-- info: 'CSD.RecordLayer.measurePreserving_echo_hamiltonianFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_echo_hamiltonianFlow
+
+/-- info: 'CSD.RecordLayer.measurePreserving_twoPointerProtocol' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_twoPointerProtocol
+
+/-- info: 'CSD.RecordLayer.twoPointerProtocol_second' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoPointerProtocol_second
+
+/-- info: 'CSD.RecordLayer.twoPointerProtocol_first' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoPointerProtocol_first
+
+/-- info: 'CSD.RecordLayer.expectation_twoPointerProtocol' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_twoPointerProtocol
+
+/-- info: 'CSD.RecordLayer.twoPointer_repeat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoPointer_repeat
+
+/-- info: 'CSD.RecordLayer.volume_twoPointer_disagree_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_twoPointer_disagree_le
+
+/-- info: 'CSD.RecordLayer.twoPointer_repeat_threeQubit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twoPointer_repeat_threeQubit
+
 end CSD.Tests.AxiomAudit

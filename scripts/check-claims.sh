@@ -1318,7 +1318,11 @@ hamiltonianFlow_coupledFlow
 map_hamiltonianFlow_coupledFlow
 coupled_hamiltonian
 measurePreserving_arena_hamiltonianFlow
-arenaVolume_register_after_hamiltonianFlow_null"
+arenaVolume_register_after_hamiltonianFlow_null
+schrodingerHamiltonian_zero_matrix
+hamiltonianFlow_sectorEnergy
+hamiltonianFlow_stepEnergy_inert
+measurePreserving_echo_hamiltonianFlow"
 
 OPEN_SCOPE_PHRASES='remains open|recorded extension|not claimed here'
 
