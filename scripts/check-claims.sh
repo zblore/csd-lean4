@@ -1335,7 +1335,9 @@ hamiltonianFlow_stepEnergyFst
 towerForm_isSymplectic
 hamiltonianFlow_carrierEnergy
 hamiltonianFlow_towerCoupled
-hamiltonianFlow_towerCoupledFst"
+hamiltonianFlow_towerCoupledFst
+hamiltonianFlow_ctrlDet
+hamiltonianFlow_ctrlEx"
 
 OPEN_SCOPE_PHRASES='remains open|recorded extension|not claimed here'
 

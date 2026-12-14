@@ -30699,4 +30699,122 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.rep_towerPointers_chainOnTower
 
+-- RecordLayer/RecordControlledChain.lean (#445, Task 4: the chain with fixed energies)
+
+/-- info: 'CSD.RecordLayer.yesP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.yesP
+
+/-- info: 'CSD.RecordLayer.noP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.noP
+
+/-- info: 'CSD.RecordLayer.isOpen_yesArc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_yesArc
+
+/-- info: 'CSD.RecordLayer.isOpen_noArc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_noArc
+
+/-- info: 'CSD.RecordLayer.noP_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.noP_lift
+
+/-- info: 'CSD.RecordLayer.window_yes_of_mem_yesArc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.window_yes_of_mem_yesArc
+
+/-- info: 'CSD.RecordLayer.window_no_of_mem_yesArc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.window_no_of_mem_yesArc
+
+/-- info: 'CSD.RecordLayer.window_yes_of_mem_noArc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.window_yes_of_mem_noArc
+
+/-- info: 'CSD.RecordLayer.window_no_of_mem_noArc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.window_no_of_mem_noArc
+
+/-- info: 'CSD.RecordLayer.mem_yesArc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_yesArc
+
+/-- info: 'CSD.RecordLayer.mem_noArc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_noArc
+
+/-- info: 'CSD.RecordLayer.contMDiff_roleEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_roleEnergy
+
+/-- info: 'CSD.RecordLayer.isOpen_roleSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_roleSet
+
+/-- info: 'CSD.RecordLayer.setCarrier_mem_roleSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.setCarrier_mem_roleSet
+
+/-- info: 'CSD.RecordLayer.roleEnergy_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.roleEnergy_eq
+
+/-- info: 'CSD.RecordLayer.contMDiff_ctrlDetEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_ctrlDetEnergy
+
+/-- info: 'CSD.RecordLayer.contMDiff_ctrlExEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_ctrlExEnergy
+
+/-- info: 'CSD.RecordLayer.isOpen_fst_roleSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_fst_roleSet
+
+/-- info: 'CSD.RecordLayer.hamiltonianFlow_ctrlDet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hamiltonianFlow_ctrlDet
+
+/-- info: 'CSD.RecordLayer.hamiltonianFlow_ctrlEx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hamiltonianFlow_ctrlEx
+
+/-- info: 'CSD.RecordLayer.ctrlRun_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ctrlRun_apply
+
+/-- info: 'CSD.RecordLayer.isFlowComposite_ctrlChain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isFlowComposite_ctrlChain
+
+/-- info: 'CSD.RecordLayer.chainFP_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainFP_isHermitian
+
+/-- info: 'CSD.RecordLayer.chainFSy_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainFSy_isHermitian
+
+/-- info: 'CSD.RecordLayer.chainFSn_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainFSn_isHermitian
+
+/-- info: 'CSD.RecordLayer.chainStep_roles_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainStep_roles_yes
+
+/-- info: 'CSD.RecordLayer.chainStep_roles_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainStep_roles_no
+
+/-- info: 'CSD.RecordLayer.mem_roleSet_chainOnTower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_roleSet_chainOnTower
+
+/-- info: 'CSD.RecordLayer.fixedChain_eq_chainOnTower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fixedChain_eq_chainOnTower
+
 end CSD.Tests.AxiomAudit
