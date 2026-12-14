@@ -30887,6 +30887,68 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.records_of_mem_history
 
+-- RecordLayer/TowerChainVolume.lean (#445, Tasks 4 and 5: which starts end with the records)
+
+/-- info: 'CSD.RecordLayer.mem_chainBranch_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_chainBranch_iff
+
+/-- info: 'CSD.RecordLayer.outside_of_mem_recordWindow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.outside_of_mem_recordWindow
+
+/-- info: 'CSD.RecordLayer.recordWindow_inj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.recordWindow_inj
+
+/-- info: 'CSD.RecordLayer.chainHistory_of_states' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainHistory_of_states
+
+/-- info: 'CSD.RecordLayer.fixedChain_eq_chainOnTower_of_before' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fixedChain_eq_chainOnTower_of_before
+
+/-- info: 'CSD.RecordLayer.records_iff_windows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.records_iff_windows
+
+/-- info: 'CSD.RecordLayer.chainHistory_iff_records' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainHistory_iff_records
+
+/-- info: 'CSD.RecordLayer.chainHistory_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainHistory_unique
+
+/-- info: 'CSD.RecordLayer.towerSeq_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerSeq_apply
+
+/-- info: 'CSD.RecordLayer.towerStart_towerSeq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerStart_towerSeq
+
+/-- info: 'CSD.RecordLayer.mem_history_iff_records' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_history_iff_records
+
+/-- info: 'CSD.RecordLayer.towerVolume_records' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerVolume_records
+
+/-- info: 'CSD.RecordLayer.chainPointer_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainPointer_eq
+
+/-- info: 'CSD.RecordLayer.record_yes_of_not_ready' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.record_yes_of_not_ready
+
+/-- info: 'CSD.RecordLayer.exists_record_yes_not_ready' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_record_yes_not_ready
+
 /-- info: 'CSD.RecordLayer.towerVolume_history_fraction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.towerVolume_history_fraction

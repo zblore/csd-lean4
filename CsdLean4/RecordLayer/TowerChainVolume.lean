@@ -39,6 +39,14 @@ them.
 * **From each such start the chain with fixed energies writes `b`.** Torus `i` ends with its
   record angle in the `Yes` window `(3L + ε, 4L]` if `b i`, in the `No` window `(2L, 3L − ε]`
   if not (`records_of_mem_history`).
+* **The converse, for ready starts.** A start realises `b` exactly when every pointer pair is
+  ready, the runs before the last are outside their corridors, and the chain with fixed
+  energies ends with the records `b` (`chainHistory_iff_records`, `mem_history_iff_records`).
+  So the volume of `towerVolume_history` is the volume of the starts, ready and with the
+  earlier runs outside, that end with the records `b` (`towerVolume_records`).
+* **Readiness cannot be dropped.** A start with one torus whose first angle is above `L` can
+  end with the record `Yes` and realises no outcome (`record_yes_of_not_ready`,
+  `exists_record_yes_not_ready`).
 
 ## Main results
 
@@ -50,6 +58,11 @@ them.
 * `chainStates_shift`, `chainHistory_states`, `towerCarrier_towerStart`,
   `towerPointers_towerStart`, `towerStart_eq`.
 * ★★★ `records_of_history`, `records_of_mem_history`.
+* `recordWindow`, `mem_chainBranch_iff`, `recordWindow_inj`, `OutsideBefore`,
+  `chainHistory_of_states`, `fixedChain_eq_chainOnTower_of_before`, ★★ `records_iff_windows`,
+  ★★★ `chainHistory_iff_records`, `chainHistory_unique`, `towerSeq`,
+  ★★★ `mem_history_iff_records`, ★★★ `towerVolume_records`.
+* `chainPointer_eq`, ★★ `record_yes_of_not_ready`, `exists_record_yes_not_ready`.
 
 ## Exact scope
 
@@ -60,8 +73,12 @@ them.
   `towerVolume_history_fraction` gives the volume with its constant.
 * The starts counted have every run outside its corridor. The starts with a run in its corridor
   are not described.
-* `records_of_mem_history` is one direction: a start that realises `b` ends with the records
-  `b`. It is not proved here that these are all the starts that end with the records `b`.
+* **The starts that realise `b` are not all the starts that end with the records `b`.** They
+  are those that are also ready and have the runs before the last outside their corridors.
+  The other starts that end with the records `b` are not counted: no volume is given for the
+  starts that are not ready, and for a start with an earlier run in its corridor nothing is
+  proved about the records.
+* `record_yes_of_not_ready` is for one torus and the record `Yes`.
 * The detector's calibration (UA-24) is assumed throughout. The weight `e(x)` is not derived.
 * Three qubits, `N = 7`.
 
@@ -369,6 +386,246 @@ theorem records_of_mem_history (hL0 : 0 < L) (hL : L < 1 / 8) (hε0 : 0 < ε) (h
   exact hrec
 
 end Records
+
+/-! ### The converse: which starts end with the records `b` -/
+
+section Converse
+
+variable {L ε : ℝ}
+
+/-- The window of the record angle for the outcome `b`: `(3L + ε, 4L]` for `Yes`,
+`(2L, 3L − ε]` for `No`. -/
+def recordWindow (L ε : ℝ) (b : Bool) : Set ℝ :=
+  cond b (Ioc (3 * L + ε) (4 * L)) (Ioc (2 * L) (3 * L - ε))
+
+/-- A pointer pair is in the branch set of `b` exactly when it is ready and the detector leaves
+its first angle in the window of `b`. -/
+theorem mem_chainBranch_iff (s : ChainState) (q : KTorus) (b : Bool) :
+    q ∈ chainBranch L ε s b ↔ q ∈ binaryReady L ∧ chainPointer L s q ∈ recordWindow L ε b := by
+  cases b <;> exact Iff.rfl
+
+theorem outside_of_mem_recordWindow {a : ℝ} {b : Bool} (h : a ∈ recordWindow L ε b) :
+    a ∈ Ioc (3 * L + ε) (4 * L) ∨ a ∈ Ioc (2 * L) (3 * L - ε) := by
+  cases b
+  · exact Or.inr h
+  · exact Or.inl h
+
+/-- The two windows are disjoint: an angle names at most one outcome. -/
+theorem recordWindow_inj (hε0 : 0 < ε) {a : ℝ} {b c : Bool} (hb : a ∈ recordWindow L ε b)
+    (hc : a ∈ recordWindow L ε c) : b = c := by
+  cases b <;> cases c
+  · rfl
+  · have h1 : a ≤ 3 * L - ε := (show a ∈ Ioc (2 * L) (3 * L - ε) from hb).2
+    have h2 : 3 * L + ε < a := (show a ∈ Ioc (3 * L + ε) (4 * L) from hc).1
+    linarith
+  · have h1 : a ≤ 3 * L - ε := (show a ∈ Ioc (2 * L) (3 * L - ε) from hc).2
+    have h2 : 3 * L + ε < a := (show a ∈ Ioc (3 * L + ε) (4 * L) from hb).1
+    linarith
+  · rfl
+
+/-- The runs before run `n` are outside their corridors. -/
+def OutsideBefore (L ε : ℝ) (s : ChainState) (qs : ℕ → KTorus) (n : ℕ) : Prop :=
+  ∀ k < n, chainPointer L (chainStates L ε s qs k) (qs k) ∈ Ioc (3 * L + ε) (4 * L)
+    ∨ chainPointer L (chainStates L ε s qs k) (qs k) ∈ Ioc (2 * L) (3 * L - ε)
+
+/-- The converse of `chainHistory_states`. -/
+theorem chainHistory_of_states : ∀ (n : ℕ) (s : ChainState) (qs : ℕ → KTorus)
+    (b : Fin n → Bool),
+    (∀ k : Fin n, qs k ∈ chainBranch L ε (chainStates L ε s qs k) (b k)) →
+    chainHistory L ε n s (fun i : Fin n => qs i) b
+  | 0, _, _, _, _ => trivial
+  | n + 1, s, qs, b, h => by
+    refine (show qs 0 ∈ chainBranch L ε s (b 0)
+      ∧ chainHistory L ε n (chainStep L ε s (qs 0)) (fun i : Fin n => qs (i + 1))
+        (Fin.tail b) from ⟨h 0, ?_⟩)
+    refine chainHistory_of_states n _ (fun m => qs (m + 1)) (Fin.tail b) fun j => ?_
+    rw [chainStates_shift s qs j]
+    exact h j.succ
+
+/-- **The chain with fixed energies is the chain, when the earlier runs are outside their
+corridors.** The last run needs no hypothesis: its energies were chosen by the earlier
+records. -/
+theorem fixedChain_eq_chainOnTower_of_before (hL0 : 0 < L) (hL : L < 1 / 8) (hε0 : 0 < ε)
+    (hε : ε < L) (s : ChainState) (qs : ℕ → KTorus) : ∀ n, OutsideBefore L ε s qs n →
+      fixedChain s.1 L ε n (towerStart s.2 qs n)
+        = chainOnTower L ε s qs n (towerStart s.2 qs n)
+  | 0, _ => rfl
+  | n + 1, hout => by
+    have hprev : OutsideUpTo L ε s qs n := fun k hk => hout k (by omega)
+    have ih := fixedChain_eq_chainOnTower hL0 hL hε0 hε s qs n hprev
+    have hmem := mem_roleSet_chainOnTower hL hε0 hε s qs n hprev
+    show ctrlRun s.1 chainFP chainFSy chainFSn L ε n
+        ((fixedChain s.1 L ε n (towerStart s.2 qs n), qs (n + 1)) : Tower 7 n × KTorus) = _
+    rw [ih, ctrlRun_apply chainFP_isHermitian chainFSy_isHermitian chainFSn_isHermitian hL0.le
+      n hmem (qs (n + 1))]
+    rfl
+
+/-- ★★ **With the earlier runs outside their corridors, the records are `b` exactly when the
+detector leaves every first pointer in the window of its outcome.** No pointer is assumed
+ready. -/
+theorem records_iff_windows (hL0 : 0 < L) (hL : L < 1 / 8) (hε0 : 0 < ε) (hε : ε < L)
+    (s : ChainState) (qs : ℕ → KTorus) (n : ℕ) (b : Fin (n + 1) → Bool)
+    (hout : OutsideBefore L ε s qs n) :
+    (∀ i : Fin (n + 1),
+        rep (towerPointers 7 n (fixedChain s.1 L ε n (towerStart s.2 qs n)) i).1
+          ∈ recordWindow L ε (b i))
+      ↔ ∀ k : Fin (n + 1),
+        chainPointer L (chainStates L ε s qs k) (qs k) ∈ recordWindow L ε (b k) := by
+  refine forall_congr' fun i => ?_
+  rw [fixedChain_eq_chainOnTower_of_before hL0 hL hε0 hε s qs n hout,
+    rep_towerPointers_chainOnTower s qs n i]
+
+/-- ★★★ **The starts that realise `b`, in terms of the records.** The carrier and the pointer
+pairs realise the outcomes `b` exactly when every pointer pair is ready, the runs before the
+last are outside their corridors, and the chain with fixed energies ends with the records
+`b`. -/
+theorem chainHistory_iff_records (hL0 : 0 < L) (hL : L < 1 / 8) (hε0 : 0 < ε) (hε : ε < L)
+    (s : ChainState) (qs : ℕ → KTorus) (n : ℕ) (b : Fin (n + 1) → Bool) :
+    chainHistory L ε (n + 1) s (fun i : Fin (n + 1) => qs i) b
+      ↔ (∀ k : Fin (n + 1), qs k ∈ binaryReady L) ∧ OutsideBefore L ε s qs n
+        ∧ ∀ i : Fin (n + 1),
+          rep (towerPointers 7 n (fixedChain s.1 L ε n (towerStart s.2 qs n)) i).1
+            ∈ recordWindow L ε (b i) := by
+  constructor
+  · intro h
+    have hst := chainHistory_states (n + 1) s qs b h
+    exact ⟨fun k => ((mem_chainBranch_iff _ _ _).1 (hst k)).1,
+      fun k hk => chainPointer_of_mem_chainBranch (b := b ⟨k, Nat.lt_succ_of_lt hk⟩)
+        (hst ⟨k, Nat.lt_succ_of_lt hk⟩),
+      fun i => records_of_history hL0 hL hε0 hε s qs n b h i⟩
+  · rintro ⟨hready, hout, hrec⟩
+    have hw := (records_iff_windows hL0 hL hε0 hε s qs n b hout).1 hrec
+    exact chainHistory_of_states (n + 1) s qs b fun k =>
+      (mem_chainBranch_iff _ _ _).2 ⟨hready k, hw k⟩
+
+/-- **A start realises at most one list of outcomes.** -/
+theorem chainHistory_unique (hL0 : 0 < L) (hL : L < 1 / 8) (hε0 : 0 < ε) (hε : ε < L)
+    (s : ChainState) (qs : ℕ → KTorus) (n : ℕ) (b c : Fin (n + 1) → Bool)
+    (hb : chainHistory L ε (n + 1) s (fun i : Fin (n + 1) => qs i) b)
+    (hc : chainHistory L ε (n + 1) s (fun i : Fin (n + 1) => qs i) c) : b = c :=
+  funext fun i => recordWindow_inj hε0
+    (records_of_history hL0 hL hε0 hε s qs n b hb i)
+    (records_of_history hL0 hL hε0 hε s qs n c hc i)
+
+/-- The pointer pairs of a point of the arena, as a sequence. -/
+def towerSeq (n : ℕ) (z : Tower 7 n) : ℕ → KTorus := fun k =>
+  if hk : k < n + 1 then towerPointers 7 n z ⟨k, hk⟩ else towerPointers 7 n z 0
+
+theorem towerSeq_apply (n : ℕ) (z : Tower 7 n) (j : Fin (n + 1)) :
+    towerSeq n z j = towerPointers 7 n z j := by
+  unfold towerSeq
+  simp only [j.isLt, dite_true, Fin.eta]
+
+theorem towerStart_towerSeq (n : ℕ) (z : Tower 7 n) :
+    towerStart (towerCarrier 7 n z) (towerSeq n z) n = z :=
+  towerStart_eq n z _ (towerSeq_apply n z)
+
+/-- ★★★ **The same for a point of the arena.** The point `z` realises `b` from the roles `r`
+exactly when its pointer pairs are all ready, its runs before the last are outside their
+corridors, and the chain with fixed energies, started at `z`, ends with the records `b`. -/
+theorem mem_history_iff_records (hL0 : 0 < L) (hL : L < 1 / 8) (hε0 : 0 < ε) (hε : ε < L)
+    (r : Equiv.Perm (Fin 3)) (n : ℕ) (z : Tower 7 n) (b : Fin (n + 1) → Bool) :
+    chainHistory L ε (n + 1) (r, towerCarrier 7 n z) (towerPointers 7 n z) b
+      ↔ (∀ i, towerPointers 7 n z i ∈ binaryReady L)
+        ∧ OutsideBefore L ε (r, towerCarrier 7 n z) (towerSeq n z) n
+        ∧ ∀ i, rep (towerPointers 7 n (fixedChain r L ε n z) i).1 ∈ recordWindow L ε (b i) := by
+  have hf : (fun j : Fin (n + 1) => towerSeq n z j) = towerPointers 7 n z :=
+    funext (towerSeq_apply n z)
+  have key := chainHistory_iff_records hL0 hL hε0 hε (r, towerCarrier 7 n z) (towerSeq n z) n b
+  rw [hf, show ((r, towerCarrier 7 n z) : ChainState).2 = towerCarrier 7 n z from rfl,
+    towerStart_towerSeq n z] at key
+  refine key.trans (and_congr (forall_congr' fun i => ?_) Iff.rfl)
+  rw [towerSeq_apply]
+
+/-- ★★★ **The volume of the starts that end with the records `b`**, among the starts with
+carrier in `K`, every pointer pair ready and the runs before the last outside their corridors:
+the volume of `towerVolume_history`. -/
+theorem towerVolume_records (hL0 : 0 < L) (hL : L < 1 / 8) (hε0 : 0 < ε) (hε : ε < L)
+    (p₀ : CPN (7 + 1)) (n : ℕ) (r : Equiv.Perm (Fin 3)) {K : Set (CPN (7 + 1))}
+    (hK : MeasurableSet K) (b : Fin (n + 1) → Bool) :
+    towerVolume 7 n {z | towerCarrier 7 n z ∈ K
+        ∧ (∀ i, towerPointers 7 n z i ∈ binaryReady L)
+        ∧ OutsideBefore L ε (r, towerCarrier 7 n z) (towerSeq n z) n
+        ∧ ∀ i, rep (towerPointers 7 n (fixedChain r L ε n z) i).1 ∈ recordWindow L ε (b i)}
+      = towerVolume 7 n Set.univ
+        * ∫⁻ x in K, ∏ i, volume (branchSet L ε (measuredWeight r x) (b i)) ∂fsMeasure p₀ := by
+  rw [← towerVolume_history hL0 hL hε0 hε p₀ n r hK b]
+  congr 1
+  ext z
+  exact and_congr_right fun _ => (mem_history_iff_records hL0 hL hε0 hε r n z b).symm
+
+/-! ### Readiness cannot be dropped -/
+
+/-- The detector's first pointer from a pair whose second angle is ready, when the first angle
+does not wrap. -/
+theorem chainPointer_eq (s : ChainState) {q : KTorus} (hθ : rep q.2 ∈ Ioc (0 : ℝ) (1 / 32))
+    (h : rep q.1 + L * (2 + expectation (bitProj (factorYes (s.1 0))) s.2) ∈ Ioc (0 : ℝ) 1) :
+    chainPointer L s q
+      = rep q.1 + L * (2 + expectation (bitProj (factorYes (s.1 0))) s.2) := by
+  unfold chainPointer
+  rw [binaryFlow_apply (bitProj_isHermitian _) rampF_periodic contDiff_rampF L s.2 q,
+    rampF_hramp q.2 hθ, one_mul]
+  exact rep_add_coe h
+
+/-- ★★ **A start that is not ready can end with the record `Yes`.** With one torus: if the
+second angle is ready and the first angle is above `L`, above `L (1 − e) + ε` and at most
+`L (2 − e)`, then the chain with fixed energies ends with the record `Yes`, and the start
+realises no outcome. -/
+theorem record_yes_of_not_ready (hL0 : 0 < L) (hL : L < 1 / 8) (hε0 : 0 < ε) (hε : ε < L)
+    (r : Equiv.Perm (Fin 3)) (x : CPN (7 + 1)) {q : KTorus}
+    (hθ : rep q.2 ∈ Ioc (0 : ℝ) (1 / 32)) (h1 : L < rep q.1)
+    (h2 : L * (1 - measuredWeight r x) + ε < rep q.1)
+    (h3 : rep q.1 ≤ L * (2 - measuredWeight r x)) :
+    rep (towerPointers 7 0 (fixedChain r L ε 0 ((x, q) : KSigma (7 + 1))) 0).1
+        ∈ recordWindow L ε true
+      ∧ ∀ b : Fin 1 → Bool, ¬ chainHistory L ε 1 (r, x) (fun _ => q) b := by
+  have he0 : 0 ≤ measuredWeight r x :=
+    expectation_nonneg_of_idempotent (bitProj_isHermitian _) (bitProj_mul_self _) x
+  have hLe := mul_nonneg hL0.le he0
+  have hcp : chainPointer L (r, x) q = rep q.1 + L * (2 + measuredWeight r x) :=
+    chainPointer_eq (r, x) hθ
+      (show rep q.1 + L * (2 + measuredWeight r x) ∈ Ioc (0 : ℝ) 1 from
+        ⟨by nlinarith, by nlinarith⟩)
+  constructor
+  · refine ((records_iff_windows hL0 hL hε0 hε (r, x) (fun _ => q) 0 (fun _ => true)
+      (fun k hk => absurd hk (Nat.not_lt_zero k))).2 fun k => ?_) 0
+    obtain rfl : k = 0 := Fin.fin_one_eq_zero (k : Fin 1)
+    show chainPointer L (r, x) q ∈ Ioc (3 * L + ε) (4 * L)
+    rw [hcp]
+    exact ⟨by nlinarith, by nlinarith⟩
+  · intro b hb
+    have hm := (mem_chainBranch_iff (L := L) (ε := ε) (r, x) q (b 0)).1 hb.1
+    have hle : rep q.1 ≤ L := (show rep q.1 ∈ Ioc (0 : ℝ) L from hm.1.1).2
+    linarith
+
+/-- Such a start exists whenever the carrier holds a weight below `1` on the measured factor. -/
+theorem exists_record_yes_not_ready (hL0 : 0 < L) (hL : L < 1 / 8) (hε0 : 0 < ε) (hε : ε < L)
+    (r : Equiv.Perm (Fin 3)) (x : CPN (7 + 1)) (he : measuredWeight r x < 1) :
+    ∃ q : KTorus,
+      rep (towerPointers 7 0 (fixedChain r L ε 0 ((x, q) : KSigma (7 + 1))) 0).1
+          ∈ recordWindow L ε true
+        ∧ ∀ b : Fin 1 → Bool, ¬ chainHistory L ε 1 (r, x) (fun _ => q) b := by
+  have he0 : 0 ≤ measuredWeight r x :=
+    expectation_nonneg_of_idempotent (bitProj_isHermitian _) (bitProj_mul_self _) x
+  have hLe := mul_nonneg hL0.le he0
+  have ha : L * (2 - measuredWeight r x) ∈ Ioc (0 : ℝ) 1 := ⟨by nlinarith, by nlinarith⟩
+  have hb : (1 / 64 : ℝ) ∈ Ioc (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
+  refine ⟨(((L * (2 - measuredWeight r x) : ℝ) : AddCircle (1 : ℝ)),
+    ((1 / 64 : ℝ) : AddCircle (1 : ℝ))), ?_⟩
+  refine record_yes_of_not_ready hL0 hL hε0 hε r x ?_ ?_ ?_ ?_
+  · show rep ((1 / 64 : ℝ) : AddCircle (1 : ℝ)) ∈ Ioc (0 : ℝ) (1 / 32)
+    rw [rep_coe_of_mem_Ioc hb]
+    exact ⟨by norm_num, by norm_num⟩
+  · show L < rep ((L * (2 - measuredWeight r x) : ℝ) : AddCircle (1 : ℝ))
+    rw [rep_coe_of_mem_Ioc ha]
+    nlinarith
+  · show _ < rep ((L * (2 - measuredWeight r x) : ℝ) : AddCircle (1 : ℝ))
+    rw [rep_coe_of_mem_Ioc ha]
+    nlinarith
+  · show rep ((L * (2 - measuredWeight r x) : ℝ) : AddCircle (1 : ℝ)) ≤ _
+    rw [rep_coe_of_mem_Ioc ha]
+
+end Converse
 
 end CSD.RecordLayer
 
