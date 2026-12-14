@@ -63,7 +63,8 @@ this one energy at the end of a lap (`clockedDetector_yes_iff`).
   its energy is above `1`, the area of the clock torus, for most carriers. The closed form of
   `ClockedStage.lean` then does not apply: the clock's second angle leaves the stretch, the
   clock's rate changes with the carrier, and the exchange is not run for exactly `π`. Nothing
-  is proved about that case, in either direction.
+  is proved about that case, in either direction. `RecordLayer/ClockedExchange.lean` runs the
+  exchange on a clock over many laps instead, each lap inside the budget.
 * The window opens twice in a lap (near `τ₁ = 0` and `τ₁ = 1/2`) and is shut for
   `τ₁` within `1/12` of `1/4` (and, by the same proof, of `3/4`, which is not stated).
 * The clock's start is given by real lifts of its angles. The starts that meet the budget have

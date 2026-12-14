@@ -30665,6 +30665,64 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.measurePreserving_clockedDetectorFlow
 
+-- RecordLayer/ClockedExchange.lean (#445, Task 4: the exchange on a clock, over many laps)
+
+/-- info: 'CSD.RecordLayer.integral_lapWindow_nat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.integral_lapWindow_nat
+
+/-- info: 'CSD.RecordLayer.exposure_at_lap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exposure_at_lap
+
+/-- info: 'CSD.RecordLayer.lap_slope' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lap_slope
+
+/-- info: 'CSD.RecordLayer.lapFlow_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lapFlow_apply
+
+/-- info: 'CSD.RecordLayer.lapFlow_laps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lapFlow_laps
+
+/-- info: 'CSD.RecordLayer.lapFlow_fst_at_lap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lapFlow_fst_at_lap
+
+/-- info: 'CSD.RecordLayer.exchangeQ_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exchangeQ_mul_self
+
+/-- info: 'CSD.RecordLayer.abs_exchangeEnergy_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_exchangeEnergy_le
+
+/-- info: 'CSD.RecordLayer.exchangeCtrl_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exchangeCtrl_mem_Icc
+
+/-- info: 'CSD.RecordLayer.exchangeCtrlNeg_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exchangeCtrlNeg_mem_Icc
+
+/-- info: 'CSD.RecordLayer.clockedExchangeFlow_laps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockedExchangeFlow_laps
+
+/-- info: 'CSD.RecordLayer.clockedExchangeFlow_done' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockedExchangeFlow_done
+
+/-- info: 'CSD.RecordLayer.clockedExchangeFlow_idle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockedExchangeFlow_idle
+
+/-- info: 'CSD.RecordLayer.measurePreserving_clockedExchangeFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_clockedExchangeFlow
+
 -- RecordLayer/TowerChain.lean (#445, Task 4: the chain on one arena)
 
 /-- info: 'CSD.RecordLayer.towerRun_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
