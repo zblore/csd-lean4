@@ -30465,6 +30465,48 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.volume_outside_n_runs
 
+-- RecordLayer/ResetChain.lean (#445, Task 5: the joint law of n runs with the reset pointer)
+
+/-- info: 'CSD.RecordLayer.resetRun_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.resetRun_spec
+
+/-- info: 'CSD.RecordLayer.measurableSet_resetAngles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurableSet_resetAngles
+
+/-- info: 'CSD.RecordLayer.resetAngles_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.resetAngles_subset
+
+/-- info: 'CSD.RecordLayer.resetHistory_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.resetHistory_iff
+
+/-- info: 'CSD.RecordLayer.yesCount_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.yesCount_succ
+
+/-- info: 'CSD.RecordLayer.resetAngles_final' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.resetAngles_final
+
+/-- info: 'CSD.RecordLayer.resetHistory_yesCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.resetHistory_yesCount
+
+/-- info: 'CSD.RecordLayer.volume_resetHistory' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_resetHistory
+
+/-- info: 'CSD.RecordLayer.volume_resetHistory_yes_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_resetHistory_yes_yes
+
+/-- info: 'CSD.RecordLayer.threeQubit_resetHistory_yesCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.threeQubit_resetHistory_yesCount
+
 -- RecordLayer/FirstLink (#445 Task 5, the flows are measure preserving)
 /-- info: 'CSD.RecordLayer.measurePreserving_arena_hamiltonianFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

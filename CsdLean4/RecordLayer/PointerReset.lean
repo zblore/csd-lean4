@@ -56,7 +56,8 @@ pointer can be brought back to the ready pairs and used again. There are three a
 * Answer 3 is what the reset costs. The reset pointer is in the ready pairs, but given the
   record it fills only part of them. The statistics of a run with a new pointer therefore do not
   hold for a run with the reset pointer. The joint law of the two outcomes with the reset
-  pointer is not computed here; the two theorems give the cases where it is `0` or `1`.
+  pointer is not computed here; the two theorems give the cases where it is `0` or `1`. The
+  joint law of `n` runs with the reset pointer is in `RecordLayer/ResetChain.lean`.
 * A reset whose pointer is as good as new, given the record, is not built and is not excluded
   here.
 * The detector's calibration (UA-24) is assumed throughout. The weight is not derived.
