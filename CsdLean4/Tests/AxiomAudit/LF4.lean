@@ -2718,4 +2718,150 @@ bridge in the corpus — the abstract `measure_bridge` and the
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.LF4.hamiltonianFlow_towerCoupledFst
 
+-- LF4/TowerVolume.lean (#445, Task 4: the symplectic volume of the arena with n + 1 tori)
+
+/-- info: 'CSD.LF4.towerVolume_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerVolume_zero
+
+/-- info: 'CSD.LF4.towerVolume_map_hamiltonianFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerVolume_map_hamiltonianFlow
+
+/-- info: 'CSD.LF4.measurePreserving_tower_hamiltonianFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.measurePreserving_tower_hamiltonianFlow
+
+/-- info: 'CSD.LF4.IsFlowComposite.measurePreserving_towerVolume' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.IsFlowComposite.measurePreserving_towerVolume
+
+/-- info: 'CSD.LF4.fst_mem_chart_target' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.fst_mem_chart_target
+
+/-- info: 'CSD.LF4.localRep_stepForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.localRep_stepForm
+
+/-- info: 'CSD.LF4.det_prodMap_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.det_prodMap_id
+
+/-- info: 'CSD.LF4.localRep_arenaForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.localRep_arenaForm
+
+/-- info: 'CSD.LF4.localRep_towerForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.localRep_towerForm
+
+/-- info: 'CSD.LF4.prod_towerWeight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.prod_towerWeight
+
+/-- info: 'CSD.LF4.isWeightedPairTuple_towerBasis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.isWeightedPairTuple_towerBasis
+
+/-- info: 'CSD.LF4.det_towerLin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.det_towerLin
+
+/-- info: 'CSD.LF4.towerModelForm_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerModelForm_comp
+
+/-- info: 'CSD.LF4.wedgePow_towerModelForm_towerBasis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.wedgePow_towerModelForm_towerBasis
+
+/-- info: 'CSD.LF4.localRep_towerTopForm_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.localRep_towerTopForm_ne_zero
+
+/-- info: 'CSD.LF4.towerVolume_univ_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerVolume_univ_ne_zero
+
+/-- info: 'CSD.LF4.towerVolume_univ_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerVolume_univ_ne_top
+
+/-- info: 'CSD.LF4.prod_volume_of_map_addLeft' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.prod_volume_of_map_addLeft
+
+/-- info: 'CSD.LF4.eq_smul_fsMeasure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.eq_smul_fsMeasure
+
+/-- info: 'CSD.LF4.eq_smul_prod_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.eq_smul_prod_step
+
+/-- info: 'CSD.LF4.preservesLocalRep_towerForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.preservesLocalRep_towerForm
+
+/-- info: 'CSD.LF4.towerVolume_map_towerSym' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerVolume_map_towerSym
+
+/-- info: 'CSD.LF4.eq_smul_towerMu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.eq_smul_towerMu
+
+/-- info: 'CSD.LF4.towerVolume_eq_smul_towerMu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerVolume_eq_smul_towerMu
+
+/-- info: 'CSD.LF4.towerMu_map_hamiltonianFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerMu_map_hamiltonianFlow
+
+/-- info: 'CSD.LF4.measurePreserving_snoc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.measurePreserving_snoc
+
+/-- info: 'CSD.LF4.measurePreserving_coords_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.measurePreserving_coords_zero
+
+/-- info: 'CSD.LF4.measurePreserving_coords_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.measurePreserving_coords_step
+
+/-- info: 'CSD.LF4.measurePreserving_towerCoords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.measurePreserving_towerCoords
+
+/-- info: 'CSD.LF4.map_towerCoords_towerMu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.map_towerCoords_towerMu
+
+/-- info: 'CSD.LF4.towerVolume_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerVolume_apply
+
+/-- info: 'CSD.LF4.towerVolume_coords_preimage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerVolume_coords_preimage
+
+/-- info: 'CSD.LF4.towerVolume_carrier_pointers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerVolume_carrier_pointers
+
+/-- info: 'CSD.LF4.towerVolume_carrier_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerVolume_carrier_pi
+
+/-- info: 'CSD.LF4.isFiniteMeasure_towerVolume' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.isFiniteMeasure_towerVolume
+
+/-- info: 'CSD.LF4.isOpenPosMeasure_towerVolume' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.isOpenPosMeasure_towerVolume
+
 end CSD.Tests.AxiomAudit

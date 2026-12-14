@@ -48,8 +48,8 @@ one torus, and leaves every other torus alone.
 ## Exact scope
 
 * The type is built by recursion on `n`; its manifold structure at level `n + 1` is the product
-  structure of level `n` and a torus. No volume is defined on it and no Liouville statement is
-  made at levels above the first (`LF4/EchoLiouville.lean` has level `1`).
+  structure of level `n` and a torus. Its symplectic volume and Liouville at every level are in
+  `LF4/TowerVolume.lean`, not here.
 * The couplings are to the **newest** torus. A coupling of the carrier to an older torus is an
   energy of a lower level, lifted (`hamiltonianFlow_fstEnergy`).
 * No energy here depends on two tori.

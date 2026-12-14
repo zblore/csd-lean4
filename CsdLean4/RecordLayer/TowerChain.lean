@@ -57,9 +57,8 @@ Run `k` is three flows of three energies of that arena, each coupling the carrie
   roles depend on the earlier outcomes. No energy here reads an earlier torus to choose the
   observable of a later run; a detector controlled by an earlier record is not built.
 * Not one energy: `3 (n + 1)` flows in sequence.
-* No volume on the arena with more than two tori, so no measure statement here. The joint law
-  of `ChainHistories.lean` is still the product Haar volume of the pointer pairs at a fixed
-  carrier.
+* No measure statement here. The symplectic volume of this arena is in `LF4/TowerVolume.lean`
+  and the joint law as a volume of it is in `RecordLayer/TowerChainVolume.lean`.
 * Calibration and near calibration of the registers are hypotheses of the earlier modules, as
   before. The detector's calibration (UA-24) is assumed. The weight is not derived.
 

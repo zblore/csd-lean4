@@ -58,7 +58,7 @@ it is the chain of `TowerChain.lean` (`fixedChain_eq_chainOnTower`).
 * Still `3 (n + 1)` flows in sequence, switched from outside. What is fixed in advance is each
   flow's energy, not the switching.
 * The first run needs no control: its roles are the starting roles.
-* No volume on the arena with more than two tori; no measure statement.
+* No measure statement here; see `RecordLayer/TowerChainVolume.lean`.
 * The detector's calibration (UA-24) is assumed. The weight is not derived.
 
 ## References

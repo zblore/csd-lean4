@@ -1337,7 +1337,10 @@ hamiltonianFlow_carrierEnergy
 hamiltonianFlow_towerCoupled
 hamiltonianFlow_towerCoupledFst
 hamiltonianFlow_ctrlDet
-hamiltonianFlow_ctrlEx"
+hamiltonianFlow_ctrlEx
+towerVolume_map_hamiltonianFlow
+measurePreserving_tower_hamiltonianFlow
+towerMu_map_hamiltonianFlow"
 
 OPEN_SCOPE_PHRASES='remains open|recorded extension|not claimed here'
 
