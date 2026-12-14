@@ -30749,6 +30749,76 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.countedExchangeFlow_idle
 
+-- RecordLayer/ClockedProtocol.lean (#445, Task 4: the protocol as one energy)
+
+/-- info: 'CSD.RecordLayer.slotMass_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.slotMass_ge
+
+/-- info: 'CSD.RecordLayer.slotWindow_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.slotWindow_le
+
+/-- info: 'CSD.RecordLayer.slotWindow_eq_zero_of_cos_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.slotWindow_eq_zero_of_cos_lt
+
+/-- info: 'CSD.RecordLayer.slotCos_lt_of_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.slotCos_lt_of_far
+
+/-- info: 'CSD.RecordLayer.slotWindow_eq_zero_of_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.slotWindow_eq_zero_of_far
+
+/-- info: 'CSD.RecordLayer.integral_slotWindow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.integral_slotWindow
+
+/-- info: 'CSD.RecordLayer.integral_slotWindow_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.integral_slotWindow_eq_zero
+
+/-- info: 'CSD.RecordLayer.exposure_slot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exposure_slot
+
+/-- info: 'CSD.RecordLayer.slot_slope' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.slot_slope
+
+/-- info: 'CSD.RecordLayer.isOpen_slotFar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_slotFar
+
+/-- info: 'CSD.RecordLayer.torusWindow_slotWindow_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torusWindow_slotWindow_eq_zero
+
+/-- info: 'CSD.RecordLayer.mem_slotFar_coe' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_slotFar_coe
+
+/-- info: 'CSD.RecordLayer.contMDiff_seqEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_seqEnergy
+
+/-- info: 'CSD.RecordLayer.seqPiece' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqPiece
+
+/-- info: 'CSD.RecordLayer.seqFlow_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqFlow_one
+
+/-- info: 'CSD.RecordLayer.protocolFlow_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.protocolFlow_one
+
+/-- info: 'CSD.RecordLayer.protocolFlow_record_yes_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.protocolFlow_record_yes_iff
+
 -- RecordLayer/TowerChain.lean (#445, Task 4: the chain on one arena)
 
 /-- info: 'CSD.RecordLayer.towerRun_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/

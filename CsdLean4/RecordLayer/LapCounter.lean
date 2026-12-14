@@ -61,7 +61,7 @@ finished exchange, from every carrier and pointer (`countedExchangeFlow_done`).
 * **The counter's window is high.** `w_k` has height up to `16 k`: while it is open the machine
   runs up to `16 k` times faster. The first clock must start nearer to `0` in its second angle
   as `k` grows: `|b₀| < 1 / (256 k)`.
-* **One stage.** The sequence of stages on clocks is not built.
+* **One stage.** The sequence of stages is in `RecordLayer/ClockedProtocol.lean`.
 * The clocks' starts are given by real lifts of their angles. The starts that meet the budgets
   have positive volume; that volume is not computed.
 * The detector's calibration (UA-24) is not used here.

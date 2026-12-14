@@ -65,7 +65,8 @@ pointer is assumed ready and no carrier is excluded.
   energy of the arena stops a stage for good.
 * **One stage.** The detector and the two exchanges are not put on one clock in sequence. With
   their windows at different angles of one clock they would alternate in slices, which is not
-  the protocol, since their flows do not commute.
+  the protocol, since their flows do not commute. `RecordLayer/ClockedProtocol.lean` puts the
+  three stages on an outer clock, each exchange as this module's lap machine.
 * **The bound on the energy is what is used.** `lapFlow_apply` is for any stage energy `G` of a
   compact symplectic arena with `|G(s)| ≤ M` at the start `s`; `G` is constant along its own
   flow, so the bound is needed at the start only.
