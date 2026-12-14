@@ -30230,4 +30230,64 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.no_fresh_pointer_of_equiv
 
+/-- info: 'CSD.RecordLayer.binaryNoSet_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryNoSet_eq
+
+/-- info: 'CSD.RecordLayer.binaryYesOutSet_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryYesOutSet_eq
+
+/-- info: 'CSD.RecordLayer.binaryNoOutSet_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryNoOutSet_eq
+
+/-- info: 'CSD.RecordLayer.volume_binaryYesOutSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_binaryYesOutSet
+
+/-- info: 'CSD.RecordLayer.volume_binaryNoOutSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_binaryNoOutSet
+
+/-- info: 'CSD.RecordLayer.volume_jointSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_jointSet
+
+/-- info: 'CSD.RecordLayer.volume_jointSet_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_jointSet_yes
+
+/-- info: 'CSD.RecordLayer.volume_jointSet_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_jointSet_no
+
+/-- info: 'CSD.RecordLayer.yes_after_yes_iff_of_pointerReset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.yes_after_yes_iff_of_pointerReset
+
+/-- info: 'CSD.RecordLayer.yes_after_no_iff_of_pointerReset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.yes_after_no_iff_of_pointerReset
+
+/-- info: 'CSD.RecordLayer.joint_law_new_pointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.joint_law_new_pointer
+
+/-- info: 'CSD.RecordLayer.threeQubit_yes_after_yes_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.threeQubit_yes_after_yes_iff
+
+/-- info: 'CSD.RecordLayer.threeQubit_yes_after_no_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.threeQubit_yes_after_no_iff
+
+/-- info: 'CSD.RecordLayer.joint_law_reset_pointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.joint_law_reset_pointer
+
+/-- info: 'CSD.RecordLayer.joint_law_reset_pointer_of_le_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.joint_law_reset_pointer_of_le_half
+
 end CSD.Tests.AxiomAudit

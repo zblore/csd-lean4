@@ -722,6 +722,7 @@ public import CsdLean4.RecordLayer.DiracPointerClickEnsemble
 public import CsdLean4.RecordLayer.HamiltonianBinaryMeasurement
 public import CsdLean4.RecordLayer.PointerControlledExchange
 public import CsdLean4.RecordLayer.FreshPointer
+public import CsdLean4.RecordLayer.OutcomeJointLaw
 public import CsdLean4.RecordLayer.PointerReset
 public import CsdLean4.RecordLayer.BinaryMeasurementTradeoff
 public import CsdLean4.RecordLayer.BinaryPreparationGap
