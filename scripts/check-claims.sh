@@ -1316,7 +1316,9 @@ crossField_eq_hamiltonianVectorField
 hamiltonianFlow_crossEnergy
 hamiltonianFlow_coupledFlow
 map_hamiltonianFlow_coupledFlow
-coupled_hamiltonian"
+coupled_hamiltonian
+measurePreserving_arena_hamiltonianFlow
+arenaVolume_register_after_hamiltonianFlow_null"
 
 OPEN_SCOPE_PHRASES='remains open|recorded extension|not claimed here'
 

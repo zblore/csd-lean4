@@ -30465,4 +30465,37 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.volume_outside_n_runs
 
+-- RecordLayer/FirstLink (#445 Task 5, the flows are measure preserving)
+/-- info: 'CSD.RecordLayer.measurePreserving_arena_hamiltonianFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_arena_hamiltonianFlow
+
+/-- info: 'CSD.RecordLayer.measurePreserving_binaryFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_binaryFlow
+
+/-- info: 'CSD.RecordLayer.measurePreserving_exchangeFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_exchangeFlow
+
+/-- info: 'CSD.RecordLayer.measurePreserving_repeatProtocol' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_repeatProtocol
+
+/-- info: 'CSD.RecordLayer.measurePreserving_pointerReset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_pointerReset
+
+/-- info: 'CSD.RecordLayer.arenaVolume_register_after_null' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaVolume_register_after_null
+
+/-- info: 'CSD.RecordLayer.arenaVolume_register_after_hamiltonianFlow_null' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaVolume_register_after_hamiltonianFlow_null
+
+/-- info: 'CSD.RecordLayer.arenaVolume_chainCalibrated_after_measurePreserving_null' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaVolume_chainCalibrated_after_measurePreserving_null
+
 end CSD.Tests.AxiomAudit

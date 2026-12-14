@@ -11,6 +11,9 @@ public import CsdLean4.Thermo.SectorRestriction
 /-!
 # RecordLayer/FirstLink: the registers of the first run
 
+**TERM-SCOPE(Hamiltonian)** — this module uses the *restricted* sense of "Hamiltonian";
+`specs/TERMS.md` records what is backed and what is not.
+
 **Category:** 7-SigmaLayer (dynamical measurement). The author's programme of 2026-12-13
 ("Physical origin of quantum measurement"), Task 5, the first link of the chain. BACKLOG #445.
 
@@ -27,7 +30,9 @@ calibrated at the end exactly when it was calibrated at the start.
 factor holds `1` exactly lies in a proper linear subspace, and the rays of a proper subspace
 have Fubini–Study volume `0`. So for every map of the arena that preserves the arena volume
 and is almost everywhere measurable, the starts whose carrier is left with a register holding
-exactly `1`, or exactly `0`, have volume `0`. The flows of the corpus preserve the arena volume.
+exactly `1`, or exactly `0`, have volume `0`. The flow of every smooth energy on the arena is
+such a map (it is continuous and preserves the volume), and so are the detector, the exchanges,
+the protocol, the reset and their compositions.
 
 ## Main results
 
@@ -45,6 +50,12 @@ exactly `1`, or exactly `0`, have volume `0`. The flows of the corpus preserve t
 * ★★★ `arenaVolume_holdsOne_after_null`, `arenaVolume_holdsZero_after_null` — after any
   volume-preserving map the starts whose carrier holds exactly `1` (exactly `0`) on a diagonal
   projector that is not the identity (not zero) have volume `0`.
+* ★★ `measurePreserving_arena_hamiltonianFlow`, `measurePreserving_binaryFlow`,
+  `measurePreserving_exchangeFlow`, `measurePreserving_repeatProtocol`,
+  `measurePreserving_pointerReset` — the flows of the corpus are measure preserving.
+* ★★★ `arenaVolume_register_after_null`, `arenaVolume_register_after_hamiltonianFlow_null`,
+  `arenaVolume_chainCalibrated_after_measurePreserving_null` — so none of them, and no energy on
+  the arena, prepares a register on positive volume.
 * ★★★ `arenaVolume_chainCalibrated_after_null`, `arenaVolume_chainCalibrated_null` — for the
   system with two registers: the calibrated starts of the chain have volume `0`, before and
   after any volume-preserving map.
@@ -59,9 +70,10 @@ exactly `1`, or exactly `0`, have volume `0`. The flows of the corpus preserve t
   theorems are statements at such carriers; they are not statements about a set of carriers of
   positive volume.
 * The first answer needs each run outside its corridor. The second needs that the map
-  preserves the arena volume and is almost everywhere measurable; the measurability of the
-  corpus's flows is not proved here, and a map that does not preserve the volume (one that
-  discards part of the arena, or a selection of starts by a record) is not covered.
+  preserves the arena volume and is almost everywhere measurable. It is a statement about maps
+  of one arena: a map that does not preserve the volume (one that discards part of the arena,
+  or a selection of starts by a record) is not covered, and neither is the chain as a map of
+  the carrier with several pointer fibres, one per run.
 * Diagonal projectors only.
 * The detector's calibration (UA-24) is assumed throughout. The weight is not derived.
 
@@ -71,7 +83,9 @@ exactly `1`, or exactly `0`, have volume `0`. The flows of the corpus preserve t
 `expectation_bitProj_repeatProtocol_no`); `RecordLayer/RegisterChain.lean` (`registerChain`,
 `ChainCalibrated`); `Thermo/SectorRestriction.lean` (`kMuL_sector_eq_zero`);
 `Mathlib/LinearAlgebra/Projectivization/FubiniStudyLebesgue.lean` (`fsMeasure_subspaceRays`);
-`LF4/ArenaVolume.lean` (`arenaVolume_eq_ofReal_smul_kMuL`, `arenaVolume_ne_zero`);
+`LF4/ArenaVolume.lean` (`arenaVolume_eq_ofReal_smul_kMuL`); `LF4/ArenaSymplectic.lean`
+(`arenaVolume_map_hamiltonianFlow`); `RecordLayer/BinaryMeasurementTradeoff.lean`
+(`continuous_repeatProtocol`);
 `specs/unified-record-spacetime-plan.md` (UA-24); `specs/BACKLOG.md` #445; `specs/future-work.md`.
 -/
 
@@ -327,6 +341,72 @@ theorem arenaVolume_holdsZero_after_null (hae : AEMeasurable Φ (arenaVolume N))
 
 end Null
 
+/-! ### The flows of the corpus -/
+
+section Flows
+
+variable {N : ℕ} {A : Finset (Fin (N + 1))}
+
+/-- ★★ **The flow of every smooth energy on the arena is measure preserving**: it is continuous,
+so measurable, and it preserves the arena volume. -/
+theorem measurePreserving_arena_hamiltonianFlow {H : KSigma (N + 1) → ℝ}
+    (hH : ContMDiff 𝓘(ℝ, ArenaModel N) 𝓘(ℝ, ℝ) ∞ H) (t : ℝ) :
+    MeasurePreserving ((arenaForm_isSymplectic N).hamiltonianFlow hH t) (arenaVolume N)
+      (arenaVolume N) :=
+  ⟨((arenaForm_isSymplectic N).continuous_hamiltonianFlow hH t).measurable,
+    arenaVolume_map_hamiltonianFlow hH t⟩
+
+/-- The detector's flow is measure preserving. -/
+theorem measurePreserving_binaryFlow (P : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ) {f : ℝ → ℝ}
+    (hf : Function.Periodic f 1) (hc : ContDiff ℝ ∞ f) (t : ℝ) :
+    MeasurePreserving (binaryFlow P hf hc t) (arenaVolume N) (arenaVolume N) :=
+  ⟨(continuous_binaryFlow hf hc t).measurable, arenaVolume_map_binaryFlow hf hc t⟩
+
+/-- The exchange's flow is measure preserving. -/
+theorem measurePreserving_exchangeFlow {g : ℝ → ℝ} (S : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ)
+    (hg : Function.Periodic g 1) (hc : ContDiff ℝ ∞ g) (t : ℝ) :
+    MeasurePreserving (exchangeFlow S hg hc t) (arenaVolume N) (arenaVolume N) :=
+  ⟨(continuous_exchangeFlow S hg hc t).measurable, arenaVolume_map_exchangeFlow S hg hc t⟩
+
+/-- The protocol is measure preserving. -/
+theorem measurePreserving_repeatProtocol (P Sy Sn : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ)
+    (L ε : ℝ) : MeasurePreserving (repeatProtocol P Sy Sn L ε) (arenaVolume N) (arenaVolume N) :=
+  ⟨(continuous_repeatProtocol P Sy Sn L ε).measurable, arenaVolume_map_repeatProtocol P Sy Sn L ε⟩
+
+/-- The reset is measure preserving. -/
+theorem measurePreserving_pointerReset (P : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ) (L : ℝ) :
+    MeasurePreserving (pointerReset P L) (arenaVolume N) (arenaVolume N) :=
+  measurePreserving_binaryFlow P rampF_periodic contDiff_rampF (-L)
+
+variable {Φ : KSigma (N + 1) → KSigma (N + 1)}
+
+/-- ★★★ **No measure-preserving map of the arena leaves a register holding exactly `1` or
+exactly `0` on positive volume.** This covers the flow of every smooth energy on the arena, the
+detector, the exchanges, the protocol, the reset, and every composition of them
+(`MeasurePreserving.comp`). -/
+theorem arenaVolume_register_after_null
+    (hΦ : MeasurePreserving Φ (arenaVolume N) (arenaVolume N)) :
+    (A ≠ Finset.univ → arenaVolume N {z | expectation (bitProj A) (Φ z).1 = 1} = 0)
+    ∧ (A.Nonempty → arenaVolume N {z | expectation (bitProj A) (Φ z).1 = 0} = 0) :=
+  ⟨arenaVolume_holdsOne_after_null hΦ.measurable.aemeasurable hΦ.map_eq,
+    arenaVolume_holdsZero_after_null hΦ.measurable.aemeasurable hΦ.map_eq⟩
+
+/-- ★★★ **No energy on the arena prepares a register on positive volume.** For the flow of every
+smooth energy and every time, the starts whose carrier is left holding exactly `1` on a diagonal
+projector that is not the identity have arena volume `0`, and likewise exactly `0` on one that
+is not zero. -/
+theorem arenaVolume_register_after_hamiltonianFlow_null {H : KSigma (N + 1) → ℝ}
+    (hH : ContMDiff 𝓘(ℝ, ArenaModel N) 𝓘(ℝ, ℝ) ∞ H) (t : ℝ) :
+    (A ≠ Finset.univ → arenaVolume N
+      {z | expectation (bitProj A) ((arenaForm_isSymplectic N).hamiltonianFlow hH t z).1 = 1}
+        = 0)
+    ∧ (A.Nonempty → arenaVolume N
+      {z | expectation (bitProj A) ((arenaForm_isSymplectic N).hamiltonianFlow hH t z).1 = 0}
+        = 0) :=
+  arenaVolume_register_after_null (measurePreserving_arena_hamiltonianFlow hH t)
+
+end Flows
+
 /-! ### The system with two registers -/
 
 theorem zero_notMem_factorYes : ∀ a : Fin 3, (0 : Fin (7 + 1)) ∉ factorYes a := by decide
@@ -353,6 +433,15 @@ set of carriers of arena volume `0`. -/
 theorem arenaVolume_chainCalibrated_null (p : ℝ) (r : Equiv.Perm (Fin 3)) :
     arenaVolume 7 {z | ChainCalibrated p (r, z.1)} = 0 :=
   arenaVolume_chainCalibrated_after_null (Φ := id) aemeasurable_id Measure.map_id p r
+
+/-- ★★★ **The protocol and the reset do not calibrate the chain on positive volume**, and
+neither does any measure-preserving map of the arena: the starts whose carrier is left
+calibrated have arena volume `0`. -/
+theorem arenaVolume_chainCalibrated_after_measurePreserving_null
+    {Φ : KSigma (7 + 1) → KSigma (7 + 1)}
+    (hΦ : MeasurePreserving Φ (arenaVolume 7) (arenaVolume 7)) (p : ℝ)
+    (r : Equiv.Perm (Fin 3)) : arenaVolume 7 {z | ChainCalibrated p (r, (Φ z).1)} = 0 :=
+  arenaVolume_chainCalibrated_after_null hΦ.measurable.aemeasurable hΦ.map_eq p r
 
 end CSD.RecordLayer
 
