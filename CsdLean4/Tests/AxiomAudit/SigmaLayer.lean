@@ -30290,4 +30290,81 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.joint_law_reset_pointer_of_le_half
 
+-- RecordLayer/FirstLink (#445 Task 5, the first link)
+/-- info: 'CSD.RecordLayer.weights_repeatProtocol_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.weights_repeatProtocol_yes
+
+/-- info: 'CSD.RecordLayer.weights_repeatProtocol_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.weights_repeatProtocol_no
+
+/-- info: 'CSD.RecordLayer.chainCalibrated_iff_chainHolds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainCalibrated_iff_chainHolds
+
+/-- info: 'CSD.RecordLayer.chainHolds_chainStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainHolds_chainStep
+
+/-- info: 'CSD.RecordLayer.chainHolds_registerChain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainHolds_registerChain
+
+/-- info: 'CSD.RecordLayer.chainCalibrated_registerChain_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainCalibrated_registerChain_iff
+
+/-- info: 'CSD.RecordLayer.supportSubmodule_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.supportSubmodule_ne_top
+
+/-- info: 'CSD.RecordLayer.compl_ne_univ_of_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.compl_ne_univ_of_nonempty
+
+/-- info: 'CSD.RecordLayer.expectation_bitProj_rep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_bitProj_rep
+
+/-- info: 'CSD.RecordLayer.rep_mem_supportSubmodule_of_expectation_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rep_mem_supportSubmodule_of_expectation_eq_one
+
+/-- info: 'CSD.RecordLayer.rep_mem_supportSubmodule_compl_of_expectation_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rep_mem_supportSubmodule_compl_of_expectation_eq_zero
+
+/-- info: 'CSD.RecordLayer.arenaVolume_fst_subspaceRays' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaVolume_fst_subspaceRays
+
+/-- info: 'CSD.RecordLayer.arenaVolume_preimage_null' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaVolume_preimage_null
+
+/-- info: 'CSD.RecordLayer.arenaVolume_holdsOne_after_null' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaVolume_holdsOne_after_null
+
+/-- info: 'CSD.RecordLayer.arenaVolume_holdsZero_after_null' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaVolume_holdsZero_after_null
+
+/-- info: 'CSD.RecordLayer.zero_notMem_factorYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.zero_notMem_factorYes
+
+/-- info: 'CSD.RecordLayer.factorYes_ne_univ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.factorYes_ne_univ
+
+/-- info: 'CSD.RecordLayer.arenaVolume_chainCalibrated_after_null' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaVolume_chainCalibrated_after_null
+
+/-- info: 'CSD.RecordLayer.arenaVolume_chainCalibrated_null' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaVolume_chainCalibrated_null
+
 end CSD.Tests.AxiomAudit
