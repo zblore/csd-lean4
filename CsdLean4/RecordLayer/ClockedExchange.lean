@@ -60,8 +60,9 @@ pointer is assumed ready and no carrier is excluded.
   The time of the run is `m`.
 * **The laps are counted from outside.** The window opens again in every lap. The one energy
   stops nothing after lap `m`: at `t = m` the exchange is finished, and for `|t − m| ≤ 1/12`
-  nothing moves the carrier and pointer; after that the exchange goes on. A lap counter inside
-  the arena is not built.
+  nothing moves the carrier and pointer; after that the exchange goes on.
+  `RecordLayer/LapCounter.lean` counts the laps with a second clock torus, and proves that no
+  energy of the arena stops a stage for good.
 * **One stage.** The detector and the two exchanges are not put on one clock in sequence. With
   their windows at different angles of one clock they would alternate in slices, which is not
   the protocol, since their flows do not commute.

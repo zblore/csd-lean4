@@ -729,6 +729,7 @@ public import CsdLean4.RecordLayer.ChainHistories
 public import CsdLean4.RecordLayer.TwoPointerRepeat
 public import CsdLean4.RecordLayer.ClockedDetector
 public import CsdLean4.RecordLayer.ClockedExchange
+public import CsdLean4.RecordLayer.LapCounter
 public import CsdLean4.RecordLayer.TowerChain
 public import CsdLean4.RecordLayer.RecordControlledChain
 public import CsdLean4.RecordLayer.TowerChainVolume

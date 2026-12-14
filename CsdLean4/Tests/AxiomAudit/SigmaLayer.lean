@@ -30723,6 +30723,32 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.measurePreserving_clockedExchangeFlow
 
+-- RecordLayer/LapCounter.lean (#445, Task 4: the laps counted inside, and no stop for good)
+
+/-- info: 'CSD.RecordLayer.ae_eq_of_eventually_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ae_eq_of_eventually_eq
+
+/-- info: 'CSD.RecordLayer.tower_ae_eq_of_eventually_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tower_ae_eq_of_eventually_eq
+
+/-- info: 'CSD.RecordLayer.clockEnergy_quarter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockEnergy_quarter
+
+/-- info: 'CSD.RecordLayer.counterFlow_fst_at_lap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.counterFlow_fst_at_lap
+
+/-- info: 'CSD.RecordLayer.countedExchangeFlow_done' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.countedExchangeFlow_done
+
+/-- info: 'CSD.RecordLayer.countedExchangeFlow_idle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.countedExchangeFlow_idle
+
 -- RecordLayer/TowerChain.lean (#445, Task 4: the chain on one arena)
 
 /-- info: 'CSD.RecordLayer.towerRun_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
