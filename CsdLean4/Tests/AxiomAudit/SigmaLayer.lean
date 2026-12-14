@@ -30507,6 +30507,26 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.threeQubit_resetHistory_yesCount
 
+/-- info: 'CSD.RecordLayer.goodAngles_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.goodAngles_subset
+
+/-- info: 'CSD.RecordLayer.measurableSet_goodAngles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurableSet_goodAngles
+
+/-- info: 'CSD.RecordLayer.mem_goodAngles_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_goodAngles_iff
+
+/-- info: 'CSD.RecordLayer.volume_goodAngles_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_goodAngles_ge
+
+/-- info: 'CSD.RecordLayer.volume_resetOutside_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_resetOutside_ge
+
 -- RecordLayer/FirstLink (#445 Task 5, the flows are measure preserving)
 /-- info: 'CSD.RecordLayer.measurePreserving_arena_hamiltonianFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

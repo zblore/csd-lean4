@@ -43,6 +43,9 @@ out by `n` intervals (`resetHistory_iff`), and its volume is the length of that 
 the relative frequency of `Yes` is the weight to within `1/n`, without exception and without
 fluctuation.
 
+**How many starts.** At least the fraction `1 − 2 n ε / L` of the ready pointers have all `n`
+runs outside their corridors (`volume_resetOutside_ge`).
+
 ## Main results
 
 * `resetRun`, ★★ `resetRun_spec`.
@@ -50,6 +53,8 @@ fluctuation.
   ★★★ `resetHistory_iff`.
 * `yesCount`, `resetAngles_final`, ★★★ `resetHistory_yesCount`.
 * ★★★ `volume_resetHistory`, ★★ `volume_resetHistory_yes_yes`.
+* `goodAngles`, `mem_goodAngles_iff`, ★★ `volume_goodAngles_ge`,
+  ★★★ `volume_resetOutside_ge`.
 * `threeQubit_resetHistory_yesCount`.
 
 ## Exact scope
@@ -58,9 +63,12 @@ fluctuation.
   outside the corridor; the histories with a run in its corridor are not described.
 * **The carrier is calibrated at the start**: the measured factor holds `p`, the register of
   `1` holds `1`, the register of `0` holds `0`. The reset of `PointerReset.lean` needs this.
-* **The count statement is about realised histories.** It does not say how large their volume
-  is. All `n` runs outside their corridors needs the turning angle to avoid `n` corridors; for
-  `n` large against `L / ε` no start may do so. That volume is not computed here.
+* **The count statement is about realised histories.** Their volume is bounded below: at least
+  `(L − 2 n ε) / 32` of the `L / 32` of ready pointers have all `n` runs outside their
+  corridors (`volume_resetOutside_ge`), because in the turned angle each run removes at most
+  the two ends of the circle. The bound is empty for `n ≥ L / (2ε)`. The exact volume, and
+  whether any start survives for larger `n`, depend on the arithmetic of `p` and are not
+  computed.
 * **The weight is the detector's.** The turn `L p` comes from the detector's calibration
   (UA-24), which is assumed. The weight is not derived.
 * The joint law is given as the length of a set cut out by `n` intervals. Its value is computed
@@ -352,6 +360,188 @@ theorem volume_resetHistory_yes_yes (hL0 : 0 < L) (hL : L < 1 / 8) (hε0 : 0 < �
     ← ENNReal.ofReal_mul (by norm_num)]
   congr 1
   ring
+
+/-! ### The starts whose runs all avoid their corridors -/
+
+/-- **The first angles from which `n` runs with the reset pointer are all outside their
+corridors**, when the measured weight is `p`. -/
+def goodAngles (L ε p : ℝ) : ℕ → Set ℝ
+  | 0 => Ioc 0 L
+  | n + 1 => {θ | (θ ∈ Ioc (L * (1 - p) + ε) L ∧ θ + L * p - L ∈ goodAngles L ε p n)
+      ∨ (θ ∈ Ioc 0 (L * (1 - p) - ε) ∧ θ + L * p ∈ goodAngles L ε p n)}
+
+theorem goodAngles_subset (hL0 : 0 < L) (hε0 : 0 < ε) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
+    ∀ n, goodAngles L ε p n ⊆ Ioc 0 L
+  | 0 => subset_rfl
+  | n + 1 => by
+    have h1 : 0 ≤ L * (1 - p) := mul_nonneg hL0.le (sub_nonneg.2 hp1)
+    have h2 : L * (1 - p) ≤ L := by nlinarith
+    rintro θ (⟨hy, -⟩ | ⟨hn, -⟩)
+    · exact ⟨by linarith [hy.1], hy.2⟩
+    · exact ⟨hn.1, by linarith [hn.2]⟩
+
+theorem measurableSet_goodAngles (L ε p : ℝ) : ∀ n, MeasurableSet (goodAngles L ε p n)
+  | 0 => measurableSet_Ioc
+  | n + 1 => by
+    have hf : Measurable fun θ : ℝ => θ + L * p - L := (measurable_id.add_const _).sub_const _
+    have hg : Measurable fun θ : ℝ => θ + L * p := measurable_id.add_const _
+    exact (measurableSet_Ioc.inter (hf (measurableSet_goodAngles L ε p n))).union
+      (measurableSet_Ioc.inter (hg (measurableSet_goodAngles L ε p n)))
+
+/-- The angles from which `n` runs are all outside their corridors are the ready angles that
+realise some list of outcomes. -/
+theorem mem_goodAngles_iff (hL0 : 0 < L) (hε0 : 0 < ε) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
+    ∀ (n : ℕ) (θ : ℝ), θ ∈ goodAngles L ε p n
+      ↔ θ ∈ Ioc 0 L ∧ ∃ b : Fin n → Bool, θ ∈ resetAngles L ε p n b
+  | 0, θ => ⟨fun h => ⟨h, fun i => i.elim0, trivial⟩, And.left⟩
+  | n + 1, θ => by
+    have h1 : 0 ≤ L * (1 - p) := mul_nonneg hL0.le (sub_nonneg.2 hp1)
+    have h2 : 0 ≤ L * p := mul_nonneg hL0.le hp0
+    have h3 : L * p ≤ L := by nlinarith
+    constructor
+    · intro hθ
+      refine ⟨goodAngles_subset hL0 hε0 hp0 hp1 (n + 1) hθ, ?_⟩
+      rcases hθ with ⟨hy, hr⟩ | ⟨hn, hr⟩
+      · obtain ⟨-, b', hb'⟩ := (mem_goodAngles_iff hL0 hε0 hp0 hp1 n _).1 hr
+        have h0 : (Fin.cons (α := fun _ => Bool) true b' : Fin (n + 1) → Bool) 0 = true := rfl
+        have ht : Fin.tail (Fin.cons (α := fun _ => Bool) true b' : Fin (n + 1) → Bool) = b' :=
+          Fin.tail_cons _ _
+        refine ⟨Fin.cons (α := fun _ => Bool) true b', ?_, ?_⟩
+        · rw [h0]
+          exact hy
+        · rw [h0, ht]
+          exact hb'
+      · obtain ⟨-, b', hb'⟩ := (mem_goodAngles_iff hL0 hε0 hp0 hp1 n _).1 hr
+        have h0 : (Fin.cons (α := fun _ => Bool) false b' : Fin (n + 1) → Bool) 0 = false := rfl
+        have ht : Fin.tail (Fin.cons (α := fun _ => Bool) false b' : Fin (n + 1) → Bool) = b' :=
+          Fin.tail_cons _ _
+        refine ⟨Fin.cons (α := fun _ => Bool) false b', ?_, ?_⟩
+        · rw [h0]
+          exact hn
+        · rw [h0, ht]
+          show θ + L * p - 0 ∈ resetAngles L ε p n b'
+          rw [sub_zero]
+          exact hb'
+    · rintro ⟨-, b, hb1, hb2⟩
+      cases hb : b 0
+      · rw [hb] at hb1 hb2
+        have hb1' : θ ∈ Ioc 0 (L * (1 - p) - ε) := hb1
+        have hb2' : θ + L * p ∈ resetAngles L ε p n (Fin.tail b) := by
+          have h : θ + L * p - 0 ∈ resetAngles L ε p n (Fin.tail b) := hb2
+          rwa [sub_zero] at h
+        exact Or.inr ⟨hb1', (mem_goodAngles_iff hL0 hε0 hp0 hp1 n _).2
+          ⟨⟨by linarith [hb1'.1], by linarith [hb1'.2]⟩, Fin.tail b, hb2'⟩⟩
+      · rw [hb] at hb1 hb2
+        have hb1' : θ ∈ Ioc (L * (1 - p) + ε) L := hb1
+        have hb2' : θ + L * p - L ∈ resetAngles L ε p n (Fin.tail b) := hb2
+        exact Or.inl ⟨hb1', (mem_goodAngles_iff hL0 hε0 hp0 hp1 n _).2
+          ⟨⟨by linarith [hb1'.1], by linarith [hb1'.2]⟩, Fin.tail b, hb2'⟩⟩
+
+/-- ★★ **Each run removes at most the two ends of the circle.** In the turned angle the
+corridor is at the seam: the angles that survive one more run are, up to a translation, the
+surviving angles that are not within `ε` of an end of `(0, L]`. So their length is at least
+`L − 2 n ε`. -/
+theorem volume_goodAngles_ge (hL0 : 0 < L) (hε0 : 0 < ε) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
+    ∀ n : ℕ, ENNReal.ofReal (L - 2 * n * ε) ≤ volume (goodAngles L ε p n)
+  | 0 => by
+    show ENNReal.ofReal (L - 2 * ((0 : ℕ) : ℝ) * ε) ≤ volume (Ioc 0 L)
+    rw [Real.volume_Ioc]
+    exact ENNReal.ofReal_le_ofReal (by simp)
+  | n + 1 => by
+    have ih := volume_goodAngles_ge hL0 hε0 hp0 hp1 n
+    have hGm := measurableSet_goodAngles L ε p n
+    have hGs := goodAngles_subset hL0 hε0 hp0 hp1 n
+    have hYm : MeasurableSet ((fun θ : ℝ => θ + (L * p - L)) ⁻¹'
+        (goodAngles L ε p n ∩ Ioc ε (L * p))) :=
+      (measurable_id.add_const _) (hGm.inter measurableSet_Ioc)
+    have hNm : MeasurableSet ((fun θ : ℝ => θ + L * p) ⁻¹'
+        (goodAngles L ε p n ∩ Ioc (L * p) (L - ε))) :=
+      (measurable_id.add_const _) (hGm.inter measurableSet_Ioc)
+    have hsub : ((fun θ : ℝ => θ + (L * p - L)) ⁻¹' (goodAngles L ε p n ∩ Ioc ε (L * p)))
+        ∪ ((fun θ : ℝ => θ + L * p) ⁻¹' (goodAngles L ε p n ∩ Ioc (L * p) (L - ε)))
+        ⊆ goodAngles L ε p (n + 1) := by
+      rintro θ (⟨hG, hI⟩ | ⟨hG, hI⟩)
+      · have hG' : θ + (L * p - L) ∈ goodAngles L ε p n := hG
+        have hI' : θ + (L * p - L) ∈ Ioc ε (L * p) := hI
+        refine Or.inl ⟨⟨by linarith [hI'.1], by linarith [hI'.2]⟩, ?_⟩
+        rw [show θ + L * p - L = θ + (L * p - L) by ring]
+        exact hG'
+      · have hG' : θ + L * p ∈ goodAngles L ε p n := hG
+        have hI' : θ + L * p ∈ Ioc (L * p) (L - ε) := hI
+        exact Or.inr ⟨⟨by linarith [hI'.1], by linarith [hI'.2]⟩, hG'⟩
+    have hdisj : Disjoint
+        ((fun θ : ℝ => θ + (L * p - L)) ⁻¹' (goodAngles L ε p n ∩ Ioc ε (L * p)))
+        ((fun θ : ℝ => θ + L * p) ⁻¹' (goodAngles L ε p n ∩ Ioc (L * p) (L - ε))) :=
+      Set.disjoint_left.2 fun θ hy hn => by
+        have h1 : ε < θ + (L * p - L) := hy.2.1
+        have h2 : θ + L * p ≤ L - ε := hn.2.2
+        linarith
+    have hcover : goodAngles L ε p n ∩ Ioc ε (L - ε)
+        ⊆ (goodAngles L ε p n ∩ Ioc ε (L * p))
+          ∪ (goodAngles L ε p n ∩ Ioc (L * p) (L - ε)) := by
+      rintro θ ⟨hG, hI⟩
+      rcases le_or_gt θ (L * p) with h | h
+      · exact Or.inl ⟨hG, hI.1, h⟩
+      · exact Or.inr ⟨hG, h, hI.2⟩
+    have hrest : goodAngles L ε p n \ Ioc ε (L - ε) ⊆ Ioc 0 ε ∪ Ioc (L - ε) L := by
+      rintro θ ⟨hG, hI⟩
+      have h0 := hGs hG
+      rcases le_or_gt θ ε with h | h
+      · exact Or.inl ⟨h0.1, h⟩
+      · exact Or.inr ⟨lt_of_not_ge fun hle => hI ⟨h, hle⟩, h0.2⟩
+    have hvrest : volume (goodAngles L ε p n \ Ioc ε (L - ε)) ≤ ENNReal.ofReal (2 * ε) := by
+      refine (measure_mono hrest).trans ((measure_union_le _ _).trans ?_)
+      rw [Real.volume_Ioc, Real.volume_Ioc, show (2 : ℝ) * ε = ε + ε by ring,
+        ENNReal.ofReal_add hε0.le hε0.le]
+      refine add_le_add (ENNReal.ofReal_le_ofReal (by linarith))
+        (ENNReal.ofReal_le_ofReal (by linarith))
+    have hstep : volume (goodAngles L ε p n ∩ Ioc ε (L - ε))
+        ≤ volume (goodAngles L ε p (n + 1)) := by
+      refine le_trans ?_ (measure_mono hsub)
+      rw [measure_union hdisj hNm, measure_preimage_add_right, measure_preimage_add_right]
+      exact (measure_mono hcover).trans (measure_union_le _ _)
+    have hsplit := measure_inter_add_sdiff (μ := (volume : Measure ℝ)) (goodAngles L ε p n)
+      (measurableSet_Ioc (a := ε) (b := L - ε))
+    have hle : volume (goodAngles L ε p n)
+        ≤ volume (goodAngles L ε p (n + 1)) + ENNReal.ofReal (2 * ε) := by
+      rw [← hsplit]
+      exact add_le_add hstep hvrest
+    rw [show L - 2 * ((n + 1 : ℕ) : ℝ) * ε = L - 2 * n * ε - 2 * ε by push_cast; ring,
+      ENNReal.ofReal_sub _ (by linarith : (0 : ℝ) ≤ 2 * ε), tsub_le_iff_right]
+    exact ih.trans hle
+
+/-- ★★★ **At least the fraction `1 − 2 n ε / L` of the ready pointers have all `n` runs with
+the reset pointer outside their corridors.** The pointers that realise some list of `n + 1`
+outcomes have volume at least `(L − 2 (n + 1) ε) / 32`; the ready pointers have volume
+`L / 32`. -/
+theorem volume_resetOutside_ge (hL0 : 0 < L) (hL : L < 1 / 8) (hε0 : 0 < ε) (hε : ε < L)
+    (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (n : ℕ) (s : ChainState) (h : ChainHolds ![p, 1, 0] s) :
+    ENNReal.ofReal ((L - 2 * ((n + 1 : ℕ) : ℝ) * ε) / 32)
+      ≤ volume {q : KTorus | ∃ b, resetHistory L ε (n + 1) s q b} := by
+  have hset : {q : KTorus | ∃ b, resetHistory L ε (n + 1) s q b}
+      = (rep ⁻¹' goodAngles L ε p (n + 1)) ×ˢ (rep ⁻¹' Ioc (0 : ℝ) (1 / 32)) := by
+    ext q
+    show (∃ b, resetHistory L ε (n + 1) s q b)
+      ↔ rep q.1 ∈ goodAngles L ε p (n + 1) ∧ rep q.2 ∈ Ioc (0 : ℝ) (1 / 32)
+    constructor
+    · rintro ⟨b, hb⟩
+      obtain ⟨hθ, h2⟩ := (resetHistory_iff hL0 hL hε0 hε (n + 1) s q b h).1 hb
+      exact ⟨(mem_goodAngles_iff hL0 hε0 hp0 hp1 (n + 1) _).2
+        ⟨resetAngles_subset hL0 hε0 hp0 hp1 n b hθ, b, hθ⟩, h2 (Nat.succ_pos n)⟩
+    · rintro ⟨hθ, h2⟩
+      obtain ⟨-, b, hb⟩ := (mem_goodAngles_iff hL0 hε0 hp0 hp1 (n + 1) _).1 hθ
+      exact ⟨b, (resetHistory_iff hL0 hL hε0 hε (n + 1) s q b h).2 ⟨hb, fun _ => h2⟩⟩
+  have hsub : goodAngles L ε p (n + 1) ⊆ Ioc (0 : ℝ) 1 := fun θ hθ => by
+    have h0 := goodAngles_subset hL0 hε0 hp0 hp1 (n + 1) hθ
+    exact ⟨h0.1, by linarith [h0.2]⟩
+  rw [hset, Measure.volume_eq_prod, Measure.prod_prod,
+    volume_rep_preimage (measurableSet_goodAngles L ε p (n + 1)),
+    Set.inter_eq_self_of_subset_left hsub,
+    volume_rep_preimage_Ioc le_rfl (by norm_num : (1 / 32 : ℝ) ≤ 1), sub_zero,
+    show (L - 2 * ((n + 1 : ℕ) : ℝ) * ε) / 32 = (L - 2 * ((n + 1 : ℕ) : ℝ) * ε) * (1 / 32) by
+      ring,
+    ENNReal.ofReal_mul' (by norm_num : (0 : ℝ) ≤ 1 / 32)]
+  exact mul_le_mul_left (volume_goodAngles_ge hL0 hε0 hp0 hp1 (n + 1)) _
 
 end Reset
 
