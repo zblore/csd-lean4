@@ -56,7 +56,8 @@ it is the chain of `TowerChain.lean` (`fixedChain_eq_chainOnTower`).
 * **Forward times.** The locality theorem used is for times `≥ 0`; the durations `L` and `π`
   are.
 * Still `3 (n + 1)` flows in sequence, switched from outside. What is fixed in advance is each
-  flow's energy, not the switching.
+  flow's energy, not the switching. `RecordLayer/ClockedChain.lean` puts the switching inside:
+  the chain is the time-`1` map of one energy with two clock tori.
 * The first run needs no control: its roles are the starting roles.
 * No measure statement here; see `RecordLayer/TowerChainVolume.lean`.
 * The detector's calibration (UA-24) is assumed. The weight is not derived.

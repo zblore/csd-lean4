@@ -65,9 +65,10 @@ not see the size of the exchanges' energies. The time-`1` map of the one energy 
 * **The pointer's second angle is ready**, `θ₂ ∈ (0, 1/32]`, as for the detector on a clock.
   The first angle is not restricted, and no carrier is excluded.
 * **One run of the protocol.** The chain of `n + 1` runs with its record-controlled energies is
-  not put on a clock here.
+  in `RecordLayer/ClockedChain.lean`.
 * **Three stages.** `seqFlow_one` is for three stage energies of any compact symplectic arena;
-  the number three is fixed by the windows.
+  the number three is fixed by the windows. `RecordLayer/ClockedSequence.lean` has any number
+  of stages.
 * The clocks' starts are given by real lifts of their angles. The starts that meet the budgets
   have positive volume; that volume is not computed.
 * The detector's calibration (UA-24) is assumed in the reading of the record, as before. The
