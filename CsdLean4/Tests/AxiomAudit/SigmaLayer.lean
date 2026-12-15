@@ -31641,4 +31641,37 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.exists_fresh_reset_threeQubit
 
+-- RecordLayer/FreshResetSecondRun.lean (#445, Task 5: second run after a fresh reset)
+/-- info: 'CSD.RecordLayer.binaryYesStarts_inter_prod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryYesStarts_inter_prod
+
+/-- info: 'CSD.RecordLayer.binaryNoStarts_inter_prod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryNoStarts_inter_prod
+
+/-- info: 'CSD.RecordLayer.kMuL_branch_then_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kMuL_branch_then_yes
+
+/-- info: 'CSD.RecordLayer.kMuL_branch_then_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kMuL_branch_then_no
+
+/-- info: 'CSD.RecordLayer.setLIntegral_one_sub_le_of_half_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.setLIntegral_one_sub_le_of_half_le
+
+/-- info: 'CSD.RecordLayer.setLIntegral_le_one_sub_of_le_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.setLIntegral_le_one_sub_of_le_half
+
+/-- info: 'CSD.RecordLayer.exists_fresh_reset_second_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_fresh_reset_second_run
+
+/-- info: 'CSD.RecordLayer.exists_fresh_reset_second_run_threeQubit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_fresh_reset_second_run_threeQubit
+
 end CSD.Tests.AxiomAudit

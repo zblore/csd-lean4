@@ -53,8 +53,8 @@ ready pointer, up to volume zero.
 * The hypothesis is a flip of the carriers. It needs `P` and `1 − P` of the same rank. The
   instance is the system with two registers.
 * After this reset the carrier holds the record (`p > 1/2` after `Yes`), as
-  `fresh_reset_two_branches` says it must. What a second run reads from such carriers is not
-  computed here.
+  `fresh_reset_two_branches` says it must. What a second run reads from such carriers is in
+  `RecordLayer/FreshResetSecondRun.lean`.
 * The detector's calibration (UA-24) is assumed. The weight is not derived.
 
 ## References
