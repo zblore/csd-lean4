@@ -50,8 +50,8 @@ pointers by the factor `1 / p`.
   invertible.
 * Nothing is claimed for a reset that stretches the pointer's volume at a fixed carrier. The
   arena's volume is preserved by every flow, so such a reset must compress the carriers in
-  exchange. That reset is not built and is not excluded, and the carrier volume it would use is
-  not computed here.
+  exchange. That reset is not built and is not excluded. The carrier volume it must use is
+  computed in `RecordLayer/FreshPointerPrice.lean` (`fresh_reset_price`).
 * The statement is for the `Yes` pointers. The same general statement applies to the `No`
   pointers with `1 − p`.
 * The detector's calibration (UA-24) is assumed. The weight is not derived.

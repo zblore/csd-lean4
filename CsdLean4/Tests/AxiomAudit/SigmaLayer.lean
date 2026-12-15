@@ -31507,4 +31507,45 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.clockedStage_shut_le
 
+-- RecordLayer/FreshPointerPrice.lean (#445, Task 5: carrier volume a fresh pointer costs)
+/-- info: 'CSD.RecordLayer.map_restrict_eq_restrict_image' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.map_restrict_eq_restrict_image
+
+/-- info: 'CSD.RecordLayer.measure_inter_preimage_compl_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measure_inter_preimage_compl_eq_zero
+
+/-- info: 'CSD.RecordLayer.fresh_reset_carrier_set' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fresh_reset_carrier_set
+
+/-- info: 'CSD.RecordLayer.fresh_reset_two_branches' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fresh_reset_two_branches
+
+/-- info: 'CSD.RecordLayer.measurableSet_binaryYesStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurableSet_binaryYesStarts
+
+/-- info: 'CSD.RecordLayer.measurableSet_binaryNoStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurableSet_binaryNoStarts
+
+/-- info: 'CSD.RecordLayer.disjoint_binaryYesStarts_binaryNoStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.disjoint_binaryYesStarts_binaryNoStarts
+
+/-- info: 'CSD.RecordLayer.kMuL_binaryYesStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kMuL_binaryYesStarts
+
+/-- info: 'CSD.RecordLayer.kMuL_binaryNoStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kMuL_binaryNoStarts
+
+/-- info: 'CSD.RecordLayer.fresh_reset_price' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fresh_reset_price
+
 end CSD.Tests.AxiomAudit
