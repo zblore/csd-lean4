@@ -31445,4 +31445,37 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.fixedLappedChainFlow_one_zero
 
+-- RecordLayer/RecordVolume.lean (#445, Tasks 4 and 5: the volume of all starts ending with given records)
+/-- info: 'CSD.RecordLayer.volume_recordWindow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_recordWindow
+
+/-- info: 'CSD.RecordLayer.measurableSet_recordWindow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurableSet_recordWindow
+
+/-- info: 'CSD.RecordLayer.recordSet_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.recordSet_eq
+
+/-- info: 'CSD.RecordLayer.measurableSet_recordSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurableSet_recordSet
+
+/-- info: 'CSD.RecordLayer.towerVolume_recordSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerVolume_recordSet
+
+/-- info: 'CSD.RecordLayer.towerVolume_records_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerVolume_records_all
+
+/-- info: 'CSD.RecordLayer.towerVolume_records_all_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerVolume_records_all_eq
+
+/-- info: 'CSD.RecordLayer.towerVolume_records_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerVolume_records_split
+
 end CSD.Tests.AxiomAudit

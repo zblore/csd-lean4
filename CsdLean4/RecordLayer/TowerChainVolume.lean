@@ -75,9 +75,10 @@ them.
   are not described.
 * **The starts that realise `b` are not all the starts that end with the records `b`.** They
   are those that are also ready and have the runs before the last outside their corridors.
-  The other starts that end with the records `b` are not counted: no volume is given for the
-  starts that are not ready, and for a start with an earlier run in its corridor nothing is
-  proved about the records.
+  The other starts that end with the records `b` are not counted here: no volume is given for
+  the starts that are not ready, and for a start with an earlier run in its corridor nothing is
+  proved about the records. `RecordVolume.lean` counts all the starts that end with the
+  records `b` together: `towerVolume univ · (L − ε)ⁿ⁺¹`, the same for every `b`.
 * `record_yes_of_not_ready` is for one torus and the record `Yes`.
 * The detector's calibration (UA-24) is assumed throughout. The weight `e(x)` is not derived.
 * Three qubits, `N = 7`.
