@@ -741,6 +741,7 @@ public import CsdLean4.RecordLayer.PointerReset
 public import CsdLean4.RecordLayer.ResetChain
 public import CsdLean4.RecordLayer.BinaryMeasurementTradeoff
 public import CsdLean4.RecordLayer.BinaryPreparationGap
+public import CsdLean4.RecordLayer.RepeatFailureRate
 public import CsdLean4.RecordLayer.RegisterChain
 public import CsdLean4.RecordLayer.RegisterFromRecord
 public import CsdLean4.RecordLayer.RepeatableBinaryInstance

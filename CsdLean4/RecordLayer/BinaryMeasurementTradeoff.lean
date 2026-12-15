@@ -54,7 +54,9 @@ the fraction `R_ε(q)` of its ready pairs (`volume_freshYes`). The repeat **fail
 * **Calibrated.** The first `Yes` fraction equals `⟨P⟩` because the ready pointer pairs are
   uniform on a rectangle and the ramp has slope `1` there (UA-24); the registers hold `1` and `0`
   on entry. Neither calibration is derived. The weight is not derived here: Posit 1 stands.
-* **Not proved.** The positive lower bound has no rate: it is `> 0`, not `≥ c ε`. The obstruction
+* **Not proved.** The positive lower bound has no rate here: it is `> 0`, not `≥ c ε`
+  (`RepeatFailureRate.lean` supplies it for the system with two registers: the failure volume
+  is exactly `ε / 32`, and at most `ε / 32` for the whole family). The obstruction
   is for this family and, through `ContinuousRepeatability.lean`, for any continuous response on
   a connected space; it is not a statement about every conceivable apparatus. The repeat is a
   fresh pointer on a second copy of the arena.

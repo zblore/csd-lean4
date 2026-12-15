@@ -31355,4 +31355,77 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.towerVolume_history_fraction
 
+-- RecordLayer/RepeatFailureRate.lean (#445, Task 6: the rate of the repeat failure)
+/-- info: 'CSD.RecordLayer.exchangeCtrl_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exchangeCtrl_mem_Ioo
+
+/-- info: 'CSD.RecordLayer.exp_neg_pi_mul_I_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exp_neg_pi_mul_I_ne
+
+/-- info: 'CSD.RecordLayer.expectation_bitProj_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_bitProj_pos
+
+/-- info: 'CSD.RecordLayer.expectation_bitProj_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_bitProj_lt_one
+
+/-- info: 'CSD.RecordLayer.eq_zero_of_expectation_bitProj_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eq_zero_of_expectation_bitProj_eq_zero
+
+/-- info: 'CSD.RecordLayer.exchangeUnitary_smul_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exchangeUnitary_smul_mk
+
+/-- info: 'CSD.RecordLayer.repeatProtocol_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.repeatProtocol_fst
+
+/-- info: 'CSD.RecordLayer.expectation_repeatProtocol_of_ctrl_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_repeatProtocol_of_ctrl_one
+
+/-- info: 'CSD.RecordLayer.expectation_repeatProtocol_of_ctrl_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_repeatProtocol_of_ctrl_zero
+
+/-- info: 'CSD.RecordLayer.repeatFailure_subset_rise' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.repeatFailure_subset_rise
+
+/-- info: 'CSD.RecordLayer.volume_repeatFailure_le_rise' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_repeatFailure_le_rise
+
+/-- info: 'CSD.RecordLayer.volume_repPreimage_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_repPreimage_Ioo
+
+/-- info: 'CSD.RecordLayer.mem_regOff_or' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_regOff_or
+
+/-- info: 'CSD.RecordLayer.expectation_regOff_regRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_regOff_regRay
+
+/-- info: 'CSD.RecordLayer.expectation_partialExchange_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_partialExchange_mem_Ioo
+
+/-- info: 'CSD.RecordLayer.repeatResponse_mem_Ioo_threeQubit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.repeatResponse_mem_Ioo_threeQubit
+
+/-- info: 'CSD.RecordLayer.repeatFailure_threeQubit_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.repeatFailure_threeQubit_eq
+
+/-- info: 'CSD.RecordLayer.volume_repeatFailure_threeQubit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_repeatFailure_threeQubit
+
 end CSD.Tests.AxiomAudit
