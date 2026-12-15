@@ -47,8 +47,9 @@ The reset uses up carrier volume equal to all of `K`, split in the mean weights.
 
 ## Exact scope
 
-* This is a necessary condition. No reset that gives a pointer as good as new is built here, and
-  it is not proved that one exists among the flows of this corpus.
+* This is a necessary condition. A volume-preserving reset that meets it is built in
+  `RecordLayer/FreshReset.lean` (`exists_fresh_reset`); that reset is not a flow, and it is not
+  proved that one exists among the flows of this corpus.
 * `Φ` is a measurable equivalence that preserves `μ_FS ⊗ vol`. Invertibility is used.
 * "As good as new" is the product form above, with the same ready pairs `R` in both branches.
   Nothing is claimed for a reset that sends the two branches to different pointer sets, or that

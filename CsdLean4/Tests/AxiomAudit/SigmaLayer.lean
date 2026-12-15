@@ -31548,4 +31548,97 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.fresh_reset_price
 
+-- RecordLayer/FreshReset.lean (#445, Task 5: a reset that gives a fresh pointer)
+/-- info: 'CSD.RecordLayer.swapOn_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapOn_of_mem
+
+/-- info: 'CSD.RecordLayer.swapOn_of_notMem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapOn_of_notMem
+
+/-- info: 'CSD.RecordLayer.swapOn_swapOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapOn_swapOn
+
+/-- info: 'CSD.RecordLayer.measurable_swapOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurable_swapOn
+
+/-- info: 'CSD.RecordLayer.measurePreserving_swapOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_swapOn
+
+/-- info: 'CSD.RecordLayer.map_restrict_eq_prod_of_ae_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.map_restrict_eq_prod_of_ae_eq
+
+/-- info: 'CSD.RecordLayer.reflectMap_reflectMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reflectMap_reflectMap
+
+/-- info: 'CSD.RecordLayer.measurePreserving_reflectMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_reflectMap
+
+/-- info: 'CSD.RecordLayer.rep_coe_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rep_coe_sub
+
+/-- info: 'CSD.RecordLayer.measurableSet_swapSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurableSet_swapSet
+
+/-- info: 'CSD.RecordLayer.reflectMap_mem_swapSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reflectMap_mem_swapSet
+
+/-- info: 'CSD.RecordLayer.mem_binaryYesStarts_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_binaryYesStarts_iff
+
+/-- info: 'CSD.RecordLayer.mem_binaryNoStarts_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_binaryNoStarts_iff
+
+/-- info: 'CSD.RecordLayer.swapOn_mem_binaryYesStarts_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapOn_mem_binaryYesStarts_iff
+
+/-- info: 'CSD.RecordLayer.swapOn_mem_binaryNoStarts_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapOn_mem_binaryNoStarts_iff
+
+/-- info: 'CSD.RecordLayer.kMuL_graph_null' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kMuL_graph_null
+
+/-- info: 'CSD.RecordLayer.exists_fresh_reset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_fresh_reset
+
+/-- info: 'CSD.RecordLayer.sysFlip_sysFlip' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sysFlip_sysFlip
+
+/-- info: 'CSD.RecordLayer.permUnitary_sysFlip_smul_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.permUnitary_sysFlip_smul_smul
+
+/-- info: 'CSD.RecordLayer.expectation_sysYes_sysFlip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_sysYes_sysFlip
+
+/-- info: 'CSD.RecordLayer.volume_sum_four_eq_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_sum_four_eq_half
+
+/-- info: 'CSD.RecordLayer.fsMeasure_sysYes_eq_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fsMeasure_sysYes_eq_half
+
+/-- info: 'CSD.RecordLayer.exists_fresh_reset_threeQubit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_fresh_reset_threeQubit
+
 end CSD.Tests.AxiomAudit
