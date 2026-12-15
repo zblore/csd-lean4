@@ -48,7 +48,8 @@ clock.
 * **Budgets, with `K = 3 (n + 1)` stages.** `|b₀| + 32 π / m < 1/16` for the inner clock;
   `|β₀| + 6 K m |b₀| < 1/16` and `|β₀| + 6 K L (3/32) < 1/16` for the outer clock. So `L` must
   be below `1 / (27 (n + 1))`: the duration of the detector shrinks as the chain grows, because
-  a window that is `K` times narrower is `K` times higher.
+  a window that is `K` times narrower is `K` times higher. `LappedChain.lean` removes this by
+  lapping the detectors too; the start of the inner clock then carries the dependence on `n`.
 * **Every pointer's second angle is ready**, `θ₂ ∈ (0, 1/32]`. First angles and the carrier are
   not restricted here.
 * **This is the chain with fixed energies**, `ctrlChain`. It is the chain whose energies are

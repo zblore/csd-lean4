@@ -31428,4 +31428,21 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.volume_repeatFailure_threeQubit
 
+-- RecordLayer/LappedChain.lean (#445, Task 4: the detector's duration free of the number of runs)
+/-- info: 'CSD.RecordLayer.lappedChainFlow_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lappedChainFlow_one
+
+/-- info: 'CSD.RecordLayer.lappedChainFlow_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lappedChainFlow_one_zero
+
+/-- info: 'CSD.RecordLayer.fixedLappedChainFlow_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fixedLappedChainFlow_one
+
+/-- info: 'CSD.RecordLayer.fixedLappedChainFlow_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fixedLappedChainFlow_one_zero
+
 end CSD.Tests.AxiomAudit
