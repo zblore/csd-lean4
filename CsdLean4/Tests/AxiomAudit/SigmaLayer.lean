@@ -31478,4 +31478,33 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.towerVolume_records_split
 
+-- RecordLayer/ClockRestBound.lean (#445, Task 4: how long a clocked stage can rest)
+/-- info: 'CSD.RecordLayer.abs_sub_lt_one_of_slope' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_sub_lt_one_of_slope
+
+/-- info: 'CSD.RecordLayer.abs_mul_window_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_mul_window_lt
+
+/-- info: 'CSD.RecordLayer.integral_le_mul_volume_support' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.integral_le_mul_volume_support
+
+/-- info: 'CSD.RecordLayer.abs_mul_exposure_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_mul_exposure_le
+
+/-- info: 'CSD.RecordLayer.volume_shut_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_shut_le
+
+/-- info: 'CSD.RecordLayer.abs_sub_mul_exposure_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_sub_mul_exposure_le
+
+/-- info: 'CSD.RecordLayer.clockedStage_shut_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockedStage_shut_le
+
 end CSD.Tests.AxiomAudit
