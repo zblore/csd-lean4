@@ -73,7 +73,8 @@ the protocol, the reset and their compositions.
   preserves the arena volume and is almost everywhere measurable. It is a statement about maps
   of one arena: a map that does not preserve the volume (one that discards part of the arena,
   or a selection of starts by a record) is not covered, and neither is the chain as a map of
-  the carrier with several pointer fibres, one per run.
+  the carrier with several pointer fibres, one per run. Selection by `n` records is in
+  `RecordLayer/RecordSelectedRegister.lean`.
 * Diagonal projectors only.
 * The detector's calibration (UA-24) is assumed throughout. The weight is not derived.
 

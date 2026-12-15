@@ -31674,4 +31674,49 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.exists_fresh_reset_second_run_threeQubit
 
+-- RecordLayer/RecordSelectedRegister.lean (#445, Task 5: register selected by n records)
+/-- info: 'CSD.RecordLayer.allYesStarts_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.allYesStarts_mono
+
+/-- info: 'CSD.RecordLayer.measurableSet_allYesStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurableSet_allYesStarts
+
+/-- info: 'CSD.RecordLayer.measurable_yesWeight_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurable_yesWeight_pow
+
+/-- info: 'CSD.RecordLayer.volume_allYesStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_allYesStarts
+
+/-- info: 'CSD.RecordLayer.volume_allYesStarts_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_allYesStarts_le
+
+/-- info: 'CSD.RecordLayer.le_volume_allYesStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_volume_allYesStarts
+
+/-- info: 'CSD.RecordLayer.volume_allYesStarts_far_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_allYesStarts_far_le
+
+/-- info: 'CSD.RecordLayer.tendsto_allYes_far_fraction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_allYes_far_fraction
+
+/-- info: 'CSD.RecordLayer.le_expectation_bitProj_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_expectation_bitProj_sdiff
+
+/-- info: 'CSD.RecordLayer.weight_sdiff_subset_nearSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.weight_sdiff_subset_nearSet
+
+/-- info: 'CSD.RecordLayer.tendsto_allYes_not_near_threeQubit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_allYes_not_near_threeQubit
+
 end CSD.Tests.AxiomAudit
