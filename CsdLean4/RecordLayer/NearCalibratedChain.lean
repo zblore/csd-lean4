@@ -53,7 +53,7 @@ their volume falls below any positive bound.
 * The bound `δ` is on the fraction of new pointers, for a first pointer outside the corridor.
   The first pointers in the corridor (volume at most `2ε / 32`) are not covered.
 * The volume of the nearly calibrated carriers is shown positive and shown to tend to `0`. Its
-  value and its rate in `δ` are not computed.
+  rate, `δ⁶` for the system with two registers, is in `RecordLayer/NearCalibratedRate.lean`.
 * The chain result needs every run outside its corridor; the volume of such lists is not
   computed.
 * Positivity needs one exactly calibrated carrier as a witness; it is exhibited for the roles

@@ -30420,6 +30420,76 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.exists_arenaVolume_chainNear_lt
 
+-- RecordLayer/NearCalibratedRate.lean (#445, Task 5: the rate of the nearly calibrated carriers)
+
+/-- info: 'CSD.RecordLayer.momentMap_permUnitary_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.momentMap_permUnitary_smul
+
+/-- info: 'CSD.RecordLayer.fsMeasure_perm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fsMeasure_perm
+
+/-- info: 'CSD.RecordLayer.fsMeasure_free_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fsMeasure_free_eq
+
+/-- info: 'CSD.RecordLayer.prod_ite_eq_mul_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prod_ite_eq_mul_pow
+
+/-- info: 'CSD.RecordLayer.fsMeasure_free_small_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fsMeasure_free_small_le
+
+/-- info: 'CSD.RecordLayer.le_fsMeasure_free_small' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_fsMeasure_free_small
+
+/-- info: 'CSD.RecordLayer.exists_perm_free_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_perm_free_last
+
+/-- info: 'CSD.RecordLayer.fsMeasure_allSmall_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fsMeasure_allSmall_le
+
+/-- info: 'CSD.RecordLayer.le_fsMeasure_sumSmall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_fsMeasure_sumSmall
+
+/-- info: 'CSD.RecordLayer.expectation_bitProj_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_bitProj_eq_sum
+
+/-- info: 'CSD.RecordLayer.nearSet_subset_allSmall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.nearSet_subset_allSmall
+
+/-- info: 'CSD.RecordLayer.sumSmall_subset_nearSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sumSmall_subset_nearSet
+
+/-- info: 'CSD.RecordLayer.fsMeasure_nearSet_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fsMeasure_nearSet_le
+
+/-- info: 'CSD.RecordLayer.le_fsMeasure_nearSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_fsMeasure_nearSet
+
+/-- info: 'CSD.RecordLayer.exists_factorYes_diff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_factorYes_diff
+
+/-- info: 'CSD.RecordLayer.fsMeasure_chainNear_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fsMeasure_chainNear_le
+
+/-- info: 'CSD.RecordLayer.le_fsMeasure_chainNear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_fsMeasure_chainNear
+
 -- RecordLayer/ChainHistories (#445 Task 5, the joint law of n runs)
 /-- info: 'CSD.RecordLayer.measurableSet_branchSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
