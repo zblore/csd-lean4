@@ -32224,4 +32224,105 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.selectFlow_one_selected
 
+-- RecordLayer/ClockedFirstLink.lean (#445, Task 5: selection and chain as one energy)
+/-- info: 'CSD.RecordLayer.seqStateK_congr_dur' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqStateK_congr_dur
+
+/-- info: 'CSD.RecordLayer.tailRoleEnergy_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tailRoleEnergy_mem_Icc
+
+/-- info: 'CSD.RecordLayer.abs_tailExEnergy_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_tailExEnergy_le
+
+/-- info: 'CSD.RecordLayer.abs_tailDetEnergy_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_tailDetEnergy_le
+
+/-- info: 'CSD.RecordLayer.stfStage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stfStage
+
+/-- info: 'CSD.RecordLayer.stfStage_succ_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stfStage_succ_of_lt
+
+/-- info: 'CSD.RecordLayer.stfStage_succ_det' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stfStage_succ_det
+
+/-- info: 'CSD.RecordLayer.stfStage_succ_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stfStage_succ_yes
+
+/-- info: 'CSD.RecordLayer.stfStage_succ_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stfStage_succ_of_ge
+
+/-- info: 'CSD.RecordLayer.contMDiff_stfStage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_stfStage
+
+/-- info: 'CSD.RecordLayer.stfLapped' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stfLapped
+
+/-- info: 'CSD.RecordLayer.stfDur' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stfDur
+
+/-- info: 'CSD.RecordLayer.stfDur_of_lapped' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stfDur_of_lapped
+
+/-- info: 'CSD.RecordLayer.stfDur_of_not_lapped' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stfDur_of_not_lapped
+
+/-- info: 'CSD.RecordLayer.seqStateK_stfStage_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqStateK_stfStage_fst
+
+/-- info: 'CSD.RecordLayer.seqStateK_stfStage_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqStateK_stfStage_zero
+
+/-- info: 'CSD.RecordLayer.seqStateK_stfStage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqStateK_stfStage
+
+/-- info: 'CSD.RecordLayer.abs_stfStage_ex_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_stfStage_ex_le
+
+/-- info: 'CSD.RecordLayer.abs_stfStage_det_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_stfStage_det_le
+
+/-- info: 'CSD.RecordLayer.ready2_towerAppend' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ready2_towerAppend
+
+/-- info: 'CSD.RecordLayer.stfFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stfFlow
+
+/-- info: 'CSD.RecordLayer.stfFlow_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stfFlow_one
+
+/-- info: 'CSD.RecordLayer.firstLinkFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.firstLinkFlow
+
+/-- info: 'CSD.RecordLayer.firstLinkFlow_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.firstLinkFlow_one
+
+/-- info: 'CSD.RecordLayer.firstLinkFlow_one_repeat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.firstLinkFlow_one_repeat
+
 end CSD.Tests.AxiomAudit

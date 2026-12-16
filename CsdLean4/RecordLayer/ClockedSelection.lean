@@ -49,7 +49,8 @@ more torus, a clock.
 * **Every pointer's second angle is ready**, `θ₂ ∈ (0, 1/32]`. A selected start has this.
 * The clock's start is given by a real lift `b₀` of its angle. The starts that meet the budget
   have positive volume; that volume is not computed.
-* The chain after the selection is not put on this clock here.
+* The chain after the selection is put on clocks with it in
+  `RecordLayer/ClockedFirstLink.lean`.
 * The detector's calibration (UA-24) is not used in `selectFlow_one`. The weight is not
   derived.
 

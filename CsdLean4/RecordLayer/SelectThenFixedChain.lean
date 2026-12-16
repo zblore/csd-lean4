@@ -62,7 +62,8 @@ It depends on `L`, `ε`, `n` and `m` only.
   whatever the tori `0, …, n` hold. "Selected" is a condition on the start, not something an
   energy enforces.
 * Not one energy: `n + 1 + 3m` flows in sequence, switched from outside. What is fixed in
-  advance is each flow's energy, not the switching.
+  advance is each flow's energy, not the switching. `RecordLayer/ClockedFirstLink.lean` puts
+  the switching on two clocks.
 * **Forward times.** The locality theorem used is for times `≥ 0`.
 * The repeat bound is `δ` at the next link, never `0`.
 * No new volume is computed here.
