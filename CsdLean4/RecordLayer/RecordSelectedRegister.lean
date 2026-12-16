@@ -55,8 +55,7 @@ For the system with two registers on `ℂ⁸`, `Q` = "the register `y` holds `1`
   `⟨Q⟩`. This is assumed. The weight is not derived, and the concentration is a consequence of
   that calibration.
 * The `n` runs are counted as `n` independent ready pointers against one carrier whose weight
-  the detector keeps. They are not composed here as one flow on one arena; `TowerChain.lean`
-  does that for the chain.
+  the detector keeps. They are composed on one arena in `RecordLayer/SelectingTower.lean`.
 * The selected starts have volume `∫ (⟨Q⟩ vol(ready))ⁿ`, which itself goes to `0` as `n` grows.
   The statement is about the fraction among the selected starts.
 * The selected register is within `δ`, never exact. `NearCalibratedChain.lean` gives the chain's

@@ -31769,4 +31769,53 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.volume_selectedThen_yes_eq_no
 
+-- RecordLayer/SelectingTower.lean (#445, Task 5: the selecting runs composed on one arena)
+/-- info: 'CSD.RecordLayer.towerDetector_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerDetector_apply
+
+/-- info: 'CSD.RecordLayer.selectTower_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectTower_succ
+
+/-- info: 'CSD.RecordLayer.isFlowComposite_selectTower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isFlowComposite_selectTower
+
+/-- info: 'CSD.RecordLayer.measurePreserving_selectTower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_selectTower
+
+/-- info: 'CSD.RecordLayer.expectation_towerCarrier_selectTower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_towerCarrier_selectTower
+
+/-- info: 'CSD.RecordLayer.binaryYesSet_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryYesSet_congr
+
+/-- info: 'CSD.RecordLayer.towerPointers_succ_castSucc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerPointers_succ_castSucc
+
+/-- info: 'CSD.RecordLayer.towerPointers_succ_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerPointers_succ_last
+
+/-- info: 'CSD.RecordLayer.towerPointers_selectTower_castSucc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerPointers_selectTower_castSucc
+
+/-- info: 'CSD.RecordLayer.towerPointers_selectTower_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerPointers_selectTower_last
+
+/-- info: 'CSD.RecordLayer.selectTower_records_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectTower_records_iff
+
+/-- info: 'CSD.RecordLayer.towerCarrier_selectTower_mem_chainGood' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerCarrier_selectTower_mem_chainGood
+
 end CSD.Tests.AxiomAudit
