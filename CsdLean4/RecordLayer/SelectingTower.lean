@@ -49,9 +49,8 @@ Three things are proved.
 
 * The detectors are switched from outside, one after the other: `n + 1` flows in sequence, not
   one energy.
-* No volume of the selected starts is computed on this arena. The volume in
-  `RecordSelectedRegister.lean` is for the product of `μ_FS` and the pointers' Haar volumes;
-  it is not restated here for the symplectic volume of `Tower N n`.
+* No volume is computed here. The symplectic volume of the selected starts of `Tower N n` is in
+  `RecordLayer/SelectingTowerVolume.lean`.
 * The chain that follows the selection is not composed with it on one arena here.
 * The detector's calibration (UA-24) is assumed. The weight is not derived.
 

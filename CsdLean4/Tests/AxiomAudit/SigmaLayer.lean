@@ -31818,4 +31818,41 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.towerCarrier_selectTower_mem_chainGood
 
+-- RecordLayer/SelectingTowerVolume.lean (#445, Task 5: selected starts, symplectic volume)
+/-- info: 'CSD.RecordLayer.selectedTower_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectedTower_mono
+
+/-- info: 'CSD.RecordLayer.selectedTower_eq_preimage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectedTower_eq_preimage
+
+/-- info: 'CSD.RecordLayer.mem_selectedTower_iff_records' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_selectedTower_iff_records
+
+/-- info: 'CSD.RecordLayer.towerVolume_selectedTower_coords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerVolume_selectedTower_coords
+
+/-- info: 'CSD.RecordLayer.towerVolume_selectedTower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerVolume_selectedTower
+
+/-- info: 'CSD.RecordLayer.towerVolume_selectedTower_div' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerVolume_selectedTower_div
+
+/-- info: 'CSD.RecordLayer.measurableSet_nearSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurableSet_nearSet
+
+/-- info: 'CSD.RecordLayer.tendsto_towerVolume_not_near_threeQubit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_towerVolume_not_near_threeQubit
+
+/-- info: 'CSD.RecordLayer.tendsto_towerVolume_not_chainGood' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_towerVolume_not_chainGood
+
 end CSD.Tests.AxiomAudit
