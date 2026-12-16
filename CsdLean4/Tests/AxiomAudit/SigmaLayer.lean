@@ -31719,4 +31719,21 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.tendsto_allYes_not_near_threeQubit
 
+-- RecordLayer/RecordSelectedChain.lean (#445, Task 5: the chain from a selected register)
+/-- info: 'CSD.RecordLayer.chainHolds_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainHolds_one
+
+/-- info: 'CSD.RecordLayer.chain_of_mem_nearSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chain_of_mem_nearSet
+
+/-- info: 'CSD.RecordLayer.nearSet_subset_chainGoodCarriers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.nearSet_subset_chainGoodCarriers
+
+/-- info: 'CSD.RecordLayer.tendsto_allYes_not_chainGood' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_allYes_not_chainGood
+
 end CSD.Tests.AxiomAudit

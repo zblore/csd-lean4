@@ -64,6 +64,8 @@ For the system with two registers on `ℂ⁸`, `Q` = "the register `y` holds `1`
 * Nothing is said about what the selection does to the other factors of the carrier.
 * This does not end the regress: the detector that reads the register is given.
 
+The chain started from a register selected this way is in `RecordLayer/RecordSelectedChain.lean`.
+
 ## References
 
 `RecordLayer/FirstLink.lean` (`arenaVolume_chainCalibrated_null`);
