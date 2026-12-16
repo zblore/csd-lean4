@@ -31736,4 +31736,37 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.tendsto_allYes_not_chainGood
 
+-- RecordLayer/RecordSelectedFactor.lean (#445, Task 5: selection and the measured factor)
+/-- info: 'CSD.RecordLayer.volume_allYesStarts_preimage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_allYesStarts_preimage
+
+/-- info: 'CSD.RecordLayer.setLIntegral_allYesStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.setLIntegral_allYesStarts
+
+/-- info: 'CSD.RecordLayer.volume_selectedThen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_selectedThen
+
+/-- info: 'CSD.RecordLayer.expectation_regSel_sysFlip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_regSel_sysFlip
+
+/-- info: 'CSD.RecordLayer.measurePreserving_sysFlip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_sysFlip
+
+/-- info: 'CSD.RecordLayer.volume_allYes_sysYes_gt_eq_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_allYes_sysYes_gt_eq_lt
+
+/-- info: 'CSD.RecordLayer.volume_allYes_sysYes_eq_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_allYes_sysYes_eq_half
+
+/-- info: 'CSD.RecordLayer.volume_selectedThen_yes_eq_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_selectedThen_yes_eq_no
+
 end CSD.Tests.AxiomAudit

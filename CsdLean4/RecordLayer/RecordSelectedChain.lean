@@ -46,7 +46,8 @@ the first outcome on a fraction at most `δ` of the ready pointers.
 * The chain result needs every run outside its corridor; the volume of such lists is not
   computed here.
 * The statement is about the fraction among the selected starts. Their volume goes to `0`.
-* Nothing is said about the weight of the measured factor among the selected starts.
+* The weight of the measured factor among the selected starts is treated in
+  `RecordLayer/RecordSelectedFactor.lean`.
 * Diagonal projectors, the system with two registers on `ℂ⁸`.
 
 ## References

@@ -61,7 +61,7 @@ For the system with two registers on `ℂ⁸`, `Q` = "the register `y` holds `1`
   The statement is about the fraction among the selected starts.
 * The selected register is within `δ`, never exact. `NearCalibratedChain.lean` gives the chain's
   error for registers within `δ`.
-* Nothing is said about what the selection does to the other factors of the carrier.
+* What the selection does to the measured factor is in `RecordLayer/RecordSelectedFactor.lean`.
 * This does not end the regress: the detector that reads the register is given.
 
 The chain started from a register selected this way is in `RecordLayer/RecordSelectedChain.lean`.
