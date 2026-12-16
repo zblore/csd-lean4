@@ -31855,4 +31855,81 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.tendsto_towerVolume_not_chainGood
 
+-- RecordLayer/SelectThenChain.lean (#445, Task 5: selection then chain on one arena)
+/-- info: 'CSD.RecordLayer.isFlowComposite_towerRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isFlowComposite_towerRun
+
+/-- info: 'CSD.RecordLayer.chainAfter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainAfter
+
+/-- info: 'CSD.RecordLayer.towerAppend' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerAppend
+
+/-- info: 'CSD.RecordLayer.chainAfter_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainAfter_succ
+
+/-- info: 'CSD.RecordLayer.towerCarrier_chainAfter_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerCarrier_chainAfter_succ
+
+/-- info: 'CSD.RecordLayer.towerPointers_chainAfter_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerPointers_chainAfter_last
+
+/-- info: 'CSD.RecordLayer.towerPointers_chainAfter_castSucc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerPointers_chainAfter_castSucc
+
+/-- info: 'CSD.RecordLayer.isFlowComposite_chainAfter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isFlowComposite_chainAfter
+
+/-- info: 'CSD.RecordLayer.measurePreserving_chainAfter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_chainAfter
+
+/-- info: 'CSD.RecordLayer.towerPointers_chainAfter_castLE' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerPointers_chainAfter_castLE
+
+/-- info: 'CSD.RecordLayer.chainAfterOnTower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainAfterOnTower
+
+/-- info: 'CSD.RecordLayer.towerCarrier_chainAfterOnTower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerCarrier_chainAfterOnTower
+
+/-- info: 'CSD.RecordLayer.rep_towerPointers_chainAfterOnTower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rep_towerPointers_chainAfterOnTower
+
+/-- info: 'CSD.RecordLayer.chainHolds_chainStates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainHolds_chainStates
+
+/-- info: 'CSD.RecordLayer.selectThenChain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectThenChain
+
+/-- info: 'CSD.RecordLayer.isFlowComposite_selectThenChain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isFlowComposite_selectThenChain
+
+/-- info: 'CSD.RecordLayer.measurePreserving_selectThenChain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_selectThenChain
+
+/-- info: 'CSD.RecordLayer.towerPointers_selectThenChain_castLE' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerPointers_selectThenChain_castLE
+
+/-- info: 'CSD.RecordLayer.selectThenChain_repeat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectThenChain_repeat
+
 end CSD.Tests.AxiomAudit

@@ -41,7 +41,7 @@ the first outcome on a fraction at most `δ` of the ready pointers.
   derived.
 * The `n` selecting runs are `n` independent ready pointers against one carrier. They do not
   act on the carrier: the chain starts from the carrier of the selected start. The selecting
-  runs and the chain are not composed as one flow on one arena.
+  runs and the chain are composed on one arena in `RecordLayer/SelectThenChain.lean`.
 * The bound is `δ`, the same at every link, and never `0`.
 * The chain result needs every run outside its corridor; the volume of such lists is not
   computed here.

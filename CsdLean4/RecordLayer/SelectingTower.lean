@@ -51,7 +51,8 @@ Three things are proved.
   one energy.
 * No volume is computed here. The symplectic volume of the selected starts of `Tower N n` is in
   `RecordLayer/SelectingTowerVolume.lean`.
-* The chain that follows the selection is not composed with it on one arena here.
+* The chain that follows the selection is composed with it on one arena in
+  `RecordLayer/SelectThenChain.lean`.
 * The detector's calibration (UA-24) is assumed. The weight is not derived.
 
 ## References
