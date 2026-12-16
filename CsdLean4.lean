@@ -734,6 +734,7 @@ public import CsdLean4.RecordLayer.SelectThenChain
 public import CsdLean4.RecordLayer.SelectThenChainVolume
 public import CsdLean4.RecordLayer.SelectThenChainOutside
 public import CsdLean4.RecordLayer.SelectThenFixedChain
+public import CsdLean4.RecordLayer.ClockedSelection
 public import CsdLean4.RecordLayer.OutcomeJointLaw
 public import CsdLean4.RecordLayer.FirstLink
 public import CsdLean4.RecordLayer.NearCalibratedChain

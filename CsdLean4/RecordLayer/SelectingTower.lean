@@ -48,7 +48,7 @@ Three things are proved.
 ## Exact scope
 
 * The detectors are switched from outside, one after the other: `n + 1` flows in sequence, not
-  one energy.
+  one energy. `RecordLayer/ClockedSelection.lean` puts the switching on a clock.
 * No volume is computed here. The symplectic volume of the selected starts of `Tower N n` is in
   `RecordLayer/SelectingTowerVolume.lean`.
 * The chain that follows the selection is composed with it on one arena in

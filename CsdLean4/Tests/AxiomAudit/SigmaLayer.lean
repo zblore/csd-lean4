@@ -32171,4 +32171,57 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.selectedOutside_fixed_repeat
 
+-- RecordLayer/ClockedSelection.lean (#445, Task 5: the selecting runs as one energy)
+/-- info: 'CSD.RecordLayer.selStage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selStage
+
+/-- info: 'CSD.RecordLayer.selStage_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selStage_zero
+
+/-- info: 'CSD.RecordLayer.selStage_succ_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selStage_succ_of_lt
+
+/-- info: 'CSD.RecordLayer.selStage_succ_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selStage_succ_of_ge
+
+/-- info: 'CSD.RecordLayer.contMDiff_selStage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_selStage
+
+/-- info: 'CSD.RecordLayer.seqStateK_selStage_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqStateK_selStage_fst
+
+/-- info: 'CSD.RecordLayer.seqStateK_selStage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqStateK_selStage
+
+/-- info: 'CSD.RecordLayer.abs_towerDetEnergy_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_towerDetEnergy_le
+
+/-- info: 'CSD.RecordLayer.abs_selStage_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_selStage_le
+
+/-- info: 'CSD.RecordLayer.ready2_of_pointers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ready2_of_pointers
+
+/-- info: 'CSD.RecordLayer.selectFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectFlow
+
+/-- info: 'CSD.RecordLayer.selectFlow_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectFlow_one
+
+/-- info: 'CSD.RecordLayer.selectFlow_one_selected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectFlow_one_selected
+
 end CSD.Tests.AxiomAudit
