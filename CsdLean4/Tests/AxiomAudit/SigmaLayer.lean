@@ -32062,4 +32062,113 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.selectedOutside_repeat
 
+-- RecordLayer/SelectThenFixedChain.lean (#445, Task 5: fixed-energy chain after the selection)
+/-- info: 'CSD.RecordLayer.tailRoleEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tailRoleEnergy
+
+/-- info: 'CSD.RecordLayer.contMDiff_tailRoleEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_tailRoleEnergy
+
+/-- info: 'CSD.RecordLayer.tailRoleSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tailRoleSet
+
+/-- info: 'CSD.RecordLayer.isOpen_tailRoleSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_tailRoleSet
+
+/-- info: 'CSD.RecordLayer.setCarrier_mem_tailRoleSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.setCarrier_mem_tailRoleSet
+
+/-- info: 'CSD.RecordLayer.tailRoleEnergy_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tailRoleEnergy_eq
+
+/-- info: 'CSD.RecordLayer.tailDetEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tailDetEnergy
+
+/-- info: 'CSD.RecordLayer.contMDiff_tailDetEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_tailDetEnergy
+
+/-- info: 'CSD.RecordLayer.tailExEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tailExEnergy
+
+/-- info: 'CSD.RecordLayer.contMDiff_tailExEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_tailExEnergy
+
+/-- info: 'CSD.RecordLayer.isOpen_fst_tailRoleSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_fst_tailRoleSet
+
+/-- info: 'CSD.RecordLayer.hamiltonianFlow_tailDet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hamiltonianFlow_tailDet
+
+/-- info: 'CSD.RecordLayer.hamiltonianFlow_tailEx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hamiltonianFlow_tailEx
+
+/-- info: 'CSD.RecordLayer.tailRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tailRun
+
+/-- info: 'CSD.RecordLayer.isFlowComposite_tailRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isFlowComposite_tailRun
+
+/-- info: 'CSD.RecordLayer.tailRun_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tailRun_apply
+
+/-- info: 'CSD.RecordLayer.fixedAfter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fixedAfter
+
+/-- info: 'CSD.RecordLayer.isFlowComposite_fixedAfter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isFlowComposite_fixedAfter
+
+/-- info: 'CSD.RecordLayer.measurePreserving_fixedAfter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_fixedAfter
+
+/-- info: 'CSD.RecordLayer.mem_tailRoleSet_chainAfterOnTower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_tailRoleSet_chainAfterOnTower
+
+/-- info: 'CSD.RecordLayer.fixedAfter_eq_chainAfterOnTower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fixedAfter_eq_chainAfterOnTower
+
+/-- info: 'CSD.RecordLayer.selectThenFixedChain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectThenFixedChain
+
+/-- info: 'CSD.RecordLayer.isFlowComposite_selectThenFixedChain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isFlowComposite_selectThenFixedChain
+
+/-- info: 'CSD.RecordLayer.measurePreserving_selectThenFixedChain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_selectThenFixedChain
+
+/-- info: 'CSD.RecordLayer.selectThenFixedChain_eq_selectThenChain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectThenFixedChain_eq_selectThenChain
+
+/-- info: 'CSD.RecordLayer.selectedOutside_fixed_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectedOutside_fixed_eq
+
+/-- info: 'CSD.RecordLayer.selectedOutside_fixed_repeat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectedOutside_fixed_repeat
+
 end CSD.Tests.AxiomAudit

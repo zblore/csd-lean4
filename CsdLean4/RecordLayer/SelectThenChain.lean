@@ -54,8 +54,8 @@ selecting runs, and `m` more tori, one for each run of the chain.
 
 * **The energies of the chain's runs are chosen from the earlier records**, as in
   `TowerChain.lean`: `selectThenChain` takes the starting state of the chain and the pointers
-  as parameters. The chain with energies fixed in advance (`RecordControlledChain.lean`) is not
-  appended here.
+  as parameters. The chain with energies fixed in advance is appended in
+  `RecordLayer/SelectThenFixedChain.lean`.
 * Not one energy: `n + 1 + 3m` flows in sequence, switched from outside.
 * The bound needs every chain run outside its corridor. It is `δ` at every link, never `0`.
 * The `Yes` fraction of the next measurement is the weight that the measured factor holds on

@@ -1341,6 +1341,8 @@ hamiltonianFlow_towerCoupled
 hamiltonianFlow_towerCoupledFst
 hamiltonianFlow_ctrlDet
 hamiltonianFlow_ctrlEx
+hamiltonianFlow_tailDet
+hamiltonianFlow_tailEx
 towerVolume_map_hamiltonianFlow
 measurePreserving_tower_hamiltonianFlow
 towerMu_map_hamiltonianFlow
