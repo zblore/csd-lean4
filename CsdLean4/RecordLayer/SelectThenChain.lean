@@ -59,8 +59,8 @@ selecting runs, and `m` more tori, one for each run of the chain.
 * Not one energy: `n + 1 + 3m` flows in sequence, switched from outside.
 * The bound needs every chain run outside its corridor. It is `δ` at every link, never `0`.
 * The `Yes` fraction of the next measurement is the weight that the measured factor holds on
-  the carrier *after* the selecting runs. That the selecting runs keep that weight is not
-  proved here.
+  the carrier *after* the selecting runs. The selecting runs keep that weight:
+  `RecordLayer/SelectThenChainOutside.lean`.
 * **No volume on the arena `Tower 7 (n + m)` is computed.** The fraction of the selected starts
   whose carrier fails the hypothesis goes to `0` on the arena `Tower 7 n`
   (`SelectingTowerVolume.lean`); it is carried to the larger arena in

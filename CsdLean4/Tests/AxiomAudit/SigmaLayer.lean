@@ -31981,4 +31981,85 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.selectThenChain_repeat_of_not_far
 
+-- RecordLayer/SelectThenChainOutside.lean (#445, Task 5: selected starts, chain outside corridors)
+/-- info: 'CSD.RecordLayer.expectation_binaryFlow_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_binaryFlow_of_commute
+
+/-- info: 'CSD.RecordLayer.expectation_towerCarrier_selectTower_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_towerCarrier_selectTower_of_commute
+
+/-- info: 'CSD.RecordLayer.towerCarrier_towerRestrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerCarrier_towerRestrict
+
+/-- info: 'CSD.RecordLayer.towerPointers_towerRestrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerPointers_towerRestrict
+
+/-- info: 'CSD.RecordLayer.towerPointers_towerAppend' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerPointers_towerAppend
+
+/-- info: 'CSD.RecordLayer.forall_fin_add_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.forall_fin_add_iff
+
+/-- info: 'CSD.RecordLayer.prod_fin_ite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prod_fin_ite
+
+/-- info: 'CSD.RecordLayer.exists_chainHistory_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_chainHistory_iff
+
+/-- info: 'CSD.RecordLayer.selectedOutside' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectedOutside
+
+/-- info: 'CSD.RecordLayer.selectedOutside_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectedOutside_mono
+
+/-- info: 'CSD.RecordLayer.mixSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixSet
+
+/-- info: 'CSD.RecordLayer.outsideCoords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.outsideCoords
+
+/-- info: 'CSD.RecordLayer.mixSet_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixSet_of_le
+
+/-- info: 'CSD.RecordLayer.mixSet_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mixSet_of_lt
+
+/-- info: 'CSD.RecordLayer.mem_selectedOutside_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_selectedOutside_iff
+
+/-- info: 'CSD.RecordLayer.measurableSet_outsideCoords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurableSet_outsideCoords
+
+/-- info: 'CSD.RecordLayer.towerVolume_selectedOutside' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerVolume_selectedOutside
+
+/-- info: 'CSD.RecordLayer.towerVolume_restrict_selectedTower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerVolume_restrict_selectedTower
+
+/-- info: 'CSD.RecordLayer.towerVolume_selectedOutside_of_fit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerVolume_selectedOutside_of_fit
+
+/-- info: 'CSD.RecordLayer.selectedOutside_repeat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectedOutside_repeat
+
 end CSD.Tests.AxiomAudit

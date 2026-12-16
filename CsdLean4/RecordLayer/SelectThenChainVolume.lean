@@ -50,9 +50,8 @@ by the carrier and the first `n + 1` tori only is a preimage under it.
 * The limit is over a family of arenas: the arena changes with `n` and with `m n`.
 * The statement is about the fraction among the selected starts. Their volume goes to `0`.
 * The repeat bound after the chain still needs every chain run outside its corridor. The
-  volume of the starts whose chain runs are all outside their corridors is not computed here,
-  so no single fraction for "selected, then a chain with repeat bound `δ` at every link" is
-  given.
+  volume of the starts whose chain runs are all outside their corridors is in
+  `RecordLayer/SelectThenChainOutside.lean`.
 * The chain's energies are chosen from the earlier records, as in `SelectThenChain.lean`.
 * The detector's calibration (UA-24) is assumed. The weight is not derived.
 * Diagonal projectors, the system with two registers on `ℂ⁸`.

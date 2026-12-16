@@ -732,6 +732,7 @@ public import CsdLean4.RecordLayer.SelectingTower
 public import CsdLean4.RecordLayer.SelectingTowerVolume
 public import CsdLean4.RecordLayer.SelectThenChain
 public import CsdLean4.RecordLayer.SelectThenChainVolume
+public import CsdLean4.RecordLayer.SelectThenChainOutside
 public import CsdLean4.RecordLayer.OutcomeJointLaw
 public import CsdLean4.RecordLayer.FirstLink
 public import CsdLean4.RecordLayer.NearCalibratedChain
