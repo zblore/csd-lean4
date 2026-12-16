@@ -31932,4 +31932,53 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.selectThenChain_repeat
 
+-- RecordLayer/SelectThenChainVolume.lean (#445, Task 5: selected starts on the larger arena)
+/-- info: 'CSD.RecordLayer.towerRestrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerRestrict
+
+/-- info: 'CSD.RecordLayer.towerRestrict_towerAppend' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerRestrict_towerAppend
+
+/-- info: 'CSD.RecordLayer.towerAppend_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerAppend_congr
+
+/-- info: 'CSD.RecordLayer.exists_towerAppend_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_towerAppend_eq
+
+/-- info: 'CSD.RecordLayer.towerMu_towerRestrict_preimage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerMu_towerRestrict_preimage
+
+/-- info: 'CSD.RecordLayer.towerVolume_towerRestrict_preimage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerVolume_towerRestrict_preimage
+
+/-- info: 'CSD.RecordLayer.towerVolume_towerRestrict_div' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerVolume_towerRestrict_div
+
+/-- info: 'CSD.RecordLayer.far_subset_not_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.far_subset_not_near
+
+/-- info: 'CSD.RecordLayer.tendsto_towerVolume_far_threeQubit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_towerVolume_far_threeQubit
+
+/-- info: 'CSD.RecordLayer.tendsto_towerVolume_append_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_towerVolume_append_far
+
+/-- info: 'CSD.RecordLayer.tendsto_towerVolume_append_not_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_towerVolume_append_not_near
+
+/-- info: 'CSD.RecordLayer.selectThenChain_repeat_of_not_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.selectThenChain_repeat_of_not_far
+
 end CSD.Tests.AxiomAudit

@@ -63,7 +63,8 @@ selecting runs, and `m` more tori, one for each run of the chain.
   proved here.
 * **No volume on the arena `Tower 7 (n + m)` is computed.** The fraction of the selected starts
   whose carrier fails the hypothesis goes to `0` on the arena `Tower 7 n`
-  (`SelectingTowerVolume.lean`); it is not transported to the larger arena here.
+  (`SelectingTowerVolume.lean`); it is carried to the larger arena in
+  `RecordLayer/SelectThenChainVolume.lean`.
 * The detector's calibration (UA-24) is assumed. The weight is not derived.
 * Diagonal projectors, the system with two registers on `ℂ⁸`.
 
