@@ -62,7 +62,8 @@ and it lies in the cell of length `L` that starts at `a + 2 n L + L · #Yes`
 * **The turn of each run is chosen from the earlier records.** It is `2L` or `3L` more than the
   turn before, according to the outcome. The roles of the registers are chosen from the earlier
   records in the same way, as in `RegisterChain.lean`. A single energy fixed in advance that
-  does this is not built here.
+  does this is not built here; `RecordLayer/ReusedPointerRecord.lean` shows what one energy
+  does give and that the pointer alone cannot switch the exchanges.
 * **The runs are not independent.** The joint law is that of `ResetChain.lean`: the outcomes
   are fixed by the first angle, and two `Yes` in a row have volume `0` for `p ≤ 1/2`. The reuse
   gives the weight as a frequency, to within `1/n`, and not a sequence of independent readings.

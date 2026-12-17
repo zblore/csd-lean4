@@ -32517,4 +32517,21 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.reusedFinal_mem
 
+-- RecordLayer/ReusedPointerRecord.lean (#445, Task 5: what the reused pointer records under one energy)
+/-- info: 'CSD.RecordLayer.reusedFinal_eq_binaryFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reusedFinal_eq_binaryFlow
+
+/-- info: 'CSD.RecordLayer.mem_resetAngles_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_resetAngles_two
+
+/-- info: 'CSD.RecordLayer.reused_same_pointer_different_records' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reused_same_pointer_different_records
+
+/-- info: 'CSD.RecordLayer.no_pointer_readout_of_outcome' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.no_pointer_readout_of_outcome
+
 end CSD.Tests.AxiomAudit
