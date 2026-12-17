@@ -55,7 +55,7 @@ outer clock.
   `|b₀| + 32 π / l < 1/16` for the inner clock; `|β₀| + 6 K l |b₀| < 1/16` and
   `|β₀| + 6 K L (3/32) < 1/16` for the outer clock. So `L` must be below `1 / (9 K)`: the
   duration of the detector shrinks as the number of runs grows. The detectors are not lapped
-  here.
+  here; `RecordLayer/LappedFirstLink.lean` laps them and frees `L`.
 * **Every pointer's second angle is ready**, `θ₂ ∈ (0, 1/32]`.
 * **The repeat bound is for selected starts whose chain runs are all outside their
   corridors.** Inside a corridor the one energy still has a time-`1` map, equal to the map with

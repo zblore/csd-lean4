@@ -32325,4 +32325,41 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.firstLinkFlow_one_repeat
 
+-- RecordLayer/LappedFirstLink.lean (#445, Task 5: first link as one energy, every stage lapped)
+/-- info: 'CSD.RecordLayer.lappedStfFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lappedStfFlow
+
+/-- info: 'CSD.RecordLayer.lappedStfFlow_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lappedStfFlow_one
+
+/-- info: 'CSD.RecordLayer.lappedStfFlow_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lappedStfFlow_one_zero
+
+/-- info: 'CSD.RecordLayer.lappedFirstLinkFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lappedFirstLinkFlow
+
+/-- info: 'CSD.RecordLayer.lappedFirstLinkFlow_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lappedFirstLinkFlow_one
+
+/-- info: 'CSD.RecordLayer.lappedFirstLinkFlow_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lappedFirstLinkFlow_one_zero
+
+/-- info: 'CSD.RecordLayer.ready2_of_mem_selectedOutside' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ready2_of_mem_selectedOutside
+
+/-- info: 'CSD.RecordLayer.lappedFirstLinkFlow_one_repeat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lappedFirstLinkFlow_one_repeat
+
+/-- info: 'CSD.RecordLayer.lappedFirstLinkFlow_one_repeat_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lappedFirstLinkFlow_one_repeat_zero
+
 end CSD.Tests.AxiomAudit
