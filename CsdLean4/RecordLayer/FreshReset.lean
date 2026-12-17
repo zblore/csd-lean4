@@ -49,6 +49,8 @@ ready pointer, up to volume zero.
   is not continuous: it is the identity outside the two regions and a reflection inside. **It
   is not a flow, and no flow that does this is built.** A flow preserves more than volume, and
   whether a flow can carry the `Yes` starts onto `A × ready` is not settled here.
+  `RecordLayer/FreshResetReadsPointer.lean` excludes the resets whose carrier motion does not
+  read the first angle, the detector flows among them.
 * The pointer's part of the exchange, `t ↦ L − t`, reverses the pointer torus's orientation.
 * The hypothesis is a flip of the carriers. It needs `P` and `1 − P` of the same rank. The
   instance is the system with two registers.
