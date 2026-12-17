@@ -73,6 +73,8 @@ runs outside their corridors (`volume_resetOutside_ge`).
   (UA-24), which is assumed. The weight is not derived.
 * The joint law is given as the length of a set cut out by `n` intervals. Its value is computed
   for two `Yes` only.
+* The same joint law holds with no reset at all, when each run is turned to where the pointer
+  sits: `RecordLayer/ReusedPointer.lean`.
 * Three qubits, `N = 7`.
 
 ## References

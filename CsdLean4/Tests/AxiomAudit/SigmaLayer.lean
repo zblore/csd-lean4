@@ -32444,4 +32444,77 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.tendsto_allYes_sysYes_lt_fraction
 
+-- RecordLayer/ReusedPointer.lean (#445, Task 5: the same apparatus used again without a reset)
+/-- info: 'CSD.RecordLayer.turnPointer_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.turnPointer_sub
+
+/-- info: 'CSD.RecordLayer.binaryFlow_turnPointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryFlow_turnPointer
+
+/-- info: 'CSD.RecordLayer.lift_sub_const_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lift_sub_const_add
+
+/-- info: 'CSD.RecordLayer.deriv_lift_sub_const_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.deriv_lift_sub_const_add
+
+/-- info: 'CSD.RecordLayer.schrodingerUnitary_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schrodingerUnitary_congr
+
+/-- info: 'CSD.RecordLayer.exchangeFlow_turnPointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exchangeFlow_turnPointer
+
+/-- info: 'CSD.RecordLayer.reusedProtocol_turnPointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reusedProtocol_turnPointer
+
+/-- info: 'CSD.RecordLayer.reusedProtocol_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reusedProtocol_eq
+
+/-- info: 'CSD.RecordLayer.reusedProtocol_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reusedProtocol_zero
+
+/-- info: 'CSD.RecordLayer.reusedStep_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reusedStep_eq
+
+/-- info: 'CSD.RecordLayer.reusedPointer_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reusedPointer_eq
+
+/-- info: 'CSD.RecordLayer.reusedRun_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reusedRun_spec
+
+/-- info: 'CSD.RecordLayer.reusedHistory_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reusedHistory_iff
+
+/-- info: 'CSD.RecordLayer.reusedHistory_iff_resetHistory' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reusedHistory_iff_resetHistory
+
+/-- info: 'CSD.RecordLayer.reusedHistory_yesCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reusedHistory_yesCount
+
+/-- info: 'CSD.RecordLayer.volume_reusedHistory' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_reusedHistory
+
+/-- info: 'CSD.RecordLayer.reusedFinal_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reusedFinal_spec
+
+/-- info: 'CSD.RecordLayer.reusedFinal_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reusedFinal_mem
+
 end CSD.Tests.AxiomAudit
