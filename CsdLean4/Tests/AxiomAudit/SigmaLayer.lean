@@ -32379,4 +32379,69 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.no_fresh_reset_binaryFlow
 
+-- RecordLayer/RecordSelectedLaw.lean (#445, Task 5: the law of the measured factor among the selected starts)
+/-- info: 'CSD.RecordLayer.shareShear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.shareShear
+
+/-- info: 'CSD.RecordLayer.shareShear_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.shareShear_apply
+
+/-- info: 'CSD.RecordLayer.det_shareShear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.det_shareShear
+
+/-- info: 'CSD.RecordLayer.sum_shareShear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sum_shareShear
+
+/-- info: 'CSD.RecordLayer.shareShear_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.shareShear_mem_iff
+
+/-- info: 'CSD.RecordLayer.setLIntegral_simplex_share_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.setLIntegral_simplex_share_lt
+
+/-- info: 'CSD.RecordLayer.setLIntegral_fs_share_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.setLIntegral_fs_share_lt
+
+/-- info: 'CSD.RecordLayer.expectation_regSel_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_regSel_eq
+
+/-- info: 'CSD.RecordLayer.expectation_sysSel_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_sysSel_eq
+
+/-- info: 'CSD.RecordLayer.expectation_sysYes_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_sysYes_eq
+
+/-- info: 'CSD.RecordLayer.measurableSet_share_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurableSet_share_lt
+
+/-- info: 'CSD.RecordLayer.volume_allYes_share_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_allYes_share_lt
+
+/-- info: 'CSD.RecordLayer.volume_allYes_sysYes_lt_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_allYes_sysYes_lt_le
+
+/-- info: 'CSD.RecordLayer.le_volume_allYes_sysYes_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_volume_allYes_sysYes_lt
+
+/-- info: 'CSD.RecordLayer.volume_allYes_regSel_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_allYes_regSel_ne_zero
+
+/-- info: 'CSD.RecordLayer.tendsto_allYes_sysYes_lt_fraction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_allYes_sysYes_lt_fraction
+
 end CSD.Tests.AxiomAudit

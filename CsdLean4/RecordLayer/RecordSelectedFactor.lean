@@ -45,7 +45,8 @@ value of the measured factor.
   assumed. The weight is not derived.
 * The result is a symmetry of the selection, for the system with two registers on `ℂ⁸` and the
   selecting projector "`y` holds `1` and `n` holds `0`". It gives equal volumes for the two
-  outcomes of the next measurement. It does not give the law of `⟨P⟩` among the selected starts.
+  outcomes of the next measurement. It does not give the law of `⟨P⟩` among the selected starts;
+  `RecordLayer/RecordSelectedLaw.lean` shows that law tends to the uniform law.
 * The selecting runs and the extra pointer are independent ready pointers against one carrier.
   They are not composed as one flow on one arena.
 * The equality is of volumes of starts. On one carrier the next measurement still has `Yes`
