@@ -7345,6 +7345,18 @@ their pointers in one energy, with one flow. On the fibres where the profiles va
 observers' runs are a product (`coincFlow`). Joining `m` carriers and `m` pointers in one
 arena is owed ([`unified-m7-feasibility.md`](unified-m7-feasibility.md) §2, §6).
 
+**The cone route (BACKLOG #446, 2026-12-18).** A second statement of what records would
+have to supply, by the theorem of Kharitonov and Ohanyan (arXiv:2508.17052) in
+`RecordLayer/HyperbolicNorm.lean`: a time separation `τ` on a cone of displacements that is
+superadditive, scales linearly, obeys `τ(v+2w)² + τ(v)² = 2τ(v+w)² + 2τ(w)²`, is additive only
+on dependent vectors, and has a unit vector with room around it, is the square root of a
+Lorentzian form (`hyperbolicNorm_lorentzian`). `RecordLayer/HyperbolicNormModels.lean` tests
+three separations: the boost-invariant one in `1 + 1` is forced to be `c √(u v)` and passes;
+elapsed time fails only strict hyperbolicity and gives the degenerate form `t t'`; on the
+diamond cone `|x| + |y| ≤ t` of `2 + 1` no such separation vanishes exactly on the boundary.
+No assumption is added. Not supplied: the passage from the record order on events to a `τ` on
+a cone, and a field of records unchanged by boosts.
+
 ### 9.6 What would count
 
 Shared spacetime is reconstructed from records, in this note's sense, by a theorem with

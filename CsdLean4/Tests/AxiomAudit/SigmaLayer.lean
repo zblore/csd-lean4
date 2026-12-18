@@ -32534,4 +32534,186 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.no_pointer_readout_of_outcome
 
+-- RecordLayer/HyperbolicNorm.lean (#446, L0: from a time separation on a cone to a Lorentzian form)
+/-- info: 'CSD.RecordLayer.eq_mul_of_additive_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eq_mul_of_additive_nonneg
+
+/-- info: 'CSD.RecordLayer.hypPairing_comm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hypPairing_comm
+
+/-- info: 'CSD.RecordLayer.IsHyperbolicNorm.map_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsHyperbolicNorm.map_zero
+
+/-- info: 'CSD.RecordLayer.IsHyperbolicNorm.map_add_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsHyperbolicNorm.map_add_self
+
+/-- info: 'CSD.RecordLayer.hypPairing_add_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hypPairing_add_left
+
+/-- info: 'CSD.RecordLayer.hypPairing_add_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hypPairing_add_right
+
+/-- info: 'CSD.RecordLayer.mul_le_hypPairing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mul_le_hypPairing
+
+/-- info: 'CSD.RecordLayer.hypPairing_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hypPairing_nonneg
+
+/-- info: 'CSD.RecordLayer.add_eq_of_hypPairing_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.add_eq_of_hypPairing_eq
+
+/-- info: 'CSD.RecordLayer.hypPairing_smul_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hypPairing_smul_left
+
+/-- info: 'CSD.RecordLayer.hypPairing_smul_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hypPairing_smul_right
+
+/-- info: 'CSD.RecordLayer.linearMap_ext_of_generating' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.linearMap_ext_of_generating
+
+/-- info: 'CSD.RecordLayer.exists_linearMap_of_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_linearMap_of_cone
+
+/-- info: 'CSD.RecordLayer.exists_inducedForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_inducedForm
+
+/-- info: 'CSD.RecordLayer.inducedForm_symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.inducedForm_symm
+
+/-- info: 'CSD.RecordLayer.inducedForm_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.inducedForm_self
+
+/-- info: 'CSD.RecordLayer.inducedForm_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.inducedForm_unique
+
+/-- info: 'CSD.RecordLayer.eq_of_inducedForm_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eq_of_inducedForm_eq
+
+/-- info: 'CSD.RecordLayer.inducedForm_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.inducedForm_nondegenerate
+
+/-- info: 'CSD.RecordLayer.inducedForm_neg_of_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.inducedForm_neg_of_orthogonal
+
+/-- info: 'CSD.RecordLayer.hyperbolicNorm_lorentzian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hyperbolicNorm_lorentzian
+
+-- RecordLayer/HyperbolicNormModels.lean (#446, L1, L2, L4 in 2+1: three separations tested)
+/-- info: 'CSD.RecordLayer.boostInvariant_eq_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boostInvariant_eq_sqrt
+
+/-- info: 'CSD.RecordLayer.nullSep_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.nullSep_sq
+
+/-- info: 'CSD.RecordLayer.add_mem_nullQuadrant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.add_mem_nullQuadrant
+
+/-- info: 'CSD.RecordLayer.sqrt_mul_add_sqrt_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqrt_mul_add_sqrt_mul_le
+
+/-- info: 'CSD.RecordLayer.isHyperbolicNorm_nullSep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isHyperbolicNorm_nullSep
+
+/-- info: 'CSD.RecordLayer.posPolarizable_nullSep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.posPolarizable_nullSep
+
+/-- info: 'CSD.RecordLayer.strictlyHyperbolic_nullSep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.strictlyHyperbolic_nullSep
+
+/-- info: 'CSD.RecordLayer.generating_nullQuadrant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.generating_nullQuadrant
+
+/-- info: 'CSD.RecordLayer.nullQuadrant_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.nullQuadrant_core
+
+/-- info: 'CSD.RecordLayer.nullForm_eq_hypPairing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.nullForm_eq_hypPairing
+
+/-- info: 'CSD.RecordLayer.nullForm_tx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.nullForm_tx
+
+/-- info: 'CSD.RecordLayer.nullSep_one_unit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.nullSep_one_unit
+
+/-- info: 'CSD.RecordLayer.nullForm_lorentzian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.nullForm_lorentzian
+
+/-- info: 'CSD.RecordLayer.isHyperbolicNorm_elapsed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isHyperbolicNorm_elapsed
+
+/-- info: 'CSD.RecordLayer.posPolarizable_elapsed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.posPolarizable_elapsed
+
+/-- info: 'CSD.RecordLayer.generating_elapsedCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.generating_elapsedCone
+
+/-- info: 'CSD.RecordLayer.elapsedCone_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.elapsedCone_core
+
+/-- info: 'CSD.RecordLayer.not_strictlyHyperbolic_elapsed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_strictlyHyperbolic_elapsed
+
+/-- info: 'CSD.RecordLayer.elapsedForm_eq_hypPairing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.elapsedForm_eq_hypPairing
+
+/-- info: 'CSD.RecordLayer.elapsedForm_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.elapsedForm_degenerate
+
+/-- info: 'CSD.RecordLayer.elapsed_fails_only_strict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.elapsed_fails_only_strict
+
+/-- info: 'CSD.RecordLayer.form_self_eq_zero_of_diamond_boundary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.form_self_eq_zero_of_diamond_boundary
+
+/-- info: 'CSD.RecordLayer.generating_diamondCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.generating_diamondCone
+
+/-- info: 'CSD.RecordLayer.diamond_no_polarizable_null_boundary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diamond_no_polarizable_null_boundary
+
 end CSD.Tests.AxiomAudit

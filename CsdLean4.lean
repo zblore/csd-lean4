@@ -761,6 +761,8 @@ public import CsdLean4.RecordLayer.PointerReset
 public import CsdLean4.RecordLayer.ResetChain
 public import CsdLean4.RecordLayer.ReusedPointer
 public import CsdLean4.RecordLayer.ReusedPointerRecord
+public import CsdLean4.RecordLayer.HyperbolicNorm
+public import CsdLean4.RecordLayer.HyperbolicNormModels
 public import CsdLean4.RecordLayer.BinaryMeasurementTradeoff
 public import CsdLean4.RecordLayer.BinaryPreparationGap
 public import CsdLean4.RecordLayer.RepeatFailureRate
