@@ -7354,8 +7354,11 @@ Lorentzian form (`hyperbolicNorm_lorentzian`). `RecordLayer/HyperbolicNormModels
 three separations: the boost-invariant one in `1 + 1` is forced to be `c √(u v)` and passes;
 elapsed time fails only strict hyperbolicity and gives the degenerate form `t t'`; on the
 diamond cone `|x| + |y| ≤ t` of `2 + 1` no such separation vanishes exactly on the boundary.
-No assumption is added. Not supplied: the passage from the record order on events to a `τ` on
-a cone, and a field of records unchanged by boosts.
+`RecordLayer/ProperTimeSeparation.lean` gives the passage from a separation between events to
+a `τ` on the cone (`eventSeparation_lorentzian`), under translation invariance and linear
+scaling, and shows that proper time meets every condition in every dimension with the
+Minkowski form as its form (`properTime_lorentzian`). No assumption is added. Not supplied:
+that the reading of a carried clock, as a record, obeys those conditions within its errors.
 
 ### 9.6 What would count
 

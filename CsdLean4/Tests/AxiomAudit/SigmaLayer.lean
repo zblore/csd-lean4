@@ -32716,4 +32716,85 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.diamond_no_polarizable_null_boundary
 
+-- RecordLayer/ProperTimeSeparation.lean (#446: from separations between events to the cone; proper time in d+1)
+/-- info: 'CSD.RecordLayer.IsEventSeparation.eq_dispSep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsEventSeparation.eq_dispSep
+
+/-- info: 'CSD.RecordLayer.isHyperbolicNorm_dispSep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isHyperbolicNorm_dispSep
+
+/-- info: 'CSD.RecordLayer.eventSeparation_lorentzian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eventSeparation_lorentzian
+
+/-- info: 'CSD.RecordLayer.add_mem_futureCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.add_mem_futureCone
+
+/-- info: 'CSD.RecordLayer.minkowskiInner_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.minkowskiInner_swap
+
+/-- info: 'CSD.RecordLayer.minkowskiSqD_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.minkowskiSqD_nonneg
+
+/-- info: 'CSD.RecordLayer.properTime_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.properTime_sq
+
+/-- info: 'CSD.RecordLayer.properTime_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.properTime_nonneg
+
+/-- info: 'CSD.RecordLayer.minkowskiSqD_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.minkowskiSqD_add
+
+/-- info: 'CSD.RecordLayer.minkowskiSqD_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.minkowskiSqD_mul_le
+
+/-- info: 'CSD.RecordLayer.properTime_mul_le_minkowskiInner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.properTime_mul_le_minkowskiInner
+
+/-- info: 'CSD.RecordLayer.isHyperbolicNorm_properTime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isHyperbolicNorm_properTime
+
+/-- info: 'CSD.RecordLayer.posPolarizable_properTime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.posPolarizable_properTime
+
+/-- info: 'CSD.RecordLayer.minkowskiForm_eq_hypPairing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.minkowskiForm_eq_hypPairing
+
+/-- info: 'CSD.RecordLayer.strictlyHyperbolic_properTime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.strictlyHyperbolic_properTime
+
+/-- info: 'CSD.RecordLayer.generating_futureCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.generating_futureCone
+
+/-- info: 'CSD.RecordLayer.futureCone_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.futureCone_core
+
+/-- info: 'CSD.RecordLayer.properTime_unit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.properTime_unit
+
+/-- info: 'CSD.RecordLayer.isEventSeparation_properTime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isEventSeparation_properTime
+
+/-- info: 'CSD.RecordLayer.properTime_lorentzian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.properTime_lorentzian
+
 end CSD.Tests.AxiomAudit
