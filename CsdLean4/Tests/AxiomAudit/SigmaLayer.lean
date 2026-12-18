@@ -32797,4 +32797,41 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.properTime_lorentzian
 
+-- RecordLayer/ApproximateSeparation.lean (#446: the cone theorem with errors)
+/-- info: 'CSD.RecordLayer.posPolarizable_iff_polDefect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.posPolarizable_iff_polDefect
+
+/-- info: 'CSD.RecordLayer.hypPairing_add_left_defect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hypPairing_add_left_defect
+
+/-- info: 'CSD.RecordLayer.abs_hypPairing_add_left_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_hypPairing_add_left_le
+
+/-- info: 'CSD.RecordLayer.abs_sq_sub_sq_le_of_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_sq_sub_sq_le_of_near
+
+/-- info: 'CSD.RecordLayer.add_le_add_of_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.add_le_add_of_near
+
+/-- info: 'CSD.RecordLayer.abs_polDefect_le_of_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_polDefect_le_of_near
+
+/-- info: 'CSD.RecordLayer.abs_reading_sq_sub_form_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_reading_sq_sub_form_le
+
+/-- info: 'CSD.RecordLayer.abs_reading_sq_sub_minkowskiSqD_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_reading_sq_sub_minkowskiSqD_le
+
+/-- info: 'CSD.RecordLayer.reading_add_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reading_add_le
+
 end CSD.Tests.AxiomAudit

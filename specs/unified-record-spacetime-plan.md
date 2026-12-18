@@ -7357,8 +7357,10 @@ diamond cone `|x| + |y| ≤ t` of `2 + 1` no such separation vanishes exactly on
 `RecordLayer/ProperTimeSeparation.lean` gives the passage from a separation between events to
 a `τ` on the cone (`eventSeparation_lorentzian`), under translation invariance and linear
 scaling, and shows that proper time meets every condition in every dimension with the
-Minkowski form as its form (`properTime_lorentzian`). No assumption is added. Not supplied:
-that the reading of a carried clock, as a record, obeys those conditions within its errors.
+Minkowski form as its form (`properTime_lorentzian`). `RecordLayer/ApproximateSeparation.lean`
+carries errors: a reading within `δ` of proper time has its square within
+`δ (2 · proper time + δ)` of the Minkowski interval. No assumption is added. Not supplied: a
+`δ` for a reading that is a record of this library's packet clocks.
 
 ### 9.6 What would count
 
