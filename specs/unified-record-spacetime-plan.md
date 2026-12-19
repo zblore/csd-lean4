@@ -7373,8 +7373,11 @@ with its momentum reversed, `torus_family_back_count`), and
 `RecordLayer/ClockReadingTriangle.lean` puts three counts of the library on a triangle of events:
 out at `3/5` for `T = 2560 Q k`, back at `−3/5`, and a resting clock for `2T`; the resting
 clock's reading exceeds the sum of the other two by at least `1024 Q k − 20 Q`
-(`torus_family_triangle`). Four runs, not one arena; the events are supplied. No assumption is
-added. Not supplied: the three clocks in one arena, or a velocity off the axis with values.
+(`torus_family_triangle`). `RecordLayer/ClockReadingTriangleOneRun.lean` has the same counts as
+four pointers of one flow line (`torus_family_triangle_one_run`), by the identity of pointer
+angles of UD-317; nothing couples one pair of carriers to another. The events are supplied. No
+assumption is added. Not supplied: the meeting at `q` as a fact of the flow, or a velocity off
+the axis with values.
 
 ### 9.6 What would count
 

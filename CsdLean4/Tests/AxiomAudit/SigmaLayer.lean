@@ -32974,4 +32974,13 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_triangle
 
+-- RecordLayer/ClockReadingTriangleOneRun.lean (#446: the triangle of events in one run)
+/-- info: 'CSD.RecordLayer.triangle_bounds_of_readings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.triangle_bounds_of_readings
+
+/-- info: 'CSD.RecordLayer.torus_family_triangle_one_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_triangle_one_run
+
 end CSD.Tests.AxiomAudit
