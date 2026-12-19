@@ -32983,4 +32983,47 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_triangle_one_run
 
+-- RecordLayer/UnifiedTorusClockMeeting.lean (#446: a gate that compares two moving carriers)
+/-- info: 'CSD.RecordLayer.torus_two_box_gate_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_two_box_gate_reading
+
+/-- info: 'CSD.RecordLayer.torus_clock_meeting_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_clock_meeting_reading
+
+-- RecordLayer/UnifiedTorusMeetingFamily.lean (#446: two clocks of the family that meet)
+/-- info: 'CSD.RecordLayer.famLoDevice_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famLoDevice_ne_zero
+
+/-- info: 'CSD.RecordLayer.torus_family_meeting_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_meeting_count
+
+/-- info: 'CSD.RecordLayer.fwd_back_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fwd_back_rel_le
+
+/-- info: 'CSD.RecordLayer.back_fwd_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.back_fwd_rel_le
+
+/-- info: 'CSD.RecordLayer.famMovB_meet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_meet
+
+/-- info: 'CSD.RecordLayer.torus_out_meets_back' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_out_meets_back
+
+/-- info: 'CSD.RecordLayer.torus_back_meets_out' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_back_meets_out
+
+-- RecordLayer/ClockReadingTriangleMeeting.lean (#446: the triangle with the clocks meeting)
+/-- info: 'CSD.RecordLayer.torus_family_triangle_meeting' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_triangle_meeting
+
 end CSD.Tests.AxiomAudit
