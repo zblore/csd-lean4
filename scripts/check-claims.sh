@@ -1020,6 +1020,8 @@ isSymplectic"
 #   (2026-12-03, #437, UD-304: triStep_isSymplectic and quadStep_isSymplectic are
 #   stepForm_isSymplectic applied twice and three times to arenaForm, the arena with the
 #   detector and one or two stamps, EARNED through it.)
+#   (2026-12-19, #446: hexaForm_isSymplectic is stepForm_isSymplectic applied to pentaForm, the
+#   six-torus arena — EARNED through it.)
 #   (2026-11-14, #389: pentaForm_isSymplectic is stepForm_isSymplectic applied to quadForm, the
 #   five-torus arena — EARNED through it.)
 #   (2026-11-13, #381: quadForm_isSymplectic is stepForm_isSymplectic applied to triForm, the
@@ -1275,6 +1277,7 @@ stepForm_isSymplectic
 triForm_isSymplectic
 quadForm_isSymplectic
 pentaForm_isSymplectic
+hexaForm_isSymplectic
 triStep_isSymplectic
 quadStep_isSymplectic
 isHamiltonianVectorField_stepLift

@@ -7387,9 +7387,15 @@ resting clock is the same device with its window of momenta about zero,
 `torus_family_triangle_gates` has each of the three events as the meeting of two of the three
 clocks, each clock's reading the difference of its two counts, within `10 Q`, `11 Q`, `14 Q` of
 the proper times, the resting clock's larger by at least `1024 Q k − 35 Q`. These are six runs
-with one pointer each. No assumption is added. Not supplied: the six pointers in one flow (the
-arena of #381 has four), one carrier read by two pointers, or a velocity off the axis with
-values.
+with one pointer each. No assumption is added. `LF4/HexaCoupledFlow.lean` adds a sixth pointer
+to the arena of UD-139 by the step theorem (`sixCoupledFlow_apply`,
+`hexaMuL_map_sixCoupledFlow`), `RecordLayer/UnifiedHexaRun.lean` puts six carriers with six
+pointers in one flow (`sixCarrier_run`), and
+`RecordLayer/ClockReadingTriangleGatesOneRun.lean` has the six gated pointers as pointers of one
+flow line with the same counts and bounds (`torus_family_triangle_gates_one_run`). The six pairs
+are six copies of two clocks, twelve carriers, and nothing couples one pair to another. No
+assumption is added. Not supplied: one carrier read by two pointers, or a velocity off the axis
+with values.
 
 ### 9.6 What would count
 

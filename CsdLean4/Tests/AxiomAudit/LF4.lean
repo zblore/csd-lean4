@@ -2904,4 +2904,62 @@ bridge in the corpus — the abstract `measure_bridge` and the
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.LF4.towerVolume_univ
 
+/-! #446 (the cone route): the six-pointer arena ℂℙᴺ × (T²)⁶ — symplectic form, energy with six pointer terms, flow as a skew product over the sixth conserved angle, and invariance of μ_FS ⊗ vol⁶. The bare arena only (`LF4/HexaCoupledFlow.lean`). -/
+
+/-- info: 'CSD.LF4.hexaForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hexaForm
+
+/-- info: 'CSD.LF4.hexaForm_isSymplectic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hexaForm_isSymplectic
+
+/-- info: 'CSD.LF4.pentaRayEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.pentaRayEnergy
+
+/-- info: 'CSD.LF4.contMDiff_pentaRayEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.contMDiff_pentaRayEnergy
+
+/-- info: 'CSD.LF4.sixCoupledEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.sixCoupledEnergy
+
+/-- info: 'CSD.LF4.sixCoupledEnergy_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.sixCoupledEnergy_apply
+
+/-- info: 'CSD.LF4.contMDiff_sixCoupledEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.contMDiff_sixCoupledEnergy
+
+/-- info: 'CSD.LF4.fiveCoupledEnergy_add_smul_pentaRayEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.fiveCoupledEnergy_add_smul_pentaRayEnergy
+
+/-- info: 'CSD.LF4.sixCoupledFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.sixCoupledFlow
+
+/-- info: 'CSD.LF4.sixCoupledFlow_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.sixCoupledFlow_apply
+
+/-- info: 'CSD.LF4.sixCoupledFlow_fst_of_lift_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.sixCoupledFlow_fst_of_lift_eq_zero
+
+/-- info: 'CSD.LF4.sixCoupledFlow_snd_of_lift_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.sixCoupledFlow_snd_of_lift_eq_zero
+
+/-- info: 'CSD.LF4.hexaMuL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hexaMuL
+
+/-- info: 'CSD.LF4.hexaMuL_map_sixCoupledFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hexaMuL_map_sixCoupledFlow
+
 end CSD.Tests.AxiomAudit

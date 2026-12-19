@@ -33112,4 +33112,62 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_triangle_gates
 
+-- RecordLayer/UnifiedHexaRun.lean (#446: six carriers and six pointers in one flow)
+/-- info: 'CSD.RecordLayer.sixCoupledFlow_of_lift_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixCoupledFlow_of_lift_eq_zero
+
+/-- info: 'CSD.RecordLayer.hexaRun_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hexaRun_eq
+
+/-- info: 'CSD.RecordLayer.compositeH_six_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.compositeH_six_isHermitian
+
+/-- info: 'CSD.RecordLayer.arenaKick_idxFreeU_six' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaKick_idxFreeU_six
+
+/-- info: 'CSD.RecordLayer.freeShift_six_first' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_six_first
+
+/-- info: 'CSD.RecordLayer.freeShift_six_second' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_six_second
+
+/-- info: 'CSD.RecordLayer.freeShift_six_third' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_six_third
+
+/-- info: 'CSD.RecordLayer.freeShift_six_fourth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_six_fourth
+
+/-- info: 'CSD.RecordLayer.freeShift_six_fifth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_six_fifth
+
+/-- info: 'CSD.RecordLayer.freeShift_six_sixth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_six_sixth
+
+/-- info: 'CSD.RecordLayer.sixCarrierFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixCarrierFlow
+
+/-- info: 'CSD.RecordLayer.sixCarrier_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixCarrier_run
+
+-- RecordLayer/ClockReadingTriangleGatesOneRun.lean (#446: the six gated pointers in one run)
+/-- info: 'CSD.RecordLayer.gatesRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gatesRun
+
+/-- info: 'CSD.RecordLayer.torus_family_triangle_gates_one_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_triangle_gates_one_run
+
 end CSD.Tests.AxiomAudit
