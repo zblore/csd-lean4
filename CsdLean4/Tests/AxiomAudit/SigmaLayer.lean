@@ -32834,4 +32834,33 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.reading_add_le
 
+-- RecordLayer/ClockReadingSeparation.lean (#446: a clock's tick count as a reading of the interval)
+/-- info: 'CSD.RecordLayer.worldline_mem_futureCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.worldline_mem_futureCone
+
+/-- info: 'CSD.RecordLayer.sqrt_one_sub_three_fifths_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqrt_one_sub_three_fifths_sq
+
+/-- info: 'CSD.RecordLayer.abs_sq_sub_minkowskiSqD_le_of_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_sq_sub_minkowskiSqD_le_of_near
+
+/-- info: 'CSD.RecordLayer.abs_sq_div_minkowskiSqD_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_sq_div_minkowskiSqD_sub_one_le
+
+/-- info: 'CSD.RecordLayer.slowed_reading_interval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.slowed_reading_interval
+
+/-- info: 'CSD.RecordLayer.torus_moving_clock_interval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moving_clock_interval
+
+/-- info: 'CSD.RecordLayer.torus_family_fifth_interval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_fifth_interval
+
 end CSD.Tests.AxiomAudit

@@ -7359,8 +7359,13 @@ a `τ` on the cone (`eventSeparation_lorentzian`), under translation invariance 
 scaling, and shows that proper time meets every condition in every dimension with the
 Minkowski form as its form (`properTime_lorentzian`). `RecordLayer/ApproximateSeparation.lean`
 carries errors: a reading within `δ` of proper time has its square within
-`δ (2 · proper time + δ)` of the Minkowski interval. No assumption is added. Not supplied: a
-`δ` for a reading that is a record of this library's packet clocks.
+`δ (2 · proper time + δ)` of the Minkowski interval. `RecordLayer/ClockReadingSeparation.lean`
+(2026-12-19) supplies such a reading from the library's clocks: the tick count of UD-329 is
+within `17 Q` of the proper time between the clock's start and its meeting with the messenger,
+and along the family of UD-344 the ratio of the reading's square to the Minkowski interval is
+within `1/(150 k)` of `1`. The two events are supplied from the lattice's speeds, not read from
+records, and it is one clock at one speed. No assumption is added. Not supplied: a reading for
+every pair of events of a cone (other speeds and directions, three events compared).
 
 ### 9.6 What would count
 
