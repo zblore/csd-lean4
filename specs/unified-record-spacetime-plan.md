@@ -7380,8 +7380,15 @@ angles of UD-317; nothing couples one pair of carriers to another.
 a gate that compares two moving clocks, so that a clock's count stops where it meets the other
 clock, and `RecordLayer/ClockReadingTriangleMeeting.lean` takes both readings at `q` that way
 (`torus_family_triangle_meeting`). The two meeting pairs are two copies of the pair of clocks.
-No assumption is added. Not supplied: one out carrier and one returning carrier read by all
-the pointers, the events `p` and `s` by gates between clocks, or a velocity off the axis with
+No assumption is added. The events `p` and `s` are then read by gates too
+(`RecordLayer/UnifiedTorusRestMeeting.lean`, `RecordLayer/ClockReadingTriangleGates.lean`): the
+resting clock is the same device with its window of momenta about zero,
+`torus_family_meeting_count` takes the read clock's rate `ρ` between `4/5` and `1`, and
+`torus_family_triangle_gates` has each of the three events as the meeting of two of the three
+clocks, each clock's reading the difference of its two counts, within `10 Q`, `11 Q`, `14 Q` of
+the proper times, the resting clock's larger by at least `1024 Q k − 35 Q`. These are six runs
+with one pointer each. No assumption is added. Not supplied: the six pointers in one flow (the
+arena of #381 has four), one carrier read by two pointers, or a velocity off the axis with
 values.
 
 ### 9.6 What would count

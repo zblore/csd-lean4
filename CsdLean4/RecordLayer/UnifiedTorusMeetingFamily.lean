@@ -22,8 +22,8 @@ compares the two clocks and the pointer counts the second clock's swings.
 * `famLoDevice_ne_zero`;
 * ★★★ `torus_family_meeting_count` — **for two windows whose relative velocity is `relV` within
   `151/(10⁷ k)` and with `relV · τ = c`, the second clock's count times its rest tick is within
-  `Q · famMovB τ D W` of `(4/5) τ Q k`**, the rate of the second clock a hypothesis in the form
-  of `famMovRate_mem`;
+  `Q · (famMovB τ D W + (ρ − 4/5) τ/D)` of `ρ τ Q k`**, the rate `ρ` of the second clock, between
+  `4/5` and `1`, a hypothesis in the form of `famMovRate_mem`;
 * `back_fwd_rel_le`, `fwd_back_rel_le`, `famMovB_meet`;
 * ★★★ `torus_out_meets_back` — **the returning clock's count up to its meeting with the out
   clock**: within `5 Q` of `(4/5) · 2560 Q k`;
@@ -80,9 +80,9 @@ momenta per axis) with windows at `lo₁`, `lo₂` about the momenta `k₁`, `k�
 the origin and the second at `Q k · c`, where `relV · τ = c` and `relV` is the velocity of the
 first less that of the second within `151/(10⁷ k)`, so they meet at `T = τ Q k`; the gate "the
 two clocks are not within `π/(20000 k)` on every axis" times the second clock's level swap. If
-the second clock's rate is between `4/5` and `4/5 + 10⁻⁶/k` of its rest rate, then at every
-reading time within `T/(W k)` of `T` the pointer has a tick count `N` whose product with the rest
-tick `2π/(16/Q)` is within `Q · famMovB τ D W` of `(4/5) T`. -/
+the second clock's rate is between `ρ` and `ρ + 10⁻⁶/k` of its rest rate, `4/5 ≤ ρ ≤ 1`, then at
+every reading time within `T/(W k)` of `T` the pointer has a tick count `N` whose product with
+the rest tick `2π/(16/Q)` is within `Q · (famMovB τ D W + (ρ − 4/5) τ/D)` of `ρ T`. -/
 theorem torus_family_meeting_count {Q k τ D W : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 ≤ Q)
     (hL : L = 65536 * Q * k)
     (e₁ : ((Fin 3 → ZMod L) × (Fin 2 × Fin 2)) × Fin 2 ≃ Fin (a + 1))
@@ -90,10 +90,11 @@ theorem torus_family_meeting_count {Q k τ D W : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 
     (lo₁ lo₂ : Fin 3 → ℤ) (k₁ k₂ : Fin 3 → ℝ)
     (hk₁ : ∀ l, k₁ l = 2 * Real.pi * ((lo₁ l : ℤ) : ℝ) / L)
     (hk₂ : ∀ l, k₂ l = 2 * Real.pi * ((lo₂ l : ℤ) : ℝ) / L)
+    (ρ : ℝ) (hρ1 : 4 / 5 ≤ ρ) (hρ2 : ρ ≤ 1)
     (hrate : ∀ {Δ : ℝ}, 0 < Δ → Δ ≤ famMovMu k / (10 ^ 9 * k) →
-      4 / 5 * Δ ≤ latticeED 2 (famMovMu k + Δ) k₂ - latticeED 2 (famMovMu k) k₂
+      ρ * Δ ≤ latticeED 2 (famMovMu k + Δ) k₂ - latticeED 2 (famMovMu k) k₂
         ∧ latticeED 2 (famMovMu k + Δ) k₂ - latticeED 2 (famMovMu k) k₂
-          ≤ (4 / 5 + 1 / (10 ^ 6 * k)) * Δ)
+          ≤ (ρ + 1 / (10 ^ 6 * k)) * Δ)
     (relV : Fin 3 → ℝ)
     (hvel : ∀ i, |groupVelD 2 (famMovMu k) k₁ i - groupVelD 2 (famMovMu k) k₂ i - relV i|
       ≤ 151 / (10 ^ 7 * k))
@@ -123,8 +124,8 @@ theorem torus_family_meeting_count {Q k τ D W : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 
             (prodRay (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL lo₁))
               (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL lo₂))), arrivalFibre),
             ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ))))) t N
-      ∧ |(N : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))) - 4 / 5 * ((τ : ℝ) * Q * k)|
-          ≤ Q * famMovB τ D W := by
+      ∧ |(N : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))) - ρ * ((τ : ℝ) * Q * k)|
+          ≤ Q * (famMovB τ D W + (ρ - 4 / 5) * (τ / D)) := by
   have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
   have hk0 : (0 : ℝ) < k := by linarith
   have hQr : (10 : ℝ) ^ 40 * (k : ℝ) ^ 8 ≤ Q := by exact_mod_cast hQ
@@ -174,14 +175,21 @@ theorem torus_family_meeting_count {Q k τ D W : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 
   have hgΔ : 16 / (10 * (Q : ℝ)) = 16 / (Q : ℝ) / 10 := by
     field_simp
   obtain ⟨hRlo, hRhi⟩ := hrate hΔ0 hΔ
+  have hρΔ : 4 / 5 * (16 / (Q : ℝ)) ≤ ρ * (16 / (Q : ℝ)) :=
+    mul_le_mul_of_nonneg_right hρ1 hΔ0.le
+  have hρΔ1 : ρ * (16 / (Q : ℝ)) ≤ 16 / (Q : ℝ) := by
+    have := mul_le_mul_of_nonneg_right hρ2 hΔ0.le
+    linarith
   have hR : 0 < latticeED 2 (famMovMu k + 16 / (Q : ℝ)) (k₂)
       - latticeED 2 (famMovMu k) (k₂) := by linarith
   have hd6 : 1 / (10 ^ 6 * (k : ℝ)) ≤ 1 / 10 ^ 6 :=
     div_le_div_of_nonneg_left (by norm_num) (by norm_num) (by nlinarith)
   have hR81 : latticeED 2 (famMovMu k + 16 / (Q : ℝ)) (k₂)
-      - latticeED 2 (famMovMu k) (k₂) ≤ 81 / 100 * (16 / (Q : ℝ)) := by
-    have := mul_le_mul_of_nonneg_right hd6 hΔ0.le
-    nlinarith
+      - latticeED 2 (famMovMu k) (k₂) ≤ 101 / 100 * (16 / (Q : ℝ)) := by
+    have h1 := mul_le_mul_of_nonneg_right hd6 hΔ0.le
+    have e : (ρ + 1 / (10 ^ 6 * (k : ℝ))) * (16 / (Q : ℝ))
+        = ρ * (16 / (Q : ℝ)) + 1 / (10 ^ 6 * (k : ℝ)) * (16 / (Q : ℝ)) := by ring
+    linarith
   -- the lattice spacing in angle
   have hx0 : 0 < 2 * Real.pi / (L : ℝ) := by rw [hLr]; positivity
   have hxQ : 2 * Real.pi / (L : ℝ) * (Q * k) = Real.pi / 32768 := by
@@ -303,7 +311,7 @@ theorem torus_family_meeting_count {Q k τ D W : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 
     linarith
   have hεta0 : 0 ≤ 2 * (16 / (10 * (Q : ℝ))) * (2 / (10 ^ 6 * k)) * (T - T / (D * k)) := by
     positivity
-  have hAl : 6 / 25 ≤ -2 * -(16 / (10 * (Q : ℝ)))
+  have hAl : 19 / 100 ≤ -2 * -(16 / (10 * (Q : ℝ)))
       * flatAlignD (fun i : Fin 3 => pauli 0 ⊗ₖ pauli i)
         (pauli 2 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) L 2 (famMovMu k)
         (famMovMu k + 16 / (Q : ℝ)) chartSpinor (lo₂) (fun _ : Fin 3 => famDevN k)
@@ -537,8 +545,8 @@ theorem torus_family_meeting_count {Q k τ D W : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 
   have hT6 : T / (10 ^ 6 * k) = τ * Q / 10 ^ 6 := by
     rw [hT]
     field_simp
-  have hr1 : 4 / 5 ≤ R / (16 / (Q : ℝ)) := by rw [le_div_iff₀ hΔ0]; linarith
-  have hr2 : R / (16 / (Q : ℝ)) ≤ 4 / 5 + 1 / (10 ^ 6 * k) := by
+  have hr1 : ρ ≤ R / (16 / (Q : ℝ)) := by rw [le_div_iff₀ hΔ0]; linarith
+  have hr2 : R / (16 / (Q : ℝ)) ≤ ρ + 1 / (10 ^ 6 * k) := by
     rw [div_le_iff₀ hΔ0]; linarith
   have k1 : |((N : ℝ) * (2 * Real.pi) - R * ta) / (16 / (Q : ℝ))|
       ≤ 2 * Real.pi * (6 * (16 / (10 * (Q : ℝ))) * (T - T / (W * k) - ta) + 7 / 2)
@@ -559,22 +567,24 @@ theorem torus_family_meeting_count {Q k τ D W : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 
   have p4 : 1 / (10 ^ 6 * (k : ℝ)) * T = τ * Q / 10 ^ 6 := by
     rw [← hT6]
     ring
-  have k2 : |R / (16 / (Q : ℝ)) * ta - 4 / 5 * T| ≤ 4 / 5 * (τ * Q / D) + τ * Q / 10 ^ 6 := by
+  have k2 : |R / (16 / (Q : ℝ)) * ta - ρ * T| ≤ ρ * (τ * Q / D) + τ * Q / 10 ^ 6 := by
     have e : T - ta = τ * Q / D := by rw [hta, hTDe]; ring
+    have eρ : ρ * ta = ρ * T - ρ * (τ * Q / D) := by rw [← e]; ring
+    have hτQ : (0 : ℝ) ≤ τ * Q / 10 ^ 6 := by positivity
+    have hρD : 0 ≤ ρ * ((τ : ℝ) * Q / D) := mul_nonneg (by linarith) (by positivity)
     rw [abs_le]
     constructor <;> linarith
-  have eX : (N : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))) - 4 / 5 * T
+  have eX : (N : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))) - ρ * T
       = ((N : ℝ) * (2 * Real.pi) - R * ta) / (16 / (Q : ℝ))
-        + (R / (16 / (Q : ℝ)) * ta - 4 / 5 * T) := by
+        + (R / (16 / (Q : ℝ)) * ta - ρ * T) := by
     field_simp
     ring
   rw [eX]
   refine (abs_add_le _ _).trans ?_
-  have eB : (Q : ℝ) * famMovB τ D W
+  have eB : (Q : ℝ) * (famMovB τ D W + (ρ - 4 / 5) * (τ / D))
       = Q * (2 * Real.pi * (6 * (16 / 10) * τ * (1 / D - 1 / W) + 7 / 2) / 16)
-        + (4 / 5 * (τ * Q / D) + τ * Q / 10 ^ 6) := by
+        + (ρ * (τ * Q / D) + τ * Q / 10 ^ 6) := by
     unfold famMovB
-    field_simp
     ring
   rw [eB, ← hB1]
   linarith
@@ -673,6 +683,7 @@ theorem torus_out_meets_back {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 �
   obtain ⟨N, hN, hb⟩ := torus_family_meeting_count (τ := 2560) (D := 4000) (W := 64000)
     hk hQ hL e₁ e₂ (fastLo Q 0) (backLo Q) (famMom k 0) (backMom k)
     (fun l => famMom_eq_angle hk hQ1 hL 0 l) (fun l => backMom_eq_angle hk hQ1 hL l)
+    (4 / 5) le_rfl (by norm_num)
     (fun h1 h2 => backRate_mem hk h1 h2) (fun i => if i = 0 then 24 / 5 else 0)
     (fwd_back_rel_le hk) (![12288, 0, 0] : Fin 3 → ℤ) (by norm_num) (by norm_num)
     (fun l => by fin_cases l <;> norm_num)
@@ -682,6 +693,7 @@ theorem torus_out_meets_back {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 �
     (by have := ht2; push_cast at this ⊢; exact this)
   refine ⟨N, hN, ?_⟩
   have hB := mul_le_mul_of_nonneg_left famMovB_meet hQ0
+  rw [sub_self, zero_mul, add_zero] at hb
   push_cast at hb
   linarith
 
@@ -706,6 +718,7 @@ theorem torus_back_meets_out {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 �
   obtain ⟨N, hN, hb⟩ := torus_family_meeting_count (τ := 2560) (D := 4000) (W := 64000)
     hk hQ hL e₁ e₂ (backLo Q) (fastLo Q 0) (backMom k) (famMom k 0)
     (fun l => backMom_eq_angle hk hQ1 hL l) (fun l => famMom_eq_angle hk hQ1 hL 0 l)
+    (4 / 5) le_rfl (by norm_num)
     (fun h1 h2 => famMovRate_mem hk h1 h2) (fun i => if i = 0 then -(24 / 5) else 0)
     (back_fwd_rel_le hk) (![-12288, 0, 0] : Fin 3 → ℤ) (by norm_num) (by norm_num)
     (fun l => by fin_cases l <;> norm_num)
@@ -715,6 +728,7 @@ theorem torus_back_meets_out {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 �
     (by have := ht2; push_cast at this ⊢; exact this)
   refine ⟨N, hN, ?_⟩
   have hB := mul_le_mul_of_nonneg_left famMovB_meet hQ0
+  rw [sub_self, zero_mul, add_zero] at hb
   push_cast at hb
   linarith
 

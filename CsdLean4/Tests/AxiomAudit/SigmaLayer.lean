@@ -33026,4 +33026,90 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_triangle_meeting
 
+-- RecordLayer/UnifiedTorusRestMeeting.lean (#446: a clock at rest meeting the moving clocks)
+/-- info: 'CSD.RecordLayer.latticeED_zero_mom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeED_zero_mom
+
+/-- info: 'CSD.RecordLayer.groupVelD_zero_mom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.groupVelD_zero_mom
+
+/-- info: 'CSD.RecordLayer.restRate_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.restRate_mem
+
+/-- info: 'CSD.RecordLayer.out_vel_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.out_vel_sub_le
+
+/-- info: 'CSD.RecordLayer.rest_out_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rest_out_rel_le
+
+/-- info: 'CSD.RecordLayer.out_rest_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.out_rest_rel_le
+
+/-- info: 'CSD.RecordLayer.rest_back_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rest_back_rel_le
+
+/-- info: 'CSD.RecordLayer.back_rest_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.back_rest_rel_le
+
+/-- info: 'CSD.RecordLayer.famMovB_pass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_pass
+
+/-- info: 'CSD.RecordLayer.famMovB_pass_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_pass_rest
+
+/-- info: 'CSD.RecordLayer.famMovB_meet_late' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_meet_late
+
+/-- info: 'CSD.RecordLayer.famMovB_return' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_return
+
+/-- info: 'CSD.RecordLayer.famMovB_return_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_return_rest
+
+/-- info: 'CSD.RecordLayer.torus_out_passes_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_out_passes_rest
+
+/-- info: 'CSD.RecordLayer.torus_rest_passed_by_out' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_rest_passed_by_out
+
+/-- info: 'CSD.RecordLayer.torus_back_meets_out_late' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_back_meets_out_late
+
+/-- info: 'CSD.RecordLayer.torus_out_meets_back_late' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_out_meets_back_late
+
+/-- info: 'CSD.RecordLayer.torus_back_passes_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_back_passes_rest
+
+/-- info: 'CSD.RecordLayer.torus_rest_passed_by_back' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_rest_passed_by_back
+
+-- RecordLayer/ClockReadingTriangleGates.lean (#446: every event read by a gate between clocks)
+/-- info: 'CSD.RecordLayer.gate_triangle_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gate_triangle_bounds
+
+/-- info: 'CSD.RecordLayer.torus_family_triangle_gates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_triangle_gates
+
 end CSD.Tests.AxiomAudit

@@ -773,6 +773,8 @@ public import CsdLean4.RecordLayer.ClockReadingTriangleOneRun
 public import CsdLean4.RecordLayer.UnifiedTorusClockMeeting
 public import CsdLean4.RecordLayer.UnifiedTorusMeetingFamily
 public import CsdLean4.RecordLayer.ClockReadingTriangleMeeting
+public import CsdLean4.RecordLayer.UnifiedTorusRestMeeting
+public import CsdLean4.RecordLayer.ClockReadingTriangleGates
 public import CsdLean4.RecordLayer.BinaryMeasurementTradeoff
 public import CsdLean4.RecordLayer.BinaryPreparationGap
 public import CsdLean4.RecordLayer.RepeatFailureRate
