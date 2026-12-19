@@ -7364,8 +7364,12 @@ carries errors: a reading within `δ` of proper time has its square within
 within `17 Q` of the proper time between the clock's start and its meeting with the messenger,
 and along the family of UD-344 the ratio of the reading's square to the Minkowski interval is
 within `1/(150 k)` of `1`. The two events are supplied from the lattice's speeds, not read from
-records, and it is one clock at one speed. No assumption is added. Not supplied: a reading for
-every pair of events of a cone (other speeds and directions, three events compared).
+records, and it is one clock at one speed. `RecordLayer/ClockReadingAnySpeed.lean` does the same
+for a clock at any momentum and direction, from the count bound of UD-328 taken as a hypothesis,
+with the error `B/(μ₁ − μ₀) + t_a((μ₁ − μ₀)/E⁰ + √latticeTerm)`, and shows that three readings
+give a triangle's deficit within the sum of their errors (`twin_readings_gap`). No assumption is
+added. Not supplied: a run with values at a second velocity, or three clocks of one run sharing
+three events.
 
 ### 9.6 What would count
 

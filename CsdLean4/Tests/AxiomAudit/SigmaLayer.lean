@@ -32863,4 +32863,45 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_fifth_interval
 
+-- RecordLayer/ClockReadingAnySpeed.lean (#446: a clock at any momentum; three events compared)
+/-- info: 'CSD.RecordLayer.abs_sqrt_sub_sqrt_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_sqrt_sub_sqrt_le
+
+/-- info: 'CSD.RecordLayer.norm_clockVel_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_clockVel_sq
+
+/-- info: 'CSD.RecordLayer.latticeTerm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeTerm_nonneg
+
+/-- info: 'CSD.RecordLayer.sq_div_latticeED_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sq_div_latticeED_eq
+
+/-- info: 'CSD.RecordLayer.norm_clockVel_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_clockVel_le_one
+
+/-- info: 'CSD.RecordLayer.abs_div_latticeED_sub_sqrt_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_div_latticeED_sub_sqrt_le
+
+/-- info: 'CSD.RecordLayer.clock_reading_interval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clock_reading_interval
+
+/-- info: 'CSD.RecordLayer.abs_reading_deficit_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_reading_deficit_sub_le
+
+/-- info: 'CSD.RecordLayer.three_readings_add_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.three_readings_add_le
+
+/-- info: 'CSD.RecordLayer.twin_readings_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twin_readings_gap
+
 end CSD.Tests.AxiomAudit
