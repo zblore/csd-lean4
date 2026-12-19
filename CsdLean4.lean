@@ -767,6 +767,8 @@ public import CsdLean4.RecordLayer.ProperTimeSeparation
 public import CsdLean4.RecordLayer.ApproximateSeparation
 public import CsdLean4.RecordLayer.ClockReadingSeparation
 public import CsdLean4.RecordLayer.ClockReadingAnySpeed
+public import CsdLean4.RecordLayer.UnifiedTorusBackFamily
+public import CsdLean4.RecordLayer.ClockReadingTriangle
 public import CsdLean4.RecordLayer.BinaryMeasurementTradeoff
 public import CsdLean4.RecordLayer.BinaryPreparationGap
 public import CsdLean4.RecordLayer.RepeatFailureRate

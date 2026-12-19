@@ -32904,4 +32904,74 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.twin_readings_gap
 
+-- RecordLayer/UnifiedTorusBackFamily.lean (#446: the moving clock with its momentum reversed)
+/-- info: 'CSD.RecordLayer.latticeED_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeED_neg
+
+/-- info: 'CSD.RecordLayer.groupVelD_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.groupVelD_neg
+
+/-- info: 'CSD.RecordLayer.latticeED_backMom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeED_backMom
+
+/-- info: 'CSD.RecordLayer.groupVelD_backMom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.groupVelD_backMom
+
+/-- info: 'CSD.RecordLayer.backMom_eq_angle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.backMom_eq_angle
+
+/-- info: 'CSD.RecordLayer.backRate_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.backRate_mem
+
+/-- info: 'CSD.RecordLayer.back_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.back_rel_le
+
+/-- info: 'CSD.RecordLayer.backDevice_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.backDevice_ne_zero
+
+/-- info: 'CSD.RecordLayer.torus_family_back_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_back_count
+
+-- RecordLayer/ClockReadingTriangle.lean (#446: three clocks and a triangle of events)
+/-- info: 'CSD.RecordLayer.famMovB_out' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_out
+
+/-- info: 'CSD.RecordLayer.famMovB_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_far
+
+/-- info: 'CSD.RecordLayer.torus_out_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_out_reading
+
+/-- info: 'CSD.RecordLayer.torus_back_reading_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_back_reading_near
+
+/-- info: 'CSD.RecordLayer.torus_back_reading_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_back_reading_far
+
+/-- info: 'CSD.RecordLayer.torus_stay_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_stay_reading
+
+/-- info: 'CSD.RecordLayer.properTime_out_back' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.properTime_out_back
+
+/-- info: 'CSD.RecordLayer.torus_family_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_triangle
+
 end CSD.Tests.AxiomAudit

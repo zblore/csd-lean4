@@ -7367,9 +7367,14 @@ within `1/(150 k)` of `1`. The two events are supplied from the lattice's speeds
 records, and it is one clock at one speed. `RecordLayer/ClockReadingAnySpeed.lean` does the same
 for a clock at any momentum and direction, from the count bound of UD-328 taken as a hypothesis,
 with the error `B/(μ₁ − μ₀) + t_a((μ₁ − μ₀)/E⁰ + √latticeTerm)`, and shows that three readings
-give a triangle's deficit within the sum of their errors (`twin_readings_gap`). No assumption is
-added. Not supplied: a run with values at a second velocity, or three clocks of one run sharing
-three events.
+give a triangle's deficit within the sum of their errors (`twin_readings_gap`).
+`RecordLayer/UnifiedTorusBackFamily.lean` gives a second velocity with values (the moving clock
+with its momentum reversed, `torus_family_back_count`), and
+`RecordLayer/ClockReadingTriangle.lean` puts three counts of the library on a triangle of events:
+out at `3/5` for `T = 2560 Q k`, back at `−3/5`, and a resting clock for `2T`; the resting
+clock's reading exceeds the sum of the other two by at least `1024 Q k − 20 Q`
+(`torus_family_triangle`). Four runs, not one arena; the events are supplied. No assumption is
+added. Not supplied: the three clocks in one arena, or a velocity off the axis with values.
 
 ### 9.6 What would count
 
