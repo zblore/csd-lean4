@@ -6163,6 +6163,10 @@ time. It is not a statement about every dynamics on `Σ`.
 * **UO-19.** One theorem on one arena, and an independent review for hidden target formulas,
   redundant hypotheses, circular structures and unused dynamics. The review checks each conjunct
   against §6.
+  *Since 2026-12-20, the dependency architecture:*
+  [`operational-spacetime-architecture.md`](operational-spacetime-architecture.md) fixes the
+  common family, twelve nodes, the implications that are false as stated and the order of
+  building for `operationalSpacetime_from_sigma`. No Lean and no new assumption.
 
 ### Standing obligations, independent of the milestones
 

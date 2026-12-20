@@ -1,0 +1,337 @@
+# Operational spacetime from Σ: the dependency architecture
+
+**Purpose.** The author's final integration objective (2026-12-20): one theorem,
+`operationalSpacetime_from_sigma`, in a module `OperationalSpacetimeFromSigma` of the record
+layer that does not exist yet,
+that says how much of operational spacetime follows from the physical dynamics on `Σ`, for one
+family of deterministic local Hamiltonian systems. This note is the dependency architecture asked
+for first. It contains no Lean and adds no assumption. It fixes the family, the twelve nodes, what
+each node consumes, what is held today and on which arena, which wanted implications are false as
+stated and what replaces them, and the order of building.
+
+The registers of [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md) stay the
+contract: `UA-n` assumed, `UD-n` derived, `UO-n` owed. This note cites them and does not renumber
+them. Its node labels `N1`–`N12`, edge labels and `F1`–`F7` are local to this note.
+
+---
+
+## 1. The rules the final theorem must meet
+
+1. **One family.** The theorem quantifies over the members of one explicitly defined family of
+   models. Each member is a definition: an arena (a projective base times pointer tori), its
+   symplectic form and measure, one energy function, and a set of starts. Nothing about a member
+   is a hypothesis of the theorem except the index's range.
+2. **Conclusions are statements about the flow.** Every conjunct is about
+   `hamiltonianFlow` of the member's energy, or about functions of tick counts of that flow. A
+   conjunct about a definition that the flow does not produce is not allowed (plan §1, third
+   rule).
+3. **No conclusion as a field.** No structure whose fields are the twelve properties. The theorem
+   is a conjunction, and each conjunct is closed by a named theorem proved elsewhere on the same
+   family. A hypothesis that has the form of a conjunct is a defect.
+4. **The lattice's own description appears only in comparisons.** Coordinates are functions of
+   counts; the model's sites and flow times may be what a computed coordinate is compared with,
+   never what it is computed from (plan §9.6, item 6).
+5. **What is still supplied is in the statement.** The register of node `N12` is a conjunct-free
+   part of the docstring and a list of the `UA` entries the proof uses, checked by the axiom and
+   assumption audits; it is not prose elsewhere.
+6. **A false implication is replaced, not weakened silently.** §4 lists the ones found. Each is
+   replaced by a counterexample that exists in the corpus, or by the theorem with the added
+   hypothesis named.
+
+---
+
+## 2. The common family
+
+**Proposed: the torus family of UD-343 to UD-347**, index `(Q, k)` with `k ≥ 1` and
+`Q ≥ 10⁴⁰ k⁸`.
+
+* Lattice: the three-dimensional torus `(ZMod L)³`, `L = 65536 Q k`.
+* Carriers: the lattice Dirac field with hop `J = 2` (UA-8); clocks are the two-level device
+  `deviceHamD` with rest energies `famMovMu k` and `famMovMu k + 16/Q` (UA-12); messengers are
+  packets of the same field.
+* Arena: the projective space of the composite carrier times `n` pointer tori, built by the
+  pointer step (`LF4/PointerStep.lean`; six pointers in `LF4/HexaCoupledFlow.lean`), with the
+  product symplectic form and the measure `μ_FS ⊗ vol^n`.
+* Energy: `−2⟨H_free⟩ − 2 Σ_i f_i(θ_{i,2}) ⟨G_i⟩`, each `G_i` a gate between two carriers times a
+  level swap (UA-18).
+* Limit: `k → ∞`; the unit is `Q k` sites; errors are fixed multiples of `Q`.
+
+**Why this family.** It is the only one in the corpus that has, together: three space
+dimensions; clocks at more than one velocity; two groups of observers; more than one event;
+events that are meetings of clocks; an instantiated limit (`torus_two_groups_family_tendsto`);
+and the comparison carriers of UO-18 on the same lattice.
+
+**What it lacks today, against the other arenas.**
+
+| Property | Held on | Missing on the torus family |
+|---|---|---|
+| Statements on open sets of starts of non-zero measure | wall run (`wallRunAt_orbit`, UD-219); released return (`released_oneRun_measure_pos`, `released_meetingEvent_measure_pos`) | every torus theorem is on the fibre where the profiles vanish, a null set |
+| A return caused by the event, with the no-meeting control | released return, a ring (`released_notBefore`, `released_meetingEvent_measure_pos` and its idle twin; UA-22) | no released term on the torus |
+| A record that controls a later interaction | tower arenas of #445 (`fixedChain_eq_chainOnTower`); `hamiltonianFlow_controlledEnergy` (UA-20) | not on the torus |
+| A velocity read from counts, tight | wall run (`csd_operational_lorentz_velocity_read`, within `107/k`) | read within `1/4` only (`torus_two_events_one_arena`) |
+
+Each row is an edge of §5 marked **transport**: the result exists, and what is owed is the same
+statement on the common family, or a theorem identifying the other arena's flow with a
+restriction of the family's.
+
+---
+
+## 3. The twelve nodes
+
+For each node: the statement the final theorem needs (shape, not wording); what it consumes;
+what is held; what is owed.
+
+### N1 — Record formation and persistence
+
+* **Shape.** For every member and every start in a stated set of non-zero measure, each pointer
+  has a tick count at each reading time (`IsTickCount`), the count is a number of passages of the
+  orbit from the ready arc to the display arc, and the count is unchanged over a stated window
+  after the gate closes.
+* **Consumes.** UA-4 (ready and display arcs), UA-12, UA-18; the flow's closed form.
+* **Held.** Formation, on the fibre: `torus_family_triangle_placed_clocks` (six counts, one
+  flow), `torus_two_events_one_arena` (twenty counts). Formation on non-zero measure: wall run
+  and released return only. A gated count stops when its gate closes: the gated counts of
+  `torus_family_meeting_count`.
+* **Owed.** (a) The torus counts on a set of fibres of non-zero measure: the gates acting back on
+  the clocks, with the back-action as an error. (b) Persistence as a theorem with a horizon; see
+  F4.
+
+### N2 — Autonomous interaction histories controlled by existing records
+
+* **Shape.** One energy fixed in advance, with no parameter changed during the run, such that a
+  pointer's record at an earlier stage determines whether a later interaction takes place.
+* **Consumes.** N1; UA-20 or UA-22.
+* **Held.** `hamiltonianFlow_controlledEnergy` (a pointer that reads an earlier pointer);
+  `hamiltonianFlow_released` and the released family (a return released by the record of the
+  event); `fixedChain_eq_chainOnTower` (a chain with energies fixed in advance). No-goes:
+  `no_pointer_readout_of_outcome`, `no_fresh_pointer_of_equiv`.
+* **Owed.** The released term on the torus family (transport); see F3.
+
+### N3 — Operationally distinguishable information transmission
+
+* **Shape.** Two preparations that differ only at one place. A remote record's count is equal for
+  both up to a stated time and differs after a stated later time.
+* **Consumes.** N1, N2.
+* **Held.** Released return with its idle twin on sets of non-zero measure
+  (`released_meetingEvent_measure_pos`, `released_meetingEvent_idle_measure_pos`,
+  `released_notBefore`); `transponder_reading_control_instance` (one fibre).
+* **Owed.** The pair on the torus family (transport with N2).
+
+### N4 — A limiting attainable speed from the dynamics
+
+* **Shape.** A number `c_Σ` computed from the energy such that (a) no remote record distinguishes
+  two local preparations before distance over `c_Σ`, within an error that tends to zero along the
+  family, and (b) records do distinguish them at times tending to that bound.
+* **Consumes.** N3; the carrier's band.
+* **Held.** Upper bounds at the rate `2‖H‖`, not computed and not attained
+  (`norm_commutator_latticeDirac_le`, UD-230, UD-231, UD-247). Packets at the band velocity,
+  within `148/(10⁷ k²)` of `2J` (`abs_groupVelD_fam_sub_le`).
+* **Owed.** UO-32 whole. See F1: the candidate is `c_Σ = 2J`, the supremum of the band's group
+  velocities, and (a) needs a bound at that rate, which the operator-norm bound is not.
+
+### N5 — Causally generated physical events
+
+* **Shape.** An event is a fact of the flow: a gate between two carriers closes, and the counts
+  gated on it stop. With the partner absent the counts do not stop.
+* **Consumes.** N1, N3.
+* **Held.** Meetings of clocks as events: `torus_family_triangle_placed_clocks` (three events,
+  each the meeting of two of three clocks). The control (no meeting, no stop) on the released
+  arena only.
+* **Owed.** The no-meeting control for the torus gates (a short theorem: a partner placed away
+  keeps the gate open through the window).
+
+### N6 — Internal observers with physical clocks
+
+* **Shape.** An observer is a carrier of the family with a two-level clock and pointers; its
+  reading is a count times the rest tick; a moving clock's reading is slowed by the factor of its
+  velocity, as a theorem about counts.
+* **Consumes.** N1; UA-12.
+* **Held.** `torus_moving_clock_instance`, `torus_family_meeting_count` (rate between `4/5` and
+  `1`), the triangle.
+* **Owed.** A clock at a velocity off the axis with values (remainder of #446). The rest tick is
+  supplied (N12).
+
+### N7 — Coordinates from admissible record data
+
+* **Shape.** Coordinates of events are named functions of counts. The theorem compares them with
+  the model's sites and flow times.
+* **Consumes.** N5, N6.
+* **Held.** Two routes. *Charts:* `torus_two_events_one_arena`, `torus_two_groups_family` (five
+  clocks a group; places and offsets from the fabric, by the author's decision of 2026-12-09).
+  *Meetings:* `event_of_properTimes`, `torus_family_triangle_event_from_counts` (time and
+  distance of an event from three readings, no signal).
+* **Owed.** See F5. The direction of an event (a fourth clock off the line); which readings
+  belong to one event (UO-27).
+
+### N8 — An operational time-separation function
+
+* **Shape.** A function `τ_rec` of pairs of events, defined from counts on a stated domain of
+  pairs, with: superadditivity along three events, as a theorem about counts; and its value
+  within a stated error of a reference.
+* **Consumes.** N6, N7.
+* **Held.** Three values of it: the triangle's three readings, with the reverse triangle
+  inequality strict by `1024 Q k − 35 Q` (`torus_family_triangle_placed_clocks`,
+  `twin_readings_gap`).
+* **Owed.** A domain larger than three pairs: clocks at a finite set of velocities spanning
+  directions (N6's owed item), so that `τ_rec` is defined on a finite net of the cone.
+
+### N9 — A Lorentzian metric induced by that separation
+
+* **Shape.** From `τ_rec` on its finite domain, with its errors: a symmetric bilinear form of
+  signature `(1, d)` such that `τ_rec² ` is within a stated error of the form on every pair of the
+  domain, and any two such forms are within a stated distance of each other.
+* **Consumes.** N8.
+* **Held.** The exact theorem: `hyperbolicNorm_lorentzian`, `eventSeparation_lorentzian`,
+  `properTime_lorentzian`. Errors for the hypotheses: `abs_polDefect_le_of_near`.
+* **Owed.** The stability theorem (approximate conditions on a finite net give a form near a
+  Lorentzian one). See F2.
+
+### N10 — Agreement of independent observers
+
+* **Shape.** Two groups in relative motion. One transformation carries one group's coordinates of
+  every common event to the other's within stated errors; the two groups' intervals agree within
+  stated errors; the order of timelike-separated events agrees.
+* **Consumes.** N7, N9.
+* **Held.** `torus_two_groups_family` (two events, two groups, `k ≥ 3`); the Galilean change of
+  frame is excluded at the second event (`torus_two_groups_second_event`); order from counts
+  (`readings_order_iff`, no arena).
+* **Owed.** More events than fix the transformation (UO-30); the read velocity in place of the
+  supplied one (UO-28); the order statement on the family.
+
+### N11 — Finite-resolution errors and a limiting regime
+
+* **Shape.** Every error of N1–N10 is an explicit function of `(Q, k)`; relative to the
+  configuration each tends to zero as `k → ∞`.
+* **Consumes.** All of the above.
+* **Held.** `torus_two_groups_family_tendsto`; the triangle's bounds are fixed multiples of `Q`
+  against lengths growing as `Q k`.
+* **Owed.** The same for the nodes still owed; `k = 1, 2` for the two groups.
+
+### N12 — The register of what remains assumed
+
+* **Shape.** The list of `UA` entries the proof uses, and of the quantities of the statement
+  that are supplied and not read.
+* **Held as a list today.** Used: UA-1 (the arena), UA-4 (preparations, arcs, windows), UA-7
+  (reading windows in the flow time), UA-8 (the carrier's dispersion), UA-12 (the clock), UA-18
+  (the gates); with N2 and N3, UA-20 or UA-22. Not used: UA-2, UA-3, UA-5, UA-6, UA-10, UA-24
+  (no weight or statistic enters; every statement holds at each point named). Supplied and not
+  read: the rest tick; the velocity in the boost comparison; the clocks' places and offsets (the
+  fabric's, by decision); the reading windows.
+
+---
+
+## 4. Implications that are false as stated, and their replacements
+
+| | Wanted | Why false | Replacement |
+|---|---|---|---|
+| **F1** | The dynamics on `Σ` has a limiting speed. | Three reasons. On a finite lattice the weight outside any cone is not zero (a factorial tail). The proved bound's rate `2‖H‖` is not the speed of anything. And the surface does not fix it: the Schrödinger carrier on the same arena has no dilation and its readings are rejected (`torus_schr_route_rejected`). | A two-sided theorem for the Dirac carrier with `c_Σ = 2J`: a bound at every rate above `2J` with an error that tends to zero along the family, and packets within `148/(10⁷ k²)` of it. The added physical hypothesis is UA-8's dispersion, and the comparison theorems of UO-18 are the statement that it is needed. |
+| **F2** | A time separation from records induces a Lorentzian metric. | The exact theorem needs a separation on a whole cone, exactly homogeneous, translation invariant, strictly hyperbolic. Without strictness the form is degenerate (`elapsed_fails_only_strict`). On a cone that is not round no separation vanishes on the boundary (`diamond_no_polarizable_null_boundary`). Records give finitely many values with errors. | A stability theorem on a finite net: values within `δ` of a separation meeting the conditions give a form within `C δ` of its form, with `C` from the net. Strictness is then a measured gap (the triangle's `1024 Q k − 35 Q`), not a hypothesis. |
+| **F3** | Existing records control later interactions, autonomously. | A pointer alone cannot tell a single outcome for every carrier (`no_pointer_readout_of_outcome`), and no invertible pointer map gives a fresh pointer (`no_fresh_pointer_of_equiv`). | Control by a record of a named kind: a gated count read by a second pointer (UA-20), or a release by the record of the event (UA-22), each one energy fixed in advance. |
+| **F4** | Records persist. | The flow preserves a finite measure on a compact arena, so no state is held for all time; a tick is erased within a turn. | Persistence over a stated horizon: a stopped count is unchanged while its gate stays closed, with the horizon a function of `(Q, k)` that grows along the family. |
+| **F5** | Coordinates are reconstructed exclusively from record data. | A count becomes a time through a unit; three readings do not give a direction (`event_of_properTimes` gives time and distance only); each count is read in a window located in the flow time (UA-7); by the author's decision the clocks' places are the fabric's. | Coordinates are functions of counts and of a stated finite list of supplied quantities (N12), and the theorem compares them with the model's own. |
+| **F6** | Observers agree because the geometry is Lorentzian. | Agreement on one event does not separate a boost from a Galilean change of frame (the bounds before UD-338). | Agreement on at least two events, where the Galilean image does not fit the readings (`torus_two_groups_second_event`). |
+| **F7** | The results hold for the family's dynamics. | On the torus every theorem is on the fibre where the pointer profiles vanish: a null set, on which the gates do not act back on the carriers. | N1 (a): the same counts on a set of non-zero measure, with the back-action bounded. Until then the final theorem states the fibre. |
+
+---
+
+## 5. The dependency graph
+
+```
+UA-1, UA-8, UA-12, UA-18 (the family, §2)
+        │
+        ▼
+   N1 formation ──(F7: off the fibre)──► N1 on non-zero measure
+        │                                      │
+        ├──► N6 clocks ──────────────┐         │
+        │                            │         │
+        ├──► N2 control (transport) ─┤         │
+        │         │                  │         │
+        │         ▼                  │         │
+        │    N3 transmission ──► N4 limiting speed (UO-32, F1)
+        │         │                  │
+        ▼         ▼                  │
+   N5 events ◄────┘                  │
+        │                            │
+        ▼                            ▼
+   N7 coordinates ◄──────────── (c_Σ as the unit of length)
+        │
+        ├──► N8 separation ──► N9 metric (F2: stability)
+        │                          │
+        ▼                          ▼
+   N10 agreement ◄─────────────────┘
+        │
+        ▼
+   N11 errors and limit ──► N12 register ──► operationalSpacetime_from_sigma
+```
+
+**Edges, with their state.**
+
+| Edge | Says | State |
+|---|---|---|
+| N1 → N6 | a clock's reading is a count of the flow | held on the fibre |
+| N1 → N5 | an event is a gate's closing in the flow | held on the fibre; control owed |
+| N1 → N2 | a record enters a later term of the one energy | transport (tower, ring → torus) |
+| N2 → N3 | the controlled term launches a carrier a remote pointer reads | transport |
+| N3 → N4 | earliest distinguishing time over distance | owed (UO-32) |
+| N4 → N7 | the limiting speed is the unit that turns times into lengths | owed; today the literal `1` |
+| N5, N6 → N7 | coordinates of meetings from counts | held (two routes) |
+| N7 → N8 | readings as values of one function of pairs of events | three values held; domain owed |
+| N8 → N9 | separation to form | exact held; stability owed |
+| N7, N9 → N10 | one transformation, equal intervals | two events held; more owed |
+| all → N11 | errors in `(Q, k)`, limit | held where the nodes are held |
+
+---
+
+## 6. The final theorem, in shape
+
+For every `k ≥ k₀` and `Q ≥ 10⁴⁰ k⁸`, for the member `M(Q, k)` of the family (a definition), and
+for every start in the set `S(Q, k)` (a definition, of non-zero measure once F7 is met):
+
+1. the pointers have tick counts at the stated reading times, unchanged over the horizon
+   `h(Q, k)` (N1);
+2. the counts of the controlled pointers are those of a meeting when the partner is present and
+   zero when it is not, up to a stated time (N2, N3, N5);
+3. no count differs between the two preparations before distance over `2J`, within `ε₄(Q, k)`,
+   and one does after distance over `2J` plus `η₄(Q, k)` (N4);
+4. the named functions of counts are within `ε₇(Q, k)` of the model's times and distances (N6,
+   N7);
+5. the readings between the events of the stated net are superadditive, with the measured gaps
+   (N8);
+6. there is a symmetric form of signature `(1, 3)` within `ε₉(Q, k)` of the readings' squares on
+   the net, and every such form is within `ε₉'(Q, k)` of the Minkowski form in the unit `2J`
+   (N9);
+7. the two groups' coordinates of every event of the net are carried to each other by one boost
+   within `ε₁₀(Q, k)`, and their intervals agree within `ε₁₀'(Q, k)` (N10);
+8. every `ε` over `Q k` tends to zero as `k → ∞` (N11).
+
+The docstring carries N12. Conjuncts 1, 4, 5 and the two-event case of 7 and 8 can be closed
+today on the fibre. Conjuncts 2 and 3 cannot be closed on this family today. Conjunct 6 needs the
+stability theorem.
+
+---
+
+## 7. Order of building
+
+Each step is a theorem or a counterexample; none is a structure or a restatement.
+
+1. **S1 — N9's stability theorem** (pure mathematics; no arena). It decides whether the cone
+   route can carry errors at all, and its constant decides how fine the net of N8 must be.
+2. **S2 — N8's net**: clocks at velocities off the axis with values, enough to span; the
+   readings between the net's events as counts of one flow.
+3. **S3 — N5's control on the torus**: a partner placed away keeps the gate open.
+4. **S4 — F7**: the torus counts on a set of fibres of non-zero measure.
+5. **S5 — N2, N3 by transport**: the released term on the torus family, with its idle twin.
+6. **S6 — N4**: a propagation bound at every rate above `2J` for the lattice Dirac carrier, with
+   the error along the family; then the earliest distinguishing time of S5 against it.
+7. **S7 — N10 beyond two events**, with the velocity read.
+8. **S8 — the module** `OperationalSpacetimeFromSigma.lean`: the family's definitions and the
+   theorem, consuming S1–S7; then the independent review of UO-19.
+
+S1 to S3 do not depend on one another. S6 is the step whose truth is least certain: if no bound
+at the rate `2J` holds with an error that tends to zero along this family, conjunct 3 is replaced
+by the bound that does hold and the gap is stated.
+
+References: `specs/BACKLOG.md` #298, #444, #445, #446;
+[`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md) (§1, §9, UO-18, UO-19,
+UO-26 to UO-32); [`unified-m7-feasibility.md`](unified-m7-feasibility.md);
+[`future-work.md`](future-work.md).
