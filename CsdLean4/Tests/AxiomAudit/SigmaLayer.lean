@@ -33576,4 +33576,62 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.binary_operationalEvent
 
+-- #447 (RS1): the six-pointer arena in the record interface
+
+/-- info: 'CSD.RecordLayer.isFiniteMeasure_hexaMuL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isFiniteMeasure_hexaMuL
+
+/-- info: 'CSD.RecordLayer.sixCoupledFlow_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixCoupledFlow_zero
+
+/-- info: 'CSD.RecordLayer.sixCoupledFlow_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixCoupledFlow_add
+
+/-- info: 'CSD.RecordLayer.continuous_sixCoupledFlow_prod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_sixCoupledFlow_prod
+
+/-- info: 'CSD.RecordLayer.hexaDynamics' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hexaDynamics
+
+/-- info: 'CSD.RecordLayer.hexaPointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hexaPointer
+
+/-- info: 'CSD.RecordLayer.continuous_hexaPointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_hexaPointer
+
+/-- info: 'CSD.RecordLayer.hexaReadout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hexaReadout
+
+/-- info: 'CSD.RecordLayer.clocksNearGate_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clocksNearGate_isHermitian
+
+/-- info: 'CSD.RecordLayer.placedClocksDynamics' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.placedClocksDynamics
+
+/-- info: 'CSD.RecordLayer.placedClocksReadout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.placedClocksReadout
+
+/-- info: 'CSD.RecordLayer.placedClocksStart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.placedClocksStart
+
+/-- info: 'CSD.RecordLayer.placedClocksRun_eq_flow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.placedClocksRun_eq_flow
+
+/-- info: 'CSD.RecordLayer.torus_family_triangle_record_history' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_triangle_record_history
+
 end CSD.Tests.AxiomAudit

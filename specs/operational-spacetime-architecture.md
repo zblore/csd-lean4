@@ -99,8 +99,8 @@ what is held; what is owed.
   binary detector of #445 and the wall run's radar history are instances.
 * **Owed.** (a) The torus counts on a set of fibres of non-zero measure: the gates acting back on
   the clocks, with the back-action as an error. (b) Persistence as a theorem with a horizon; see
-  F4. (c) The six-pointer arena as a `ConstraintDynamics` with a tick readout, so that the
-  triangle's counts are a realised history.
+  F4. *(c), done 2026-12-20:* the six-pointer arena is a `ConstraintDynamics` with a tick readout
+  and the triangle's counts are a realised history (`torus_family_triangle_record_history`).
 
 ### N2 — Autonomous interaction histories controlled by existing records
 
