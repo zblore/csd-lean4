@@ -33388,4 +33388,62 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_triangle_event_from_counts
 
+-- #447 (work package 1): a bilinear form from finitely many readings
+
+/-- info: 'CSD.RecordLayer.recGram' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.recGram
+
+/-- info: 'CSD.RecordLayer.recForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.recForm
+
+/-- info: 'CSD.RecordLayer.recForm_basis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.recForm_basis
+
+/-- info: 'CSD.RecordLayer.bilin_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bilin_eq_sum
+
+/-- info: 'CSD.RecordLayer.abs_form_sub_le_of_basis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_form_sub_le_of_basis
+
+/-- info: 'CSD.RecordLayer.abs_form_sub_le_of_net' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_form_sub_le_of_net
+
+/-- info: 'CSD.RecordLayer.recForm_symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.recForm_symm
+
+/-- info: 'CSD.RecordLayer.recForm_self_basis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.recForm_self_basis
+
+/-- info: 'CSD.RecordLayer.recForm_self_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.recForm_self_add
+
+/-- info: 'CSD.RecordLayer.abs_recForm_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_recForm_sub_le
+
+/-- info: 'CSD.RecordLayer.recForm_two_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.recForm_two_apply
+
+/-- info: 'CSD.RecordLayer.recForm_two_lorentzian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.recForm_two_lorentzian
+
+/-- info: 'CSD.RecordLayer.recForm_two_degenerate_of_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.recForm_two_degenerate_of_add
+
+/-- info: 'CSD.RecordLayer.torus_family_triangle_form' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_triangle_form
+
 end CSD.Tests.AxiomAudit

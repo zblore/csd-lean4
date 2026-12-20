@@ -6167,6 +6167,12 @@ time. It is not a statement about every dynamics on `Σ`.
   [`operational-spacetime-architecture.md`](operational-spacetime-architecture.md) fixes the
   common family, twelve nodes, the implications that are false as stated and the order of
   building for `operationalSpacetime_from_sigma`. No Lean and no new assumption.
+  *Since 2026-12-20 (BACKLOG #447, work package 1):* the form of finitely many readings
+  (`RecordLayer/FormFromReadings.lean`: `recForm`, `abs_recForm_sub_le`,
+  `recForm_two_lorentzian`, `recForm_two_degenerate_of_add`), and on the family the form of the
+  triangle's three readings, Lorentzian in the plane of the two legs by the measured gap and
+  within about `0.033/k` of the Minkowski form of the supplied events
+  (`torus_family_triangle_form`). A plane only; the form fits its net exactly and is not tested.
 
 ### Standing obligations, independent of the milestones
 

@@ -9,8 +9,9 @@ for first. It contains no Lean and adds no assumption. It fixes the family, the 
 each node consumes, what is held today and on which arena, which wanted implications are false as
 stated and what replaces them, and the order of building.
 
-The registers of [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md) stay the
-contract: `UA-n` assumed, `UD-n` derived, `UO-n` owed. This note cites them and does not renumber
+The canonical queue entry is BACKLOG #447; the state of each work package is kept there, and this
+note is its architecture. The registers of
+[`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md) stay the contract: `UA-n` assumed, `UD-n` derived, `UO-n` owed. This note cites them and does not renumber
 them. Its node labels `N1`–`N12`, edge labels and `F1`–`F7` are local to this note.
 
 ---
@@ -183,8 +184,12 @@ what is held; what is owed.
 * **Consumes.** N8.
 * **Held.** The exact theorem: `hyperbolicNorm_lorentzian`, `eventSeparation_lorentzian`,
   `properTime_lorentzian`. Errors for the hypotheses: `abs_polDefect_le_of_near`.
-* **Owed.** The stability theorem (approximate conditions on a finite net give a form near a
-  Lorentzian one). See F2.
+* **Held since 2026-12-20 (BACKLOG #447, work package 1), in a plane.** The form of finitely many
+  readings (`recForm`), its distance from a given form (`abs_recForm_sub_le`), the signature in a
+  plane from the measured gap (`recForm_two_lorentzian`) and the degenerate form of additive
+  readings (`recForm_two_degenerate_of_add`); on the family, `torus_family_triangle_form`.
+* **Owed.** The signature in `3 + 1` from readings (it needs the net of N8); a reading outside
+  the net as a test of the form. See F2.
 
 ### N10 — Agreement of independent observers
 
@@ -214,7 +219,9 @@ what is held; what is owed.
 * **Held as a list today.** Used: UA-1 (the arena), UA-4 (preparations, arcs, windows), UA-7
   (reading windows in the flow time), UA-8 (the carrier's dispersion), UA-12 (the clock), UA-18
   (the gates); with N2 and N3, UA-20 or UA-22. Not used: UA-2, UA-3, UA-5, UA-6, UA-10, UA-24
-  (no weight or statistic enters; every statement holds at each point named). Supplied and not
+  (no weight or statistic enters; every statement holds at each point named). Posit 11 of
+  [`POSITS.md`](POSITS.md) (the Lorentzian kinematics of the carriers) stands behind UA-8 and is
+  not discharged by anything here: the records reproduce that kinematics. Supplied and not
   read: the rest tick; the velocity in the boost comparison; the clocks' places and offsets (the
   fabric's, by decision); the reading windows.
 
@@ -314,8 +321,9 @@ stability theorem.
 
 Each step is a theorem or a counterexample; none is a structure or a restatement.
 
-1. **S1 — N9's stability theorem** (pure mathematics; no arena). It decides whether the cone
-   route can carry errors at all, and its constant decides how fine the net of N8 must be.
+1. **S1 — N9's stability theorem** (pure mathematics; no arena). *Done 2026-12-20 for a finite
+   net, with the signature in a plane* (`RecordLayer/FormFromReadings.lean`,
+   `RecordLayer/ClockReadingTriangleForm.lean`). The signature in `3 + 1` waits for S2's net.
 2. **S2 — N8's net**: clocks at velocities off the axis with values, enough to span; the
    readings between the net's events as counts of one flow.
 3. **S3 — N5's control on the torus**: a partner placed away keeps the gate open.
