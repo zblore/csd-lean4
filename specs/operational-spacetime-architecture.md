@@ -147,9 +147,11 @@ what is held; what is owed.
   theorem, and the meeting's record does not persist. The gate is "the two clocks are not near"
   times the level swap, so a pointer counts while the clocks are apart and stops only while
   they are near; when they have passed each other it counts again. The count of a meeting is
-  therefore read inside the window of nearness, of width `T/(W k)`, about `0.07 Q` against a
-  tick of about `0.39 Q`. In that window the count with the partner placed away differs by
-  less than one tick, so no reading there tells the two starts apart. A distinguishable
+  therefore read inside the reading window, of half-width `T/(W k)`: between about `0.10 Q` and
+  `0.22 Q` for the three events, against a tick of about `0.39 Q` and reading errors of `10 Q`
+  to `14 Q`. In that window the count with the partner placed away can differ by about one
+  tick at most, which is inside the readings' errors, so no reading there tells the two starts
+  apart. A distinguishable
   consequence needs a reading after the window, which needs a pointer that stays stopped: a
   latch. The corpus has two, each on another arena: the controlled step (UA-20) and the
   release by a record (UA-22). So N5's control on the torus waits for N2 by transport (S5), and
