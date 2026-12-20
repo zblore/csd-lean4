@@ -33682,4 +33682,22 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_out_back_meeting_record
 
+-- #447: the control for the meeting record
+
+/-- info: 'CSD.RecordLayer.torus_two_box_apart_record' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_two_box_apart_record
+
+/-- info: 'CSD.RecordLayer.torus_clock_apart_record' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_clock_apart_record
+
+/-- info: 'CSD.RecordLayer.torus_family_no_meeting_record' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_no_meeting_record
+
+/-- info: 'CSD.RecordLayer.torus_out_back_no_meeting_record' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_out_back_no_meeting_record
+
 end CSD.Tests.AxiomAudit

@@ -34,7 +34,11 @@ least `1` at every later flow time: an angle that only advances cannot lose a ti
   where both profiles vanish, the last pointer coupled to "the two carriers are within `w` on
   every axis": if the boxes are apart on some axis up to `t_a` and within `w` on every axis on
   `[t_b, t_c]`, the pointer's count is `0` at every flow time up to `t_a` and at least `1` at
-  every flow time from `t_c` on, with no bound on that time.**
+  every flow time from `t_c` on, with no bound on that time;**
+* ★★ `torus_two_box_apart_record`, ★★ `torus_clock_apart_record` — the control: carriers whose
+  boxes stay apart up to `t_a` leave the count `0` up to `t_a`;
+* ★★★ `torus_clock_meeting_record` — the meeting record for two flat clock devices, from their
+  predicted angles.
 
 ## Exact scope
 
@@ -270,6 +274,68 @@ theorem torus_two_box_meeting_record (hA : A₀.IsHermitian) (hC : C₀.IsHermit
     rw [hzabs] at h₁
     nlinarith
 
+/-- ★★ **No meeting, no record.** Two carriers on the torus as in
+`torus_two_box_meeting_record`, with the boxes apart on some axis at every flow time up to
+`t_a` and `2|z| ε t_a ≤ 1/4`: the pointer's count is `0` at every flow time up to `t_a`. -/
+theorem torus_two_box_apart_record (hA : A₀.IsHermitian) (hC : C₀.IsHermitian)
+    (hG₁ : G₁.IsHermitian) (hf : Function.Periodic f 1) (hg : Function.Periodic g 1)
+    (hc : ContDiff ℝ ∞ f) (hcg : ContDiff ℝ ∞ g) (p : GenArena ν) (q : GenArena κ)
+    {θ ψ : KTorus} (hθ : hf.lift θ.2 = 0) (hψ : hg.lift ψ.2 = 0)
+    (hz : hg.deriv_periodic.lift ψ.2 < 0) (hψ1 : rep ψ.1 = 1 / 12)
+    {w δ : ι → ℝ} {x y : ℝ → ι → ℝ} (hδ : ∀ i, 0 ≤ δ i)
+    (hw : ∀ i, 2 * δ i ≤ w i) (hwπ : ∀ i, w i + 2 * δ i ≤ Real.pi)
+    {ε εp εc ta : ℝ} (hε0 : 0 ≤ ε) (hε : εp + εc ≤ ε)
+    (hboxp : ∀ s, 0 ≤ s → s ≤ ta →
+      1 - ∑ k ∈ torusArcBox L (x s) δ, arenaObs (siteSel σ k) (arenaKick (idxFreeU hA s) p) ≤ εp)
+    (hbox : ∀ s, 0 ≤ s → s ≤ ta →
+      1 - ∑ k ∈ torusArcBox L (y s) δ, arenaObs (siteSel τ k) (arenaKick (idxFreeU hC s) q) ≤ εc)
+    (hapart : ∀ s, 0 ≤ s → s ≤ ta → ∃ i,
+      Real.cos (x s i - y s i) < Real.cos (w i + 2 * δ i))
+    (h₀ : 2 * |hg.deriv_periodic.lift ψ.2| * ε * ta ≤ 1 / 4) :
+    ∀ T, 0 ≤ T → T ≤ ta →
+      IsTickCount {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ readyArc 2}
+        {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ displayArc}
+        (fun t => coincFlow e₁ e₂ A₀ C₀ G₁ (coincProj σ τ (torusNear L w)) hf hg hc hcg t
+          ((idxArenaEquiv (prodIdx e₁ e₂) (prodRay p q), θ), ψ)) T 0 := by
+  have hw0 : ∀ i, 0 ≤ w i := fun i => by linarith [hδ i, hw i]
+  set z := hg.deriv_periodic.lift ψ.2 with hzdef
+  have hzabs : |z| = -z := abs_of_neg hz
+  have hc0 : (0 : ℝ) ≤ -2 * z := by linarith
+  set gn : ℝ → ℝ := fun u =>
+    arenaObs (coincProj σ τ (torusNear L w))
+      (prodRay (arenaKick (idxFreeU hA u) p) (arenaKick (idxFreeU hC u) q)) with hgn
+  have hgc : Continuous gn := continuous_arenaObs_prodRay_free hA hC _ p q
+  have hg0 : ∀ u, 0 ≤ gn u := fun u => arenaObs_coincProj_prodRay_nonneg σ τ _ _ _
+  have hlo : ∀ s, 0 ≤ s → s ≤ ta → gn s ≤ ε := fun s hs0 hs => by
+    obtain ⟨i, hi⟩ := hapart s hs0 hs
+    have h1 := arenaObs_coincProj_prodRay_le_of_disjoint σ τ (torusNear L w)
+      (torusArcBox L (x s) δ) (torusArcBox L (y s) δ)
+      (fun _ hk _ hk' => not_torusNear_of_mem_torusArcBox (hδ i) (hw0 i) (hwπ i) hi hk hk')
+      (arenaKick (idxFreeU hA s) p) (arenaKick (idxFreeU hC s) q)
+    linarith [hboxp s hs0 hs, hbox s hs0 hs]
+  have hγ : ∀ t : ℝ,
+      (coincFlow e₁ e₂ A₀ C₀ G₁ (coincProj σ τ (torusNear L w)) hf hg hc hcg t
+          ((idxArenaEquiv (prodIdx e₁ e₂) (prodRay p q), θ), ψ)).2
+        = pshift (-2 * z * ∫ u in (0 : ℝ)..t, gn u) ψ := fun t => by
+    rw [coincFlow_snd e₁ e₂ hA hC hG₁ (coincProj_isHermitian σ τ _) hf hg hc hcg t p q hθ hψ,
+      freeShift]
+    simp only [arenaKick_idxFreeU_composite hA hC]
+    rfl
+  intro T hT0 hTa
+  refine drift_pointer_count_zero (π := fun x : EchoSigma (a * (b + 1) + b) => x.2) hgc hg0
+    hc0 hψ1 hT0 (fun t _ _ => hγ t) ?_
+  have h1 : ∫ u in (0 : ℝ)..T, gn u ≤ ∫ _u in (0 : ℝ)..T, ε :=
+    intervalIntegral.integral_mono_on hT0 (hgc.intervalIntegrable 0 T)
+      (continuous_const.intervalIntegrable 0 T)
+      (fun u hu => hlo u hu.1 (hu.2.trans hTa))
+  rw [intervalIntegral.integral_const, smul_eq_mul, sub_zero] at h1
+  have h2 : -2 * z * ∫ u in (0 : ℝ)..T, gn u ≤ -2 * z * (T * ε) :=
+    mul_le_mul_of_nonneg_left h1 hc0
+  have h3 : -2 * z * (T * ε) ≤ -2 * z * (ta * ε) :=
+    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hTa hε0) hc0
+  rw [hzabs] at h₀
+  nlinarith
+
 end TwoBoxes
 
 /-! ### Two clock devices -/
@@ -383,6 +449,84 @@ theorem torus_clock_meeting_record (h : IsCliffordFamily α β) {e₀ : S → �
     linarith
   · -- the second device's place
     rw [sum_arenaObs_siteSel_shiftedDeviceSiteD]
+    have hb := one_sub_sum_arenaObs_torusArcBox_flatDevice_le (L := L) h he hn h0 h1 lod hNd
+      hNdL kd hwd0 hwd hδd hγd hδ' hπ hs0 (hlev0 s hs0 hs) (hlev1 s hs0 hs)
+    have m0 := flatTailD_mono (L := L) (J := Jd) h0 Nd hwd0 hγd hs
+    have m1 := flatTailD_mono (L := L) (J := Jd) h1 Nd hwd0 hγd hs
+    linarith
+
+/-- ★★ **Two clocks that do not meet leave no record.** Two flat devices as in
+`torus_clock_meeting_record`, with their predicted angles apart on some axis at every flow time
+up to `t_a` and `2|z| ε t_a ≤ 1/4`: the pointer's count is `0` at every flow time up to
+`t_a`. -/
+theorem torus_clock_apart_record (h : IsCliffordFamily α β) {e₀ : S → ℂ}
+    (he : β *ᵥ e₀ = e₀) (hn : star e₀ ⬝ᵥ e₀ = 1) {Jp ν₀ ν₁ : ℝ} (hp0 : 0 < ν₀)
+    (hp01 : ν₀ ≤ ν₁) {Jd μ₀ μ₁ : ℝ} (h0 : 0 < μ₀) (h01 : μ₀ ≤ μ₁) (hG₁ : G₁.IsHermitian)
+    (hf : Function.Periodic f 1) (hg : Function.Periodic g 1) (hc : ContDiff ℝ ∞ f)
+    (hcg : ContDiff ℝ ∞ g)
+    (lop : ι → ℤ) {Np : ι → ℕ} (hNp : ∀ j, 0 < Np j) (hNpL : ∀ j, Np j < L) (kp : ι → ℝ)
+    {wp : ι → ℝ} (hwp0 : ∀ j, 0 ≤ wp j)
+    (hwp : ∀ m ∈ boxWindowD lop Np, ∀ j, |angleZD L m j - kp j| ≤ wp j)
+    (lod : ι → ℤ) {Nd : ι → ℕ} (hNd : ∀ j, 0 < Nd j) (hNdL : ∀ j, Nd j < L) (kd : ι → ℝ)
+    {wd : ι → ℝ} (hwd0 : ∀ j, 0 ≤ wd j)
+    (hwd : ∀ m ∈ boxWindowD lod Nd, ∀ j, |angleZD L m j - kd j| ≤ wd j)
+    (x₀ : ι → ZMod L)
+    {θ ψ : KTorus} (hθ : hf.lift θ.2 = 0) (hψ : hg.lift ψ.2 = 0)
+    (hz : hg.deriv_periodic.lift ψ.2 < 0) (hψ1 : rep ψ.1 = 1 / 12)
+    {w δ' δd : ι → ℝ} {c₁ c : ℝ → ι → ℝ} (hδd : ∀ i, 0 ≤ δd i)
+    (hγd : ∀ i, Real.cos (δd i) < 1) (hδ' : ∀ i, δd i ≤ δ' i)
+    (hw : ∀ i, 2 * δ' i ≤ w i) (hwπ : ∀ i, w i + 2 * δ' i ≤ Real.pi)
+    {ε ta : ℝ} (hε0 : 0 ≤ ε)
+    (hε : (flatTailD L Jp ν₀ Np wp (fun i => Real.cos (δd i)) ta
+        + flatTailD L Jp ν₁ Np wp (fun i => Real.cos (δd i)) ta) / 2
+      + (flatTailD L Jd μ₀ Nd wd (fun i => Real.cos (δd i)) ta
+        + flatTailD L Jd μ₁ Nd wd (fun i => Real.cos (δd i)) ta) / 2 ≤ ε)
+    (hlevp0 : ∀ s, 0 ≤ s → s ≤ ta → ∀ i, Real.cos (δ' i - δd i)
+      ≤ Real.cos (2 * Real.pi / L * groupVelD Jp ν₀ kp i * s - c₁ s i))
+    (hlevp1 : ∀ s, 0 ≤ s → s ≤ ta → ∀ i, Real.cos (δ' i - δd i)
+      ≤ Real.cos (2 * Real.pi / L * groupVelD Jp ν₁ kp i * s - c₁ s i))
+    (hlev0 : ∀ s, 0 ≤ s → s ≤ ta → ∀ i, Real.cos (δ' i - δd i)
+      ≤ Real.cos (2 * Real.pi / L * groupVelD Jd μ₀ kd i * s - c s i))
+    (hlev1 : ∀ s, 0 ≤ s → s ≤ ta → ∀ i, Real.cos (δ' i - δd i)
+      ≤ Real.cos (2 * Real.pi / L * groupVelD Jd μ₁ kd i * s - c s i))
+    (hapart : ∀ s, 0 ≤ s → s ≤ ta → ∃ i,
+      Real.cos (c₁ s i - (c s i + 2 * Real.pi * (x₀ i).val / L))
+        < Real.cos (w i + 2 * δ' i))
+    (h₀ : 2 * |hg.deriv_periodic.lift ψ.2| * ε * ta ≤ 1 / 4) :
+    ∀ T, 0 ≤ T → T ≤ ta →
+      IsTickCount {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ readyArc 2}
+        {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ displayArc}
+        (fun t => coincFlow e₁ e₂ (deviceHamD (L := L) α β Jp ν₀ ν₁)
+          (deviceHamD (L := L) α β Jd μ₀ μ₁) G₁
+          (coincProj (deviceSiteD (ι := ι) (S := S) (L := L))
+            (shiftedDeviceSiteD (S := S) x₀) (torusNear L w))
+          hf hg hc hcg t
+          ((idxArenaEquiv (prodIdx e₁ e₂)
+            (prodRay
+              (Projectivization.mk ℂ _ (flatDevicePacketD_ne_zero (L := L) (J := Jp) h he hn
+                hp0 (lt_of_lt_of_le hp0 hp01) lop hNp hNpL 0))
+              (Projectivization.mk ℂ _ (flatDevicePacketD_ne_zero (L := L) (J := Jd) h he hn
+                h0 (lt_of_lt_of_le h0 h01) lod hNd hNdL 0))), θ), ψ)) T 0 := by
+  have h1 : 0 < μ₁ := lt_of_lt_of_le h0 h01
+  have hp1 : 0 < ν₁ := lt_of_lt_of_le hp0 hp01
+  have hπ : ∀ i, δ' i ≤ Real.pi := fun i => by linarith [hδd i, hδ' i, hw i, hwπ i]
+  have hδ'0 : ∀ i, 0 ≤ δ' i := fun i => (hδd i).trans (hδ' i)
+  refine torus_two_box_apart_record e₁ e₂ (deviceSiteD (ι := ι) (S := S) (L := L))
+    (shiftedDeviceSiteD (S := S) x₀)
+    (deviceHamD_isHermitian (L := L) h Jp ν₀ ν₁)
+    (deviceHamD_isHermitian (L := L) h Jd μ₀ μ₁) hG₁ hf hg hc hcg _ _ hθ hψ hz hψ1 hδ'0 hw hwπ
+    (x := c₁) (y := fun s i => c s i + 2 * Real.pi * (x₀ i).val / L)
+    (εp := (flatTailD L Jp ν₀ Np wp (fun i => Real.cos (δd i)) ta
+        + flatTailD L Jp ν₁ Np wp (fun i => Real.cos (δd i)) ta) / 2)
+    (εc := (flatTailD L Jd μ₀ Nd wd (fun i => Real.cos (δd i)) ta
+        + flatTailD L Jd μ₁ Nd wd (fun i => Real.cos (δd i)) ta) / 2)
+    hε0 hε (fun s hs0 hs => ?_) (fun s hs0 hs => ?_) hapart h₀
+  · have hb := one_sub_sum_arenaObs_torusArcBox_flatDevice_le (L := L) h he hn hp0 hp1 lop
+      hNp hNpL kp hwp0 hwp hδd hγd hδ' hπ hs0 (hlevp0 s hs0 hs) (hlevp1 s hs0 hs)
+    have m0 := flatTailD_mono (L := L) (J := Jp) hp0 Np hwp0 hγd hs
+    have m1 := flatTailD_mono (L := L) (J := Jp) hp1 Np hwp0 hγd hs
+    linarith
+  · rw [sum_arenaObs_siteSel_shiftedDeviceSiteD]
     have hb := one_sub_sum_arenaObs_torusArcBox_flatDevice_le (L := L) h he hn h0 h1 lod hNd
       hNdL kd hwd0 hwd hδd hγd hδ' hπ hs0 (hlev0 s hs0 hs) (hlev1 s hs0 hs)
     have m0 := flatTailD_mono (L := L) (J := Jd) h0 Nd hwd0 hγd hs

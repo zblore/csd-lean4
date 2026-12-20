@@ -160,7 +160,10 @@ what is held; what is owed.
   meeting and at least `1` at every later time (`torus_two_box_meeting_record`,
   `RecordLayer/TorusMeetingRecord.lean`); a start whose boxes stay apart has the count `0`. With
   values for the triangle's out and returning clocks: `torus_out_back_meeting_record`
-  (`RecordLayer/TorusFamilyMeetingRecord.lean`). A control with values is owed.
+  (`RecordLayer/TorusFamilyMeetingRecord.lean`), and the control with values, the returning clock
+  `3 Q k` sites aside, count `0` up to `7000 Q k` (`torus_out_back_no_meeting_record`). The two
+  starts still differ in the gate's offset and not in the rays; one arena with one energy for
+  both is owed.
 
 ### N6 — Internal observers with physical clocks
 
