@@ -33700,4 +33700,26 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_out_back_no_meeting_record
 
+-- #447 (RS2): the six-pointer run on any fibre
+
+/-- info: 'CSD.RecordLayer.fibreH6' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fibreH6
+
+/-- info: 'CSD.RecordLayer.fibreH6_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fibreH6_zero
+
+/-- info: 'CSD.RecordLayer.hexaRun_fibre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hexaRun_fibre
+
+/-- info: 'CSD.RecordLayer.norm_fibreH6_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_fibreH6_sub_le
+
+/-- info: 'CSD.RecordLayer.abs_freeShift_fibreH6_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_freeShift_fibreH6_sub_le
+
 end CSD.Tests.AxiomAudit

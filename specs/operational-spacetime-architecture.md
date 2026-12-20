@@ -352,7 +352,11 @@ Each step is a theorem or a counterexample; none is a structure or a restatement
    readings between the net's events as counts of one flow.
 3. **S3 — N5's control on the torus**: merged into S5 (the finding under N5: the meeting's
    count is held only while the clocks are near, so the control needs a latch).
-4. **S4 — F7**: the torus counts on a set of fibres of non-zero measure.
+4. **S4 — F7**: the torus counts on a set of fibres of non-zero measure. *First brick
+   2026-12-20:* the six-pointer run on any fibre and the drift of its pointers
+   (`RecordLayer/TriangleFibreDrift.lean`: `hexaRun_fibre`, `abs_freeShift_fibreH6_sub_le`). The
+   route's region is estimated to shrink as `k⁻²` in each conserved angle (BACKLOG #447); a
+   region that does not shrink needs the perturbed clock's rate computed and not bounded.
 5. **S5 — N2, N3 by transport**: the released term on the torus family, with its idle twin.
 6. **S6 — N4**: a propagation bound at every rate above `2J` for the lattice Dirac carrier, with
    the error along the family; then the earliest distinguishing time of S5 against it.
