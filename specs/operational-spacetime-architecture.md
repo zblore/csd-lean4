@@ -143,8 +143,17 @@ what is held; what is owed.
 * **Held.** Meetings of clocks as events: `torus_family_triangle_placed_clocks` (three events,
   each the meeting of two of three clocks). The control (no meeting, no stop) on the released
   arena only.
-* **Owed.** The no-meeting control for the torus gates (a short theorem: a partner placed away
-  keeps the gate open through the window).
+* **Owed.** The no-meeting control for the torus gates. *Finding of 2026-12-20:* it is not a short
+  theorem, and the meeting's record does not persist. The gate is "the two clocks are not near"
+  times the level swap, so a pointer counts while the clocks are apart and stops only while
+  they are near; when they have passed each other it counts again. The count of a meeting is
+  therefore read inside the window of nearness, of width `T/(W k)`, about `0.07 Q` against a
+  tick of about `0.39 Q`. In that window the count with the partner placed away differs by
+  less than one tick, so no reading there tells the two starts apart. A distinguishable
+  consequence needs a reading after the window, which needs a pointer that stays stopped: a
+  latch. The corpus has two, each on another arena: the controlled step (UA-20) and the
+  release by a record (UA-22). So N5's control on the torus waits for N2 by transport (S5), and
+  S3 is merged into S5.
 
 ### N6 — Internal observers with physical clocks
 
@@ -331,7 +340,8 @@ Each step is a theorem or a counterexample; none is a structure or a restatement
    `RecordLayer/ClockReadingTriangleForm.lean`). The signature in `3 + 1` waits for S2's net.
 2. **S2 — N8's net**: clocks at velocities off the axis with values, enough to span; the
    readings between the net's events as counts of one flow.
-3. **S3 — N5's control on the torus**: a partner placed away keeps the gate open.
+3. **S3 — N5's control on the torus**: merged into S5 (the finding under N5: the meeting's
+   count is held only while the clocks are near, so the control needs a latch).
 4. **S4 — F7**: the torus counts on a set of fibres of non-zero measure.
 5. **S5 — N2, N3 by transport**: the released term on the torus family, with its idle twin.
 6. **S6 — N4**: a propagation bound at every rate above `2J` for the lattice Dirac carrier, with
