@@ -43,8 +43,8 @@ them. Its node labels `N1`–`N12`, edge labels and `F1`–`F7` are local to thi
 
 ## 2. The common family
 
-**Proposed: the torus family of UD-343 to UD-347**, index `(Q, k)` with `k ≥ 1` and
-`Q ≥ 10⁴⁰ k⁸`.
+**The torus family of UD-343 to UD-347** (proposed 2026-12-20 and confirmed by the author the same
+day), index `(Q, k)` with `k ≥ 1` and `Q ≥ 10⁴⁰ k⁸`.
 
 * Lattice: the three-dimensional torus `(ZMod L)³`, `L = 65536 Q k`.
 * Carriers: the lattice Dirac field with hop `J = 2` (UA-8); clocks are the two-level device
@@ -154,8 +154,12 @@ what is held; what is owed.
   apart. A distinguishable
   consequence needs a reading after the window, which needs a pointer that stays stopped: a
   latch. The corpus has two, each on another arena: the controlled step (UA-20) and the
-  release by a record (UA-22). So N5's control on the torus waits for N2 by transport (S5), and
-  S3 is merged into S5.
+  release by a record (UA-22). *Second finding, the same day:* that holds for the clock's reading at
+  the meeting. The fact that a meeting took place needs no latch: a pointer on the projector
+  "the two carriers are near" alone (UA-18 (c′)) only advances, so its count is `0` until the
+  meeting and at least `1` at every later time (`torus_two_box_meeting_record`,
+  `RecordLayer/TorusMeetingRecord.lean`); a start whose boxes stay apart has the count `0`. The
+  instance for the family's clocks is owed.
 
 ### N6 — Internal observers with physical clocks
 

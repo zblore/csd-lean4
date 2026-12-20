@@ -33634,4 +33634,34 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_triangle_record_history
 
+-- #447 (work packages 3 and 5): a record of a meeting that persists
+
+/-- info: 'CSD.RecordLayer.card_tickIndices_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.card_tickIndices_eq_zero
+
+/-- info: 'CSD.RecordLayer.one_le_card_tickIndices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_le_card_tickIndices
+
+/-- info: 'CSD.RecordLayer.driftShift_continuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.driftShift_continuous
+
+/-- info: 'CSD.RecordLayer.driftShift_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.driftShift_mono
+
+/-- info: 'CSD.RecordLayer.drift_pointer_count_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.drift_pointer_count_zero
+
+/-- info: 'CSD.RecordLayer.drift_pointer_one_le_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.drift_pointer_one_le_count
+
+/-- info: 'CSD.RecordLayer.torus_two_box_meeting_record' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_two_box_meeting_record
+
 end CSD.Tests.AxiomAudit
