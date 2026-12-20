@@ -788,6 +788,7 @@ public import CsdLean4.RecordLayer.ClockReadingTriangleForm
 public import CsdLean4.RecordLayer.PhysicalRecordArchitecture
 public import CsdLean4.RecordLayer.TriangleRecordHistory
 public import CsdLean4.RecordLayer.TorusMeetingRecord
+public import CsdLean4.RecordLayer.TorusFamilyMeetingRecord
 public import CsdLean4.RecordLayer.BinaryMeasurementTradeoff
 public import CsdLean4.RecordLayer.BinaryPreparationGap
 public import CsdLean4.RecordLayer.RepeatFailureRate

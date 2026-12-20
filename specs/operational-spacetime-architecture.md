@@ -158,8 +158,9 @@ what is held; what is owed.
   the meeting. The fact that a meeting took place needs no latch: a pointer on the projector
   "the two carriers are near" alone (UA-18 (c′)) only advances, so its count is `0` until the
   meeting and at least `1` at every later time (`torus_two_box_meeting_record`,
-  `RecordLayer/TorusMeetingRecord.lean`); a start whose boxes stay apart has the count `0`. The
-  instance for the family's clocks is owed.
+  `RecordLayer/TorusMeetingRecord.lean`); a start whose boxes stay apart has the count `0`. With
+  values for the triangle's out and returning clocks: `torus_out_back_meeting_record`
+  (`RecordLayer/TorusFamilyMeetingRecord.lean`). A control with values is owed.
 
 ### N6 — Internal observers with physical clocks
 
