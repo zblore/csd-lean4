@@ -33740,4 +33740,54 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_meeting_history
 
+-- #447 (RS2): the triangle on an open set of pointer starts
+
+/-- info: 'CSD.RecordLayer.fibre_pointer_robust_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fibre_pointer_robust_count
+
+/-- info: 'CSD.RecordLayer.fibre6_rate_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fibre6_rate_le
+
+/-- info: 'CSD.RecordLayer.reading_of_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reading_of_count
+
+/-- info: 'CSD.RecordLayer.gate_triangle_bounds_wide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gate_triangle_bounds_wide
+
+/-- info: 'CSD.RecordLayer.norm_pairObs_idem_invol_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_pairObs_idem_invol_le_one
+
+/-- info: 'CSD.RecordLayer.fibreH6_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fibreH6_isHermitian
+
+/-- info: 'CSD.RecordLayer.family_pointer_robust_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.family_pointer_robust_reading
+
+/-- info: 'CSD.RecordLayer.placedClocksRunAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.placedClocksRunAt
+
+/-- info: 'CSD.RecordLayer.torus_family_triangle_robust' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_triangle_robust
+
+/-- info: 'CSD.RecordLayer.nearStartSix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.nearStartSix
+
+/-- info: 'CSD.RecordLayer.isOpen_nearStartSix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_nearStartSix
+
+/-- info: 'CSD.RecordLayer.volume_nearStartSix_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_nearStartSix_pos
+
 end CSD.Tests.AxiomAudit

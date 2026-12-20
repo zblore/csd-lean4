@@ -261,7 +261,7 @@ what is held; what is owed.
 | **F4** | Records persist. | The flow preserves a finite measure on a compact arena, so no state is held for all time; a tick is erased within a turn. | Persistence over a stated horizon: a stopped count is unchanged while its gate stays closed, with the horizon a function of `(Q, k)` that grows along the family. |
 | **F5** | Coordinates are reconstructed exclusively from record data. | A count becomes a time through a unit; three readings do not give a direction (`event_of_properTimes` gives time and distance only); each count is read in a window located in the flow time (UA-7); by the author's decision the clocks' places are the fabric's. | Coordinates are functions of counts and of a stated finite list of supplied quantities (N12), and the theorem compares them with the model's own. |
 | **F6** | Observers agree because the geometry is Lorentzian. | Agreement on one event does not separate a boost from a Galilean change of frame (the bounds before UD-338). | Agreement on at least two events, where the Galilean image does not fit the readings (`torus_two_groups_second_event`). |
-| **F7** | The results hold for the family's dynamics. | On the torus every theorem is on the fibre where the pointer profiles vanish: a null set, on which the gates do not act back on the carriers. | N1 (a): the same counts on a set of non-zero measure, with the back-action bounded. Until then the final theorem states the fibre. |
+| **F7** | The results hold for the family's dynamics. | On the torus every theorem was on the fibre where the pointer profiles vanish: a null set, on which the gates do not act back on the carriers. | N1 (a): the same counts on a set of non-zero measure, with the back-action bounded. Since 2026-12-20 the triangle holds on an open set of the six pointers' angles (`torus_family_triangle_robust`), whose radius falls as `k⁻²`; the clocks' rays are still fixed, and the final theorem has to state both. |
 
 ---
 
@@ -355,8 +355,12 @@ Each step is a theorem or a counterexample; none is a structure or a restatement
 4. **S4 — F7**: the torus counts on a set of fibres of non-zero measure. *First brick
    2026-12-20:* the six-pointer run on any fibre and the drift of its pointers
    (`RecordLayer/TriangleFibreDrift.lean`: `hexaRun_fibre`, `abs_freeShift_fibreH6_sub_le`). The
-   route's region is estimated to shrink as `k⁻²` in each conserved angle (BACKLOG #447); a
-   region that does not shrink needs the perturbed clock's rate computed and not bounded.
+   *Done 2026-12-20 for the pointers' angles:* `torus_family_triangle_robust`
+   (`RecordLayer/TriangleOpenPreparation.lean`): the triangle from every six pointer angles within
+   `1/(2 · 10¹¹ k²)` of the start, with the pointers acting back on the clocks. The region is open
+   and of non-zero volume at each member and shrinks as `k⁻²`: not uniform. A region that does
+   not shrink needs the perturbed clock's rate computed and not bounded; the clocks' rays are
+   still fixed.
 5. **S5 — N2, N3 by transport**: the released term on the torus family, with its idle twin.
 6. **S6 — N4**: a propagation bound at every rate above `2J` for the lattice Dirac carrier, with
    the error along the family; then the earliest distinguishing time of S5 against it.

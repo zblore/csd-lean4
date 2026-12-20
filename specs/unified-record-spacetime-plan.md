@@ -6179,6 +6179,13 @@ time. It is not a statement about every dynamics on `Σ`.
   radar history are its two instances (`binary_operationalEvent`,
   `WallRadarRecords.realisedHistory`). Two arenas; no instance yet of a record that controls a
   later interaction.
+  *Since 2026-12-20 (BACKLOG #447, RS2):* the six-pointer run on any fibre
+  (`hexaRun_fibre`, `RecordLayer/TriangleFibreDrift.lean`), the gated pointers' histories as
+  statements (`torus_family_meeting_history`), and the triangle of the three placed clocks from
+  every six pointer angles within `1/(2 · 10¹¹ k²)` of `(1/12, 0)`, with the pointers acting back
+  on the clocks: readings within `12 Q`, `13 Q`, `16 Q`, the gap at least `1024 Q k − 41 Q`
+  (`torus_family_triangle_robust`, `RecordLayer/TriangleOpenPreparation.lean`). The region is
+  open, of non-zero volume, and shrinks as `k⁻²`; the clocks' rays are fixed. Not uniform.
 
 ### Standing obligations, independent of the milestones
 
