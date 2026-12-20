@@ -33722,4 +33722,22 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.abs_freeShift_fibreH6_sub_le
 
+-- #447 (RS2, step (a)): the gated pointer's history as a statement
+
+/-- info: 'CSD.RecordLayer.coincShift_gate_history' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincShift_gate_history
+
+/-- info: 'CSD.RecordLayer.torus_two_box_gate_history' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_two_box_gate_history
+
+/-- info: 'CSD.RecordLayer.torus_clock_meeting_history' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_clock_meeting_history
+
+/-- info: 'CSD.RecordLayer.torus_family_meeting_history' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_meeting_history
+
 end CSD.Tests.AxiomAudit
