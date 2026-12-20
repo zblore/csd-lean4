@@ -33358,4 +33358,34 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_triangle_placed_clocks
 
+-- #446: the events of the triangle from the tick counts
+
+/-- info: 'CSD.RecordLayer.eventTime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eventTime
+
+/-- info: 'CSD.RecordLayer.eventDist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eventDist
+
+/-- info: 'CSD.RecordLayer.abs_sqrt_sub_sqrt_le_div' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_sqrt_sub_sqrt_le_div
+
+/-- info: 'CSD.RecordLayer.abs_eventTime_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_eventTime_sub_le
+
+/-- info: 'CSD.RecordLayer.event_of_properTimes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.event_of_properTimes
+
+/-- info: 'CSD.RecordLayer.triangle_event_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.triangle_event_bounds
+
+/-- info: 'CSD.RecordLayer.torus_family_triangle_event_from_counts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_triangle_event_from_counts
+
 end CSD.Tests.AxiomAudit

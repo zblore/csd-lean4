@@ -781,6 +781,8 @@ public import CsdLean4.RecordLayer.UnifiedTripleCarrier
 public import CsdLean4.RecordLayer.ClockReadingTriangleThreeClocks
 public import CsdLean4.RecordLayer.UnifiedPlacedStart
 public import CsdLean4.RecordLayer.ClockReadingTrianglePlacedClocks
+public import CsdLean4.RecordLayer.EventFromReadings
+public import CsdLean4.RecordLayer.ClockReadingTriangleEvents
 public import CsdLean4.RecordLayer.BinaryMeasurementTradeoff
 public import CsdLean4.RecordLayer.BinaryPreparationGap
 public import CsdLean4.RecordLayer.RepeatFailureRate

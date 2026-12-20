@@ -7409,7 +7409,14 @@ with the offset reads on the two clocks at one site (`freeShift_gateOp_placed`).
 (the resting clock at the origin, the out clock `2400 Q k` sites behind, the returning clock
 `14688 Q k` ahead) and one gate with no offset for all six pointers, with the same counts and
 bounds (`torus_family_triangle_placed_clocks`). The places are supplied, not read from records.
-No assumption is added. Not supplied: the same off that fibre, or a velocity off the axis with
+No assumption is added. `RecordLayer/EventFromReadings.lean` gives the time and the distance of
+the middle event in the resting clock's frame as two formulas of the three proper times
+(`event_of_properTimes`), with an error bound for readings near them, and
+`RecordLayer/ClockReadingTriangleEvents.lean` applies them to the counts of that flow: the time
+and the distance of `q` computed from the three readings are within `16 Q` and `81 Q` of those
+of the supplied event (`torus_family_triangle_event_from_counts`). No signal between the clocks
+is used. The direction of `q` is not obtained, and the clocks' starts are still supplied. No
+assumption is added. Not supplied: the same off that fibre, or a velocity off the axis with
 values.
 
 ### 9.6 What would count
