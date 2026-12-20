@@ -33276,4 +33276,86 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_triangle_three_clocks
 
+-- #446: the three clocks placed apart on the lattice (the offsets in the starts)
+
+/-- info: 'CSD.RecordLayer.idxArenaEquiv_refl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idxArenaEquiv_refl
+
+/-- info: 'CSD.RecordLayer.idxArenaEquiv_prodCongr_prodRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idxArenaEquiv_prodCongr_prodRay
+
+/-- info: 'CSD.RecordLayer.reindex_prodCongr_compositeH' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reindex_prodCongr_compositeH
+
+/-- info: 'CSD.RecordLayer.idxUnitary_idxFreeU_of_reindex_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idxUnitary_idxFreeU_of_reindex_eq
+
+/-- info: 'CSD.RecordLayer.arenaKick_idxFreeU_idxArenaEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaKick_idxFreeU_idxArenaEquiv
+
+/-- info: 'CSD.RecordLayer.freeShift_reindex_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_reindex_self
+
+/-- info: 'CSD.RecordLayer.siteShiftEquiv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteShiftEquiv
+
+/-- info: 'CSD.RecordLayer.siteShiftEquiv_symm_apply' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteShiftEquiv_symm_apply
+
+/-- info: 'CSD.RecordLayer.siteShiftEquiv_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteShiftEquiv_zero
+
+/-- info: 'CSD.RecordLayer.reindex_siteShiftEquiv_deviceHamD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reindex_siteShiftEquiv_deviceHamD
+
+/-- info: 'CSD.RecordLayer.reindex_siteShiftEquiv_levelSwap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reindex_siteShiftEquiv_levelSwap
+
+/-- info: 'CSD.RecordLayer.reindex_gateOp_shifted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reindex_gateOp_shifted
+
+/-- info: 'CSD.RecordLayer.freeShift_gateOp_placed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_gateOp_placed
+
+/-- info: 'CSD.RecordLayer.placedRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.placedRay
+
+/-- info: 'CSD.RecordLayer.placedRay_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.placedRay_zero
+
+/-- info: 'CSD.RecordLayer.famMovSite_sub' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovSite_sub
+
+/-- info: 'CSD.RecordLayer.clocksNearGate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clocksNearGate
+
+/-- info: 'CSD.RecordLayer.freeShift_clocksNearGate_placed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_clocksNearGate_placed
+
+/-- info: 'CSD.RecordLayer.placedClocksRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.placedClocksRun
+
+/-- info: 'CSD.RecordLayer.torus_family_triangle_placed_clocks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_triangle_placed_clocks
+
 end CSD.Tests.AxiomAudit

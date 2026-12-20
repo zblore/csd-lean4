@@ -7401,7 +7401,15 @@ one resting clock, three carriers, with the six gated pointers in one flow
 (`torus_family_triangle_three_clocks`): each clock is the read clock of two gates, at its two
 events, with the same counts and bounds. This is on the fibre where the six profiles vanish,
 where the gates do not act back on the clocks; the pairs' offsets are carried by the gates. No
-assumption is added. Not supplied: the same off that fibre, or a velocity off the axis with
+assumption is added. `RecordLayer/UnifiedPlacedStart.lean` moves the offsets to the starts: a
+translation of the lattice is a change of the device's index, the device's energy matrix is
+invariant under it, and the gate with no offset reads on two translated clocks what the gate
+with the offset reads on the two clocks at one site (`freeShift_gateOp_placed`).
+`RecordLayer/ClockReadingTrianglePlacedClocks.lean` has the three clocks started at three places
+(the resting clock at the origin, the out clock `2400 Q k` sites behind, the returning clock
+`14688 Q k` ahead) and one gate with no offset for all six pointers, with the same counts and
+bounds (`torus_family_triangle_placed_clocks`). The places are supplied, not read from records.
+No assumption is added. Not supplied: the same off that fibre, or a velocity off the axis with
 values.
 
 ### 9.6 What would count
