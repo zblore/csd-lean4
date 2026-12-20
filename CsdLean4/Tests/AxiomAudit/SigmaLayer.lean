@@ -33446,4 +33446,134 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_triangle_form
 
+-- #447 (RS1): one interface for physical records
+
+/-- info: 'CSD.RecordLayer.RecordApparatus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.semantics' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.semantics
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.Realised' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.Realised
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.realised_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.realised_iff
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.realised_flow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.realised_flow
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.Realised.unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.Realised.unique
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.measure_event' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.measure_event
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.Formed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.Formed
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.PersistsOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.PersistsOn
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.PersistsOn.unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.PersistsOn.unique
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.PersistsOn.not_formed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.PersistsOn.not_formed
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.RealisedHistory' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.RealisedHistory
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.realisedHistory_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.realisedHistory_iff
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.OperationalEvent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.OperationalEvent
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.OperationalEvent.fact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.OperationalEvent.fact
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.OperationalEvent.realised' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.OperationalEvent.realised
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.OperationalEvent.control_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.OperationalEvent.control_ne
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.Requires' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.Requires
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.ReadBy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.ReadBy
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.Requires.trans' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.Requires.trans
+
+/-- info: 'CSD.RecordLayer.RecordApparatus.ReadBy.requires' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordApparatus.ReadBy.requires
+
+/-- info: 'CSD.RecordLayer.TickReadout.toApparatus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.TickReadout.toApparatus
+
+/-- info: 'CSD.RecordLayer.TickReadout.toApparatus_semantics' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.TickReadout.toApparatus_semantics
+
+/-- info: 'CSD.RecordLayer.WallRadarRecords.realisedHistory' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.WallRadarRecords.realisedHistory
+
+/-- info: 'CSD.RecordLayer.binaryDynamics' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryDynamics
+
+/-- info: 'CSD.RecordLayer.binarySignature' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binarySignature
+
+/-- info: 'CSD.RecordLayer.binaryWindow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryWindow
+
+/-- info: 'CSD.RecordLayer.binaryApparatus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryApparatus
+
+/-- info: 'CSD.RecordLayer.binary_realised_yes_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binary_realised_yes_iff
+
+/-- info: 'CSD.RecordLayer.binary_formed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binary_formed
+
+/-- info: 'CSD.RecordLayer.volume_binary_realised_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_binary_realised_yes
+
+/-- info: 'CSD.RecordLayer.binary_operationalEvent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binary_operationalEvent
+
 end CSD.Tests.AxiomAudit

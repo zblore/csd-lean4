@@ -6173,6 +6173,12 @@ time. It is not a statement about every dynamics on `Σ`.
   triangle's three readings, Lorentzian in the plane of the two legs by the measured gap and
   within about `0.033/k` of the Minkowski form of the supplied events
   (`torus_family_triangle_form`). A plane only; the form fits its net exactly and is not tested.
+  *Since 2026-12-20 (BACKLOG #447, RS1):* one interface for records,
+  `RecordApparatus` (`RecordLayer/PhysicalRecordArchitecture.lean`), into which every
+  `TickReadout` maps with its semantics; the smooth binary detector of UA-24 and the wall run's
+  radar history are its two instances (`binary_operationalEvent`,
+  `WallRadarRecords.realisedHistory`). Two arenas; no instance yet of a record that controls a
+  later interaction.
 
 ### Standing obligations, independent of the milestones
 

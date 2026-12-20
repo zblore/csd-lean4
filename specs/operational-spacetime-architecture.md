@@ -93,9 +93,14 @@ what is held; what is owed.
   flow), `torus_two_events_one_arena` (twenty counts). Formation on non-zero measure: wall run
   and released return only. A gated count stops when its gate closes: the gated counts of
   `torus_family_meeting_count`.
+* **The interface, since 2026-12-20 (RS1).** `RecordApparatus` of
+  `RecordLayer/PhysicalRecordArchitecture.lean`: formation, persistence, realised histories,
+  operational events and dependencies are defined once, every tick readout maps into it, and the
+  binary detector of #445 and the wall run's radar history are instances.
 * **Owed.** (a) The torus counts on a set of fibres of non-zero measure: the gates acting back on
   the clocks, with the back-action as an error. (b) Persistence as a theorem with a horizon; see
-  F4.
+  F4. (c) The six-pointer arena as a `ConstraintDynamics` with a tick readout, so that the
+  triangle's counts are a realised history.
 
 ### N2 — Autonomous interaction histories controlled by existing records
 
