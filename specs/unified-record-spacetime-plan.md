@@ -7394,8 +7394,15 @@ pointers in one flow (`sixCarrier_run`), and
 `RecordLayer/ClockReadingTriangleGatesOneRun.lean` has the six gated pointers as pointers of one
 flow line with the same counts and bounds (`torus_family_triangle_gates_one_run`). The six pairs
 are six copies of two clocks, twelve carriers, and nothing couples one pair to another. No
-assumption is added. Not supplied: one carrier read by two pointers, or a velocity off the axis
-with values.
+assumption is added. `RecordLayer/UnifiedTripleCarrier.lean` reads an observable of any two of
+three carriers on their composite (`pairObs`, `freeShift_pair12` to `freeShift_pair32`), and
+`RecordLayer/ClockReadingTriangleThreeClocks.lean` has one out clock, one returning clock and
+one resting clock, three carriers, with the six gated pointers in one flow
+(`torus_family_triangle_three_clocks`): each clock is the read clock of two gates, at its two
+events, with the same counts and bounds. This is on the fibre where the six profiles vanish,
+where the gates do not act back on the clocks; the pairs' offsets are carried by the gates. No
+assumption is added. Not supplied: the same off that fibre, or a velocity off the axis with
+values.
 
 ### 9.6 What would count
 

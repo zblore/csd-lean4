@@ -33170,4 +33170,110 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_triangle_gates_one_run
 
+-- RecordLayer/UnifiedTripleCarrier.lean (#446: three carriers, an observable of any two)
+/-- info: 'CSD.RecordLayer.pairObs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairObs
+
+/-- info: 'CSD.RecordLayer.pairObs_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairObs_isHermitian
+
+/-- info: 'CSD.RecordLayer.arenaObs_pairObs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_pairObs
+
+/-- info: 'CSD.RecordLayer.arenaObs_pairObs_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_pairObs_of_eq
+
+/-- info: 'CSD.RecordLayer.pairEquiv12' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairEquiv12
+
+/-- info: 'CSD.RecordLayer.pairEquiv21' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairEquiv21
+
+/-- info: 'CSD.RecordLayer.pairEquiv13' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairEquiv13
+
+/-- info: 'CSD.RecordLayer.pairEquiv31' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairEquiv31
+
+/-- info: 'CSD.RecordLayer.pairEquiv23' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairEquiv23
+
+/-- info: 'CSD.RecordLayer.pairEquiv32' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairEquiv32
+
+/-- info: 'CSD.RecordLayer.prodRay_pairEquiv12' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prodRay_pairEquiv12
+
+/-- info: 'CSD.RecordLayer.prodRay_pairEquiv21' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prodRay_pairEquiv21
+
+/-- info: 'CSD.RecordLayer.prodRay_pairEquiv13' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prodRay_pairEquiv13
+
+/-- info: 'CSD.RecordLayer.prodRay_pairEquiv31' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prodRay_pairEquiv31
+
+/-- info: 'CSD.RecordLayer.prodRay_pairEquiv23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prodRay_pairEquiv23
+
+/-- info: 'CSD.RecordLayer.prodRay_pairEquiv32' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prodRay_pairEquiv32
+
+/-- info: 'CSD.RecordLayer.compositeH_three_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.compositeH_three_isHermitian
+
+/-- info: 'CSD.RecordLayer.arenaKick_idxFreeU_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaKick_idxFreeU_three
+
+/-- info: 'CSD.RecordLayer.freeShift_pair12' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_pair12
+
+/-- info: 'CSD.RecordLayer.freeShift_pair21' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_pair21
+
+/-- info: 'CSD.RecordLayer.freeShift_pair13' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_pair13
+
+/-- info: 'CSD.RecordLayer.freeShift_pair31' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_pair31
+
+/-- info: 'CSD.RecordLayer.freeShift_pair23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_pair23
+
+/-- info: 'CSD.RecordLayer.freeShift_pair32' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_pair32
+
+-- RecordLayer/ClockReadingTriangleThreeClocks.lean (#446: three clocks read by six pointers)
+/-- info: 'CSD.RecordLayer.threeClocksRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.threeClocksRun
+
+/-- info: 'CSD.RecordLayer.torus_family_triangle_three_clocks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_triangle_three_clocks
+
 end CSD.Tests.AxiomAudit
