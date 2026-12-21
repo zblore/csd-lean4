@@ -798,6 +798,8 @@ public import CsdLean4.RecordLayer.TriangleVelocityFamily
 public import CsdLean4.RecordLayer.FormFromTriangles
 public import CsdLean4.RecordLayer.ClockReadingSixTriangles
 public import CsdLean4.RecordLayer.TowerRun
+public import CsdLean4.RecordLayer.CopiesCarrier
+public import CsdLean4.RecordLayer.SixTrianglesOneFlow
 public import CsdLean4.RecordLayer.BinaryMeasurementTradeoff
 public import CsdLean4.RecordLayer.BinaryPreparationGap
 public import CsdLean4.RecordLayer.RepeatFailureRate

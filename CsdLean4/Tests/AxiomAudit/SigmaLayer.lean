@@ -34066,4 +34066,198 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.towerGatedRun_pointer
 
+-- #447 (work packages 1 and 2): six triangles in one flow of thirteen clocks
+
+/-- info: 'CSD.RecordLayer.idxArenaEquiv_trans' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idxArenaEquiv_trans
+
+/-- info: 'CSD.RecordLayer.prodRay_prodAssoc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prodRay_prodAssoc
+
+/-- info: 'CSD.RecordLayer.swapFront' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.swapFront
+
+/-- info: 'CSD.RecordLayer.prodRay_swapFront' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prodRay_swapFront
+
+/-- info: 'CSD.RecordLayer.CopiesIdx' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.CopiesIdx
+
+/-- info: 'CSD.RecordLayer.copiesH' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.copiesH
+
+/-- info: 'CSD.RecordLayer.copiesH_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.copiesH_isHermitian
+
+/-- info: 'CSD.RecordLayer.noCopyRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.noCopyRay
+
+/-- info: 'CSD.RecordLayer.eq_noCopyRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eq_noCopyRay
+
+/-- info: 'CSD.RecordLayer.copiesRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.copiesRay
+
+/-- info: 'CSD.RecordLayer.arenaKick_idxFreeU_copies' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaKick_idxFreeU_copies
+
+/-- info: 'CSD.RecordLayer.copiesExt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.copiesExt
+
+/-- info: 'CSD.RecordLayer.copiesRay_ext' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.copiesRay_ext
+
+/-- info: 'CSD.RecordLayer.copiesPairEquiv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.copiesPairEquiv
+
+/-- info: 'CSD.RecordLayer.copiesRay_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.copiesRay_pair
+
+/-- info: 'CSD.RecordLayer.freeShift_copies_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_copies_pair
+
+/-- info: 'CSD.RecordLayer.famClockH' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famClockH
+
+/-- info: 'CSD.RecordLayer.famClockH_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famClockH_isHermitian
+
+/-- info: 'CSD.RecordLayer.ThirteenIdx' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ThirteenIdx
+
+/-- info: 'CSD.RecordLayer.copies_pointer_robust_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.copies_pointer_robust_reading
+
+/-- info: 'CSD.RecordLayer.famRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famRay
+
+/-- info: 'CSD.RecordLayer.sixDirN' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixDirN
+
+/-- info: 'CSD.RecordLayer.sixDirN_val' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixDirN_val
+
+/-- info: 'CSD.RecordLayer.clockRayN' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockRayN
+
+/-- info: 'CSD.RecordLayer.sixClockRays' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixClockRays
+
+/-- info: 'CSD.RecordLayer.clockRayN_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockRayN_zero
+
+/-- info: 'CSD.RecordLayer.clockRayN_out' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockRayN_out
+
+/-- info: 'CSD.RecordLayer.clockRayN_back' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockRayN_back
+
+/-- info: 'CSD.RecordLayer.kindA' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kindA
+
+/-- info: 'CSD.RecordLayer.kindA2' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kindA2
+
+/-- info: 'CSD.RecordLayer.kindB' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kindB
+
+/-- info: 'CSD.RecordLayer.kA' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kA
+
+/-- info: 'CSD.RecordLayer.kB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kB
+
+/-- info: 'CSD.RecordLayer.kA_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kA_val
+
+/-- info: 'CSD.RecordLayer.kAB_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kAB_val
+
+/-- info: 'CSD.RecordLayer.sixGates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixGates
+
+/-- info: 'CSD.RecordLayer.sixGates_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixGates_eq
+
+/-- info: 'CSD.RecordLayer.sixGates_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixGates_isHermitian
+
+/-- info: 'CSD.RecordLayer.norm_sixGates_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_sixGates_le
+
+/-- info: 'CSD.RecordLayer.sixTrianglesRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixTrianglesRun
+
+/-- info: 'CSD.RecordLayer.IsPtrCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsPtrCount
+
+/-- info: 'CSD.RecordLayer.six_triangles_dir' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.six_triangles_dir
+
+/-- info: 'CSD.RecordLayer.torus_family_six_triangles_one_flow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_six_triangles_one_flow
+
+/-- info: 'CSD.RecordLayer.gatedStart_coords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gatedStart_coords
+
+/-- info: 'CSD.RecordLayer.nearStartTower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.nearStartTower
+
+/-- info: 'CSD.RecordLayer.towerMu_nearStartTower_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerMu_nearStartTower_pos
+
+/-- info: 'CSD.RecordLayer.sixStartSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixStartSet
+
+/-- info: 'CSD.RecordLayer.towerVolume_sixStartSet_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerVolume_sixStartSet_pos
+
 end CSD.Tests.AxiomAudit

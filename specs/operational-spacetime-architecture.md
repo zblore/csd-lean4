@@ -181,8 +181,10 @@ what is held; what is owed.
   directions `(3,0,0)`, `(0,3,0)`, `(0,0,3)`, `(2,2,1)`, `(2,1,2)`, `(1,2,2)` fix a `3 + 1` form
   with no other speed, and that form is within `21/(50 k)` of the Minkowski one, of signature
   `(1, 3)` for `k ≥ 2` (`torus_family_form_of_six_triangles`,
-  `RecordLayer/ClockReadingSixTriangles.lean`; thirty-six separate runs). The rest tick is
-  supplied (N12).
+  `RecordLayer/ClockReadingSixTriangles.lean`; thirty-six separate runs). In one flow of
+  thirteen clocks and thirty-six pointers, from starts of non-zero volume, the form is within
+  `47/(100 k)` of the Minkowski one (`torus_family_six_triangles_one_flow`,
+  `RecordLayer/SixTrianglesOneFlow.lean`). The rest tick is supplied (N12).
 
 ### N7 — Coordinates from admissible record data
 
