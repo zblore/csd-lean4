@@ -2962,4 +2962,54 @@ bridge in the corpus — the abstract `measure_bridge` and the
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.LF4.hexaMuL_map_sixCoupledFlow
 
+-- LF4/TowerAllCoupled.lean (#447: a carrier coupled to all of n + 1 pointer tori)
+
+/-- info: 'CSD.LF4.allCoupledEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.allCoupledEnergy
+
+/-- info: 'CSD.LF4.contMDiff_allCoupledEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.contMDiff_allCoupledEnergy
+
+/-- info: 'CSD.LF4.schrodingerHamiltonian_add_real_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.schrodingerHamiltonian_add_real_smul
+
+/-- info: 'CSD.LF4.allCoupledEnergy_add_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.allCoupledEnergy_add_smul
+
+/-- info: 'CSD.LF4.allCoupledMatrix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.allCoupledMatrix
+
+/-- info: 'CSD.LF4.allCoupledMatrix_add_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.allCoupledMatrix_add_smul
+
+/-- info: 'CSD.LF4.allCoupledMatrix_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.allCoupledMatrix_isHermitian
+
+/-- info: 'CSD.LF4.towerPointers_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerPointers_last
+
+/-- info: 'CSD.LF4.towerPointers_castSucc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.towerPointers_castSucc
+
+/-- info: 'CSD.LF4.hamiltonianFlow_allCoupled_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hamiltonianFlow_allCoupled_succ
+
+/-- info: 'CSD.LF4.hamiltonianFlow_allCoupled_carrier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hamiltonianFlow_allCoupled_carrier
+
+/-- info: 'CSD.LF4.hamiltonianFlow_allCoupled_pointers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.LF4.hamiltonianFlow_allCoupled_pointers
+
 end CSD.Tests.AxiomAudit

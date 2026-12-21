@@ -34024,4 +34024,46 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_form_of_six_triangles
 
+-- #447 (work package 2): the run of a carrier with any number of gated pointers
+
+/-- info: 'CSD.RecordLayer.gatedStart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gatedStart
+
+/-- info: 'CSD.RecordLayer.towerCarrier_gatedStart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerCarrier_gatedStart
+
+/-- info: 'CSD.RecordLayer.towerPointers_gatedStart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerPointers_gatedStart
+
+/-- info: 'CSD.RecordLayer.fibreHn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fibreHn
+
+/-- info: 'CSD.RecordLayer.fibreHn_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fibreHn_isHermitian
+
+/-- info: 'CSD.RecordLayer.norm_fibreHn_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_fibreHn_sub_le
+
+/-- info: 'CSD.RecordLayer.allCoupledMatrix_gatedStart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.allCoupledMatrix_gatedStart
+
+/-- info: 'CSD.RecordLayer.towerGatedRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerGatedRun
+
+/-- info: 'CSD.RecordLayer.towerGatedRun_carrier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerGatedRun_carrier
+
+/-- info: 'CSD.RecordLayer.towerGatedRun_pointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerGatedRun_pointer
+
 end CSD.Tests.AxiomAudit
