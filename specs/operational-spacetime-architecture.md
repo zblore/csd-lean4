@@ -173,11 +173,13 @@ what is held; what is owed.
 * **Consumes.** N1; UA-12.
 * **Held.** `torus_moving_clock_instance`, `torus_family_meeting_count` (rate between `4/5` and
   `1`), the triangle.
-* **Since 2026-12-21:** a clock along `(2, 2, 1)/3` at the same speed, with its rate and
-  velocity, and the oblique triangle read by six gates (`torus_family_triangle_oblique`,
+* **Since 2026-12-21:** a clock along `d/3` for every integer `d` of length `3` (thirty
+  directions) at the same speed, with its rate and velocity, and the triangle read by six gates
+  in every such direction (`torus_family_triangle_dir`,
   `RecordLayer/TriangleVelocityFamily.lean`).
-* **Owed.** Another speed (the rates available on the lattice are `4/√17` and `2/√5`); a third
-  direction, so that the net of N8 spans. The rest tick is supplied (N12).
+* **Owed.** Another speed (the rational rates on the lattice are only `1` and `4/5`). The six
+  directions `(3,0,0)`, `(0,3,0)`, `(0,0,3)`, `(2,2,1)`, `(2,1,2)`, `(1,2,2)` fix a `3 + 1` form
+  with no other speed (N9). The rest tick is supplied (N12).
 
 ### N7 — Coordinates from admissible record data
 
