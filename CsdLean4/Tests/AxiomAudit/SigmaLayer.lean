@@ -33942,4 +33942,86 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_triangle_dir
 
+-- #447 (work packages 1 and 2): a 3+1 form from six triangles of readings
+
+/-- info: 'CSD.RecordLayer.triTT' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.triTT
+
+/-- info: 'CSD.RecordLayer.triQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.triQ
+
+/-- info: 'CSD.RecordLayer.triTN' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.triTN
+
+/-- info: 'CSD.RecordLayer.triangle_form_entries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.triangle_form_entries
+
+/-- info: 'CSD.RecordLayer.form_cross_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.form_cross_eq
+
+/-- info: 'CSD.RecordLayer.mink4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mink4
+
+/-- info: 'CSD.RecordLayer.form4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.form4
+
+/-- info: 'CSD.RecordLayer.gram6' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gram6
+
+/-- info: 'CSD.RecordLayer.gram6_symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gram6_symm
+
+/-- info: 'CSD.RecordLayer.tri_entries_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tri_entries_near
+
+/-- info: 'CSD.RecordLayer.abs_gram6_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_gram6_sub_le
+
+/-- info: 'CSD.RecordLayer.two_mul_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.two_mul_mul_le
+
+/-- info: 'CSD.RecordLayer.form4_lorentzian_of_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.form4_lorentzian_of_near
+
+/-- info: 'CSD.RecordLayer.IsDirTriangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsDirTriangle
+
+/-- info: 'CSD.RecordLayer.torus_dir_triangle_readings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_dir_triangle_readings
+
+/-- info: 'CSD.RecordLayer.sixDir' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixDir
+
+/-- info: 'CSD.RecordLayer.sixAxis' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixAxis
+
+/-- info: 'CSD.RecordLayer.sixDir_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixDir_sq
+
+/-- info: 'CSD.RecordLayer.sixAxis_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sixAxis_two
+
+/-- info: 'CSD.RecordLayer.torus_family_form_of_six_triangles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_form_of_six_triangles
+
 end CSD.Tests.AxiomAudit

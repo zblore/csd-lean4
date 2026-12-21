@@ -179,7 +179,10 @@ what is held; what is owed.
   `RecordLayer/TriangleVelocityFamily.lean`).
 * **Owed.** Another speed (the rational rates on the lattice are only `1` and `4/5`). The six
   directions `(3,0,0)`, `(0,3,0)`, `(0,0,3)`, `(2,2,1)`, `(2,1,2)`, `(1,2,2)` fix a `3 + 1` form
-  with no other speed (N9). The rest tick is supplied (N12).
+  with no other speed, and that form is within `21/(50 k)` of the Minkowski one, of signature
+  `(1, 3)` for `k ≥ 2` (`torus_family_form_of_six_triangles`,
+  `RecordLayer/ClockReadingSixTriangles.lean`; thirty-six separate runs). The rest tick is
+  supplied (N12).
 
 ### N7 — Coordinates from admissible record data
 
