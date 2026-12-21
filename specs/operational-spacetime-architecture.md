@@ -97,6 +97,9 @@ what is held; what is owed.
   `RecordLayer/PhysicalRecordArchitecture.lean`: formation, persistence, realised histories,
   operational events and dependencies are defined once, every tick readout maps into it, and the
   binary detector of #445 and the wall run's radar history are instances.
+  Since 2026-12-21 the arena of a carrier with any number of gated pointers is an instance
+  (`towerDynamics`, `towerReadout`), and the meeting of two clocks is an operational event of it
+  (`torus_out_back_meeting_operationalEvent`).
 * **Owed.** (a) The torus counts on a set of fibres of non-zero measure: the gates acting back on
   the clocks, with the back-action as an error. (b) Persistence as a theorem with a horizon; see
   F4. *(c), done 2026-12-20:* the six-pointer arena is a `ConstraintDynamics` with a tick readout
@@ -143,6 +146,10 @@ what is held; what is owed.
 * **Held.** Meetings of clocks as events: `torus_family_triangle_placed_clocks` (three events,
   each the meeting of two of three clocks). The control (no meeting, no stop) on the released
   arena only.
+  Since 2026-12-21, on the torus: `torus_out_back_meeting_operationalEvent` (two clocks placed in
+  the start, one gate with no offset, one pointer; a count of at least `1` over a window is
+  formed from every meeting start of a set of non-zero volume and is not realised from the
+  starts whose clocks pass at a distance). The radii of the starts shrink with `k`.
 * **Owed.** The no-meeting control for the torus gates. *Finding of 2026-12-20:* it is not a short
   theorem, and the meeting's record does not persist. The gate is "the two clocks are not near"
   times the level swap, so a pointer counts while the clocks are apart and stops only while
@@ -161,9 +168,9 @@ what is held; what is owed.
   `RecordLayer/TorusMeetingRecord.lean`); a start whose boxes stay apart has the count `0`. With
   values for the triangle's out and returning clocks: `torus_out_back_meeting_record`
   (`RecordLayer/TorusFamilyMeetingRecord.lean`), and the control with values, the returning clock
-  `3 Q k` sites aside, count `0` up to `7000 Q k` (`torus_out_back_no_meeting_record`). The two
-  starts still differ in the gate's offset and not in the rays; one arena with one energy for
-  both is owed.
+  `3 Q k` sites aside, count `0` up to `7000 Q k` (`torus_out_back_no_meeting_record`). *Done
+  2026-12-21:* one arena with one energy for both starts, the clocks placed in the start (see
+  Held). Still owed: the meeting pointer beside a triangle's reading pointers in one flow.
 
 ### N6 — Internal observers with physical clocks
 

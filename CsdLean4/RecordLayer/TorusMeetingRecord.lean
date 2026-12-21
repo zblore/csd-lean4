@@ -336,6 +336,171 @@ theorem torus_two_box_apart_record (hA : A₀.IsHermitian) (hC : C₀.IsHermitia
   rw [hzabs] at h₀
   nlinarith
 
+/-! ### The projector's reading, before any pointer -/
+
+/-- ★★ **Boxes apart: the weight inside the gate is small.** Two carriers on the torus from a
+product ray, each keeping all but `ε_p`, `ε_c` of its weight in a moving box up to `t_a`, with
+the boxes apart on some axis: the expectation of "the two carriers are within `w` on every
+axis" along the uncoupled orbit is at most `ε` up to `t_a`. -/
+theorem torus_two_box_apart_obs (hA : A₀.IsHermitian) (hC : C₀.IsHermitian)
+    (p : GenArena ν) (q : GenArena κ)
+    {w δ : ι → ℝ} {x y : ℝ → ι → ℝ} (hδ : ∀ i, 0 ≤ δ i)
+    (hw : ∀ i, 2 * δ i ≤ w i) (hwπ : ∀ i, w i + 2 * δ i ≤ Real.pi)
+    {ε εp εc ta : ℝ} (hε : εp + εc ≤ ε)
+    (hboxp : ∀ s, 0 ≤ s → s ≤ ta →
+      1 - ∑ k ∈ torusArcBox L (x s) δ, arenaObs (siteSel σ k) (arenaKick (idxFreeU hA s) p) ≤ εp)
+    (hbox : ∀ s, 0 ≤ s → s ≤ ta →
+      1 - ∑ k ∈ torusArcBox L (y s) δ, arenaObs (siteSel τ k) (arenaKick (idxFreeU hC s) q) ≤ εc)
+    (hapart : ∀ s, 0 ≤ s → s ≤ ta → ∃ i,
+      Real.cos (x s i - y s i) < Real.cos (w i + 2 * δ i)) :
+    ∀ s, 0 ≤ s → s ≤ ta →
+      arenaObs (coincProj σ τ (torusNear L w))
+        (prodRay (arenaKick (idxFreeU hA s) p) (arenaKick (idxFreeU hC s) q)) ≤ ε := by
+  have hw0 : ∀ i, 0 ≤ w i := fun i => by linarith [hδ i, hw i]
+  intro s hs0 hs
+  obtain ⟨i, hi⟩ := hapart s hs0 hs
+  have h1 := arenaObs_coincProj_prodRay_le_of_disjoint σ τ (torusNear L w)
+    (torusArcBox L (x s) δ) (torusArcBox L (y s) δ)
+    (fun _ hk _ hk' => not_torusNear_of_mem_torusArcBox (hδ i) (hw0 i) (hwπ i) hi hk hk')
+    (arenaKick (idxFreeU hA s) p) (arenaKick (idxFreeU hC s) q)
+  linarith [hboxp s hs0 hs, hbox s hs0 hs]
+
+/-- ★★ **Boxes near: the weight inside the gate is nearly all.** As in
+`torus_two_box_apart_obs`, with the boxes within `w` on every axis on `[t_b, t_c]`: the
+expectation of the projector is at least `1 − ε` there. -/
+theorem torus_two_box_near_obs (hA : A₀.IsHermitian) (hC : C₀.IsHermitian)
+    (p : GenArena ν) (q : GenArena κ)
+    {w δ : ι → ℝ} {x y : ℝ → ι → ℝ} (hδ : ∀ i, 0 ≤ δ i)
+    (hw : ∀ i, 2 * δ i ≤ w i) (hwπ : ∀ i, w i + 2 * δ i ≤ Real.pi)
+    {ε εp εc tb tc : ℝ} (hε : εp + εc ≤ ε) (htb : 0 ≤ tb)
+    (hboxp : ∀ s, 0 ≤ s → s ≤ tc →
+      1 - ∑ k ∈ torusArcBox L (x s) δ, arenaObs (siteSel σ k) (arenaKick (idxFreeU hA s) p) ≤ εp)
+    (hbox : ∀ s, 0 ≤ s → s ≤ tc →
+      1 - ∑ k ∈ torusArcBox L (y s) δ, arenaObs (siteSel τ k) (arenaKick (idxFreeU hC s) q) ≤ εc)
+    (hnear : ∀ s, tb ≤ s → s ≤ tc → ∀ i,
+      Real.cos (w i - 2 * δ i) ≤ Real.cos (x s i - y s i)) :
+    ∀ s, tb ≤ s → s ≤ tc →
+      1 - ε ≤ arenaObs (coincProj σ τ (torusNear L w))
+        (prodRay (arenaKick (idxFreeU hA s) p) (arenaKick (idxFreeU hC s) q)) := by
+  have hwπ' : ∀ i, w i ≤ Real.pi := fun i => by linarith [hδ i, hwπ i]
+  intro s hbs hs
+  have hs0 : 0 ≤ s := htb.trans hbs
+  have h1 := arenaObs_coincProj_prodRay_le_of_disjoint σ τ
+    (fun k k' => ¬ torusNear L w k k')
+    (torusArcBox L (x s) δ) (torusArcBox L (y s) δ)
+    (fun _ hk _ hk' hn =>
+      hn (torusNear_of_mem_torusArcBox hδ hw hwπ' (hnear s hbs hs) hk hk'))
+    (arenaKick (idxFreeU hA s) p) (arenaKick (idxFreeU hC s) q)
+  have h2 := arenaObs_coincProj_add_not σ τ (torusNear L w)
+    (prodRay (arenaKick (idxFreeU hA s) p) (arenaKick (idxFreeU hC s) q))
+  linarith [hboxp s hs0 hs, hbox s hs0 hs]
+
+/-- ★★ **The count is `0` while the weight inside the gate has been small.** The pointer of
+`torus_two_box_meeting_record` for any relation `r`: if the expectation of the projector along
+the uncoupled orbit is at most `ε` up to `t_a` and `2|z| ε t_a ≤ 1/4`, the count is `0` at every
+flow time up to `t_a`. -/
+theorem coinc_count_zero_of_obs {S' : Type*} [Fintype S'] [DecidableEq S'] (σ' : ν → S')
+    (τ' : κ → S') (r : S' → S' → Prop) [DecidableRel r] (hA : A₀.IsHermitian) (hC : C₀.IsHermitian)
+    (hG₁ : G₁.IsHermitian) (hf : Function.Periodic f 1) (hg : Function.Periodic g 1)
+    (hc : ContDiff ℝ ∞ f) (hcg : ContDiff ℝ ∞ g) (p : GenArena ν) (q : GenArena κ)
+    {θ ψ : KTorus} (hθ : hf.lift θ.2 = 0) (hψ : hg.lift ψ.2 = 0)
+    (hz : hg.deriv_periodic.lift ψ.2 < 0) (hψ1 : rep ψ.1 = 1 / 12)
+    {ε ta : ℝ} (hε0 : 0 ≤ ε)
+    (hlo : ∀ s, 0 ≤ s → s ≤ ta →
+      arenaObs (coincProj σ' τ' r)
+        (prodRay (arenaKick (idxFreeU hA s) p) (arenaKick (idxFreeU hC s) q)) ≤ ε)
+    (h₀ : 2 * |hg.deriv_periodic.lift ψ.2| * ε * ta ≤ 1 / 4) :
+    ∀ T, 0 ≤ T → T ≤ ta →
+      IsTickCount {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ readyArc 2}
+        {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ displayArc}
+        (fun t => coincFlow e₁ e₂ A₀ C₀ G₁ (coincProj σ' τ' r) hf hg hc hcg t
+          ((idxArenaEquiv (prodIdx e₁ e₂) (prodRay p q), θ), ψ)) T 0 := by
+  set z := hg.deriv_periodic.lift ψ.2 with hzdef
+  have hzabs : |z| = -z := abs_of_neg hz
+  have hc0 : (0 : ℝ) ≤ -2 * z := by linarith
+  set gn : ℝ → ℝ := fun u =>
+    arenaObs (coincProj σ' τ' r)
+      (prodRay (arenaKick (idxFreeU hA u) p) (arenaKick (idxFreeU hC u) q)) with hgn
+  have hgc : Continuous gn := continuous_arenaObs_prodRay_free hA hC _ p q
+  have hg0 : ∀ u, 0 ≤ gn u := fun u => arenaObs_coincProj_prodRay_nonneg σ' τ' _ _ _
+  have hγ : ∀ t : ℝ,
+      (coincFlow e₁ e₂ A₀ C₀ G₁ (coincProj σ' τ' r) hf hg hc hcg t
+          ((idxArenaEquiv (prodIdx e₁ e₂) (prodRay p q), θ), ψ)).2
+        = pshift (-2 * z * ∫ u in (0 : ℝ)..t, gn u) ψ := fun t => by
+    rw [coincFlow_snd e₁ e₂ hA hC hG₁ (coincProj_isHermitian σ' τ' _) hf hg hc hcg t p q hθ hψ,
+      freeShift]
+    simp only [arenaKick_idxFreeU_composite hA hC]
+    rfl
+  intro T hT0 hTa
+  refine drift_pointer_count_zero (π := fun x : EchoSigma (a * (b + 1) + b) => x.2) hgc hg0
+    hc0 hψ1 hT0 (fun t _ _ => hγ t) ?_
+  have h1 : ∫ u in (0 : ℝ)..T, gn u ≤ ∫ _u in (0 : ℝ)..T, ε :=
+    intervalIntegral.integral_mono_on hT0 (hgc.intervalIntegrable 0 T)
+      (continuous_const.intervalIntegrable 0 T)
+      (fun u hu => hlo u hu.1 (hu.2.trans hTa))
+  rw [intervalIntegral.integral_const, smul_eq_mul, sub_zero] at h1
+  have h2 : -2 * z * ∫ u in (0 : ℝ)..T, gn u ≤ -2 * z * (T * ε) :=
+    mul_le_mul_of_nonneg_left h1 hc0
+  have h3 : -2 * z * (T * ε) ≤ -2 * z * (ta * ε) :=
+    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hTa hε0) hc0
+  rw [hzabs] at h₀
+  nlinarith
+
+/-- ★★ **The count is at least `1` once the weight inside the gate has been nearly all for long
+enough.** If the expectation of the projector is at least `1 − ε` on `[t_b, t_c]` and
+`1/4 < 2|z| (1 − ε)(t_c − t_b)`, the count is at least `1` at every flow time from `t_c` on. -/
+theorem coinc_one_le_count_of_obs {S' : Type*} [Fintype S'] [DecidableEq S'] (σ' : ν → S')
+    (τ' : κ → S') (r : S' → S' → Prop) [DecidableRel r] (hA : A₀.IsHermitian) (hC : C₀.IsHermitian)
+    (hG₁ : G₁.IsHermitian) (hf : Function.Periodic f 1) (hg : Function.Periodic g 1)
+    (hc : ContDiff ℝ ∞ f) (hcg : ContDiff ℝ ∞ g) (p : GenArena ν) (q : GenArena κ)
+    {θ ψ : KTorus} (hθ : hf.lift θ.2 = 0) (hψ : hg.lift ψ.2 = 0)
+    (hz : hg.deriv_periodic.lift ψ.2 < 0) (hψ1 : rep ψ.1 = 1 / 12)
+    {ε tb tc : ℝ} (htb : 0 ≤ tb) (hbc : tb ≤ tc)
+    (hhi : ∀ s, tb ≤ s → s ≤ tc →
+      1 - ε ≤ arenaObs (coincProj σ' τ' r)
+        (prodRay (arenaKick (idxFreeU hA s) p) (arenaKick (idxFreeU hC s) q)))
+    (h₁ : 1 / 4 < 2 * |hg.deriv_periodic.lift ψ.2| * (1 - ε) * (tc - tb)) :
+    ∀ T, tc ≤ T →
+      ∃ N : ℕ, 1 ≤ N ∧
+        IsTickCount {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ readyArc 2}
+          {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ displayArc}
+          (fun t => coincFlow e₁ e₂ A₀ C₀ G₁ (coincProj σ' τ' r) hf hg hc hcg t
+            ((idxArenaEquiv (prodIdx e₁ e₂) (prodRay p q), θ), ψ)) T N := by
+  set z := hg.deriv_periodic.lift ψ.2 with hzdef
+  have hzabs : |z| = -z := abs_of_neg hz
+  have hc0 : (0 : ℝ) ≤ -2 * z := by linarith
+  set gn : ℝ → ℝ := fun u =>
+    arenaObs (coincProj σ' τ' r)
+      (prodRay (arenaKick (idxFreeU hA u) p) (arenaKick (idxFreeU hC u) q)) with hgn
+  have hgc : Continuous gn := continuous_arenaObs_prodRay_free hA hC _ p q
+  have hg0 : ∀ u, 0 ≤ gn u := fun u => arenaObs_coincProj_prodRay_nonneg σ' τ' _ _ _
+  have hγ : ∀ t : ℝ,
+      (coincFlow e₁ e₂ A₀ C₀ G₁ (coincProj σ' τ' r) hf hg hc hcg t
+          ((idxArenaEquiv (prodIdx e₁ e₂) (prodRay p q), θ), ψ)).2
+        = pshift (-2 * z * ∫ u in (0 : ℝ)..t, gn u) ψ := fun t => by
+    rw [coincFlow_snd e₁ e₂ hA hC hG₁ (coincProj_isHermitian σ' τ' _) hf hg hc hcg t p q hθ hψ,
+      freeShift]
+    simp only [arenaKick_idxFreeU_composite hA hC]
+    rfl
+  intro T hcT
+  have hT0 : 0 ≤ T := (htb.trans hbc).trans hcT
+  refine drift_pointer_one_le_count (π := fun x : EchoSigma (a * (b + 1) + b) => x.2) hgc hg0
+    hc0 hψ1 hT0 (fun t _ _ => hγ t) ?_
+  have hmono : -2 * z * ∫ u in (0 : ℝ)..tc, gn u ≤ -2 * z * ∫ u in (0 : ℝ)..T, gn u :=
+    driftShift_mono hgc hg0 hc0 hcT
+  have hsplit := intervalIntegral.integral_add_adjacent_intervals (μ := volume)
+    (hgc.intervalIntegrable 0 tb) (hgc.intervalIntegrable tb tc)
+  have h0b : 0 ≤ ∫ u in (0 : ℝ)..tb, gn u :=
+    intervalIntegral.integral_nonneg htb fun u _ => hg0 u
+  have hbc' : ∫ _u in tb..tc, (1 - ε) ≤ ∫ u in tb..tc, gn u :=
+    intervalIntegral.integral_mono_on hbc (continuous_const.intervalIntegrable tb tc)
+      (hgc.intervalIntegrable tb tc) (fun u hu => hhi u hu.1 hu.2)
+  rw [intervalIntegral.integral_const, smul_eq_mul] at hbc'
+  have h4 : -2 * z * ((tc - tb) * (1 - ε)) ≤ -2 * z * ∫ u in (0 : ℝ)..tc, gn u :=
+    mul_le_mul_of_nonneg_left (by linarith) hc0
+  rw [hzabs] at h₁
+  nlinarith
+
 end TwoBoxes
 
 /-! ### Two clock devices -/
@@ -521,6 +686,143 @@ theorem torus_clock_apart_record (h : IsCliffordFamily α β) {e₀ : S → ℂ}
     (εc := (flatTailD L Jd μ₀ Nd wd (fun i => Real.cos (δd i)) ta
         + flatTailD L Jd μ₁ Nd wd (fun i => Real.cos (δd i)) ta) / 2)
     hε0 hε (fun s hs0 hs => ?_) (fun s hs0 hs => ?_) hapart h₀
+  · have hb := one_sub_sum_arenaObs_torusArcBox_flatDevice_le (L := L) h he hn hp0 hp1 lop
+      hNp hNpL kp hwp0 hwp hδd hγd hδ' hπ hs0 (hlevp0 s hs0 hs) (hlevp1 s hs0 hs)
+    have m0 := flatTailD_mono (L := L) (J := Jp) hp0 Np hwp0 hγd hs
+    have m1 := flatTailD_mono (L := L) (J := Jp) hp1 Np hwp0 hγd hs
+    linarith
+  · rw [sum_arenaObs_siteSel_shiftedDeviceSiteD]
+    have hb := one_sub_sum_arenaObs_torusArcBox_flatDevice_le (L := L) h he hn h0 h1 lod hNd
+      hNdL kd hwd0 hwd hδd hγd hδ' hπ hs0 (hlev0 s hs0 hs) (hlev1 s hs0 hs)
+    have m0 := flatTailD_mono (L := L) (J := Jd) h0 Nd hwd0 hγd hs
+    have m1 := flatTailD_mono (L := L) (J := Jd) h1 Nd hwd0 hγd hs
+    linarith
+
+/-- ★★ **Two clocks apart: the weight inside the gate is small.** Two flat devices as in
+`torus_clock_apart_record`, before any pointer: the expectation of "the two devices are within
+`w` on every axis" along the uncoupled orbit is at most `ε` up to `t_a`. -/
+theorem torus_clock_apart_obs (h : IsCliffordFamily α β) {e₀ : S → ℂ}
+    (he : β *ᵥ e₀ = e₀) (hn : star e₀ ⬝ᵥ e₀ = 1) {Jp ν₀ ν₁ : ℝ} (hp0 : 0 < ν₀)
+    (hp01 : ν₀ ≤ ν₁) {Jd μ₀ μ₁ : ℝ} (h0 : 0 < μ₀) (h01 : μ₀ ≤ μ₁)
+    (lop : ι → ℤ) {Np : ι → ℕ} (hNp : ∀ j, 0 < Np j) (hNpL : ∀ j, Np j < L) (kp : ι → ℝ)
+    {wp : ι → ℝ} (hwp0 : ∀ j, 0 ≤ wp j)
+    (hwp : ∀ m ∈ boxWindowD lop Np, ∀ j, |angleZD L m j - kp j| ≤ wp j)
+    (lod : ι → ℤ) {Nd : ι → ℕ} (hNd : ∀ j, 0 < Nd j) (hNdL : ∀ j, Nd j < L) (kd : ι → ℝ)
+    {wd : ι → ℝ} (hwd0 : ∀ j, 0 ≤ wd j)
+    (hwd : ∀ m ∈ boxWindowD lod Nd, ∀ j, |angleZD L m j - kd j| ≤ wd j)
+    (x₀ : ι → ZMod L)
+    {w δ' δd : ι → ℝ} {c₁ c : ℝ → ι → ℝ} (hδd : ∀ i, 0 ≤ δd i)
+    (hγd : ∀ i, Real.cos (δd i) < 1) (hδ' : ∀ i, δd i ≤ δ' i)
+    (hw : ∀ i, 2 * δ' i ≤ w i) (hwπ : ∀ i, w i + 2 * δ' i ≤ Real.pi)
+    {ε ta : ℝ}
+    (hε : (flatTailD L Jp ν₀ Np wp (fun i => Real.cos (δd i)) ta
+        + flatTailD L Jp ν₁ Np wp (fun i => Real.cos (δd i)) ta) / 2
+      + (flatTailD L Jd μ₀ Nd wd (fun i => Real.cos (δd i)) ta
+        + flatTailD L Jd μ₁ Nd wd (fun i => Real.cos (δd i)) ta) / 2 ≤ ε)
+    (hlevp0 : ∀ s, 0 ≤ s → s ≤ ta → ∀ i, Real.cos (δ' i - δd i)
+      ≤ Real.cos (2 * Real.pi / L * groupVelD Jp ν₀ kp i * s - c₁ s i))
+    (hlevp1 : ∀ s, 0 ≤ s → s ≤ ta → ∀ i, Real.cos (δ' i - δd i)
+      ≤ Real.cos (2 * Real.pi / L * groupVelD Jp ν₁ kp i * s - c₁ s i))
+    (hlev0 : ∀ s, 0 ≤ s → s ≤ ta → ∀ i, Real.cos (δ' i - δd i)
+      ≤ Real.cos (2 * Real.pi / L * groupVelD Jd μ₀ kd i * s - c s i))
+    (hlev1 : ∀ s, 0 ≤ s → s ≤ ta → ∀ i, Real.cos (δ' i - δd i)
+      ≤ Real.cos (2 * Real.pi / L * groupVelD Jd μ₁ kd i * s - c s i))
+    (hapart : ∀ s, 0 ≤ s → s ≤ ta → ∃ i,
+      Real.cos (c₁ s i - (c s i + 2 * Real.pi * (x₀ i).val / L))
+        < Real.cos (w i + 2 * δ' i)) :
+    ∀ s, 0 ≤ s → s ≤ ta →
+      arenaObs (coincProj (deviceSiteD (ι := ι) (S := S) (L := L))
+          (shiftedDeviceSiteD (S := S) x₀) (torusNear L w))
+        (prodRay
+          (arenaKick (idxFreeU (deviceHamD_isHermitian (L := L) h Jp ν₀ ν₁) s)
+            (Projectivization.mk ℂ _ (flatDevicePacketD_ne_zero (L := L) (J := Jp) h he hn
+              hp0 (lt_of_lt_of_le hp0 hp01) lop hNp hNpL 0)))
+          (arenaKick (idxFreeU (deviceHamD_isHermitian (L := L) h Jd μ₀ μ₁) s)
+            (Projectivization.mk ℂ _ (flatDevicePacketD_ne_zero (L := L) (J := Jd) h he hn
+              h0 (lt_of_lt_of_le h0 h01) lod hNd hNdL 0)))) ≤ ε := by
+  have h1 : 0 < μ₁ := lt_of_lt_of_le h0 h01
+  have hp1 : 0 < ν₁ := lt_of_lt_of_le hp0 hp01
+  have hπ : ∀ i, δ' i ≤ Real.pi := fun i => by linarith [hδd i, hδ' i, hw i, hwπ i]
+  have hδ'0 : ∀ i, 0 ≤ δ' i := fun i => (hδd i).trans (hδ' i)
+  refine torus_two_box_apart_obs (deviceSiteD (ι := ι) (S := S) (L := L))
+    (shiftedDeviceSiteD (S := S) x₀)
+    (deviceHamD_isHermitian (L := L) h Jp ν₀ ν₁)
+    (deviceHamD_isHermitian (L := L) h Jd μ₀ μ₁) _ _ hδ'0 hw hwπ
+    (x := c₁) (y := fun s i => c s i + 2 * Real.pi * (x₀ i).val / L)
+    (εp := (flatTailD L Jp ν₀ Np wp (fun i => Real.cos (δd i)) ta
+        + flatTailD L Jp ν₁ Np wp (fun i => Real.cos (δd i)) ta) / 2)
+    (εc := (flatTailD L Jd μ₀ Nd wd (fun i => Real.cos (δd i)) ta
+        + flatTailD L Jd μ₁ Nd wd (fun i => Real.cos (δd i)) ta) / 2)
+    hε (fun s hs0 hs => ?_) (fun s hs0 hs => ?_) hapart
+  · have hb := one_sub_sum_arenaObs_torusArcBox_flatDevice_le (L := L) h he hn hp0 hp1 lop
+      hNp hNpL kp hwp0 hwp hδd hγd hδ' hπ hs0 (hlevp0 s hs0 hs) (hlevp1 s hs0 hs)
+    have m0 := flatTailD_mono (L := L) (J := Jp) hp0 Np hwp0 hγd hs
+    have m1 := flatTailD_mono (L := L) (J := Jp) hp1 Np hwp0 hγd hs
+    linarith
+  · rw [sum_arenaObs_siteSel_shiftedDeviceSiteD]
+    have hb := one_sub_sum_arenaObs_torusArcBox_flatDevice_le (L := L) h he hn h0 h1 lod hNd
+      hNdL kd hwd0 hwd hδd hγd hδ' hπ hs0 (hlev0 s hs0 hs) (hlev1 s hs0 hs)
+    have m0 := flatTailD_mono (L := L) (J := Jd) h0 Nd hwd0 hγd hs
+    have m1 := flatTailD_mono (L := L) (J := Jd) h1 Nd hwd0 hγd hs
+    linarith
+
+/-- ★★ **Two clocks near: the weight inside the gate is nearly all.** Two flat devices as in
+`torus_clock_meeting_record`, before any pointer: with the predicted angles within `w` on every
+axis on `[t_b, t_c]`, the expectation of the projector along the uncoupled orbit is at least
+`1 − ε` there. -/
+theorem torus_clock_near_obs (h : IsCliffordFamily α β) {e₀ : S → ℂ}
+    (he : β *ᵥ e₀ = e₀) (hn : star e₀ ⬝ᵥ e₀ = 1) {Jp ν₀ ν₁ : ℝ} (hp0 : 0 < ν₀)
+    (hp01 : ν₀ ≤ ν₁) {Jd μ₀ μ₁ : ℝ} (h0 : 0 < μ₀) (h01 : μ₀ ≤ μ₁)
+    (lop : ι → ℤ) {Np : ι → ℕ} (hNp : ∀ j, 0 < Np j) (hNpL : ∀ j, Np j < L) (kp : ι → ℝ)
+    {wp : ι → ℝ} (hwp0 : ∀ j, 0 ≤ wp j)
+    (hwp : ∀ m ∈ boxWindowD lop Np, ∀ j, |angleZD L m j - kp j| ≤ wp j)
+    (lod : ι → ℤ) {Nd : ι → ℕ} (hNd : ∀ j, 0 < Nd j) (hNdL : ∀ j, Nd j < L) (kd : ι → ℝ)
+    {wd : ι → ℝ} (hwd0 : ∀ j, 0 ≤ wd j)
+    (hwd : ∀ m ∈ boxWindowD lod Nd, ∀ j, |angleZD L m j - kd j| ≤ wd j)
+    (x₀ : ι → ZMod L)
+    {w δ' δd : ι → ℝ} {c₁ c : ℝ → ι → ℝ} (hδd : ∀ i, 0 ≤ δd i)
+    (hγd : ∀ i, Real.cos (δd i) < 1) (hδ' : ∀ i, δd i ≤ δ' i)
+    (hw : ∀ i, 2 * δ' i ≤ w i) (hwπ : ∀ i, w i + 2 * δ' i ≤ Real.pi)
+    {ε tb tc : ℝ}
+    (hε : (flatTailD L Jp ν₀ Np wp (fun i => Real.cos (δd i)) tc
+        + flatTailD L Jp ν₁ Np wp (fun i => Real.cos (δd i)) tc) / 2
+      + (flatTailD L Jd μ₀ Nd wd (fun i => Real.cos (δd i)) tc
+        + flatTailD L Jd μ₁ Nd wd (fun i => Real.cos (δd i)) tc) / 2 ≤ ε)
+    (htb : 0 ≤ tb)
+    (hlevp0 : ∀ s, 0 ≤ s → s ≤ tc → ∀ i, Real.cos (δ' i - δd i)
+      ≤ Real.cos (2 * Real.pi / L * groupVelD Jp ν₀ kp i * s - c₁ s i))
+    (hlevp1 : ∀ s, 0 ≤ s → s ≤ tc → ∀ i, Real.cos (δ' i - δd i)
+      ≤ Real.cos (2 * Real.pi / L * groupVelD Jp ν₁ kp i * s - c₁ s i))
+    (hlev0 : ∀ s, 0 ≤ s → s ≤ tc → ∀ i, Real.cos (δ' i - δd i)
+      ≤ Real.cos (2 * Real.pi / L * groupVelD Jd μ₀ kd i * s - c s i))
+    (hlev1 : ∀ s, 0 ≤ s → s ≤ tc → ∀ i, Real.cos (δ' i - δd i)
+      ≤ Real.cos (2 * Real.pi / L * groupVelD Jd μ₁ kd i * s - c s i))
+    (hnear : ∀ s, tb ≤ s → s ≤ tc → ∀ i, Real.cos (w i - 2 * δ' i)
+      ≤ Real.cos (c₁ s i - (c s i + 2 * Real.pi * (x₀ i).val / L))) :
+    ∀ s, tb ≤ s → s ≤ tc →
+      1 - ε ≤ arenaObs (coincProj (deviceSiteD (ι := ι) (S := S) (L := L))
+          (shiftedDeviceSiteD (S := S) x₀) (torusNear L w))
+        (prodRay
+          (arenaKick (idxFreeU (deviceHamD_isHermitian (L := L) h Jp ν₀ ν₁) s)
+            (Projectivization.mk ℂ _ (flatDevicePacketD_ne_zero (L := L) (J := Jp) h he hn
+              hp0 (lt_of_lt_of_le hp0 hp01) lop hNp hNpL 0)))
+          (arenaKick (idxFreeU (deviceHamD_isHermitian (L := L) h Jd μ₀ μ₁) s)
+            (Projectivization.mk ℂ _ (flatDevicePacketD_ne_zero (L := L) (J := Jd) h he hn
+              h0 (lt_of_lt_of_le h0 h01) lod hNd hNdL 0)))) := by
+  have h1 : 0 < μ₁ := lt_of_lt_of_le h0 h01
+  have hp1 : 0 < ν₁ := lt_of_lt_of_le hp0 hp01
+  have hπ : ∀ i, δ' i ≤ Real.pi := fun i => by linarith [hδd i, hδ' i, hw i, hwπ i]
+  have hδ'0 : ∀ i, 0 ≤ δ' i := fun i => (hδd i).trans (hδ' i)
+  refine torus_two_box_near_obs (deviceSiteD (ι := ι) (S := S) (L := L))
+    (shiftedDeviceSiteD (S := S) x₀)
+    (deviceHamD_isHermitian (L := L) h Jp ν₀ ν₁)
+    (deviceHamD_isHermitian (L := L) h Jd μ₀ μ₁) _ _ hδ'0 hw hwπ
+    (x := c₁) (y := fun s i => c s i + 2 * Real.pi * (x₀ i).val / L)
+    (εp := (flatTailD L Jp ν₀ Np wp (fun i => Real.cos (δd i)) tc
+        + flatTailD L Jp ν₁ Np wp (fun i => Real.cos (δd i)) tc) / 2)
+    (εc := (flatTailD L Jd μ₀ Nd wd (fun i => Real.cos (δd i)) tc
+        + flatTailD L Jd μ₁ Nd wd (fun i => Real.cos (δd i)) tc) / 2)
+    hε htb (fun s hs0 hs => ?_) (fun s hs0 hs => ?_) hnear
   · have hb := one_sub_sum_arenaObs_torusArcBox_flatDevice_le (L := L) h he hn hp0 hp1 lop
       hNp hNpL kp hwp0 hwp hδd hγd hδ' hπ hs0 (hlevp0 s hs0 hs) (hlevp1 s hs0 hs)
     have m0 := flatTailD_mono (L := L) (J := Jp) hp0 Np hwp0 hγd hs

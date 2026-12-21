@@ -34260,4 +34260,166 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.towerVolume_sixStartSet_pos
 
+-- BACKLOG #447: the meeting of two clocks as an operational event (RS1 remainder, RS2)
+
+/-- info: 'CSD.RecordLayer.torus_two_box_apart_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_two_box_apart_obs
+
+/-- info: 'CSD.RecordLayer.torus_two_box_near_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_two_box_near_obs
+
+/-- info: 'CSD.RecordLayer.coinc_count_zero_of_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coinc_count_zero_of_obs
+
+/-- info: 'CSD.RecordLayer.coinc_one_le_count_of_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coinc_one_le_count_of_obs
+
+/-- info: 'CSD.RecordLayer.torus_clock_apart_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_clock_apart_obs
+
+/-- info: 'CSD.RecordLayer.torus_clock_near_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_clock_near_obs
+
+/-- info: 'CSD.RecordLayer.torus_family_meeting_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_meeting_obs
+
+/-- info: 'CSD.RecordLayer.torus_family_no_meeting_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_no_meeting_obs
+
+/-- info: 'CSD.RecordLayer.continuous_towerPointers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_towerPointers
+
+/-- info: 'CSD.RecordLayer.towerDynamics' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerDynamics
+
+/-- info: 'CSD.RecordLayer.towerReadout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerReadout
+
+/-- info: 'CSD.RecordLayer.towerReadout_realised_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerReadout_realised_iff
+
+/-- info: 'CSD.RecordLayer.window_pointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.window_pointer
+
+/-- info: 'CSD.RecordLayer.window_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.window_count
+
+/-- info: 'CSD.RecordLayer.window_count_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.window_count_zero
+
+/-- info: 'CSD.RecordLayer.window_one_le_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.window_one_le_count
+
+/-- info: 'CSD.RecordLayer.turnedStartSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.turnedStartSet
+
+/-- info: 'CSD.RecordLayer.towerVolume_turnedStartSet_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerVolume_turnedStartSet_pos
+
+/-- info: 'CSD.RecordLayer.reindex_coincProj_shifted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reindex_coincProj_shifted
+
+/-- info: 'CSD.RecordLayer.arenaObs_coincProj_twoPlaced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_coincProj_twoPlaced
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_turned_fibre_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_turned_fibre_sub_le
+
+/-- info: 'CSD.RecordLayer.continuous_freeShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_freeShift
+
+/-- info: 'CSD.RecordLayer.freeShift_mono_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_mono_of_nonneg
+
+/-- info: 'CSD.RecordLayer.freeShift_turned_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_turned_le
+
+/-- info: 'CSD.RecordLayer.le_freeShift_turned' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_freeShift_turned
+
+/-- info: 'CSD.RecordLayer.clocksMeetGate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clocksMeetGate
+
+/-- info: 'CSD.RecordLayer.clocksMeetGate_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clocksMeetGate_isHermitian
+
+/-- info: 'CSD.RecordLayer.norm_clocksMeetGate_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_clocksMeetGate_le_one
+
+/-- info: 'CSD.RecordLayer.arenaObs_clocksMeetGate_placed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_clocksMeetGate_placed
+
+/-- info: 'CSD.RecordLayer.meetDynamics' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.meetDynamics
+
+/-- info: 'CSD.RecordLayer.meetReadout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.meetReadout
+
+/-- info: 'CSD.RecordLayer.meetStart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.meetStart
+
+/-- info: 'CSD.RecordLayer.outBackRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.outBackRay
+
+/-- info: 'CSD.RecordLayer.meet_pointer_orbit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.meet_pointer_orbit
+
+/-- info: 'CSD.RecordLayer.out_back_meeting_realised' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.out_back_meeting_realised
+
+/-- info: 'CSD.RecordLayer.out_back_passing_realised' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.out_back_passing_realised
+
+/-- info: 'CSD.RecordLayer.torus_out_back_meeting_operationalEvent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_out_back_meeting_operationalEvent
+
+/-- info: 'CSD.RecordLayer.meetStartSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.meetStartSet
+
+/-- info: 'CSD.RecordLayer.towerVolume_meetStartSet_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.towerVolume_meetStartSet_pos
+
+/-- info: 'CSD.RecordLayer.mem_meetStartSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_meetStartSet_iff
+
 end CSD.Tests.AxiomAudit
