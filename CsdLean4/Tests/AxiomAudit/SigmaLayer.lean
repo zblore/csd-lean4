@@ -33804,4 +33804,154 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.hexaMuL_placedStartSet_pos
 
+-- #447 (RS2, tasks 10 and 11): the triangle with clocks that move obliquely
+
+/-- info: 'CSD.RecordLayer.oblDir' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblDir
+
+/-- info: 'CSD.RecordLayer.oblLo' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblLo
+
+/-- info: 'CSD.RecordLayer.oblMom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblMom
+
+/-- info: 'CSD.RecordLayer.oblBackLo' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblBackLo
+
+/-- info: 'CSD.RecordLayer.oblBackMom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblBackMom
+
+/-- info: 'CSD.RecordLayer.oblMom_eq_angle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblMom_eq_angle
+
+/-- info: 'CSD.RecordLayer.oblBackMom_eq_angle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblBackMom_eq_angle
+
+/-- info: 'CSD.RecordLayer.oblMom_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblMom_eq
+
+/-- info: 'CSD.RecordLayer.oblDir_sq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblDir_sq_sum
+
+/-- info: 'CSD.RecordLayer.oblMom_sq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblMom_sq_sum
+
+/-- info: 'CSD.RecordLayer.oblDir_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblDir_bounds
+
+/-- info: 'CSD.RecordLayer.oblSinSq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblSinSq
+
+/-- info: 'CSD.RecordLayer.latticeED_oblMom_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeED_oblMom_sq
+
+/-- info: 'CSD.RecordLayer.oblSinSq_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblSinSq_bounds
+
+/-- info: 'CSD.RecordLayer.oblRate_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblRate_mem
+
+/-- info: 'CSD.RecordLayer.latticeED_oblBackMom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeED_oblBackMom
+
+/-- info: 'CSD.RecordLayer.groupVelD_oblBackMom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.groupVelD_oblBackMom
+
+/-- info: 'CSD.RecordLayer.oblBackRate_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblBackRate_mem
+
+/-- info: 'CSD.RecordLayer.obl_vel_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.obl_vel_sub_le
+
+/-- info: 'CSD.RecordLayer.three_le_151' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.three_le_151
+
+/-- info: 'CSD.RecordLayer.rest_obl_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rest_obl_rel_le
+
+/-- info: 'CSD.RecordLayer.obl_rest_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.obl_rest_rel_le
+
+/-- info: 'CSD.RecordLayer.oblBack_obl_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblBack_obl_rel_le
+
+/-- info: 'CSD.RecordLayer.obl_oblBack_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.obl_oblBack_rel_le
+
+/-- info: 'CSD.RecordLayer.rest_oblBack_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rest_oblBack_rel_le
+
+/-- info: 'CSD.RecordLayer.oblBack_rest_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.oblBack_rest_rel_le
+
+/-- info: 'CSD.RecordLayer.famMovB_obl_p' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_obl_p
+
+/-- info: 'CSD.RecordLayer.famMovB_obl_q' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_obl_q
+
+/-- info: 'CSD.RecordLayer.famMovB_obl_s' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_obl_s
+
+/-- info: 'CSD.RecordLayer.torus_obl_passes_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_obl_passes_rest
+
+/-- info: 'CSD.RecordLayer.torus_rest_passed_by_obl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_rest_passed_by_obl
+
+/-- info: 'CSD.RecordLayer.torus_oblBack_meets_obl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_oblBack_meets_obl
+
+/-- info: 'CSD.RecordLayer.torus_obl_meets_oblBack' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_obl_meets_oblBack
+
+/-- info: 'CSD.RecordLayer.torus_oblBack_passes_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_oblBack_passes_rest
+
+/-- info: 'CSD.RecordLayer.torus_rest_passed_by_oblBack' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_rest_passed_by_oblBack
+
+/-- info: 'CSD.RecordLayer.gate_triangle_bounds_gen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gate_triangle_bounds_gen
+
+/-- info: 'CSD.RecordLayer.torus_family_triangle_oblique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_triangle_oblique
+
 end CSD.Tests.AxiomAudit

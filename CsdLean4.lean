@@ -794,6 +794,7 @@ public import CsdLean4.RecordLayer.UnifiedTorusMeetingHistory
 public import CsdLean4.RecordLayer.TorusFamilyMeetingHistory
 public import CsdLean4.RecordLayer.TriangleBackReaction
 public import CsdLean4.RecordLayer.TriangleOpenPreparation
+public import CsdLean4.RecordLayer.TriangleVelocityFamily
 public import CsdLean4.RecordLayer.BinaryMeasurementTradeoff
 public import CsdLean4.RecordLayer.BinaryPreparationGap
 public import CsdLean4.RecordLayer.RepeatFailureRate
