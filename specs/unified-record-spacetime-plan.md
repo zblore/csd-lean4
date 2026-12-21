@@ -6185,7 +6185,9 @@ time. It is not a statement about every dynamics on `Σ`.
   every six pointer angles within `1/(2 · 10¹¹ k²)` of `(1/12, 0)`, with the pointers acting back
   on the clocks: readings within `12 Q`, `13 Q`, `16 Q`, the gap at least `1024 Q k − 41 Q`
   (`torus_family_triangle_robust`, `RecordLayer/TriangleOpenPreparation.lean`). The region is
-  open, of non-zero volume, and shrinks as `k⁻²`; the clocks' rays are fixed. Not uniform.
+  open, of non-zero volume, and shrinks as `k⁻²`. Since 2026-12-21 the clocks' ray varies within
+  `1/(5 · 10⁶ k)` of the product ray, and the starts have non-zero measure in the arena
+  (`hexaMuL_placedStartSet_pos`). Not uniform.
 
 ### Standing obligations, independent of the milestones
 

@@ -33770,9 +33770,9 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.family_pointer_robust_reading
 
-/-- info: 'CSD.RecordLayer.placedClocksRunAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'CSD.RecordLayer.placedClocksRunFrom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms CSD.RecordLayer.placedClocksRunAt
+#print axioms CSD.RecordLayer.placedClocksRunFrom
 
 /-- info: 'CSD.RecordLayer.torus_family_triangle_robust' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -33789,5 +33789,19 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.volume_nearStartSix_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.volume_nearStartSix_pos
+
+-- #447 (RS2): the starts of the arena near the three placed clocks
+
+/-- info: 'CSD.RecordLayer.placedTriple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.placedTriple
+
+/-- info: 'CSD.RecordLayer.placedStartSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.placedStartSet
+
+/-- info: 'CSD.RecordLayer.hexaMuL_placedStartSet_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hexaMuL_placedStartSet_pos
 
 end CSD.Tests.AxiomAudit

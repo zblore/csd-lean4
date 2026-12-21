@@ -11,6 +11,7 @@ public import CsdLean4.RecordLayer.ClockReadingTrianglePlacedClocks
 public import CsdLean4.RecordLayer.UnifiedRadarGeometry
 public import CsdLean4.RecordLayer.TriangleRecordHistory
 public import CsdLean4.RecordLayer.UnifiedTorusRestMeeting
+public import CsdLean4.RecordLayer.UnifiedRadarPreparation
 
 /-!
 # The triangle of three clocks on an open set of pointer starts
@@ -32,17 +33,22 @@ differential ageing.
   history on the fibre (`torus_family_meeting_history`), a drift rate `lam` with
   `lam · (T + T/(W k)) ≤ 1/50` and a start within `1/1000` of `1/12`, a count whose reading is
   within `(c_B + 1) Q` of `ρ T`;
-* `placedClocksRunAt` — the run of the three placed clocks from any six pointer angles;
-* ★★★ `torus_family_triangle_robust` — **for every six pointer angles within
+* `placedTriple`, `placedClocksRunFrom` — the three placed clocks as one ray, and the run
+  from any ray and any six pointer angles;
+* ★★★ `torus_family_triangle_robust` — **from the three clocks' ray turned by any unitary
+  within `1/(5 · 10⁶ k)` of the identity and every six pointer angles within
   `1/(2 · 10¹¹ k²)` of `(1/12, 0)`, the six pointers of the one flow have tick counts; the three
   readings are within `12 Q`, `13 Q`, `16 Q` of the proper times of the three sides, and the
   resting clock's reading exceeds the sum of the other two by at least `1024 Q k − 41 Q`**;
 * `nearStartSix`, ★ `isOpen_nearStartSix`, ★ `volume_nearStartSix_pos` — the set of those six
-  angles is open and of non-zero volume.
+  angles is open and of non-zero volume;
+* `placedStartSet`, ★★ `hexaMuL_placedStartSet_pos` — **the set of those starts has non-zero
+  measure in the arena**, for `μ_FS ⊗ vol⁶`.
 
 ## Exact scope
 
-* **The region shrinks along the family.** Its radius is `1/(2 · 10¹¹ k²)`: it does not depend
+* **The region shrinks along the family.** Its radius in the pointers' angles is
+  `1/(2 · 10¹¹ k²)`: it does not depend
   on `Q`, and it falls as `k⁻²`. So this is a result at each member of the family and **not a
   uniform one**: the volume of the admissible pointer starts tends to zero as `k → ∞`. The
   radius in the moving angle could be `1/1000` at every `k` (the step lemma asks no more);
@@ -56,9 +62,11 @@ differential ageing.
 * **The errors.** Each reading is `Q` wider than on the fibre, whatever the start in the
   region; the carriers' localisation enters through the history's `41/1000`, the lattice
   through `k`.
-* **The pointers start in an open set; the three clocks' rays are fixed.** One ray has
-  Fubini–Study measure zero, so the set of starts of the arena is still a null set of
-  `μ_FS ⊗ vol⁶`. Rays near the product ray are not treated.
+* **The rays too vary, in the operator norm.** The start's ray is the product ray of the three
+  placed clocks turned by a unitary within `1/(5 · 10⁶ k)` of the identity; it need not be a
+  product. Those rays with those pointer angles are a set of non-zero measure of the arena.
+  The ray's radius falls as `1/k`: the drift from a turned ray is `4 γ ‖V − 1‖ t`, with no
+  factor `T` in the rate.
 * **One speed along one axis and its reverse**; each count read at its own flow time (UA-7);
   the events are the supplied ones.
 
@@ -97,18 +105,20 @@ theorem fibreH6_isHermitian {G₁ G₂ G₃ G₄ G₅ G₆ : Matrix ν ν ℂ} (
 variable [Nonempty ν]
 
 /-- ★★★ **One pointer of the family off the fibre where the profiles vanish.** A pointer whose
-angle is `pshift (freeShift G z′ P t)` along the free orbit of `H′`, started at `1/12 + η`. If
-along the free orbit of `H`, with the strength `16/(10 Q)`, its displacement has the history of
-`torus_family_meeting_history` for a meeting at `T = τ Q k` (rate `R`, amplitude `A`), the
-drift rate is at most `lam` with `lam (T + T/(W k)) ≤ 1/50`, and `|η| ≤ 1/1000`: then at every
-reading time within `T/(W k)` of `T` the pointer has a count whose product with the rest tick
-is within `(c_B + 1) Q` of `ρ T`, `c_B` a bound for the family's
+angle is `pshift (freeShift G z′ (V P) t)` along the free orbit of `H′` from the ray `P` turned
+by `V`, started at `1/12 + η`. If along the free orbit of `H` from `P`, with the strength
+`16/(10 Q)`, its displacement has the history of `torus_family_meeting_history` for a meeting
+at `T = τ Q k` (rate `R`, amplitude `A`), the drift rate (the fibre's term and the ray's term
+`4 (16/(10 Q)) ‖G‖ ‖V − 1‖`) is at most `lam` with `lam (T + T/(W k)) ≤ 1/50`, and
+`|η| ≤ 1/1000`: then at every reading time within `T/(W k)` of `T` the pointer has a count whose
+product with the rest tick is within `(c_B + 1) Q` of `ρ T`, `c_B` a bound for the family's
 `famMovB τ D W + (ρ − 4/5) τ/D`. -/
 theorem family_pointer_robust_reading (hH : H.IsHermitian) (hH' : H'.IsHermitian)
-    (G : Matrix ν ν ℂ) (P : GenArena ν) {X : Type*} {π : X → KTorus} {γ : ℝ → X} {θ : KTorus}
-    {Q k τ D W z' η ρ R A lam cB : ℝ} (hQ : 0 < Q) (hk : 1 ≤ k) (hτ : 0 < τ) (hD : 1 ≤ D)
+    (G : Matrix ν ν ℂ) (P : GenArena ν) (V : Matrix.unitaryGroup ν ℂ) {X : Type*}
+    {π : X → KTorus} {γ : ℝ → X} {θ : KTorus} {Q k τ D W z' η ρ R A lam cB : ℝ}
+    (hQ : 0 < Q) (hk : 1 ≤ k) (hτ : 0 < τ) (hD : 1 ≤ D)
     (hDW : D ≤ W)
-    (hπ : ∀ t, π (γ t) = pshift (freeShift hH' G z' P t) θ)
+    (hπ : ∀ t, π (γ t) = pshift (freeShift hH' G z' (arenaKick V P) t) θ)
     (hθ1 : θ.1 = ((1 / 12 + η : ℝ) : AddCircle (1 : ℝ))) (hG : ‖G‖ ≤ 1)
     (hR : 0 < R) (hr1 : ρ * (16 / Q) ≤ R) (hr2 : R ≤ (ρ + 1 / (10 ^ 6 * k)) * (16 / Q))
     (hρ : 4 / 5 ≤ ρ) (hAl : 19 / 100 ≤ A) (hAu : A ≤ 1 / 4)
@@ -119,7 +129,7 @@ theorem family_pointer_robust_reading (hH : H.IsHermitian) (hH' : H'.IsHermitian
       |freeShift hH G (-(16 / (10 * Q))) P t - freeShift hH G (-(16 / (10 * Q))) P s|
         ≤ 1 / 1000)
     (hlam : 4 * |z'| * ‖G‖ * (τ * Q * k + τ * Q * k / (W * k)) * ‖H' - H‖
-      + 2 * |z' - -(16 / (10 * Q))| * ‖G‖ ≤ lam)
+      + 2 * |z' - -(16 / (10 * Q))| * ‖G‖ + 4 * (16 / (10 * Q)) * ‖G‖ * ‖V.val - 1‖ ≤ lam)
     (hη : |η| ≤ 1 / 1000) (hlamT : lam * (τ * Q * k + τ * Q * k / (W * k)) ≤ 1 / 50)
     (hB : famMovB τ D W + (ρ - 4 / 5) * (τ / D) ≤ cB) {t : ℝ}
     (ht : |t - τ * Q * k| ≤ τ * Q * k / (W * k)) :
@@ -137,8 +147,8 @@ theorem family_pointer_robust_reading (hH : H.IsHermitian) (hH' : H'.IsHermitian
   have hTD0 : T / (W * k) ≤ T / (D * k) :=
     div_le_div_of_nonneg_left hT0.le (by positivity) (by nlinarith)
   have hTDT : T / (D * k) ≤ T := div_le_self hT0.le (by nlinarith)
-  have hlam0 : 0 ≤ lam := le_trans (by positivity) hlam
   have htc0 : 0 < T + T / (W * k) := by linarith
+  have hlam0 : 0 ≤ lam := le_trans (by positivity) hlam
   have hlamc : lam * (T + T / (W * k) - (T - T / (W * k))) ≤ 1 / 50 := by
     have : lam * (T + T / (W * k) - (T - T / (W * k))) ≤ lam * (T + T / (W * k)) :=
       mul_le_mul_of_nonneg_left (by linarith) hlam0
@@ -148,7 +158,7 @@ theorem family_pointer_robust_reading (hH : H.IsHermitian) (hH' : H'.IsHermitian
       mul_le_mul_of_nonneg_left (by linarith) hlam0
     linarith
   have wt := abs_le.1 ht
-  obtain ⟨N, hN, hb⟩ := fibre_pointer_robust_count hH hH' G P (π := π) (γ := γ) (θ := θ)
+  obtain ⟨N, hN, hb⟩ := fibre_pointer_robust_count hH hH' G P V (π := π) (γ := γ) (θ := θ)
     (g := 16 / (10 * Q)) (z' := z') (η := η) (R := R) (A := A) (δ := 41 / 1000)
     (c₀ := 1 / 1000) (lam := lam) (ta := T - T / (D * k)) (tb := T - T / (W * k))
     (tc := T + T / (W * k)) hπ hθ1 hR (by linarith) (by norm_num) (by positivity) hG
@@ -181,10 +191,22 @@ section Run
 
 variable {L : ℕ} [NeZero L]
 
+/-- **The three placed clocks as one ray**: the out clock at `Q k · (−2400, 0, 0)`, the returning
+clock at `Q k · (14688, 0, 0)`, the resting clock at the origin. -/
+def placedTriple {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 ≤ Q) (hL : L = 65536 * Q * k) :
+    GenArena (ThreeIdx L) :=
+  prodRay
+    (prodRay
+      (placedRay L Q k ![-2400, 0, 0]
+        (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL (fastLo Q 0))))
+      (placedRay L Q k ![14688, 0, 0]
+        (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL (backLo Q)))))
+    (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL 0))
+
 set_option synthInstance.maxSize 4096 in
-/-- **The run of the three placed clocks from any six pointer angles.** -/
-def placedClocksRunAt {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 ≤ Q) (hL : L = 65536 * Q * k)
-    {n : ℕ} (e : ThreeIdx L ≃ Fin (n + 1)) (θ ψ χ ξ ζ η : KTorus) (s : ℝ) : HexaSigma n :=
+/-- **The run of the three clocks' carrier from any ray and any six pointer angles.** -/
+def placedClocksRunFrom (L : ℕ) [NeZero L] (Q k : ℕ) {n : ℕ} (e : ThreeIdx L ≃ Fin (n + 1))
+    (p : GenArena (ThreeIdx L)) (θ ψ χ ξ ζ η : KTorus) (s : ℝ) : HexaSigma n :=
   sixCoupledFlow
     (Matrix.reindex e e (compositeH (compositeH
       (deviceHamD (L := L) (fun i : Fin 3 => pauli 0 ⊗ₖ pauli i)
@@ -224,11 +246,7 @@ def placedClocksRunAt {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 ≤ Q) (h
     (contDiff_scaledTrainF (16 / (10 * (Q : ℝ))))
     (contDiff_scaledTrainF (16 / (10 * (Q : ℝ)))) s
     ((((((idxArenaEquiv e
-        (prodRay (prodRay (placedRay L Q k ![-2400, 0, 0]
-          (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL (fastLo Q 0))))
-            (placedRay L Q k ![14688, 0, 0]
-          (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL (backLo Q)))))
-          (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL 0))),
+        p,
               θ),
             ψ),
           χ),
@@ -242,8 +260,9 @@ set_option maxHeartbeats 6400000 in
 set_option synthInstance.maxSize 4096 in
 /-- ★★★ **The triangle of three clocks on an open set of pointer starts.** The family `k ≥ 1`,
 `L = 65536 Q k`, `Q ≥ 10⁴⁰ k⁸`, `T = 2560 Q k`, `n` a unit vector, events with
-`q − p = (T, T • (3/5) n)` and `s − q = (T, −T • (3/5) n)`. From every six pointer angles within
-`1/(2 · 10¹¹ k²)` of `(1/12, 0)`, in the one flow of the three placed clocks with their six
+`q − p = (T, T • (3/5) n)` and `s − q = (T, −T • (3/5) n)`. From the three placed clocks' ray
+turned by any unitary within `1/(5 · 10⁶ k)` of the identity and every six pointer angles within
+`1/(2 · 10¹¹ k²)` of `(1/12, 0)`, in the one flow of the three clocks' carrier with its six
 gated pointers, the six pointers have tick counts at the reading times; with the rest tick
 `2π/(16/Q)` the out clock's reading, the returning clock's and the resting clock's are within
 `12 Q`, `13 Q` and `16 Q` of the proper times of `q − p`, `s − q` and `s − p`, and the third
@@ -266,24 +285,33 @@ theorem torus_family_triangle_robust {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * 
     (hχ : NearStart (1 / (2 * 10 ^ 11 * (k : ℝ) ^ 2)) χ)
     (hξ : NearStart (1 / (2 * 10 ^ 11 * (k : ℝ) ^ 2)) ξ)
     (hζ : NearStart (1 / (2 * 10 ^ 11 * (k : ℝ) ^ 2)) ζ)
-    (hη : NearStart (1 / (2 * 10 ^ 11 * (k : ℝ) ^ 2)) η) :
+    (hη : NearStart (1 / (2 * 10 ^ 11 * (k : ℝ) ^ 2)) η)
+    (V : Matrix.unitaryGroup (ThreeIdx L) ℂ) (hV : ‖V.val - 1‖ ≤ 1 / (5 * 10 ^ 6 * (k : ℝ))) :
     ∃ NAp NCp NAq NBq NBs NCs : ℕ,
       IsTickCount {x : HexaSigma m | x.1.1.1.1.1.2 ∈ readyArc 2}
           {x : HexaSigma m | x.1.1.1.1.1.2 ∈ displayArc}
-              (placedClocksRunAt hk hQ hL e θ ψ χ ξ ζ η) tAp NAp
+              (placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
+                tAp NAp
       ∧ IsTickCount {x : HexaSigma m | x.1.1.1.1.2 ∈ readyArc 2}
           {x : HexaSigma m | x.1.1.1.1.2 ∈ displayArc}
-              (placedClocksRunAt hk hQ hL e θ ψ χ ξ ζ η) tCp NCp
+              (placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
+                tCp NCp
       ∧ IsTickCount {x : HexaSigma m | x.1.1.1.2 ∈ readyArc 2}
           {x : HexaSigma m | x.1.1.1.2 ∈ displayArc}
-              (placedClocksRunAt hk hQ hL e θ ψ χ ξ ζ η) tAq NAq
+              (placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
+                tAq NAq
       ∧ IsTickCount {x : HexaSigma m | x.1.1.2 ∈ readyArc 2}
           {x : HexaSigma m | x.1.1.2 ∈ displayArc}
-              (placedClocksRunAt hk hQ hL e θ ψ χ ξ ζ η) tBq NBq
+              (placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
+                tBq NBq
       ∧ IsTickCount {x : HexaSigma m | x.1.2 ∈ readyArc 2}
-          {x : HexaSigma m | x.1.2 ∈ displayArc} (placedClocksRunAt hk hQ hL e θ ψ χ ξ ζ η) tBs NBs
+          {x : HexaSigma m | x.1.2 ∈ displayArc}
+            (placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
+            tBs NBs
       ∧ IsTickCount {x : HexaSigma m | x.2 ∈ readyArc 2}
-          {x : HexaSigma m | x.2 ∈ displayArc} (placedClocksRunAt hk hQ hL e θ ψ χ ξ ζ η) tCs NCs
+          {x : HexaSigma m | x.2 ∈ displayArc}
+            (placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
+            tCs NCs
       ∧ (|((NAq : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))) - (NAp : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
             - properTime (q - p)| ≤ (12 : ℝ) * Q)
       ∧ (|((NBs : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))) - (NBq : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
@@ -356,12 +384,7 @@ theorem torus_family_triangle_robust {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * 
     (pairEquiv32 (ChartIdx L) (ChartIdx L) (ChartIdx L)) hGn
   have hG23 := pairObs_isHermitian (μ := ChartIdx L)
     (pairEquiv23 (ChartIdx L) (ChartIdx L) (ChartIdx L)) hGn
-  set P : GenArena (ThreeIdx L) := prodRay (prodRay
-      (placedRay L Q k ![-2400, 0, 0]
-          (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL (fastLo Q 0))))
-      (placedRay L Q k ![14688, 0, 0]
-          (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL (backLo Q)))))
-              (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL 0)) with hP
+  set P : GenArena (ThreeIdx L) := placedTriple hk hQ hL with hP
   have hF := fibreH6_isHermitian h3 hG31 hG13 hG21 hG12 hG32 hG23
     ((scaledTrainF_periodic g).lift θ.2) ((scaledTrainF_periodic g).lift ψ.2)
     ((scaledTrainF_periodic g).lift χ.2) ((scaledTrainF_periodic g).lift ξ.2)
@@ -371,7 +394,7 @@ theorem torus_family_triangle_robust {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * 
     (scaledTrainF_periodic g) (scaledTrainF_periodic g) (scaledTrainF_periodic g)
     (contDiff_scaledTrainF g) (contDiff_scaledTrainF g) (contDiff_scaledTrainF g)
     (contDiff_scaledTrainF g) (contDiff_scaledTrainF g) (contDiff_scaledTrainF g)
-    P θ ψ χ ξ ζ η hF t
+    (arenaKick V P) θ ψ χ ξ ζ η hF t
   -- the placed starts
   have hpl : ∀ (c₁ c₂ cv : Fin 3 → ℤ) (_ : cv = c₂ - c₁) (p₁ p₂ : GenArena (ChartIdx L))
       (s : ℝ),
@@ -400,10 +423,27 @@ theorem torus_family_triangle_robust {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * 
     rw [hg, hT]
     field_simp
     ring
-  have hlamT : lam * T ≤ 1 / 50 := by
+  have hlamT0 : lam * T ≤ 12 / 1000 := by
     have e : lam * T = ρ * (24 * (g * T) ^ 2 + 14 * (g * T)) := by rw [hlam]; ring
     rw [e, hgT, hρ, one_div, inv_mul_le_iff₀ (by positivity)]
     nlinarith
+  have hV0 : 0 ≤ ‖V.val - 1‖ := norm_nonneg _
+  have hray : ∀ {G : Matrix (ThreeIdx L) (ThreeIdx L) ℂ}, ‖G‖ ≤ 1 →
+      4 * g * ‖G‖ * ‖V.val - 1‖ ≤ 4 * g * (1 / (5 * 10 ^ 6 * (k : ℝ))) := fun {G} hG => by
+    have h1 : ‖G‖ * ‖V.val - 1‖ ≤ 1 * (1 / (5 * 10 ^ 6 * (k : ℝ))) :=
+      mul_le_mul hG hV hV0 zero_le_one
+    nlinarith
+  obtain ⟨lam', hlam'⟩ : ∃ lam' : ℝ, lam' = lam + 4 * g * (1 / (5 * 10 ^ 6 * (k : ℝ))) :=
+    ⟨_, rfl⟩
+  have hlam0' : 0 ≤ lam' := by rw [hlam']; positivity
+  have hlamT : lam' * T ≤ 1 / 50 := by
+    have e : 4 * g * (1 / (5 * 10 ^ 6 * (k : ℝ))) * T = 4 * (g * T) / (5 * 10 ^ 6 * k) := by
+      ring
+    have e2 : 4 * (g * T) / (5 * 10 ^ 6 * (k : ℝ)) ≤ 8 / 1000 := by
+      rw [hgT, div_le_iff₀ (by positivity)]
+      nlinarith
+    rw [hlam', add_mul, e]
+    linarith
   have htcT : ∀ {τ W : ℝ}, 0 < τ → τ ≤ 6120 → 1000 ≤ W →
       τ * Q * k + τ * Q * k / (W * k) ≤ T := fun {τ W} hτ0 hτ hW => by
     have hQk : 0 < (Q : ℝ) * k := by positivity
@@ -440,20 +480,22 @@ theorem torus_family_triangle_robust {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * 
         (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL 0)) t (clocksNearGate L k)).symm)
   simp only [Nat.cast_ofNat] at hS1 hC1
   obtain ⟨NAp, hNAp, rd1⟩ := family_pointer_robust_reading h3 hF
-    (pairObs (pairEquiv31 (ChartIdx L) (ChartIdx L) (ChartIdx L)) (clocksNearGate L k)) P
-    (π := fun x : HexaSigma m => x.1.1.1.1.1.2) (γ := placedClocksRunAt hk hQ hL e θ ψ χ ξ ζ η)
+    (pairObs (pairEquiv31 (ChartIdx L) (ChartIdx L) (ChartIdx L)) (clocksNearGate L k)) P V
+    (π := fun x : HexaSigma m => x.1.1.1.1.1.2)
+    (γ := placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
     (θ := θ) (Q := Q) (k := k) (τ := 1000) (D := 870) (W := 4600) (ρ := 4 / 5)
-    (lam := lam) (cB := 6) hQ0 hk1 (by norm_num) (by norm_num) (by norm_num)
+    (lam := lam') (cB := 6) hQ0 hk1 (by norm_num) (by norm_num) (by norm_num)
     (fun t => congrArg (fun x : HexaSigma m => x.1.1.1.1.1.2) (hrun t)) hθ1 hN31
     hR1 r11 r21 (by norm_num) hAl1 hAu1
     (fun t h0 h1 => by rw [← hD1]; exact hS1 t h0 h1)
     (fun s t h0 h1 h2 => by rw [← hD1, ← hD1]; exact hC1 s t h0 h1 h2)
-    ((fibre6_rate_le aθ.1 aψ.1 aχ.1 aξ.1 aζ.1 aη.1 hN31 hN13 hN21 hN12 hN32 hN23 hN31
+    ((add_le_add ((fibre6_rate_le aθ.1 aψ.1 aχ.1 aξ.1 aζ.1 aη.1 hN31 hN13 hN21 hN12 hN32 hN23 hN31
       aθ.2.1 aθ.2.2 hρ0.le (by positivity) (htcT (τ := 1000) (W := 4600)
         (by norm_num) (by norm_num) (by norm_num))).trans hlam.ge)
+      (hray hN31)).trans hlam'.ge)
     (hη₁.le.trans hρ1000)
     ((mul_le_mul_of_nonneg_left (htcT (τ := 1000) (W := 4600) (by norm_num) (by norm_num)
-      (by norm_num)) hlam0).trans hlamT)
+      (by norm_num)) hlam0').trans hlamT)
     (by have := famMovB_pass; norm_num at this ⊢; linarith) hAp
   -- pointer 2: Cp
   obtain ⟨R2, A2, hR2, r12, r22, hAl2, hAu2, hS2, hC2⟩ :=
@@ -483,20 +525,22 @@ theorem torus_family_triangle_robust {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * 
         (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL 0)) t (clocksNearGate L k)).symm)
   simp only [Nat.cast_ofNat] at hS2 hC2
   obtain ⟨NCp, hNCp, rd2⟩ := family_pointer_robust_reading h3 hF
-    (pairObs (pairEquiv13 (ChartIdx L) (ChartIdx L) (ChartIdx L)) (clocksNearGate L k)) P
-    (π := fun x : HexaSigma m => x.1.1.1.1.2) (γ := placedClocksRunAt hk hQ hL e θ ψ χ ξ ζ η)
+    (pairObs (pairEquiv13 (ChartIdx L) (ChartIdx L) (ChartIdx L)) (clocksNearGate L k)) P V
+    (π := fun x : HexaSigma m => x.1.1.1.1.2)
+    (γ := placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
     (θ := ψ) (Q := Q) (k := k) (τ := 1000) (D := 870) (W := 4600) (ρ := 1)
-    (lam := lam) (cB := 7) hQ0 hk1 (by norm_num) (by norm_num) (by norm_num)
+    (lam := lam') (cB := 7) hQ0 hk1 (by norm_num) (by norm_num) (by norm_num)
     (fun t => congrArg (fun x : HexaSigma m => x.1.1.1.1.2) (hrun t)) hψ1 hN13
     hR2 r12 r22 (by norm_num) hAl2 hAu2
     (fun t h0 h1 => by rw [← hD2]; exact hS2 t h0 h1)
     (fun s t h0 h1 h2 => by rw [← hD2, ← hD2]; exact hC2 s t h0 h1 h2)
-    ((fibre6_rate_le aθ.1 aψ.1 aχ.1 aξ.1 aζ.1 aη.1 hN31 hN13 hN21 hN12 hN32 hN23 hN13
+    ((add_le_add ((fibre6_rate_le aθ.1 aψ.1 aχ.1 aξ.1 aζ.1 aη.1 hN31 hN13 hN21 hN12 hN32 hN23 hN13
       aψ.2.1 aψ.2.2 hρ0.le (by positivity) (htcT (τ := 1000) (W := 4600)
         (by norm_num) (by norm_num) (by norm_num))).trans hlam.ge)
+      (hray hN13)).trans hlam'.ge)
     (hη₂.le.trans hρ1000)
     ((mul_le_mul_of_nonneg_left (htcT (τ := 1000) (W := 4600) (by norm_num) (by norm_num)
-      (by norm_num)) hlam0).trans hlamT)
+      (by norm_num)) hlam0').trans hlamT)
     famMovB_pass_rest hCp
   -- pointer 3: Aq
   obtain ⟨R3, A3, hR3, r13, r23, hAl3, hAu3, hS3, hC3⟩ :=
@@ -526,20 +570,22 @@ theorem torus_family_triangle_robust {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * 
         (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL 0)) t (clocksNearGate L k)).symm)
   simp only [Nat.cast_ofNat] at hS3 hC3
   obtain ⟨NAq, hNAq, rd3⟩ := family_pointer_robust_reading h3 hF
-    (pairObs (pairEquiv21 (ChartIdx L) (ChartIdx L) (ChartIdx L)) (clocksNearGate L k)) P
-    (π := fun x : HexaSigma m => x.1.1.1.2) (γ := placedClocksRunAt hk hQ hL e θ ψ χ ξ ζ η)
+    (pairObs (pairEquiv21 (ChartIdx L) (ChartIdx L) (ChartIdx L)) (clocksNearGate L k)) P V
+    (π := fun x : HexaSigma m => x.1.1.1.2)
+    (γ := placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
     (θ := χ) (Q := Q) (k := k) (τ := 3560) (D := 6100) (W := 35000) (ρ := 4 / 5)
-    (lam := lam) (cB := 4) hQ0 hk1 (by norm_num) (by norm_num) (by norm_num)
+    (lam := lam') (cB := 4) hQ0 hk1 (by norm_num) (by norm_num) (by norm_num)
     (fun t => congrArg (fun x : HexaSigma m => x.1.1.1.2) (hrun t)) hχ1 hN21
     hR3 r13 r23 (by norm_num) hAl3 hAu3
     (fun t h0 h1 => by rw [← hD3]; exact hS3 t h0 h1)
     (fun s t h0 h1 h2 => by rw [← hD3, ← hD3]; exact hC3 s t h0 h1 h2)
-    ((fibre6_rate_le aθ.1 aψ.1 aχ.1 aξ.1 aζ.1 aη.1 hN31 hN13 hN21 hN12 hN32 hN23 hN21
+    ((add_le_add ((fibre6_rate_le aθ.1 aψ.1 aχ.1 aξ.1 aζ.1 aη.1 hN31 hN13 hN21 hN12 hN32 hN23 hN21
       aχ.2.1 aχ.2.2 hρ0.le (by positivity) (htcT (τ := 3560) (W := 35000)
         (by norm_num) (by norm_num) (by norm_num))).trans hlam.ge)
+      (hray hN21)).trans hlam'.ge)
     (hη₃.le.trans hρ1000)
     ((mul_le_mul_of_nonneg_left (htcT (τ := 3560) (W := 35000) (by norm_num) (by norm_num)
-      (by norm_num)) hlam0).trans hlamT)
+      (by norm_num)) hlam0').trans hlamT)
     (by have := famMovB_meet_late; norm_num at this ⊢; linarith) hAq
   -- pointer 4: Bq
   obtain ⟨R4, A4, hR4, r14, r24, hAl4, hAu4, hS4, hC4⟩ :=
@@ -569,20 +615,22 @@ theorem torus_family_triangle_robust {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * 
         (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL 0)) t (clocksNearGate L k)).symm)
   simp only [Nat.cast_ofNat] at hS4 hC4
   obtain ⟨NBq, hNBq, rd4⟩ := family_pointer_robust_reading h3 hF
-    (pairObs (pairEquiv12 (ChartIdx L) (ChartIdx L) (ChartIdx L)) (clocksNearGate L k)) P
-    (π := fun x : HexaSigma m => x.1.1.2) (γ := placedClocksRunAt hk hQ hL e θ ψ χ ξ ζ η)
+    (pairObs (pairEquiv12 (ChartIdx L) (ChartIdx L) (ChartIdx L)) (clocksNearGate L k)) P V
+    (π := fun x : HexaSigma m => x.1.1.2)
+    (γ := placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
     (θ := ξ) (Q := Q) (k := k) (τ := 3560) (D := 6100) (W := 35000) (ρ := 4 / 5)
-    (lam := lam) (cB := 4) hQ0 hk1 (by norm_num) (by norm_num) (by norm_num)
+    (lam := lam') (cB := 4) hQ0 hk1 (by norm_num) (by norm_num) (by norm_num)
     (fun t => congrArg (fun x : HexaSigma m => x.1.1.2) (hrun t)) hξ1 hN12
     hR4 r14 r24 (by norm_num) hAl4 hAu4
     (fun t h0 h1 => by rw [← hD4]; exact hS4 t h0 h1)
     (fun s t h0 h1 h2 => by rw [← hD4, ← hD4]; exact hC4 s t h0 h1 h2)
-    ((fibre6_rate_le aθ.1 aψ.1 aχ.1 aξ.1 aζ.1 aη.1 hN31 hN13 hN21 hN12 hN32 hN23 hN12
+    ((add_le_add ((fibre6_rate_le aθ.1 aψ.1 aχ.1 aξ.1 aζ.1 aη.1 hN31 hN13 hN21 hN12 hN32 hN23 hN12
       aξ.2.1 aξ.2.2 hρ0.le (by positivity) (htcT (τ := 3560) (W := 35000)
         (by norm_num) (by norm_num) (by norm_num))).trans hlam.ge)
+      (hray hN12)).trans hlam'.ge)
     (hη₄.le.trans hρ1000)
     ((mul_le_mul_of_nonneg_left (htcT (τ := 3560) (W := 35000) (by norm_num) (by norm_num)
-      (by norm_num)) hlam0).trans hlamT)
+      (by norm_num)) hlam0').trans hlamT)
     (by have := famMovB_meet_late; norm_num at this ⊢; linarith) hBq
   -- pointer 5: Bs
   obtain ⟨R5, A5, hR5, r15, r25, hAl5, hAu5, hS5, hC5⟩ :=
@@ -612,20 +660,22 @@ theorem torus_family_triangle_robust {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * 
         (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL 0)) t (clocksNearGate L k)).symm)
   simp only [Nat.cast_ofNat] at hS5 hC5
   obtain ⟨NBs, hNBs, rd5⟩ := family_pointer_robust_reading h3 hF
-    (pairObs (pairEquiv32 (ChartIdx L) (ChartIdx L) (ChartIdx L)) (clocksNearGate L k)) P
-    (π := fun x : HexaSigma m => x.1.2) (γ := placedClocksRunAt hk hQ hL e θ ψ χ ξ ζ η)
+    (pairObs (pairEquiv32 (ChartIdx L) (ChartIdx L) (ChartIdx L)) (clocksNearGate L k)) P V
+    (π := fun x : HexaSigma m => x.1.2)
+    (γ := placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
     (θ := ζ) (Q := Q) (k := k) (τ := 6120) (D := 5200) (W := 32500) (ρ := 4 / 5)
-    (lam := lam) (cB := 7) hQ0 hk1 (by norm_num) (by norm_num) (by norm_num)
+    (lam := lam') (cB := 7) hQ0 hk1 (by norm_num) (by norm_num) (by norm_num)
     (fun t => congrArg (fun x : HexaSigma m => x.1.2) (hrun t)) hζ1 hN32
     hR5 r15 r25 (by norm_num) hAl5 hAu5
     (fun t h0 h1 => by rw [← hD5]; exact hS5 t h0 h1)
     (fun s t h0 h1 h2 => by rw [← hD5, ← hD5]; exact hC5 s t h0 h1 h2)
-    ((fibre6_rate_le aθ.1 aψ.1 aχ.1 aξ.1 aζ.1 aη.1 hN31 hN13 hN21 hN12 hN32 hN23 hN32
+    ((add_le_add ((fibre6_rate_le aθ.1 aψ.1 aχ.1 aξ.1 aζ.1 aη.1 hN31 hN13 hN21 hN12 hN32 hN23 hN32
       aζ.2.1 aζ.2.2 hρ0.le (by positivity) (htcT (τ := 6120) (W := 32500)
         (by norm_num) (by norm_num) (by norm_num))).trans hlam.ge)
+      (hray hN32)).trans hlam'.ge)
     (hη₅.le.trans hρ1000)
     ((mul_le_mul_of_nonneg_left (htcT (τ := 6120) (W := 32500) (by norm_num) (by norm_num)
-      (by norm_num)) hlam0).trans hlamT)
+      (by norm_num)) hlam0').trans hlamT)
     (by have := famMovB_return; norm_num at this ⊢; linarith) hBs
   -- pointer 6: Cs
   obtain ⟨R6, A6, hR6, r16, r26, hAl6, hAu6, hS6, hC6⟩ :=
@@ -655,20 +705,22 @@ theorem torus_family_triangle_robust {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * 
         (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL 0)) t (clocksNearGate L k)).symm)
   simp only [Nat.cast_ofNat] at hS6 hC6
   obtain ⟨NCs, hNCs, rd6⟩ := family_pointer_robust_reading h3 hF
-    (pairObs (pairEquiv23 (ChartIdx L) (ChartIdx L) (ChartIdx L)) (clocksNearGate L k)) P
-    (π := fun x : HexaSigma m => x.2) (γ := placedClocksRunAt hk hQ hL e θ ψ χ ξ ζ η)
+    (pairObs (pairEquiv23 (ChartIdx L) (ChartIdx L) (ChartIdx L)) (clocksNearGate L k)) P V
+    (π := fun x : HexaSigma m => x.2)
+    (γ := placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
     (θ := η) (Q := Q) (k := k) (τ := 6120) (D := 5200) (W := 32500) (ρ := 1)
-    (lam := lam) (cB := 7) hQ0 hk1 (by norm_num) (by norm_num) (by norm_num)
+    (lam := lam') (cB := 7) hQ0 hk1 (by norm_num) (by norm_num) (by norm_num)
     (fun t => congrArg (fun x : HexaSigma m => x.2) (hrun t)) hη1 hN23
     hR6 r16 r26 (by norm_num) hAl6 hAu6
     (fun t h0 h1 => by rw [← hD6]; exact hS6 t h0 h1)
     (fun s t h0 h1 h2 => by rw [← hD6, ← hD6]; exact hC6 s t h0 h1 h2)
-    ((fibre6_rate_le aθ.1 aψ.1 aχ.1 aξ.1 aζ.1 aη.1 hN31 hN13 hN21 hN12 hN32 hN23 hN23
+    ((add_le_add ((fibre6_rate_le aθ.1 aψ.1 aχ.1 aξ.1 aζ.1 aη.1 hN31 hN13 hN21 hN12 hN32 hN23 hN23
       aη.2.1 aη.2.2 hρ0.le (by positivity) (htcT (τ := 6120) (W := 32500)
         (by norm_num) (by norm_num) (by norm_num))).trans hlam.ge)
+      (hray hN23)).trans hlam'.ge)
     (hη₆.le.trans hρ1000)
     ((mul_le_mul_of_nonneg_left (htcT (τ := 6120) (W := 32500) (by norm_num) (by norm_num)
-      (by norm_num)) hlam0).trans hlamT)
+      (by norm_num)) hlam0').trans hlamT)
     famMovB_return_rest hCs
   obtain ⟨b1, b2, b3, b4⟩ := gate_triangle_bounds_wide hQ0 hk0 hn hpq hqs
     (rd1.trans (le_of_eq (by ring))) (rd3.trans (le_of_eq (by ring)))
@@ -703,5 +755,49 @@ theorem volume_nearStartSix_pos {ρ : ℝ} (hρ : 0 < ρ) : 0 < volume (nearStar
   rw [step, step, step, step, step]
   exact ENNReal.mul_pos hB (ENNReal.mul_pos hB (ENNReal.mul_pos hB (ENNReal.mul_pos hB
     (ENNReal.mul_pos hB hB).ne').ne').ne').ne'
+
+/-! ### The starts of the arena -/
+
+section Starts
+
+variable {L : ℕ} [NeZero L]
+
+set_option synthInstance.maxSize 4096 in
+/-- **The starts near the three placed clocks**: their ray turned by a unitary within `r` of
+the identity, with six pointer angles within `ρ` of `(1/12, 0)`. -/
+def placedStartSet {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 ≤ Q) (hL : L = 65536 * Q * k)
+    {n : ℕ} (e : ThreeIdx L ≃ Fin (n + 1)) (r ρ : ℝ) : Set (HexaSigma n) :=
+  {x | ∃ V : Matrix.unitaryGroup (ThreeIdx L) ℂ, ‖V.val - 1‖ < r ∧ ∃ θ ψ χ ξ ζ η : KTorus,
+    NearStart ρ θ ∧ NearStart ρ ψ ∧ NearStart ρ χ ∧ NearStart ρ ξ ∧ NearStart ρ ζ
+      ∧ NearStart ρ η
+      ∧ x = ((((((idxArenaEquiv e (arenaKick V (placedTriple hk hQ hL)), θ), ψ), χ), ξ), ζ), η)}
+
+set_option synthInstance.maxSize 4096 in
+/-- ★★ **The starts near the three placed clocks have non-zero measure in the arena**, for
+`μ_FS ⊗ vol⁶` with any reference point. -/
+theorem hexaMuL_placedStartSet_pos {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 ≤ Q)
+    (hL : L = 65536 * Q * k) {n : ℕ} (e : ThreeIdx L ≃ Fin (n + 1)) (p₀ : CPN (n + 1))
+    {r ρ : ℝ} (hr : 0 < r) (hρ : 0 < ρ) :
+    0 < hexaMuL p₀ (placedStartSet hk hQ hL e r ρ) := by
+  have hsub : ((((((idxArenaEquiv e '' turnedRays (placedTriple hk hQ hL) r)
+      ×ˢ {θ : KTorus | NearStart ρ θ}) ×ˢ {θ : KTorus | NearStart ρ θ})
+      ×ˢ {θ : KTorus | NearStart ρ θ}) ×ˢ {θ : KTorus | NearStart ρ θ})
+      ×ˢ {θ : KTorus | NearStart ρ θ}) ×ˢ {θ : KTorus | NearStart ρ θ}
+      ⊆ placedStartSet hk hQ hL e r ρ := by
+    rintro ⟨⟨⟨⟨⟨⟨a, θ⟩, ψ⟩, χ⟩, ξ⟩, ζ⟩, η⟩
+      ⟨⟨⟨⟨⟨⟨⟨y, ⟨V, hV, rfl⟩, rfl⟩, hθ⟩, hψ⟩, hχ⟩, hξ⟩, hζ⟩, hη⟩
+    exact ⟨V, hV, θ, ψ, χ, ξ, ζ, η, hθ, hψ, hχ, hξ, hζ, hη, rfl⟩
+  have hpos : (volume : Measure KTorus).IsOpenPosMeasure := isOpenPosMeasure_volume_prod
+  have hB : (volume : Measure KTorus) {θ : KTorus | NearStart ρ θ} ≠ 0 :=
+    ((isOpen_nearStart ρ).measure_pos volume ⟨_, nearStart_start hρ⟩).ne'
+  have hA : fsMeasure p₀ (idxArenaEquiv e '' turnedRays (placedTriple hk hQ hL) r) ≠ 0 :=
+    (fsMeasure_image_turnedRays_pos e p₀ _ hr).ne'
+  refine lt_of_lt_of_le ?_ (measure_mono hsub)
+  rw [hexaMuL, Measure.prod_prod, pentaMuL, Measure.prod_prod, quadMuL, Measure.prod_prod,
+    triMuL, Measure.prod_prod, echoMuL, Measure.prod_prod, kMuL, Measure.prod_prod]
+  exact ENNReal.mul_pos (ENNReal.mul_pos (ENNReal.mul_pos (ENNReal.mul_pos (ENNReal.mul_pos
+    (ENNReal.mul_pos hA hB).ne' hB).ne' hB).ne' hB).ne' hB).ne' hB
+
+end Starts
 
 end CSD.RecordLayer

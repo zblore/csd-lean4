@@ -10,6 +10,7 @@ public import CsdLean4.RecordLayer.UnifiedTriFibre
 public import CsdLean4.RecordLayer.UnifiedTripleCarrier
 public import CsdLean4.RecordLayer.ClockReadingTriangleGates
 public import CsdLean4.RecordLayer.PointerCountCap
+public import CsdLean4.RecordLayer.UnifiedRayDrift
 
 /-!
 # A gated pointer's count off the fibre where the profiles vanish
@@ -21,8 +22,9 @@ The general lemmas between a pointer's history on the fibre where the profiles v
 count on a nearby fibre, where the pointers act back on the carriers.
 
 * ★★★ `fibre_pointer_robust_count` — **a pointer of any arena whose angle is
-  `pshift (freeShift G z′ P t)` along the free orbit of a matrix `H′`, started at `1/12 + η`: if
-  the displacement along the free orbit of `H` with strength `−g` is within `δ` of
+  `pshift (freeShift G z′ P′ t)` along the free orbit of a matrix `H′` from a ray `P′ = W P`
+  turned from `P`, started at `1/12 + η`: if
+  the displacement along the free orbit of `H` from `P` with strength `−g` is within `δ` of
   `A (1 − cos R t)` up to `t_a` and moves by at most `c₀` inside `[t_b, t_c]`, and `lam` bounds
   the drift rate, then under four inequalities on `δ + |η| + lam t_c` the pointer has a count at
   every flow time of `[t_b, t_c]`, with `|2π N − R t_a| ≤ 2π (3 (2g + lam)(t_b − t_a) + 7/2)`**;
@@ -64,18 +66,21 @@ section Pointer
 
 variable {ν : Type*} [Fintype ν] [DecidableEq ν] [Nonempty ν] {H H' : Matrix ν ν ℂ}
 
-/-- ★★★ **The count of a gated pointer off the fibre where the profiles vanish.** -/
+/-- ★★★ **The count of a gated pointer off the fibre where the profiles vanish, from a turned
+ray.** The drift rate `lam` bounds the fibre's term and the ray's term
+`4 g ‖G‖ ‖W − 1‖`. -/
 theorem fibre_pointer_robust_count (hH : H.IsHermitian) (hH' : H'.IsHermitian)
-    (G : Matrix ν ν ℂ) (P : GenArena ν) {X : Type*} {π : X → KTorus} {γ : ℝ → X} {θ : KTorus}
-    {g z' η R A δ c₀ lam ta tb tc : ℝ}
-    (hπ : ∀ t, π (γ t) = pshift (freeShift hH' G z' P t) θ)
+    (G : Matrix ν ν ℂ) (P : GenArena ν) (W : Matrix.unitaryGroup ν ℂ) {X : Type*}
+    {π : X → KTorus} {γ : ℝ → X} {θ : KTorus} {g z' η R A δ c₀ lam ta tb tc : ℝ}
+    (hπ : ∀ t, π (γ t) = pshift (freeShift hH' G z' (arenaKick W P) t) θ)
     (hθ1 : θ.1 = ((1 / 12 + η : ℝ) : AddCircle (1 : ℝ)))
     (hR : 0 < R) (hA : 0 < A) (hδ : 0 ≤ δ) (hg : 0 ≤ g) (hG : ‖G‖ ≤ 1)
     (hta : 0 ≤ ta) (hab : ta ≤ tb) (hbc : tb ≤ tc)
     (hS : ∀ t, 0 ≤ t → t ≤ ta → |freeShift hH G (-g) P t - A * (1 - Real.cos (R * t))| ≤ δ)
     (hC : ∀ s t, tb ≤ s → s ≤ t → t ≤ tc →
       |freeShift hH G (-g) P t - freeShift hH G (-g) P s| ≤ c₀)
-    (hlam : 4 * |z'| * ‖G‖ * tc * ‖H' - H‖ + 2 * |z' - -g| * ‖G‖ ≤ lam)
+    (hlam : 4 * |z'| * ‖G‖ * tc * ‖H' - H‖ + 2 * |z' - -g| * ‖G‖
+      + 4 * g * ‖G‖ * ‖W.val - 1‖ ≤ lam)
     (q₁ : δ + |η| + lam * tc < 1 / 12)
     (q₃ : 1 / 3 < 1 / 12 + 2 * A - (δ + |η| + lam * tc))
     (q₄ : 1 / 12 + 2 * A + (δ + |η| + lam * tc) ≤ 5 / 6)
@@ -86,17 +91,32 @@ theorem fibre_pointer_robust_count (hH : H.IsHermitian) (hH' : H'.IsHermitian)
             ≤ 2 * Real.pi * (3 * (2 * g + lam) * (tb - ta) + 7 / 2) := by
   have hπ0 := Real.pi_pos
   have htc0 : 0 ≤ tc := (hta.trans hab).trans hbc
-  have hlam0 : 0 ≤ lam := le_trans (by positivity) hlam
+  have hray0 : 0 ≤ 4 * g * ‖G‖ * ‖W.val - 1‖ :=
+    mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hg) (norm_nonneg _)) (norm_nonneg _)
+  have hfib0 : 0 ≤ 4 * |z'| * ‖G‖ * tc * ‖H' - H‖ + 2 * |z' - -g| * ‖G‖ := by positivity
+  have hlam0 : 0 ≤ lam := le_trans (add_nonneg hfib0 hray0) hlam
   have hdrift : ∀ s t, 0 ≤ s → s ≤ t → t ≤ tc →
-      |(freeShift hH' G z' P t - freeShift hH G (-g) P t)
-          - (freeShift hH' G z' P s - freeShift hH G (-g) P s)| ≤ lam * (t - s) :=
-    fun s t hs hst ht => (freeShift_drift hH hH' G (-g) z' P hs hst ht).trans
-      (mul_le_mul_of_nonneg_right hlam (sub_nonneg.2 hst))
+      |(freeShift hH' G z' (arenaKick W P) t - freeShift hH G (-g) P t)
+          - (freeShift hH' G z' (arenaKick W P) s - freeShift hH G (-g) P s)|
+        ≤ lam * (t - s) := fun s t hs hst ht => by
+    have d1 := freeShift_drift hH hH' G (-g) z' (arenaKick W P) hs hst ht
+    have d2 := freeShift_ray_drift hH G (-g) W P hst
+    rw [abs_neg, abs_of_nonneg hg] at d2
+    have hsum := mul_le_mul_of_nonneg_right hlam (sub_nonneg.2 hst)
+    have e : (freeShift hH' G z' (arenaKick W P) t - freeShift hH G (-g) P t)
+          - (freeShift hH' G z' (arenaKick W P) s - freeShift hH G (-g) P s)
+        = ((freeShift hH' G z' (arenaKick W P) t - freeShift hH G (-g) (arenaKick W P) t)
+            - (freeShift hH' G z' (arenaKick W P) s - freeShift hH G (-g) (arenaKick W P) s))
+          + ((freeShift hH G (-g) (arenaKick W P) t - freeShift hH G (-g) P t)
+            - (freeShift hH G (-g) (arenaKick W P) s - freeShift hH G (-g) P s)) := by ring
+    rw [e]
+    refine (abs_add_le _ _).trans ?_
+    linarith
   have hq : rep ((((1 / 12 : ℝ) : CircleFibre)), θ.2).1 = 1 / 12 :=
     rep_coe_of_mem_Ioc ⟨by norm_num, by norm_num⟩
   obtain ⟨Na, Nb, -, hNa', -, hNab, hNb', hwin⟩ := gated_pointer_count (Y := Unit)
     (γ := fun t => ((), π (γ t))) (q := ((((1 / 12 : ℝ) : CircleFibre)), θ.2))
-    (D := fun t => η + freeShift hH' G z' P t) (A := A) (R := R)
+    (D := fun t => η + freeShift hH' G z' (arenaKick W P) t) (A := A) (R := R)
     (δ := δ + |η| + lam * tc) (v := 2 * g + lam) (ta := ta) (tb := tb) (tc := tc) hR hA
     (by positivity) hta hab hbc
     (fun t _ _ => by
@@ -105,7 +125,7 @@ theorem fibre_pointer_robust_count (hH : H.IsHermitian) (hH' : H'.IsHermitian)
     (fun t ht0 hta' => by
       have h1 := hS t ht0 hta'
       have h2 := hdrift 0 t le_rfl ht0 (hta'.trans (hab.trans hbc))
-      rw [freeShift_zero, freeShift_zero, sub_self, sub_zero, sub_zero] at h2
+      rw [freeShift_zero, freeShift_zero, sub_self, sub_zero] at h2
       have h3 : lam * t ≤ lam * tc :=
         mul_le_mul_of_nonneg_left (hta'.trans (hab.trans hbc)) hlam0
       have h4 := abs_le.1 (le_refl |η|)
