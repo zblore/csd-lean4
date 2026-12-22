@@ -34710,4 +34710,27 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.inner_start_lt_of_uniform
 
+-- BACKLOG #445 (RS3): the records stand for half of the lap, whatever the length
+/-- info: 'CSD.RecordLayer.seqFlowK_rest_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqFlowK_rest_of
+/-- info: 'CSD.RecordLayer.seqStateK_congr_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqStateK_congr_lt
+/-- info: 'CSD.RecordLayer.machineFlow_half_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.machineFlow_half_rest
+/-- info: 'CSD.RecordLayer.contMDiff_restStage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_restStage
+/-- info: 'CSD.RecordLayer.restingChainFlow_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.restingChainFlow_rest
+/-- info: 'CSD.RecordLayer.volume_restClockStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_restClockStarts
+/-- info: 'CSD.RecordLayer.restingChain_autonomous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.restingChain_autonomous
+
 end CSD.Tests.AxiomAudit
