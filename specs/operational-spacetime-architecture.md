@@ -149,7 +149,9 @@ what is held; what is owed.
   Since 2026-12-21, on the torus: `torus_out_back_meeting_operationalEvent` (two clocks placed in
   the start, one gate with no offset, one pointer; a count of at least `1` over a window is
   formed from every meeting start of a set of non-zero volume and is not realised from the
-  starts whose clocks pass at a distance). The radii of the starts shrink with `k`.
+  starts whose clocks pass at a distance). The radii of the starts shrink with `k`:
+  for the ray as `1/√k`, from both sides (`out_back_passing_turned_count`: a turn within
+  `2/(25 √k)` gives the passing start a tick), so this record is not uniformly robust in `k`.
 * **Owed.** The no-meeting control for the torus gates. *Finding of 2026-12-20:* it is not a short
   theorem, and the meeting's record does not persist. The gate is "the two clocks are not near"
   times the level swap, so a pointer counts while the clocks are apart and stops only while
@@ -278,7 +280,7 @@ what is held; what is owed.
 | **F4** | Records persist. | The flow preserves a finite measure on a compact arena, so no state is held for all time; a tick is erased within a turn. | Persistence over a stated horizon: a stopped count is unchanged while its gate stays closed, with the horizon a function of `(Q, k)` that grows along the family. |
 | **F5** | Coordinates are reconstructed exclusively from record data. | A count becomes a time through a unit; three readings do not give a direction (`event_of_properTimes` gives time and distance only); each count is read in a window located in the flow time (UA-7); by the author's decision the clocks' places are the fabric's. | Coordinates are functions of counts and of a stated finite list of supplied quantities (N12), and the theorem compares them with the model's own. |
 | **F6** | Observers agree because the geometry is Lorentzian. | Agreement on one event does not separate a boost from a Galilean change of frame (the bounds before UD-338). | Agreement on at least two events, where the Galilean image does not fit the readings (`torus_two_groups_second_event`). |
-| **F7** | The results hold for the family's dynamics. | On the torus every theorem was on the fibre where the pointer profiles vanish: a null set, on which the gates do not act back on the carriers. | N1 (a): the same counts on a set of non-zero measure, with the back-action bounded. Since 2026-12-20 the triangle holds on an open set of the six pointers' angles (`torus_family_triangle_robust`), whose radius falls as `k⁻²`, and since 2026-12-21 from rays within `1/(5 · 10⁶ k)` of the product ray: a set of non-zero measure of the arena at each member, shrinking along the family, which the final theorem has to state. |
+| **F7** | The results hold for the family's dynamics. | On the torus every theorem was on the fibre where the pointer profiles vanish: a null set, on which the gates do not act back on the carriers. | N1 (a): the same counts on a set of non-zero measure, with the back-action bounded. Since 2026-12-20 the triangle holds on an open set of the six pointers' angles (`torus_family_triangle_robust`), whose radius falls as `k⁻²`, and since 2026-12-21 from rays within `1/(5 · 10⁶ k)` of the product ray: a set of non-zero measure of the arena at each member, shrinking along the family, which the final theorem has to state. *2026-12-22, for the meeting record:* the largest radius of rays is `c/√k`, `1/4000 ≤ c < 2/25` (`RecordLayer/ProjectorAmplitude.lean`, `out_back_passing_turned_count`); a radius independent of `k` is false for a pointer that adds the weight inside a gate over a run of length proportional to `k`. |
 
 ---
 

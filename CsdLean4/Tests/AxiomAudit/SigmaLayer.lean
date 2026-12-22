@@ -34422,4 +34422,88 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.mem_meetStartSet_iff
 
+-- BACKLOG #447 (RS2 task 8): the amplitude inside a projector; the region of rays of the
+-- meeting record shrinks as 1/√k, from both sides
+/-- info: 'CSD.RecordLayer.norm_toEuclideanLin_apply_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_toEuclideanLin_apply_le
+/-- info: 'CSD.RecordLayer.l2_opNorm_le_of_forall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.l2_opNorm_le_of_forall
+/-- info: 'CSD.RecordLayer.toEuclideanLin_outerProduct_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.toEuclideanLin_outerProduct_apply
+/-- info: 'CSD.RecordLayer.arenaObs_proj_kick_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_proj_kick_mk
+/-- info: 'CSD.RecordLayer.arenaKick_arenaKick' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaKick_arenaKick
+/-- info: 'CSD.RecordLayer.arenaObs_proj_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_proj_nonneg
+/-- info: 'CSD.RecordLayer.projAmp_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.projAmp_nonneg
+/-- info: 'CSD.RecordLayer.projAmp_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.projAmp_sq
+/-- info: 'CSD.RecordLayer.projAmp_le_of_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.projAmp_le_of_le_sq
+/-- info: 'CSD.RecordLayer.le_projAmp_of_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_projAmp_of_sq_le
+/-- info: 'CSD.RecordLayer.projAmp_kick_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.projAmp_kick_mk
+/-- info: 'CSD.RecordLayer.abs_projAmp_kick_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_projAmp_kick_sub_le
+/-- info: 'CSD.RecordLayer.abs_projAmp_turned_fibre_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_projAmp_turned_fibre_sub_le
+/-- info: 'CSD.RecordLayer.freeShift_proj_turned_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_proj_turned_le
+/-- info: 'CSD.RecordLayer.le_freeShift_proj_turned' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_freeShift_proj_turned
+/-- info: 'CSD.RecordLayer.rayReflection_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rayReflection_conjTranspose
+/-- info: 'CSD.RecordLayer.rayReflection_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rayReflection_mul_self
+/-- info: 'CSD.RecordLayer.rayReflection_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rayReflection_mem
+/-- info: 'CSD.RecordLayer.toEuclideanLin_rayReflection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.toEuclideanLin_rayReflection
+/-- info: 'CSD.RecordLayer.norm_outerProduct_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_outerProduct_sub_le
+/-- info: 'CSD.RecordLayer.exists_unitary_of_real_inner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_unitary_of_real_inner
+/-- info: 'CSD.RecordLayer.exists_unitary_turn_mix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_unitary_turn_mix
+/-- info: 'CSD.RecordLayer.exists_turn_projAmp_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_turn_projAmp_ge
+/-- info: 'CSD.RecordLayer.torus_family_together_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_together_obs
+/-- info: 'CSD.RecordLayer.meet_apart_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.meet_apart_le_sq
+/-- info: 'CSD.RecordLayer.meet_apart_add_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.meet_apart_add_sq
+/-- info: 'CSD.RecordLayer.out_back_passing_turned_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.out_back_passing_turned_count
+
 end CSD.Tests.AxiomAudit

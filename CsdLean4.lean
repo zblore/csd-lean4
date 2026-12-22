@@ -801,6 +801,7 @@ public import CsdLean4.RecordLayer.TowerRun
 public import CsdLean4.RecordLayer.CopiesCarrier
 public import CsdLean4.RecordLayer.SixTrianglesOneFlow
 public import CsdLean4.RecordLayer.TowerRecordDynamics
+public import CsdLean4.RecordLayer.ProjectorAmplitude
 public import CsdLean4.RecordLayer.MeetingOperationalEvent
 public import CsdLean4.RecordLayer.BinaryMeasurementTradeoff
 public import CsdLean4.RecordLayer.BinaryPreparationGap

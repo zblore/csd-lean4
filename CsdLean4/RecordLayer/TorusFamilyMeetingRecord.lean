@@ -30,6 +30,10 @@ two clocks are within `π/(20000 k)` on every axis".
   control: two clocks displaced by at least `3 Q k` sites on an axis along which their
   velocities agree never come near, and the count is `0` up to the horizon; with values, the
   returning clock `3 Q k` sites aside, the count `0` up to `7000 Q k`.**
+* ★★★ `torus_family_together_obs` — two clocks of the family with one window of momenta,
+  started at one site: before any pointer, the weight inside the gate is at least
+  `1 − 2/(10⁶ k)` up to `7000 Q k` (used for the converse of
+  `RecordLayer/MeetingOperationalEvent.lean`).
 
 ## Exact scope
 
@@ -838,6 +842,183 @@ theorem torus_family_no_meeting_obs {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k
         have := mul_le_mul_of_nonneg_left hlow (by positivity : (0 : ℝ) ≤ Real.pi / 32768)
         rw [e12]
         linarith⟩)
+
+set_option maxHeartbeats 4000000 in
+/-- ★★★ **The weight inside the gate for two clocks of the family that move together**, before
+any pointer. Two clocks of the family with the same window of momenta, started at one site:
+along the uncoupled orbit the expectation of "the two clocks are within `π/(20000 k)` on every
+axis" is at least `1 − 2/(10⁶ k)` at every flow time up to a horizon `T₁ ≤ 7000 Q k`. -/
+theorem torus_family_together_obs {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 ≤ Q)
+    (hL : L = 65536 * Q * k) (lo : Fin 3 → ℤ) (k₀ : Fin 3 → ℝ)
+    (hk₀ : ∀ l, k₀ l = 2 * Real.pi * ((lo l : ℤ) : ℝ) / L)
+    {T₁ : ℝ} (hT0 : 0 ≤ T₁) (hT1 : T₁ ≤ 7000 * Q * k) :
+    ∀ s, 0 ≤ s → s ≤ T₁ →
+        1 - 2 / (10 ^ 6 * (k : ℝ)) ≤
+          arenaObs (coincProj (deviceSiteD (ι := Fin 3) (S := Fin 2 × Fin 2) (L := L))
+            (shiftedDeviceSiteD (S := Fin 2 × Fin 2) (famMovSite L Q k 0))
+            (torusNear L (fun _ => Real.pi / (20000 * k))))
+          (prodRay
+            (arenaKick (idxFreeU (deviceHamD_isHermitian (L := L) cliffordThree 2 (famMovMu k)
+              (famMovMu k + 16 / (Q : ℝ))) s)
+              (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL lo)))
+            (arenaKick (idxFreeU (deviceHamD_isHermitian (L := L) cliffordThree 2 (famMovMu k)
+              (famMovMu k + 16 / (Q : ℝ))) s)
+              (Projectivization.mk ℂ _ (famLoDevice_ne_zero hk hQ hL lo)))) := by
+  have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have hk0 : (0 : ℝ) < k := by linarith
+  have hQr : (10 : ℝ) ^ 40 * (k : ℝ) ^ 8 ≤ Q := by exact_mod_cast hQ
+  have hk8 : (1 : ℝ) ≤ (k : ℝ) ^ 8 := one_le_pow₀ hk1
+  have hQ0 : (0 : ℝ) < Q := lt_of_lt_of_le (by positivity) hQr
+  have hQk : (0 : ℝ) < Q * k := by positivity
+  have hQ1 : 1 ≤ Q := by
+    have : 1 ≤ 10 ^ 40 * k ^ 8 := Nat.one_le_iff_ne_zero.2 (by positivity)
+    omega
+  have hLr : (L : ℝ) = 65536 * Q * k := by rw [hL]; push_cast; ring
+  have hL0 : (L : ℝ) ≠ 0 := by rw [hLr]; positivity
+  have hπ := Real.pi_lt_d2
+  have hπ1 := Real.pi_gt_d2
+  have hπ0 := Real.pi_pos
+  have hμ := famMovMu_pos hk
+  have hμlo := one_div_le_famMovMu hk
+  -- the rest splitting and the profile
+  have hΔ0 : (0 : ℝ) < 16 / (Q : ℝ) := by positivity
+  have hΔQ : 16 / (Q : ℝ) * Q = 16 := by field_simp
+  have hΔμ : 16 / (Q : ℝ) ≤ 1 / (10 ^ 12 * (k : ℝ) ^ 2) := by
+    rw [div_le_div_iff₀ hQ0 (by positivity)]
+    have : (k : ℝ) ^ 2 ≤ (k : ℝ) ^ 8 := pow_le_pow_right₀ hk1 (by norm_num)
+    nlinarith
+  have hΔ : 16 / (Q : ℝ) ≤ famMovMu k / (10 ^ 9 * k) := by
+    have h1 : 1 / (10 ^ 12 * (k : ℝ) ^ 2) = 1 / (1000 * (k : ℝ)) / (10 ^ 9 * k) := by
+      field_simp
+      ring
+    have h2 : 1 / (1000 * (k : ℝ)) / (10 ^ 9 * k) ≤ famMovMu k / (10 ^ 9 * k) :=
+      div_le_div_of_nonneg_right hμlo (by positivity)
+    linarith
+  -- the lattice spacing in angle
+  have hx0 : 0 < 2 * Real.pi / (L : ℝ) := by rw [hLr]; positivity
+  have hxQ : 2 * Real.pi / (L : ℝ) * (Q * k) = Real.pi / 32768 := by
+    rw [hLr]
+    field_simp
+    ring
+  have hxs' : ∀ s : ℝ, 2 * Real.pi / (L : ℝ) * s = Real.pi / 32768 * (s / (Q * k)) :=
+    fun s => by
+      rw [← hxQ]
+      field_simp
+  -- cosines and widths
+  have hδ1 : Real.pi / (120000 * k) ≤ 1 := by
+    rw [div_le_iff₀ (by positivity)]
+    nlinarith
+  have hγd : Real.cos (Real.pi / (120000 * k)) < 1 := by
+    have h1 := sq_div_four_le_one_sub_cos (δ := Real.pi / (120000 * k))
+      (by rw [abs_of_pos (by positivity)]; exact hδ1)
+    have h2 : 0 < (Real.pi / (120000 * k)) ^ 2 / 4 := by positivity
+    linarith
+  have hδ'd : Real.pi / (120000 * k) ≤ Real.pi / (60000 * k) :=
+    div_le_div_of_nonneg_left hπ0.le (by positivity) (by nlinarith)
+  have hw2 : 2 * (Real.pi / (60000 * k)) ≤ Real.pi / (20000 * k) := by
+    have e : 2 * (Real.pi / (60000 * k)) = Real.pi / (20000 * k) * (2 / 3) := by
+      field_simp
+      ring
+    rw [e]
+    have : 0 < Real.pi / (20000 * k) := by positivity
+    linarith
+  have hwπ : Real.pi / (20000 * k) + 2 * (Real.pi / (60000 * k)) ≤ Real.pi := by
+    have a1 : Real.pi / (20000 * k) ≤ Real.pi / 20000 :=
+      div_le_div_of_nonneg_left hπ0.le (by norm_num) (by linarith)
+    have a2 : Real.pi / (60000 * k) ≤ Real.pi / 60000 :=
+      div_le_div_of_nonneg_left hπ0.le (by norm_num) (by linarith)
+    linarith
+  -- the windows
+  have hwp := abs_angleZD_window_le (L := L) lo k₀ hk₀ (famDevN k)
+  have htc7 : T₁ ≤ 7000 * Q * k := hT1
+  have hlevG : ∀ (kk : Fin 3 → ℝ) (s : ℝ), 0 ≤ s → s ≤ T₁ → ∀ i : Fin 3,
+      Real.cos (Real.pi / (60000 * k) - Real.pi / (120000 * k))
+        ≤ Real.cos (2 * Real.pi / L * groupVelD 2 (famMovMu k + 16 / (Q : ℝ)) kk i * s
+          - 2 * Real.pi / L * groupVelD 2 (famMovMu k) kk i * s) := by
+    intro kk s hs0 hs i
+    have hd := abs_groupVelD_levels_sub_le hμ
+      (by linarith : famMovMu k ≤ famMovMu k + 16 / (Q : ℝ)) 2 (kk) i
+    rw [abs_two, add_sub_cancel_left] at hd
+    have hd' : |groupVelD 2 (famMovMu k + 16 / (Q : ℝ)) (kk) i
+        - groupVelD 2 (famMovMu k) (kk) i| ≤ 4 / (10 ^ 9 * k) := by
+      refine hd.trans ?_
+      rw [div_le_iff₀ hμ]
+      have : 4 / (10 ^ 9 * k) * famMovMu k = 4 * (famMovMu k / (10 ^ 9 * k)) := by ring
+      linarith
+    have hxs1 : 2 * Real.pi / (L : ℝ) * s ≤ 1 := by
+      rw [hxs' s]
+      have : s / ((Q : ℝ) * k) ≤ 7000 := by
+        rw [div_le_iff₀ hQk]
+        linarith
+      nlinarith
+    have hxs0 : 0 ≤ 2 * Real.pi / (L : ℝ) * s := mul_nonneg hx0.le hs0
+    show Real.cos (Real.pi / (60000 * k) - Real.pi / (120000 * k))
+      ≤ Real.cos (2 * Real.pi / L * groupVelD 2 (famMovMu k + 16 / (Q : ℝ)) (kk) i * s
+        - 2 * Real.pi / L * groupVelD 2 (famMovMu k) (kk) i * s)
+    rw [← Real.cos_abs (2 * Real.pi / L * groupVelD 2 (famMovMu k + 16 / (Q : ℝ))
+        (kk) i * s - 2 * Real.pi / L * groupVelD 2 (famMovMu k) (kk) i * s)]
+    refine Real.cos_le_cos_of_nonneg_of_le_pi (abs_nonneg _) (by
+      have : 0 ≤ Real.pi / (120000 * k) := by positivity
+      have : Real.pi / (60000 * k) ≤ Real.pi / 60000 :=
+        div_le_div_of_nonneg_left hπ0.le (by norm_num) (by linarith)
+      linarith) ?_
+    rw [show 2 * Real.pi / L * groupVelD 2 (famMovMu k + 16 / (Q : ℝ)) (kk) i * s
+          - 2 * Real.pi / L * groupVelD 2 (famMovMu k) (kk) i * s
+        = 2 * Real.pi / L * s * (groupVelD 2 (famMovMu k + 16 / (Q : ℝ)) (kk) i
+          - groupVelD 2 (famMovMu k) (kk) i) by ring, abs_mul, abs_of_nonneg hxs0]
+    have h9 := mul_le_mul hxs1 hd' (abs_nonneg _) zero_le_one
+    have h10 : (1 : ℝ) * (4 / (10 ^ 9 * k)) ≤ Real.pi / (60000 * k) - Real.pi / (120000 * k) := by
+      have e : Real.pi / (60000 * k) - Real.pi / (120000 * k) = Real.pi / 120000 / k := by
+        field_simp
+        ring
+      have e2 : (1 : ℝ) * (4 / (10 ^ 9 * k)) = 4 / 10 ^ 9 / k := by
+        field_simp
+      rw [e, e2]
+      exact div_le_div_of_nonneg_right (by linarith) hk0.le
+    linarith
+  have hval0 : ∀ i, (famMovSite L Q k (0 : Fin 3 → ℤ) i).val = 0 := fun i => by
+    simp [famMovSite]
+  exact torus_clock_near_obs cliffordThree chartSpinor_fixed
+    star_chartSpinor_dotProduct (Jp := 2) (ν₀ := famMovMu k) (ν₁ := famMovMu k + 16 / (Q : ℝ))
+    hμ (by linarith) (Jd := 2)
+    (μ₀ := famMovMu k) (μ₁ := famMovMu k + 16 / (Q : ℝ)) hμ (by linarith)
+    lo (Np := fun _ => famDevN k) (fun _ => by unfold famDevN; positivity)
+    (fun _ => famDevN_lt hk hQ hL)
+    k₀ (wp := fun _ => ((famDevN k : ℕ) : ℝ) * (2 * Real.pi / L))
+    (fun _ => by positivity) hwp
+    lo (Nd := fun _ => famDevN k) (fun _ => by unfold famDevN; positivity)
+    (fun _ => famDevN_lt hk hQ hL)
+    k₀ (wd := fun _ => ((famDevN k : ℕ) : ℝ) * (2 * Real.pi / L))
+    (fun _ => by positivity) hwp
+    (famMovSite L Q k 0)
+    (w := fun _ => Real.pi / (20000 * k)) (δ' := fun _ => Real.pi / (60000 * k))
+    (δd := fun _ => Real.pi / (120000 * k))
+    (c₁ := fun s i => 2 * Real.pi / L * groupVelD 2 (famMovMu k) k₀ i * s)
+    (c := fun s i => 2 * Real.pi / L * groupVelD 2 (famMovMu k) k₀ i * s)
+    (fun _ => by positivity) (fun _ => hγd) (fun _ => hδ'd)
+    (fun _ => hw2) (fun _ => hwπ)
+    (ε := 2 / (10 ^ 6 * k)) (tb := 0) (tc := T₁)
+    (by
+      have a2 := flatTailD_famDev_le hk hQ hL (μ := famMovMu k) hμlo hT0 htc7
+      have a3 := flatTailD_famDev_le hk hQ hL (μ := famMovMu k + 16 / (Q : ℝ))
+        (by linarith) hT0 htc7
+      have e : (2 : ℝ) / (10 ^ 6 * k) = 1 / (10 ^ 6 * k) + 1 / (10 ^ 6 * k) := by ring
+      rw [e]
+      linarith)
+    le_rfl
+    (fun s _ _ i => by
+      simp only [sub_self, Real.cos_zero]
+      exact Real.cos_le_one _)
+    (fun s hs0 hs i => hlevG k₀ s hs0 hs i)
+    (fun s _ _ i => by
+      simp only [sub_self, Real.cos_zero]
+      exact Real.cos_le_one _)
+    (fun s hs0 hs i => hlevG k₀ s hs0 hs i)
+    (fun s _ _ i => by
+      show Real.cos _ ≤ Real.cos (_ - (_ + 2 * Real.pi * ((famMovSite L Q k 0 i).val : ℝ) / L))
+      rw [hval0 i]
+      simp only [Nat.cast_zero, mul_zero, zero_div, add_zero, sub_self, Real.cos_zero]
+      exact Real.cos_le_one _)
 
 /-- ★★★ **Two clocks of the family that pass at a distance leave no record.** Two moving
 clocks of the family with windows at `lo₁`, `lo₂` about the momenta `k₁`, `k₂`, the second
