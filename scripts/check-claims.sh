@@ -1347,6 +1347,7 @@ hamiltonianFlow_allCoupled_carrier
 hamiltonianFlow_allCoupled_pointers
 schrodingerHamiltonian_add_real_smul
 hamiltonianFlow_ctrlDet
+hamiltonianFlow_ctrlDet_eq
 hamiltonianFlow_ctrlEx
 hamiltonianFlow_tailDet
 hamiltonianFlow_tailEx
