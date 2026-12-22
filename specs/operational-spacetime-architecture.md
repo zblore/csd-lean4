@@ -186,7 +186,12 @@ what is held; what is owed.
   directions) at the same speed, with its rate and velocity, and the triangle read by six gates
   in every such direction (`torus_family_triangle_dir`,
   `RecordLayer/TriangleVelocityFamily.lean`).
-* **Owed.** Another speed (the rational rates on the lattice are only `1` and `4/5`). The six
+* **Since 2026-12-22:** a second speed, `5/13` of the lattice's with rate `12/13`, for `Q`
+  divisible by `3`, in thirty directions, read by the same detector
+  (`torus_family_triangle_speed`, `RecordLayer/TriangleSecondSpeed.lean`); six runs.
+* **Owed.** The second speed in one flow from an open set of starts; a clock faster than `3/5`
+  (the reading theorem takes rates between `4/5` and `1` only; for every `Q` the rational rates
+  on the lattice are only `1` and `4/5`). The six
   directions `(3,0,0)`, `(0,3,0)`, `(0,0,3)`, `(2,2,1)`, `(2,1,2)`, `(1,2,2)` fix a `3 + 1` form
   with no other speed, and that form is within `21/(50 k)` of the Minkowski one, of signature
   `(1, 3)` for `k ≥ 2` (`torus_family_form_of_six_triangles`,

@@ -47,7 +47,8 @@ returning clock is the clock along `−d/3`.
   direction, the axes included (against `10 Q`, `11 Q`, `14 Q` there). The gap grows as `k`.
 * **One speed.** Another speed is not here: with this clock a momentum along an axis that is a
   window of the lattice for every `Q` has `4 p/μ` in `{1/4, 1/2, 3/4}`, and the first two give
-  rates `4/√17`, `2/√5` that are not rational.
+  rates `4/√17`, `2/√5` that are not rational. A second speed, `5/13` with rate `12/13`, is in
+  `RecordLayer/TriangleSecondSpeed.lean`, for `Q` divisible by `3`.
 * **Six runs, each with one pointer, on the fibre where the profiles vanish**, as
   `torus_family_triangle_gates`. The one flow, the placed starts and the open set of starts are
   not repeated here.

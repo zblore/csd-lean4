@@ -34506,4 +34506,102 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.out_back_passing_turned_count
 
+-- BACKLOG #447 (RS2 task 9): the triangle at a second speed, 5/13 of the lattice's
+/-- info: 'CSD.RecordLayer.spdMom_eq_angle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.spdMom_eq_angle
+/-- info: 'CSD.RecordLayer.spdMom_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.spdMom_eq
+/-- info: 'CSD.RecordLayer.sq_sum_neg25' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sq_sum_neg25
+/-- info: 'CSD.RecordLayer.spd_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.spd_abs_le
+/-- info: 'CSD.RecordLayer.spd_dir_examples' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.spd_dir_examples
+/-- info: 'CSD.RecordLayer.spdMom_sq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.spdMom_sq_sum
+/-- info: 'CSD.RecordLayer.abs_spdMom_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_spdMom_le
+/-- info: 'CSD.RecordLayer.latticeED_spdMom_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeED_spdMom_sq
+/-- info: 'CSD.RecordLayer.spdSinSq_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.spdSinSq_bounds
+/-- info: 'CSD.RecordLayer.spdRate_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.spdRate_mem
+/-- info: 'CSD.RecordLayer.spd_vel_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.spd_vel_sub_le
+/-- info: 'CSD.RecordLayer.spd_vel_neg_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.spd_vel_neg_sub_le
+/-- info: 'CSD.RecordLayer.rest_spd_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rest_spd_rel_le
+/-- info: 'CSD.RecordLayer.spd_rest_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.spd_rest_rel_le
+/-- info: 'CSD.RecordLayer.spdBack_spd_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.spdBack_spd_rel_le
+/-- info: 'CSD.RecordLayer.spd_spdBack_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.spd_spdBack_rel_le
+/-- info: 'CSD.RecordLayer.rest_spdBack_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rest_spdBack_rel_le
+/-- info: 'CSD.RecordLayer.spdBack_rest_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.spdBack_rest_rel_le
+/-- info: 'CSD.RecordLayer.famMovB_spd_p' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_spd_p
+/-- info: 'CSD.RecordLayer.famMovB_spd_p_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_spd_p_rest
+/-- info: 'CSD.RecordLayer.famMovB_spd_q' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_spd_q
+/-- info: 'CSD.RecordLayer.famMovB_spd_s' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_spd_s
+/-- info: 'CSD.RecordLayer.famMovB_spd_s_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovB_spd_s_rest
+/-- info: 'CSD.RecordLayer.torus_spd_passes_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_spd_passes_rest
+/-- info: 'CSD.RecordLayer.torus_rest_passed_by_spd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_rest_passed_by_spd
+/-- info: 'CSD.RecordLayer.torus_spdBack_meets_spd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_spdBack_meets_spd
+/-- info: 'CSD.RecordLayer.torus_spd_meets_spdBack' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_spd_meets_spdBack
+/-- info: 'CSD.RecordLayer.torus_spdBack_passes_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_spdBack_passes_rest
+/-- info: 'CSD.RecordLayer.torus_rest_passed_by_spdBack' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_rest_passed_by_spdBack
+/-- info: 'CSD.RecordLayer.sqrt_one_sub_five_thirteenths_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqrt_one_sub_five_thirteenths_sq
+/-- info: 'CSD.RecordLayer.speed_triangle_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.speed_triangle_bounds
+/-- info: 'CSD.RecordLayer.torus_family_triangle_speed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_triangle_speed
+
 end CSD.Tests.AxiomAudit
