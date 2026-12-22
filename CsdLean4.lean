@@ -754,6 +754,7 @@ public import CsdLean4.RecordLayer.ClockedSequence
 public import CsdLean4.RecordLayer.ClockedChain
 public import CsdLean4.RecordLayer.LappedChain
 public import CsdLean4.RecordLayer.ClockRestBound
+public import CsdLean4.RecordLayer.AutonomousRecordNetwork
 public import CsdLean4.RecordLayer.TowerChain
 public import CsdLean4.RecordLayer.RecordControlledChain
 public import CsdLean4.RecordLayer.TowerChainVolume

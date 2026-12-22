@@ -34663,4 +34663,51 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.exists_freshAt_one
 
+-- BACKLOG #445 (RS3): the chain as one energy from clock starts of known volume; the narrow start is necessary
+/-- info: 'CSD.RecordLayer.slotCos_lt_of_near_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.slotCos_lt_of_near_far
+/-- info: 'CSD.RecordLayer.isOpen_restSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_restSet
+/-- info: 'CSD.RecordLayer.seqEnergyK_eq_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqEnergyK_eq_rest
+/-- info: 'CSD.RecordLayer.seqFlowK_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqFlowK_add
+/-- info: 'CSD.RecordLayer.seqFlowK_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqFlowK_rest
+/-- info: 'CSD.RecordLayer.seqFlowK_one_add_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqFlowK_one_add_rest
+/-- info: 'CSD.RecordLayer.clockEnergy_shut' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clockEnergy_shut
+/-- info: 'CSD.RecordLayer.seqStateK_machine_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqStateK_machine_at
+/-- info: 'CSD.RecordLayer.machineFlow_one_add_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.machineFlow_one_add_rest
+/-- info: 'CSD.RecordLayer.lappedChainFlow_one_add_rest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lappedChainFlow_one_add_rest
+/-- info: 'CSD.RecordLayer.volume_clockStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_clockStarts
+/-- info: 'CSD.RecordLayer.lappedChain_autonomous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lappedChain_autonomous
+/-- info: 'CSD.RecordLayer.combMass_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.combMass_le
+/-- info: 'CSD.RecordLayer.abs_mul_lt_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_mul_lt_of_uniform
+/-- info: 'CSD.RecordLayer.inner_start_lt_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.inner_start_lt_of_uniform
+
 end CSD.Tests.AxiomAudit
