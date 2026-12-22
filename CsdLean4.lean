@@ -767,6 +767,7 @@ public import CsdLean4.RecordLayer.ReusedPointerRecord
 public import CsdLean4.RecordLayer.RecordReuseHamiltonian
 public import CsdLean4.RecordLayer.RecordAsApparatus
 public import CsdLean4.RecordLayer.PersistenceRelocationRecurrence
+public import CsdLean4.RecordLayer.UniformTolerance
 public import CsdLean4.RecordLayer.HyperbolicNorm
 public import CsdLean4.RecordLayer.HyperbolicNormModels
 public import CsdLean4.RecordLayer.ProperTimeSeparation

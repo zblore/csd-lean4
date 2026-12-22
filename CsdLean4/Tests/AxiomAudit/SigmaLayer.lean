@@ -34839,5 +34839,23 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.one_run_record_lost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.one_run_record_lost
+/-- info: 'CSD.RecordLayer.restingChainFlow_from_idle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.restingChainFlow_from_idle
+/-- info: 'CSD.RecordLayer.volume_uniformClockStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_uniformClockStarts
+/-- info: 'CSD.RecordLayer.uniformStart_autonomous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.uniformStart_autonomous
+/-- info: 'CSD.RecordLayer.abs_mul_integral_lt_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_mul_integral_lt_of_uniform
+/-- info: 'CSD.RecordLayer.sum_abs_mul_integral_lt_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sum_abs_mul_integral_lt_of_uniform
+/-- info: 'CSD.RecordLayer.inner_start_lt_of_uniform_any' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.inner_start_lt_of_uniform_any
 
 end CSD.Tests.AxiomAudit
