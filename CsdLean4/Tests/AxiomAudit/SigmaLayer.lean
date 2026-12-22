@@ -34733,4 +34733,39 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.restingChain_autonomous
 
+-- BACKLOG #445 (RS3 task 2): what the reused pointer's controls can read
+/-- info: 'CSD.RecordLayer.mem_weightTwo_iff_of_roles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_weightTwo_iff_of_roles
+/-- info: 'CSD.RecordLayer.factorSwap_mem_weightTwo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.factorSwap_mem_weightTwo
+/-- info: 'CSD.RecordLayer.rep_eq_zero_of_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rep_eq_zero_of_holds
+/-- info: 'CSD.RecordLayer.expectation_weightTwo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_weightTwo
+/-- info: 'CSD.RecordLayer.chainHolds_expectation_weightTwo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainHolds_expectation_weightTwo
+/-- info: 'CSD.RecordLayer.weightTwo_mulVec_rep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.weightTwo_mulVec_rep
+/-- info: 'CSD.RecordLayer.factorSwap_eq_otherSwap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.factorSwap_eq_otherSwap
+/-- info: 'CSD.RecordLayer.factorSwap_yes_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.factorSwap_yes_eq
+/-- info: 'CSD.RecordLayer.factorSwap_no_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.factorSwap_no_eq
+/-- info: 'CSD.RecordLayer.rep_sub_turn_eq_cellPos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rep_sub_turn_eq_cellPos
+/-- info: 'CSD.RecordLayer.reused_outcome_iff_cellPos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reused_outcome_iff_cellPos
+
 end CSD.Tests.AxiomAudit
