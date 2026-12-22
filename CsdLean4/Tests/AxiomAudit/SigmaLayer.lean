@@ -34604,4 +34604,63 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_triangle_speed
 
+-- BACKLOG #445 (RS3): what n records cost when the pointer is reset to as good as new every time
+/-- info: 'CSD.RecordLayer.runMap_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.runMap_zero
+/-- info: 'CSD.RecordLayer.runMap_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.runMap_succ
+/-- info: 'CSD.RecordLayer.measurePreserving_runMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurePreserving_runMap
+/-- info: 'CSD.RecordLayer.measurableSet_historyStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurableSet_historyStarts
+/-- info: 'CSD.RecordLayer.disjoint_historyStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.disjoint_historyStarts
+/-- info: 'CSD.RecordLayer.measure_cell_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measure_cell_mul
+/-- info: 'CSD.RecordLayer.measure_historyStarts_cons' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measure_historyStarts_cons
+/-- info: 'CSD.RecordLayer.measure_cell_inter_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measure_cell_inter_eq_zero
+/-- info: 'CSD.RecordLayer.measurableSet_outcomeStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurableSet_outcomeStarts
+/-- info: 'CSD.RecordLayer.volume_binaryReady_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_binaryReady_ne_zero
+/-- info: 'CSD.RecordLayer.volume_binaryReady_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_binaryReady_ne_top
+/-- info: 'CSD.RecordLayer.fsMeasure_cell_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fsMeasure_cell_yes
+/-- info: 'CSD.RecordLayer.fsMeasure_cell_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fsMeasure_cell_no
+/-- info: 'CSD.RecordLayer.fsMeasure_cell_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fsMeasure_cell_add
+/-- info: 'CSD.RecordLayer.fsMeasure_cell_nil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fsMeasure_cell_nil
+/-- info: 'CSD.RecordLayer.sum_fsMeasure_cell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sum_fsMeasure_cell
+/-- info: 'CSD.RecordLayer.two_pow_mul_le_of_le_cell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.two_pow_mul_le_of_le_cell
+/-- info: 'CSD.RecordLayer.exists_cell_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_cell_le
+/-- info: 'CSD.RecordLayer.exists_freshAt_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_freshAt_one
+
 end CSD.Tests.AxiomAudit

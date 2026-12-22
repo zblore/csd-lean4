@@ -725,6 +725,7 @@ public import CsdLean4.RecordLayer.FreshPointer
 public import CsdLean4.RecordLayer.FreshPointerPrice
 public import CsdLean4.RecordLayer.FreshReset
 public import CsdLean4.RecordLayer.FreshResetSecondRun
+public import CsdLean4.RecordLayer.RecordResourceBounds
 public import CsdLean4.RecordLayer.RecordSelectedChain
 public import CsdLean4.RecordLayer.RecordSelectedFactor
 public import CsdLean4.RecordLayer.RecordSelectedRegister
