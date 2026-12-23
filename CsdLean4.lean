@@ -783,6 +783,9 @@ public import CsdLean4.RecordLayer.OperationalSpacetimeFromSigma
 public import CsdLean4.RecordLayer.SharpDiracCone
 public import CsdLean4.RecordLayer.RecordSpeedResources
 public import CsdLean4.RecordLayer.FastestRecordArrival
+public import CsdLean4.RecordLayer.UniversalRecordSpeed
+public import CsdLean4.RecordLayer.MasslessArrivalWindow
+public import CsdLean4.RecordLayer.ObserverSpeedAgreement
 public import CsdLean4.RecordLayer.HyperbolicNorm
 public import CsdLean4.RecordLayer.HyperbolicNormModels
 public import CsdLean4.RecordLayer.ProperTimeSeparation
