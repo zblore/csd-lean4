@@ -1,0 +1,299 @@
+/-
+Copyright (c) 2026 Zayn Blore. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zayn Blore
+-/
+module
+
+public import CsdLean4.RecordLayer.TriangleOpenPreparation
+public import CsdLean4.RecordLayer.SixTrianglesOneFlow
+public import CsdLean4.RecordLayer.MeetingOperationalEvent
+public import CsdLean4.RecordLayer.UnifiedTorusFamilyLimit
+
+/-!
+# Operational spacetime from Σ: what the torus family's flows establish
+
+**Category:** 7-SigmaLayer (the record layer; the integration of records→spacetime).
+BACKLOG #447, step S8 of `specs/operational-spacetime-architecture.md`. No new assumption.
+
+One theorem, `operationalSpacetime_from_sigma`, for the common family of the architecture
+note (§2): the three-dimensional torus `(ZMod L)³`, `L = 65536 Q k`, with the lattice Dirac
+carrier of hop `2` and the two-level clocks `deviceHamD`, index `k ≥ 1`, `Q ≥ 10⁴⁰ k⁸`. It is a
+conjunction. Each conjunct is the statement of a theorem proved elsewhere on that family and is
+closed by that theorem; nothing is a structure field and no conjunct is a hypothesis.
+
+## The conjuncts, against the nodes of the architecture note
+
+For every member `(Q, k)` of the family:
+
+1. **N1, N6, N8 (formation, clocks, separation), with F7.** From the three placed clocks' ray
+   turned by any unitary within `1/(5 · 10⁶ k)` of the identity and every six pointer angles
+   within `1/(2 · 10¹¹ k²)` of `(1/12, 0)`, in the one flow of the three clocks with their six
+   gated pointers acting back on them: the six pointers have tick counts at the reading times;
+   the three readings are within `12 Q`, `13 Q`, `16 Q` of the proper times of the three sides
+   of the triangle of events; the resting clock's reading exceeds the sum of the other two by
+   at least `1024 Q k − 41 Q` (`torus_family_triangle_robust`).
+2. **N1 (measure).** Those starts are a set of non-zero measure of the arena, for
+   `μ_FS ⊗ vol⁶` (`hexaMuL_placedStartSet_pos`).
+3. **N5 (events).** The meeting of the out clock and the returning clock is an operational
+   event of the arena with its meeting pointer: a count of at least `1` is formed from every
+   meeting start near the prepared one and is not realised from the starts whose clocks pass
+   three sites aside (`torus_out_back_meeting_operationalEvent`).
+4. **N9 (metric).** In one flow of thirteen clocks and thirty-six pointers, from starts near
+   the prepared one: the symmetric form on `3 + 1` dimensions fixed by the readings of six
+   triangles is within `47/(100 k)` of the Minkowski form in every entry, the six resting
+   readings agree within `42 Q`, and for `k ≥ 2` the form has signature `(1, 3)`
+   (`torus_family_six_triangles_one_flow`).
+5. **N7 (coordinates).** The twenty tick counts of the two groups of five clocks at the two
+   events exist, and their readings are within `52 Q` of the configuration's distances
+   (`torus_family_counts_readings`).
+
+Along any sequence of members with `k ≥ 3` and `k → ∞`:
+
+6. **N10, N11 (agreement, limit).** There are tick counts of every run such that, for any
+   points fitting the readings: each group's chart of each event tends to the event in the
+   unit `Q k`; the boost of velocity `3/5` carries the resting group's chart points to the
+   moving group's, at both events; the velocity read from the resting charts tends to `3/5`;
+   and the squared interval between the two events read by each group tends to `3072²` for
+   both (`torus_two_groups_family_tendsto`).
+
+## What is not in the theorem, and why
+
+* **N2, N3 (a record that controls a later interaction; a record made at another place by a
+  change of preparation).** Proved, with both controls and a transmission window, on the
+  arenas of #437 (`RecordLayer/RecordTransmission.lean`,
+  `RecordLayer/RecordControlledTimer.lean`) and on the tower arenas of #445. Those are rings
+  and towers, not this family. The released term on the torus is owed (step S5).
+* **N4 (a limiting speed from the dynamics).** Not proved on any arena: UO-32. The corpus has
+  bounds at the rate `2 ‖H‖` (`norm_commutator_latticeDirac_le`) and packets within
+  `148/(10⁷ k²)` of the band's top velocity (`abs_groupVelD_fam_sub_le`), and nothing that
+  joins them. So no conjunct says that times become lengths through a speed read from
+  records: the unit that does this is supplied.
+* **A region of starts that does not shrink.** Conjunct 1 holds on a set whose radius falls as
+  `k⁻²`. The back-action on a clock's rate is computed for the tick clock alone
+  (`RecordLayer/PerturbedClockRate.lean`), not for the triangle.
+* **One arena.** Conjuncts 1, 3, 4 and 5 are four arenas over the same lattice and carriers:
+  three clocks with six pointers; two clocks with a meeting pointer; thirteen clocks with
+  thirty-six pointers; and twenty flows of a messenger and a device. They are not one flow.
+* **Conjuncts 5 and 6 are on the fibre where the pointer profiles vanish**, a null set.
+  Conjuncts 1, 3 and 4 are not.
+* **Points that fit are supposed in conjunct 6**: it holds for every sequence of fitting
+  points; that one exists for each member is not shown.
+
+## The register of what is supplied (node N12)
+
+Assumed and used: UA-1 (the arena), UA-4 (preparations, arcs, windows), UA-7 (reading windows
+located in the flow time), UA-8 (the carrier's dispersion; Posit 11 stands behind it and is
+not discharged), UA-12 (the two-level clock), UA-18 (the gates, with (c′) for the meeting
+pointer). Not used: UA-2, UA-3, UA-5, UA-6, UA-10, UA-20, UA-22, UA-24; no weight or statistic
+enters. Supplied and not read from records: the rest tick `2π/(16/Q)`; the velocity `3/5` in
+the boost comparison; the clocks' places and offsets (the fabric's, by the author's decision
+of 2026-12-09); the reading windows; the events `p`, `q`, `s` of conjunct 1, which enter only
+as what the readings are compared with.
+
+## Exact scope
+
+* **An integration, not a new estimate.** Every conjunct is the cited theorem's statement
+  with its hypotheses bound by `∀`; the proof applies the theorem.
+* **Not the theorem of the architecture note's §6.** Of its eight conjuncts this closes the
+  first, fourth, fifth, sixth and, in the limit and for two events, the seventh and eighth.
+  The second and third are absent.
+
+References: `specs/operational-spacetime-architecture.md` (§1 to §7; N1 to N12, F1 to F7, S1 to
+S8); `specs/BACKLOG.md` #447, #298, #444, #445, #446; `specs/unified-record-spacetime-plan.md`
+(UA-1, UA-4, UA-7, UA-8, UA-12, UA-18, UO-19, UO-32, UD-343 to UD-347, UD-371);
+`RecordLayer/TriangleOpenPreparation.lean` (`torus_family_triangle_robust`,
+`hexaMuL_placedStartSet_pos`); `RecordLayer/MeetingOperationalEvent.lean`
+(`torus_out_back_meeting_operationalEvent`); `RecordLayer/SixTrianglesOneFlow.lean`
+(`torus_family_six_triangles_one_flow`); `RecordLayer/UnifiedTorusFamilyLimit.lean`
+(`torus_family_counts_readings`, `torus_two_groups_family_tendsto`); `specs/future-work.md`.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+open CSD.SigmaLayer
+open CSD.CV CSD.LF4 Projectivization Matrix.UnitaryGroup MeasureTheory NormedSpace Set Filter
+open scoped Manifold ContDiff Matrix Matrix.Norms.L2Operator LinearAlgebra.Projectivization
+open scoped Topology Kronecker RealInnerProductSpace
+
+namespace CSD.RecordLayer
+
+set_option maxHeartbeats 1600000 in
+set_option synthInstance.maxSize 4096 in
+/-- ★★★ **Operational spacetime from Σ, on the torus family.** For every member `(Q, k)` of the
+family (`k ≥ 1`, `Q ≥ 10⁴⁰ k⁸`, `L = 65536 Q k`): the triangle of three clocks from an open set
+of starts with the pointers acting back; those starts have non-zero measure; the meeting of
+two clocks is an operational event with its control; the form of six triangles in one flow is
+within `47/(100 k)` of the Minkowski form, of signature `(1, 3)` for `k ≥ 2`; the two groups'
+twenty counts give readings within `52 Q`. Along any sequence with `k ≥ 3`, `k → ∞`: the two
+groups' charts tend to the events, the boost of velocity `3/5` carries one group's charts to
+the other's, and both read the squared interval `3072²`.
+
+Each conjunct is the statement of the theorem named in the module's header. The limiting
+speed (UO-32) and a record that controls a later interaction on this family are not among
+them. -/
+
+theorem operationalSpacetime_from_sigma :
+    (∀ {L : ℕ} [NeZero L] {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 ≤ Q)
+        (hL : L = 65536 * Q * k),
+      (∀ {m : ℕ} (e : ThreeIdx L ≃ Fin (m + 1)) {tAp tCp tAq tBq tBs tCs : ℝ} (_hAp : |tAp - 1000 *
+          (Q : ℝ) * k| ≤ 1000 * Q * k / (4600 * k)) (_hCp : |tCp - 1000 * (Q : ℝ) * k| ≤ 1000 * Q *
+          k / (4600 * k)) (_hAq : |tAq - 3560 * (Q : ℝ) * k| ≤ 3560 * Q * k / (35000 * k)) (_hBq :
+          |tBq - 3560 * (Q : ℝ) * k| ≤ 3560 * Q * k / (35000 * k)) (_hBs : |tBs - 6120 * (Q : ℝ) *
+          k| ≤ 6120 * Q * k / (32500 * k)) (_hCs : |tCs - 6120 * (Q : ℝ) * k| ≤ 6120 * Q * k /
+          (32500 * k)) {n : EuclideanSpace ℝ (Fin 3)} (_hn : ‖n‖ = 1) {p q s : ℝ × EuclideanSpace ℝ
+          (Fin 3)} (_hpq : q - p = (2560 * (Q : ℝ) * k, (2560 * (Q : ℝ) * k) • ((3 / 5 : ℝ) • n)))
+          (_hqs : s - q = (2560 * (Q : ℝ) * k, (2560 * (Q : ℝ) * k) • (-((3 / 5 : ℝ) • n)))) {θ ψ χ
+          ξ ζ η : KTorus} (_hθ : NearStart (1 / (2 * 10 ^ 11 * (k : ℝ) ^ 2)) θ) (_hψ : NearStart (1
+          / (2 * 10 ^ 11 * (k : ℝ) ^ 2)) ψ) (_hχ : NearStart (1 / (2 * 10 ^ 11 * (k : ℝ) ^ 2)) χ)
+          (_hξ : NearStart (1 / (2 * 10 ^ 11 * (k : ℝ) ^ 2)) ξ) (_hζ : NearStart (1 / (2 * 10 ^ 11
+          * (k : ℝ) ^ 2)) ζ) (_hη : NearStart (1 / (2 * 10 ^ 11 * (k : ℝ) ^ 2)) η) (V :
+          Matrix.unitaryGroup (ThreeIdx L) ℂ) (_hV : ‖V.val - 1‖ ≤ 1 / (5 * 10 ^ 6 * (k : ℝ))),
+    ∃ NAp NCp NAq NBq NBs NCs : ℕ,
+      IsTickCount {x : HexaSigma m | x.1.1.1.1.1.2 ∈ readyArc 2}
+          {x : HexaSigma m | x.1.1.1.1.1.2 ∈ displayArc}
+              (placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
+                tAp NAp
+      ∧ IsTickCount {x : HexaSigma m | x.1.1.1.1.2 ∈ readyArc 2}
+          {x : HexaSigma m | x.1.1.1.1.2 ∈ displayArc}
+              (placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
+                tCp NCp
+      ∧ IsTickCount {x : HexaSigma m | x.1.1.1.2 ∈ readyArc 2}
+          {x : HexaSigma m | x.1.1.1.2 ∈ displayArc}
+              (placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
+                tAq NAq
+      ∧ IsTickCount {x : HexaSigma m | x.1.1.2 ∈ readyArc 2}
+          {x : HexaSigma m | x.1.1.2 ∈ displayArc}
+              (placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
+                tBq NBq
+      ∧ IsTickCount {x : HexaSigma m | x.1.2 ∈ readyArc 2}
+          {x : HexaSigma m | x.1.2 ∈ displayArc}
+            (placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
+            tBs NBs
+      ∧ IsTickCount {x : HexaSigma m | x.2 ∈ readyArc 2}
+          {x : HexaSigma m | x.2 ∈ displayArc}
+            (placedClocksRunFrom L Q k e (arenaKick V (placedTriple hk hQ hL)) θ ψ χ ξ ζ η)
+            tCs NCs
+      ∧ (|((NAq : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))) - (NAp : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+            - properTime (q - p)| ≤ (12 : ℝ) * Q)
+      ∧ (|((NBs : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))) - (NBq : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+            - properTime (s - q)| ≤ (13 : ℝ) * Q)
+      ∧ (|((NCs : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))) - (NCp : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+            - properTime (s - p)| ≤ (16 : ℝ) * Q)
+      ∧ (1024 * (Q : ℝ) * k - 41 * Q
+          ≤ ((NCs : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+              - (NCp : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+            - ((NAq : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+              - (NAp : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+            - ((NBs : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+              - (NBq : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))))
+      ∧ (∀ {n : ℕ} (e : ThreeIdx L ≃ Fin (n + 1)) (p₀ : CPN (n + 1)) {r ρ : ℝ} (_hr : 0 < r) (_hρ :
+          0 < ρ),
+    0 < hexaMuL p₀ (placedStartSet hk hQ hL e r ρ))
+      ∧ (∀ {N : ℕ} (e : MeetIdx L ≃ Fin (N + 1)) (V V' : Matrix.unitaryGroup (MeetIdx L) ℂ) (_hV :
+          ‖V.val - 1‖ ≤ 1 / (4000 * Real.sqrt k)) (_hV' : ‖V'.val - 1‖ ≤ 1 / (4000 * Real.sqrt k))
+          (θ θ' : ℕ → KTorus) (_hθ : NearStart (1 / (10 ^ 8 * (k : ℝ) * Real.sqrt k)) (θ 0)) (_hθ'
+          : NearStart (1 / (10 ^ 8 * (k : ℝ) * Real.sqrt k)) (θ' 0)) {t₁ : ℝ} (_h1 : 2561 * (Q : ℝ)
+          * k ≤ t₁) (_h2 : t₁ ≤ 4500 * (Q : ℝ) * k),
+    ∃ m : ℕ, 1 ≤ m ∧ ∃ E : (meetReadout L Q k e).toApparatus.OperationalEvent
+        (meetStart e (outBackRay hk hQ hL ![12288, 0, 0]) V θ),
+      E.fact = ⟨((0 : Fin 1), 2000 * (Q : ℝ) * k), m, t₁⟩ ∧ E.before = 2000 * (Q : ℝ) * k
+        ∧ E.control = meetStart e (outBackRay hk hQ hL ![12288, 3, 0]) V' θ')
+      ∧ (∀ {N : ℕ} (e : ThirteenIdx L ≃ Fin (N + 1)) {tAp tCp tAq tBq tBs tCs : ℝ} (_hAp : |tAp -
+          1000 * (Q : ℝ) * k| ≤ 1000 * Q * k / (4600 * k)) (_hCp : |tCp - 1000 * (Q : ℝ) * k| ≤
+          1000 * Q * k / (4600 * k)) (_hAq : |tAq - 3560 * (Q : ℝ) * k| ≤ 3560 * Q * k / (35000 *
+          k)) (_hBq : |tBq - 3560 * (Q : ℝ) * k| ≤ 3560 * Q * k / (35000 * k)) (_hBs : |tBs - 6120
+          * (Q : ℝ) * k| ≤ 6120 * Q * k / (32500 * k)) (_hCs : |tCs - 6120 * (Q : ℝ) * k| ≤ 6120 *
+          Q * k / (32500 * k)) (θ : ℕ → KTorus) (_hθ : ∀ j, NearStart (1 / (2 * 10 ^ 12 * (k : ℝ) ^
+          2)) (θ j)) (V : Matrix.unitaryGroup (ThirteenIdx L) ℂ) (_hV : ‖V.val - 1‖ ≤ 1 / (5 * 10 ^
+          6 * (k : ℝ))),
+    ∃ N0 N1 N2 N3 N4 N5 : Fin 6 → ℕ,
+      (∀ i : Fin 6,
+        IsPtrCount (sixTrianglesRun hk hQ hL e V θ) ⟨6 * i + 0, by omega⟩ tAp (N0 i)
+        ∧ IsPtrCount (sixTrianglesRun hk hQ hL e V θ) ⟨6 * i + 1, by omega⟩ tCp (N1 i)
+        ∧ IsPtrCount (sixTrianglesRun hk hQ hL e V θ) ⟨6 * i + 2, by omega⟩ tAq (N2 i)
+        ∧ IsPtrCount (sixTrianglesRun hk hQ hL e V θ) ⟨6 * i + 3, by omega⟩ tBq (N3 i)
+        ∧ IsPtrCount (sixTrianglesRun hk hQ hL e V θ) ⟨6 * i + 4, by omega⟩ tBs (N4 i)
+        ∧ IsPtrCount (sixTrianglesRun hk hQ hL e V θ) ⟨6 * i + 5, by omega⟩ tCs (N5 i))
+      ∧ (∀ x y : Fin 4,
+          |gram6
+              (fun i => (N2 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (N0 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              (fun i => (N4 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (N3 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              (fun i => (N5 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (N1 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              (2560 * (Q : ℝ) * k) x y - mink4 x y| ≤ 47 / (100 * (k : ℝ)))
+      ∧ (∀ i i' : Fin 6,
+          |((N5 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+              - (N1 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+            - ((N5 i' : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+              - (N1 i' : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))| ≤ (42 : ℝ) * Q)
+      ∧ (2 ≤ k →
+          0 < form4 (gram6
+              (fun i => (N2 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (N0 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              (fun i => (N4 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (N3 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              (fun i => (N5 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (N1 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              (2560 * (Q : ℝ) * k)) (Pi.single 0 1) (Pi.single 0 1)
+          ∧ ∀ w : Fin 4 → ℝ, w ≠ 0 →
+            form4 (gram6
+              (fun i => (N2 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (N0 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              (fun i => (N4 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (N3 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              (fun i => (N5 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (N1 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              (2560 * (Q : ℝ) * k)) w (Pi.single 0 1) = 0 →
+            form4 (gram6
+              (fun i => (N2 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (N0 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              (fun i => (N4 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (N3 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              (fun i => (N5 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (N1 i : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              (2560 * (Q : ℝ) * k)) w w < 0))
+      ∧ (∀ {a b : ℕ} (e₁ : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) ≃ Fin (a + 1)) (e₂ : ((Fin 3 → ZMod
+          L) × (Fin 2 × Fin 2)) × Fin 2 ≃ Fin (b + 1)) {t₁ t₂ s₁ s₂ : Fin 4 → ℝ} {tE₁ tE₂ sF₁ sF₂ :
+          ℝ} (_hw : FamilyWindows Q k t₁ t₂ s₁ s₂ tE₁ tE₂ sF₁ sF₂),
+    ∃ (N₁ N₂ M₁ M₂ : Fin 4 → ℕ) (NE₁ NE₂ MF₁ MF₂ : ℕ),
+      FamilyTickCounts hk hQ hL e₁ e₂ t₁ t₂ s₁ s₂ tE₁ tE₂ sF₁ sF₂ N₁ N₂ M₁ M₂ NE₁ NE₂ MF₁ MF₂
+      ∧ FamilyReadingsNear Q k N₁ N₂ M₁ M₂ NE₁ NE₂ MF₁ MF₂))
+    ∧ (∀ {L a b Q k : ℕ → ℕ} [∀ n, NeZero (L n)] (hk3 : ∀ n, 3 ≤ k n) (_hk : Tendsto k atTop atTop)
+        (hQ : ∀ n, 10 ^ 40 * k n ^ 8 ≤ Q n) (hL : ∀ n, L n = 65536 * Q n * k n) (e₁ : ∀ n, (Fin 3 →
+        ZMod (L n)) × (Fin 2 × Fin 2) ≃ Fin (a n + 1)) (e₂ : ∀ n, ((Fin 3 → ZMod (L n)) × (Fin 2 ×
+        Fin 2)) × Fin 2 ≃ Fin (b n + 1)) {t₁ t₂ s₁ s₂ : ℕ → Fin 4 → ℝ} {tE₁ tE₂ sF₁ sF₂ : ℕ → ℝ}
+        (_hw : ∀ n, FamilyWindows (Q n) (k n) (t₁ n) (t₂ n) (s₁ n) (s₂ n) (tE₁ n) (tE₂ n) (sF₁ n)
+      (sF₂ n)),
+    ∃ (N₁ N₂ M₁ M₂ : ℕ → Fin 4 → ℕ) (NE₁ NE₂ MF₁ MF₂ : ℕ → ℕ),
+      (∀ n, FamilyTickCounts (le_trans (by norm_num) (hk3 n)) (hQ n) (hL n) (e₁ n) (e₂ n)
+        (t₁ n) (t₂ n) (s₁ n) (s₂ n) (tE₁ n) (tE₂ n) (sF₁ n) (sF₂ n)
+        (N₁ n) (N₂ n) (M₁ n) (M₂ n) (NE₁ n) (NE₂ n) (MF₁ n) (MF₂ n))
+      ∧ ∀ {T₁ T₂ T₁' T₂' : ℕ → ℝ} {y₁ z₂ y₁' y₂' : ℕ → EuclideanSpace ℝ (Fin 3)},
+        (∀ n, FitsFive (restPlacesFirst ((Q n : ℝ) * k n)) (famRestReadings (Q n) (M₁ n) (MF₁ n))
+            (52 * Q n)
+          (T₁ n) (y₁ n)) →
+        (∀ n, FitsFive (restPlacesSecond ((Q n : ℝ) * k n)) (famRestReadings (Q n) (M₂ n) (MF₂ n))
+          (52 * Q n) (T₂ n) (z₂ n)) →
+        (∀ n, FitsFive (movPlaces ((Q n : ℝ) * k n)) (famMovReadings (Q n) (k n) (N₁ n) (NE₁ n)) (52
+            * Q n)
+          (T₁' n) (y₁' n)) →
+        (∀ n, FitsFive (movPlaces ((Q n : ℝ) * k n)) (famMovReadings (Q n) (k n) (N₂ n) (NE₂ n)) (52
+            * Q n)
+          (T₂' n) (y₂' n)) →
+        TwoGroupsLimits Q k T₁ T₂ T₁' T₂' y₁ z₂ y₁' y₂') :=
+  ⟨fun {L} [NeZero L] {_ _} hk hQ hL =>
+    ⟨torus_family_triangle_robust hk hQ hL,
+    hexaMuL_placedStartSet_pos hk hQ hL,
+    torus_out_back_meeting_operationalEvent hk hQ hL,
+    torus_family_six_triangles_one_flow hk hQ hL,
+    torus_family_counts_readings hk hQ hL⟩,
+  torus_two_groups_family_tendsto⟩
+
+end CSD.RecordLayer
+
+end

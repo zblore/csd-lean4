@@ -2,7 +2,7 @@
 
 **Purpose.** The author's final integration objective (2026-12-20): one theorem,
 `operationalSpacetime_from_sigma`, in a module `OperationalSpacetimeFromSigma` of the record
-layer that does not exist yet,
+layer (a first form exists since 2026-12-23: the conjuncts that are held on the family, see §7, S8),
 that says how much of operational spacetime follows from the physical dynamics on `Σ`, for one
 family of deterministic local Hamiltonian systems. This note is the dependency architecture asked
 for first. It contains no Lean and adds no assumption. It fixes the family, the twelve nodes, what
@@ -391,7 +391,7 @@ Each step is a theorem or a counterexample; none is a structure or a restatement
    the error along the family; then the earliest distinguishing time of S5 against it.
 7. **S7 — N10 beyond two events**, with the velocity read.
 8. **S8 — the module** `OperationalSpacetimeFromSigma.lean`: the family's definitions and the
-   theorem, consuming S1–S7; then the independent review of UO-19.
+   theorem, consuming S1–S7; then the independent review of UO-19. *First form 2026-12-23* (`RecordLayer/OperationalSpacetimeFromSigma.lean`, UD-371): a conjunction of the theorems held on the family, for conjuncts 1, 4, 5, 6 of §6 and, in the limit and for two events, 7 and 8. Conjuncts 2 and 3 are absent and are added when S5 and S6 are done.
 
 S1 to S3 do not depend on one another. S6 is the step whose truth is least certain: if no bound
 at the rate `2J` holds with an error that tends to zero along this family, conjunct 3 is replaced

@@ -35465,5 +35465,8 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.tickClock_six_pointers_uniform' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.tickClock_six_pointers_uniform
+/-- info: 'CSD.RecordLayer.operationalSpacetime_from_sigma' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.operationalSpacetime_from_sigma
 
 end CSD.Tests.AxiomAudit
