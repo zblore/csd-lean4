@@ -34857,5 +34857,188 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.inner_start_lt_of_uniform_any' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.inner_start_lt_of_uniform_any
+/-- info: 'CSD.RecordLayer.exp_smul_one_add_smul_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exp_smul_one_add_smul_mulVec
+/-- info: 'CSD.RecordLayer.binaryGen_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryGen_eq
+/-- info: 'CSD.RecordLayer.binaryUnitary_smul_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryUnitary_smul_congr
+/-- info: 'CSD.RecordLayer.binaryFlow_congr_of_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryFlow_congr_of_mulVec
+/-- info: 'CSD.RecordLayer.binaryFlow_weightTwo_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryFlow_weightTwo_eq
+/-- info: 'CSD.RecordLayer.contDiff_lowInd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contDiff_lowInd
+/-- info: 'CSD.RecordLayer.contDiff_highInd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contDiff_highInd
+/-- info: 'CSD.RecordLayer.lowInd_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lowInd_mem
+/-- info: 'CSD.RecordLayer.highInd_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.highInd_mem
+/-- info: 'CSD.RecordLayer.lowInd_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lowInd_eq_one
+/-- info: 'CSD.RecordLayer.lowInd_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lowInd_eq_zero
+/-- info: 'CSD.RecordLayer.highInd_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.highInd_eq_one
+/-- info: 'CSD.RecordLayer.highInd_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.highInd_eq_zero
+/-- info: 'CSD.RecordLayer.otherSwap_otherSwap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.otherSwap_otherSwap
+/-- info: 'CSD.RecordLayer.otherSwap_mem_weightTwo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.otherSwap_mem_weightTwo
+/-- info: 'CSD.RecordLayer.otherSwap_mem_factorYes_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.otherSwap_mem_factorYes_self
+/-- info: 'CSD.RecordLayer.otherSwap_mem_factorYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.otherSwap_mem_factorYes
+/-- info: 'CSD.RecordLayer.fin3_eq_or_eq_of_ne' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fin3_eq_or_eq_of_ne
+/-- info: 'CSD.RecordLayer.otherMat_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.otherMat_isHermitian
+/-- info: 'CSD.RecordLayer.otherMat_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.otherMat_mul_self
+/-- info: 'CSD.RecordLayer.mul_exchangeQ_comm_of_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mul_exchangeQ_comm_of_conj
+/-- info: 'CSD.RecordLayer.expectation_otherOrbit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_otherOrbit
+/-- info: 'CSD.RecordLayer.contMDiff_roleSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_roleSum
+/-- info: 'CSD.RecordLayer.abs_roleSum_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_roleSum_le
+/-- info: 'CSD.RecordLayer.cellCos_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cellCos_periodic
+/-- info: 'CSD.RecordLayer.cellSin_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cellSin_periodic
+/-- info: 'CSD.RecordLayer.contDiff_cellCos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contDiff_cellCos
+/-- info: 'CSD.RecordLayer.contDiff_cellSin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contDiff_cellSin
+/-- info: 'CSD.RecordLayer.contMDiff_reuseGap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_reuseGap
+/-- info: 'CSD.RecordLayer.reuseGap_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reuseGap_congr
+/-- info: 'CSD.RecordLayer.contMDiff_reuseEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_reuseEnergy
+/-- info: 'CSD.RecordLayer.abs_reuseEnergy_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_reuseEnergy_le
+/-- info: 'CSD.RecordLayer.reuseFlow_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reuseFlow_of_closed
+/-- info: 'CSD.RecordLayer.reuseFlow_of_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reuseFlow_of_open
+/-- info: 'CSD.RecordLayer.reuseFlow_low_of_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reuseFlow_low_of_open
+/-- info: 'CSD.RecordLayer.reuseFlow_high_of_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reuseFlow_high_of_open
+/-- info: 'CSD.RecordLayer.sin_le_sin_of_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sin_le_sin_of_mem_Icc
+/-- info: 'CSD.RecordLayer.cos_two_mul_sub_sub_cos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cos_two_mul_sub_sub_cos
+/-- info: 'CSD.RecordLayer.sq_sin_lt_gap_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sq_sin_lt_gap_yes
+/-- info: 'CSD.RecordLayer.sq_sin_lt_gap_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sq_sin_lt_gap_no
+/-- info: 'CSD.RecordLayer.reuseGap_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reuseGap_eq
+/-- info: 'CSD.RecordLayer.repeatProtocol_yes_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.repeatProtocol_yes_apply
+/-- info: 'CSD.RecordLayer.repeatProtocol_no_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.repeatProtocol_no_apply
+/-- info: 'CSD.RecordLayer.binaryFlow_sub_turn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryFlow_sub_turn
+/-- info: 'CSD.RecordLayer.reusedProtocol_yes_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reusedProtocol_yes_apply
+/-- info: 'CSD.RecordLayer.reusedProtocol_no_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reusedProtocol_no_apply
+/-- info: 'CSD.RecordLayer.autoRun_eq_reusedProtocol' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.autoRun_eq_reusedProtocol
+/-- info: 'CSD.RecordLayer.reusedHistory_of_autoHistory' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reusedHistory_of_autoHistory
+/-- info: 'CSD.RecordLayer.autoRun_iterate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.autoRun_iterate
+/-- info: 'CSD.RecordLayer.autoHistory_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.autoHistory_one_iff
+/-- info: 'CSD.RecordLayer.volume_autoHistory_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_autoHistory_one
+/-- info: 'CSD.RecordLayer.abs_rampF_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_rampF_le
+/-- info: 'CSD.RecordLayer.contMDiff_reuseStage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_reuseStage
+/-- info: 'CSD.RecordLayer.abs_reuseStage_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_reuseStage_le
+/-- info: 'CSD.RecordLayer.reuseDur_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reuseDur_mem
+/-- info: 'CSD.RecordLayer.seqStateK_reuseStage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqStateK_reuseStage
+/-- info: 'CSD.RecordLayer.reuseMachine_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reuseMachine_add
+/-- info: 'CSD.RecordLayer.reuseMachine_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reuseMachine_one
+/-- info: 'CSD.RecordLayer.reuseMachine_laps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reuseMachine_laps
+/-- info: 'CSD.RecordLayer.reuseMachine_history' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reuseMachine_history
+/-- info: 'CSD.RecordLayer.reuseMachine_threeQubit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.reuseMachine_threeQubit
 
 end CSD.Tests.AxiomAudit
