@@ -35783,5 +35783,32 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.torus_two_groups_read_same_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_two_groups_read_same_pair
+/-- info: 'CSD.RecordLayer.torus_aimed_gate_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_aimed_gate_obs
+/-- info: 'CSD.RecordLayer.torus_family_aimed_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_aimed_obs
+/-- info: 'CSD.RecordLayer.torus_family_missed_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_missed_obs
+/-- info: 'CSD.RecordLayer.detectSet_nonempty_of_weights' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.detectSet_nonempty_of_weights
+/-- info: 'CSD.RecordLayer.torus_family_record_at_cone_rate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_record_at_cone_rate
+/-- info: 'CSD.RecordLayer.abs_div_sub_rate_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_div_sub_rate_le
+/-- info: 'CSD.RecordLayer.boostD_fiveDir_transverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boostD_fiveDir_transverse
+/-- info: 'CSD.RecordLayer.norm_fivePlace_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_fivePlace_sub
+/-- info: 'CSD.RecordLayer.torus_two_groups_read_transverse_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_two_groups_read_transverse_pair
 
 end CSD.Tests.AxiomAudit
