@@ -1083,6 +1083,15 @@ isSymplectic"
 #   evaluates the function schrodingerHamiltonian (= -2<B>) of the swap along a diagonal
 #   unitary's orbit on CP^1; the word names that function, it asserts no flow — EARNED as
 #   schrodingerHamiltonian_reindex is.)
+#   #445 RecordLayer/NoSymplecticReset.lean (RS3 tasks 4 and 5): schrodingerHamiltonian_edgeA/_edgeB
+#   evaluate the function schrodingerHamiltonian (= -2<.>) of -(L/2)P and of -1/2; the word names
+#   that function. snd_mfderiv_hamiltonianVectorField_edgeEnergy is about the corpus's
+#   IsSymplectic.hamiltonianVectorField of a smooth energy on the arena (EARNED: arenaForm is
+#   symplectic). no_fresh_reset_hamiltonianFlow, _comp, _threeQubit are statements about
+#   IsSymplectic.hamiltonianFlow of an arbitrary smooth energy for an arbitrary time, proved
+#   through IsSymplectic.preservesForm_hamiltonianFlow (the flow preserves the form on tangent
+#   vectors, Mathlib/Geometry/Manifold/HamiltonianFlowSymplectic.lean) — EARNED; they exclude a
+#   reset for every carrier only, in the product form of FreshPointerPrice.lean.
 DECLARED_VOCAB_THEOREMS="arenaLiouville_cylinder
 hamiltonianFlow_stepEnergy_of_lift_eq_zero
 schrodingerHamiltonian_swapRead_orbit
@@ -1354,7 +1363,13 @@ hamiltonianFlow_tailEx
 towerVolume_map_hamiltonianFlow
 measurePreserving_tower_hamiltonianFlow
 towerMu_map_hamiltonianFlow
-schrodingerHamiltonian_exchangeQ_mem"
+schrodingerHamiltonian_exchangeQ_mem
+schrodingerHamiltonian_edgeA
+schrodingerHamiltonian_edgeB
+snd_mfderiv_hamiltonianVectorField_edgeEnergy
+no_fresh_reset_hamiltonianFlow
+no_fresh_reset_hamiltonianFlow_comp
+no_fresh_reset_hamiltonianFlow_threeQubit"
 
 OPEN_SCOPE_PHRASES='remains open|recorded extension|not claimed here'
 

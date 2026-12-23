@@ -146,6 +146,7 @@ public import CsdLean4.Mathlib.Geometry.Manifold.ExteriorDerivative
 public import CsdLean4.Mathlib.Geometry.Manifold.FormInvariance
 public import CsdLean4.Mathlib.Geometry.Manifold.HamiltonianFlowVolume
 public import CsdLean4.Mathlib.Geometry.Manifold.HamiltonianFlowLocality
+public import CsdLean4.Mathlib.Geometry.Manifold.HamiltonianFlowSymplectic
 public import CsdLean4.Mathlib.Geometry.Manifold.HamiltonianLieDerivative
 public import CsdLean4.Mathlib.Geometry.Manifold.HamiltonianVectorField
 public import CsdLean4.Mathlib.Geometry.Manifold.HolomorphicVectorField
@@ -17122,5 +17123,36 @@ the plane's additive-Haar instance that master's instance search no longer reach
 /-- info: 'DifferentialForm.IsSymplectic.hamiltonianFlow_eq_of_eqOn_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms DifferentialForm.IsSymplectic.hamiltonianFlow_eq_of_eqOn_isOpen
+
+/-- info: 'DifferentialForm.preservesForm_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms DifferentialForm.preservesForm_id
+/-- info: 'DifferentialForm.PreservesForm.comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms DifferentialForm.PreservesForm.comp
+/-- info: 'DifferentialForm.preservesForm_iterate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms DifferentialForm.preservesForm_iterate
+/-- info: 'DifferentialForm.localRep_chartAt_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms DifferentialForm.localRep_chartAt_self
+/-- info: 'DifferentialForm.preservesForm_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms DifferentialForm.preservesForm_of_chart
+/-- info: 'DifferentialForm.IsSymplectic.hamiltonianVectorField_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms DifferentialForm.IsSymplectic.hamiltonianVectorField_neg
+/-- info: 'DifferentialForm.IsSymplectic.hamiltonianFlow_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms DifferentialForm.IsSymplectic.hamiltonianFlow_neg
+/-- info: 'DifferentialForm.IsSymplectic.exists_forall_preservesForm_hamiltonianFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms DifferentialForm.IsSymplectic.exists_forall_preservesForm_hamiltonianFlow
+/-- info: 'DifferentialForm.IsSymplectic.preservesForm_hamiltonianFlow_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms DifferentialForm.IsSymplectic.preservesForm_hamiltonianFlow_of_nonneg
+/-- info: 'DifferentialForm.IsSymplectic.preservesForm_hamiltonianFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms DifferentialForm.IsSymplectic.preservesForm_hamiltonianFlow
 
 end CSD.Tests.AxiomAudit

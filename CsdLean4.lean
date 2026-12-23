@@ -770,6 +770,7 @@ public import CsdLean4.RecordLayer.PersistenceRelocationRecurrence
 public import CsdLean4.RecordLayer.UniformTolerance
 public import CsdLean4.RecordLayer.ReuseEnergies
 public import CsdLean4.RecordLayer.ReuseOnOneClock
+public import CsdLean4.RecordLayer.NoSymplecticReset
 public import CsdLean4.RecordLayer.HyperbolicNorm
 public import CsdLean4.RecordLayer.HyperbolicNormModels
 public import CsdLean4.RecordLayer.ProperTimeSeparation
@@ -1194,6 +1195,7 @@ public import CsdLean4.Mathlib.Geometry.Manifold.DarbouxStandardForm
 public import CsdLean4.Mathlib.LinearAlgebra.BilinearForm.SymplecticBasis
 public import CsdLean4.Mathlib.Geometry.Manifold.HamiltonianFlowVolume
 public import CsdLean4.Mathlib.Geometry.Manifold.HamiltonianFlowLocality
+public import CsdLean4.Mathlib.Geometry.Manifold.HamiltonianFlowSymplectic
 public import CsdLean4.Mathlib.Geometry.Manifold.HamiltonianVectorField
 public import CsdLean4.Mathlib.Geometry.Manifold.TopFormMeasure
 public import CsdLean4.Mathlib.Geometry.Manifold.RiemannianVolume

@@ -35041,4 +35041,110 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.reuseMachine_threeQubit
 
+/-- info: 'CSD.RecordLayer.measure_image_diff_prod_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measure_image_diff_prod_eq_zero
+/-- info: 'CSD.RecordLayer.fst_ne_of_image_diff_null' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fst_ne_of_image_diff_null
+/-- info: 'CSD.RecordLayer.exists_lt_lt_of_hasDerivAt_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_lt_lt_of_hasDerivAt_ne_zero
+/-- info: 'CSD.RecordLayer.continuousAt_rep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuousAt_rep
+/-- info: 'CSD.RecordLayer.continuousAt_rep_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuousAt_rep_fst
+/-- info: 'CSD.RecordLayer.continuousAt_rep_snd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuousAt_rep_snd
+/-- info: 'CSD.RecordLayer.isOpenPosMeasure_kMuL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpenPosMeasure_kMuL
+/-- info: 'CSD.RecordLayer.isOpen_repWindow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_repWindow
+/-- info: 'CSD.RecordLayer.continuous_threshold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_threshold
+/-- info: 'CSD.RecordLayer.isOpen_yesOpen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_yesOpen
+/-- info: 'CSD.RecordLayer.isOpen_noOpen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_noOpen
+/-- info: 'CSD.RecordLayer.repWindow_subset_ready' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.repWindow_subset_ready
+/-- info: 'CSD.RecordLayer.yesOpen_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.yesOpen_subset
+/-- info: 'CSD.RecordLayer.noOpen_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.noOpen_subset
+/-- info: 'CSD.RecordLayer.repWindow_subset_union' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.repWindow_subset_union
+/-- info: 'CSD.RecordLayer.edgeA_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.edgeA_isHermitian
+/-- info: 'CSD.RecordLayer.edgeB_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.edgeB_isHermitian
+/-- info: 'CSD.RecordLayer.schrodingerHamiltonian_edgeA' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schrodingerHamiltonian_edgeA
+/-- info: 'CSD.RecordLayer.schrodingerHamiltonian_edgeB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schrodingerHamiltonian_edgeB
+/-- info: 'CSD.RecordLayer.edgeG_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.edgeG_periodic
+/-- info: 'CSD.RecordLayer.contDiff_edgeG' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contDiff_edgeG
+/-- info: 'CSD.RecordLayer.deriv_edgeG_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.deriv_edgeG_self
+/-- info: 'CSD.RecordLayer.edgeEnergy_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.edgeEnergy_apply
+/-- info: 'CSD.RecordLayer.contMDiff_edgeEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_edgeEnergy
+/-- info: 'CSD.RecordLayer.edgeEnergy_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.edgeEnergy_sub
+/-- info: 'CSD.RecordLayer.arenaForm_apply_vertical' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaForm_apply_vertical
+/-- info: 'CSD.RecordLayer.mfderiv_edgeEnergy_eq_zero_of_fibre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mfderiv_edgeEnergy_eq_zero_of_fibre
+/-- info: 'CSD.RecordLayer.snd_mfderiv_hamiltonianVectorField_edgeEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.snd_mfderiv_hamiltonianVectorField_edgeEnergy
+/-- info: 'CSD.RecordLayer.coupledAccum_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coupledAccum_edge
+/-- info: 'CSD.RecordLayer.mul_coupledMatrix_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mul_coupledMatrix_edge
+/-- info: 'CSD.RecordLayer.no_fresh_reset_of_preservesForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.no_fresh_reset_of_preservesForm
+/-- info: 'CSD.RecordLayer.no_fresh_reset_hamiltonianFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.no_fresh_reset_hamiltonianFlow
+/-- info: 'CSD.RecordLayer.no_fresh_reset_hamiltonianFlow_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.no_fresh_reset_hamiltonianFlow_comp
+/-- info: 'CSD.RecordLayer.not_freshAt_of_preservesForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_freshAt_of_preservesForm
+/-- info: 'CSD.RecordLayer.no_fresh_reset_hamiltonianFlow_threeQubit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.no_fresh_reset_hamiltonianFlow_threeQubit
+
 end CSD.Tests.AxiomAudit
