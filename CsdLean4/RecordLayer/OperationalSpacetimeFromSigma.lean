@@ -9,6 +9,7 @@ public import CsdLean4.RecordLayer.TriangleOpenPreparation
 public import CsdLean4.RecordLayer.SixTrianglesOneFlow
 public import CsdLean4.RecordLayer.MeetingOperationalEvent
 public import CsdLean4.RecordLayer.UnifiedTorusFamilyLimit
+public import CsdLean4.RecordLayer.TwoGroupsLimitingSpeed
 
 /-!
 # Operational spacetime from Σ: what the torus family's flows establish
@@ -48,9 +49,18 @@ For every member `(Q, k)` of the family:
    events exist, and their readings are within `52 Q` of the configuration's distances
    (`torus_family_counts_readings`).
 
+6. **N4, N10 (the messengers' speed, read by both groups).** There are tick counts of the
+   twenty flows such that each group's two clocks on the axis of the relative motion give the
+   messengers' speed between them as `1`: within `1/(38 k)` for the resting group and
+   `1/(23 k)` for the moving group, at both events (`torus_two_groups_read_limiting_speed`).
+7. **N4 (the cone along an axis).** For the family's carrier (hop `2`, any rest energy), the
+   amplitude to move a coordinate from ring distance `d₀` to `d₁` in the flow time `t` is at
+   most `exp(−λ (d₁ − d₀) + 4 sinh(λ) t)` for every `λ ≥ 0`: the rate `2J = 4` sites per unit
+   time along each axis (`torus_family_axis_cone`).
+
 Along any sequence of members with `k ≥ 3` and `k → ∞`:
 
-6. **N10, N11 (agreement, limit).** There are tick counts of every run such that, for any
+8. **N10, N11 (agreement, limit).** There are tick counts of every run such that, for any
    points fitting the readings: each group's chart of each event tends to the event in the
    unit `Q k`; the boost of velocity `3/5` carries the resting group's chart points to the
    moving group's, at both events; the velocity read from the resting charts tends to `3/5`;
@@ -64,20 +74,23 @@ Along any sequence of members with `k ≥ 3` and `k → ∞`:
   arenas of #437 (`RecordLayer/RecordTransmission.lean`,
   `RecordLayer/RecordControlledTimer.lean`) and on the tower arenas of #445. Those are rings
   and towers, not this family. The released term on the torus is owed (step S5).
-* **N4 (a limiting speed from the dynamics).** Not proved on any arena: UO-32. The corpus has
-  bounds at the rate `2 ‖H‖` (`norm_commutator_latticeDirac_le`) and packets within
-  `148/(10⁷ k²)` of the band's top velocity (`abs_groupVelD_fam_sub_le`), and nothing that
-  joins them. So no conjunct says that times become lengths through a speed read from
-  records: the unit that does this is supplied.
+* **N4 (a limiting speed from the dynamics), in part.** Conjunct 7 is the upper half along
+  the axes only: the bound proved on the torus is a cube, not a ball
+  (`RecordLayer/UniversalRecordSpeed.lean`), so one speed in all directions is not
+  established. Conjunct 6 is a one-way speed between two placed and synchronised clocks of
+  each group; the places are the fabric's, and the two groups read two different pairs of
+  receptions. The lower half as a remote record at the cone's rate is proved on the ring
+  (`RecordLayer/MasslessArrivalWindow.lean`), not on this family; here the messengers' group
+  velocity is within `148/(10⁷ k²)` of `2J` (`abs_groupVelD_fam_sub_le`).
 * **A region of starts that does not shrink.** Conjunct 1 holds on a set whose radius falls as
   `k⁻²`. The back-action on a clock's rate is computed for the tick clock alone
   (`RecordLayer/PerturbedClockRate.lean`), not for the triangle.
 * **One arena.** Conjuncts 1, 3, 4 and 5 are four arenas over the same lattice and carriers:
   three clocks with six pointers; two clocks with a meeting pointer; thirteen clocks with
   thirty-six pointers; and twenty flows of a messenger and a device. They are not one flow.
-* **Conjuncts 5 and 6 are on the fibre where the pointer profiles vanish**, a null set.
+* **Conjuncts 5, 6 and 8 are on the fibre where the pointer profiles vanish**, a null set.
   Conjuncts 1, 3 and 4 are not.
-* **Points that fit are supposed in conjunct 6**: it holds for every sequence of fitting
+* **Points that fit are supposed in conjunct 8**: it holds for every sequence of fitting
   points; that one exists for each member is not shown.
 
 ## The register of what is supplied (node N12)
@@ -96,8 +109,9 @@ as what the readings are compared with.
 * **An integration, not a new estimate.** Every conjunct is the cited theorem's statement
   with its hypotheses bound by `∀`; the proof applies the theorem.
 * **Not the theorem of the architecture note's §6.** Of its eight conjuncts this closes the
-  first, fourth, fifth, sixth and, in the limit and for two events, the seventh and eighth.
-  The second and third are absent.
+  first, fourth, fifth, sixth and, in the limit and for two events, the seventh and eighth;
+  of the third (the limiting speed) it has the upper half along the axes and a speed read by
+  each group between two of its clocks. The second is absent.
 
 References: `specs/operational-spacetime-architecture.md` (§1 to §7; N1 to N12, F1 to F7, S1 to
 S8); `specs/BACKLOG.md` #447, #298, #444, #445, #446; `specs/unified-record-spacetime-plan.md`
@@ -106,7 +120,9 @@ S8); `specs/BACKLOG.md` #447, #298, #444, #445, #446; `specs/unified-record-spac
 `hexaMuL_placedStartSet_pos`); `RecordLayer/MeetingOperationalEvent.lean`
 (`torus_out_back_meeting_operationalEvent`); `RecordLayer/SixTrianglesOneFlow.lean`
 (`torus_family_six_triangles_one_flow`); `RecordLayer/UnifiedTorusFamilyLimit.lean`
-(`torus_family_counts_readings`, `torus_two_groups_family_tendsto`); `specs/future-work.md`.
+(`torus_family_counts_readings`, `torus_two_groups_family_tendsto`);
+`RecordLayer/TwoGroupsLimitingSpeed.lean` (`torus_two_groups_read_limiting_speed`,
+`torus_family_axis_cone`); `specs/future-work.md`.
 -/
 
 @[expose] public section
@@ -127,13 +143,15 @@ family (`k ≥ 1`, `Q ≥ 10⁴⁰ k⁸`, `L = 65536 Q k`): the triangle of thre
 of starts with the pointers acting back; those starts have non-zero measure; the meeting of
 two clocks is an operational event with its control; the form of six triangles in one flow is
 within `47/(100 k)` of the Minkowski form, of signature `(1, 3)` for `k ≥ 2`; the two groups'
-twenty counts give readings within `52 Q`. Along any sequence with `k ≥ 3`, `k → ∞`: the two
+twenty counts give readings within `52 Q`; each group reads the messengers' speed between
+two of its clocks within `1/(23 k)` of `1`; along each axis the carrier's amplitudes obey the
+cone of rate `2J`. Along any sequence with `k ≥ 3`, `k → ∞`: the two
 groups' charts tend to the events, the boost of velocity `3/5` carries one group's charts to
 the other's, and both read the squared interval `3072²`.
 
-Each conjunct is the statement of the theorem named in the module's header. The limiting
-speed (UO-32) and a record that controls a later interaction on this family are not among
-them. -/
+Each conjunct is the statement of the theorem named in the module's header. A record that
+controls a later interaction on this family is not among them, and of the limiting speed
+(UO-32) only the parts named above. -/
 
 theorem operationalSpacetime_from_sigma :
     (∀ {L : ℕ} [NeZero L] {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 ≤ Q)
@@ -262,7 +280,28 @@ theorem operationalSpacetime_from_sigma :
           ℝ} (_hw : FamilyWindows Q k t₁ t₂ s₁ s₂ tE₁ tE₂ sF₁ sF₂),
     ∃ (N₁ N₂ M₁ M₂ : Fin 4 → ℕ) (NE₁ NE₂ MF₁ MF₂ : ℕ),
       FamilyTickCounts hk hQ hL e₁ e₂ t₁ t₂ s₁ s₂ tE₁ tE₂ sF₁ sF₂ N₁ N₂ M₁ M₂ NE₁ NE₂ MF₁ MF₂
-      ∧ FamilyReadingsNear Q k N₁ N₂ M₁ M₂ NE₁ NE₂ MF₁ MF₂))
+      ∧ FamilyReadingsNear Q k N₁ N₂ M₁ M₂ NE₁ NE₂ MF₁ MF₂)
+      ∧ (∀ {a b : ℕ} (e₁ : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) ≃ Fin (a + 1)) (e₂ : ((Fin 3 → ZMod
+          L) × (Fin 2 × Fin 2)) × Fin 2 ≃ Fin (b + 1)) {t₁ t₂ s₁ s₂ : Fin 4 → ℝ} {tE₁ tE₂ sF₁ sF₂ :
+          ℝ} (_hw : FamilyWindows Q k t₁ t₂ s₁ s₂ tE₁ tE₂ sF₁ sF₂),
+    ∃ (N₁ N₂ M₁ M₂ : Fin 4 → ℕ) (NE₁ NE₂ MF₁ MF₂ : ℕ),
+      FamilyTickCounts hk hQ hL e₁ e₂ t₁ t₂ s₁ s₂ tE₁ tE₂ sF₁ sF₂ N₁ N₂ M₁ M₂ NE₁ NE₂ MF₁ MF₂
+      ∧ |4096 * (Q : ℝ) * k / (famRestReadings Q M₁ MF₁ 0 - famRestReadings Q M₁ MF₁ 4) - 1|
+          ≤ 1 / (38 * (k : ℝ))
+      ∧ |4096 * (Q : ℝ) * k / (famRestReadings Q M₂ MF₂ 0 - famRestReadings Q M₂ MF₂ 4) - 1|
+          ≤ 1 / (38 * (k : ℝ))
+      ∧ |2560 * (Q : ℝ) * k / (famMovReadings Q k N₁ NE₁ 4 - famMovReadings Q k N₁ NE₁ 0) - 1|
+          ≤ 1 / (23 * (k : ℝ))
+      ∧ |2560 * (Q : ℝ) * k / (famMovReadings Q k N₂ NE₂ 4 - famMovReadings Q k N₂ NE₂ 0) - 1|
+          ≤ 1 / (23 * (k : ℝ)))
+      ∧ (∀ (μ : ℝ) (i₀ : Fin 3) {lam : ℝ} (_hlam : 0 ≤ lam) {t : ℝ} (_ht : 0 ≤ t) (q p : (Fin 3 →
+          ZMod L) × (Fin 2 × Fin 2)),
+    ‖(exp (t • ((-Complex.I) • latticeDiracHam (L := L) (fun i : Fin 3 => pauli 0 ⊗ₖ pauli i)
+          (pauli 2 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) 2 μ)) :
+        Matrix ((Fin 3 → ZMod L) × (Fin 2 × Fin 2)) ((Fin 3 → ZMod L) × (Fin 2 × Fin 2)) ℂ)
+          q p‖
+      ≤ Real.exp (-lam * (ringDist0 L (q.1 i₀) - ringDist0 L (p.1 i₀))
+          + 4 * Real.sinh lam * t)))
     ∧ (∀ {L a b Q k : ℕ → ℕ} [∀ n, NeZero (L n)] (hk3 : ∀ n, 3 ≤ k n) (_hk : Tendsto k atTop atTop)
         (hQ : ∀ n, 10 ^ 40 * k n ^ 8 ≤ Q n) (hL : ∀ n, L n = 65536 * Q n * k n) (e₁ : ∀ n, (Fin 3 →
         ZMod (L n)) × (Fin 2 × Fin 2) ≃ Fin (a n + 1)) (e₂ : ∀ n, ((Fin 3 → ZMod (L n)) × (Fin 2 ×
@@ -291,7 +330,9 @@ theorem operationalSpacetime_from_sigma :
     hexaMuL_placedStartSet_pos hk hQ hL,
     torus_out_back_meeting_operationalEvent hk hQ hL,
     torus_family_six_triangles_one_flow hk hQ hL,
-    torus_family_counts_readings hk hQ hL⟩,
+    torus_family_counts_readings hk hQ hL,
+    torus_two_groups_read_limiting_speed hk hQ hL,
+    torus_family_axis_cone⟩,
   torus_two_groups_family_tendsto⟩
 
 end CSD.RecordLayer

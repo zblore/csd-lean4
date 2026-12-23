@@ -35687,5 +35687,20 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.galileoD_null' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.galileoD_null
+/-- info: 'CSD.RecordLayer.abs_sub_sub_le_of_fiveReadingsNear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_sub_sub_le_of_fiveReadingsNear
+/-- info: 'CSD.RecordLayer.abs_div_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_div_sub_one_le
+/-- info: 'CSD.RecordLayer.speed_error_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.speed_error_le
+/-- info: 'CSD.RecordLayer.torus_two_groups_read_limiting_speed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_two_groups_read_limiting_speed
+/-- info: 'CSD.RecordLayer.torus_family_axis_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_axis_cone
 
 end CSD.Tests.AxiomAudit
