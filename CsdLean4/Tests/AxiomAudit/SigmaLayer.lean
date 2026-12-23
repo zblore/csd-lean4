@@ -35534,5 +35534,26 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.abs_arenaObs_dirac_signKick_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.abs_arenaObs_dirac_signKick_sub_le
+/-- info: 'CSD.RecordLayer.siteLocal_smul_sitePr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteLocal_smul_sitePr
+/-- info: 'CSD.RecordLayer.sitePr_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sitePr_isHermitian
+/-- info: 'CSD.RecordLayer.diracHam_add_sitePr_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diracHam_add_sitePr_isHermitian
+/-- info: 'CSD.RecordLayer.abs_freeShift_dirac_signKick_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_freeShift_dirac_signKick_sub_le
+/-- info: 'CSD.RecordLayer.le_detectTime_dirac_pointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_detectTime_dirac_pointer
+/-- info: 'CSD.RecordLayer.le_of_detectTime_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_of_detectTime_lt
+/-- info: 'CSD.RecordLayer.resolution_le_of_fast_record' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.resolution_le_of_fast_record
 
 end CSD.Tests.AxiomAudit
