@@ -35555,5 +35555,41 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.resolution_le_of_fast_record' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.resolution_le_of_fast_record
+/-- info: 'CSD.RecordLayer.stateNorm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stateNorm_nonneg
+/-- info: 'CSD.RecordLayer.stateNorm_add_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stateNorm_add_le
+/-- info: 'CSD.RecordLayer.stateNorm_mulVec_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stateNorm_mulVec_le
+/-- info: 'CSD.RecordLayer.regionWeight_eq_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.regionWeight_eq_norm_sq
+/-- info: 'CSD.RecordLayer.sitePr_add_compl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sitePr_add_compl
+/-- info: 'CSD.RecordLayer.chainProp_eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainProp_eq_exp
+/-- info: 'CSD.RecordLayer.siteLocal_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteLocal_zero
+/-- info: 'CSD.RecordLayer.norm_chainProp_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_chainProp_le_one
+/-- info: 'CSD.RecordLayer.stateNorm_sitePr_chainProp_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stateNorm_sitePr_chainProp_le
+/-- info: 'CSD.RecordLayer.sqrt_regionWeight_chainProp_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqrt_regionWeight_chainProp_le
+/-- info: 'CSD.RecordLayer.two_mul_abs_scaledHop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.two_mul_abs_scaledHop
+/-- info: 'CSD.RecordLayer.massless_record_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.massless_record_two_sided
 
 end CSD.Tests.AxiomAudit
