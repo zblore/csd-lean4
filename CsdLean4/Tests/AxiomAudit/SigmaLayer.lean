@@ -35468,5 +35468,71 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.operationalSpacetime_from_sigma' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.operationalSpacetime_from_sigma
+/-- info: 'CSD.RecordLayer.norm_exp_smul_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_exp_smul_sq_le
+/-- info: 'CSD.RecordLayer.expWeight_mul_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expWeight_mul_neg
+/-- info: 'CSD.RecordLayer.exp_smul_expWeight_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exp_smul_expWeight_conj
+/-- info: 'CSD.RecordLayer.hopS_conjTranspose_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hopS_conjTranspose_mul_self
+/-- info: 'CSD.RecordLayer.norm_hopS_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_hopS_le_one
+/-- info: 'CSD.RecordLayer.weighted_dirac_symm_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.weighted_dirac_symm_eq
+/-- info: 'CSD.RecordLayer.norm_weighted_dirac_symm_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_weighted_dirac_symm_le
+/-- info: 'CSD.RecordLayer.norm_weighted_dirac_propagator_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_weighted_dirac_propagator_le
+/-- info: 'CSD.RecordLayer.norm_dirac_propagator_apply_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_dirac_propagator_apply_le
+/-- info: 'CSD.RecordLayer.sitePr_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sitePr_conjTranspose
+/-- info: 'CSD.RecordLayer.norm_sitePr_propagator_sitePr_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_sitePr_propagator_sitePr_le
+/-- info: 'CSD.RecordLayer.abs_arenaObs_dirac_kick_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_dirac_kick_sub_le
+/-- info: 'CSD.RecordLayer.sinh_le_mul_exp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sinh_le_mul_exp
+/-- info: 'CSD.RecordLayer.coneRate_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneRate_pos
+/-- info: 'CSD.RecordLayer.two_mul_sinh_coneRate_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.two_mul_sinh_coneRate_le
+/-- info: 'CSD.RecordLayer.abs_arenaObs_dirac_kick_sub_le_of_outside' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_dirac_kick_sub_le_of_outside
+/-- info: 'CSD.RecordLayer.ringDist0_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringDist0_zero
+/-- info: 'CSD.RecordLayer.edgeLip_ringDist0' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.edgeLip_ringDist0
+/-- info: 'CSD.RecordLayer.sitePr_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sitePr_mul_self
+/-- info: 'CSD.RecordLayer.norm_sitePr_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_sitePr_le_one
+/-- info: 'CSD.RecordLayer.siteSignKick_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteSignKick_sub_one
+/-- info: 'CSD.RecordLayer.abs_arenaObs_dirac_signKick_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_dirac_signKick_sub_le
 
 end CSD.Tests.AxiomAudit
