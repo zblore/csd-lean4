@@ -43,6 +43,14 @@ the difference of their readings.
   moving group, at each event,
   `|2560 Q k / (reading at the far clock − reading at the near clock) − 1| ≤ 1/(23 k)`.
 
+* `boostD_fiveDir_null`, ★★★ `torus_two_groups_read_same_pair` — **one pair of events read
+  by both groups.** The messenger along the axis from the first event is at one point at the
+  flow time `5120 Q k`, where each group's fifth clock is, and at another at `5760 Q k`. With a
+  resting clock and a moving clock added at the second point (two more flows), the resting
+  group reads `|2560 Q k/(ρ − σ₄) − 1| ≤ 1/(23 k)` and the moving group
+  `|1280 Q k/(ρ' − σ'₄) − 1| ≤ 1/(11 k)`, and the boost carries the resting group's times and
+  places of the two events to the moving group's.
+
 ## Exact scope
 
 * **What is read and what is supplied.** The two readings are tick counts of the flows times
@@ -53,8 +61,11 @@ the difference of their readings.
 * **The speed `1` is `2J`.** The unit of the places is the messengers' speed; on the lattice
   the messengers move within `148/(10⁷ k²)` of `2J` (`abs_groupVelD_fam_sub_le`), which is the
   rate of the cone in every direction (`torus_family_round_cone`).
-* **The two groups read two different pairs of receptions**, of messengers sent along the
-  same axis from the same event. No single pair of events is read by both groups.
+* **In `torus_two_groups_read_limiting_speed` the two groups read two different pairs of
+  receptions.** In `torus_two_groups_read_same_pair` they read the same two. That the two
+  receptions of each group are at the same two points of the model is the configuration's
+  (the clocks' places, and the boost identities of the statement); each reception is its own
+  flow of a messenger and one clock, so no flow contains both groups.
 * **Along the axis of the relative motion only.** The other three messengers of each group
   have one clock each.
 * **A Galilean change of frame would give the moving group `2/5`** for a messenger along the
@@ -75,8 +86,9 @@ References: `specs/BACKLOG.md` #447 (RS6), #444; `specs/unified-record-spacetime
 
 noncomputable section
 
-open CSD.CV NormedSpace
-open scoped Matrix Matrix.Norms.L2Operator Kronecker
+open CSD.CV CSD.LF4 Projectivization Matrix.UnitaryGroup MeasureTheory NormedSpace Set
+open scoped Manifold ContDiff Matrix Matrix.Norms.L2Operator LinearAlgebra.Projectivization
+open scoped Topology Kronecker RealInnerProductSpace
 
 namespace CSD.RecordLayer
 
@@ -200,6 +212,154 @@ theorem torus_family_round_cone {L : ℕ} [NeZero L] (μ : ℝ) {n : Fin 3 → �
           + 4 * Real.sinh lam * t) := by
   have h := norm_torus_propagator_apply_le_dir (L := L) cliffordThree 2 μ hn hn1 hlam ht q p
   rwa [abs_of_pos (by norm_num : (0 : ℝ) < 2), show (2 : ℝ) * 2 = 4 by norm_num] at h
+
+/-! ### One pair of events read by both groups -/
+
+/-- The boost of velocity `3/5` along the first axis carries the point at the time `1024 U a`
+and the place `1024 U (a, 0, 0)`, on the path of a messenger from the origin, to the time
+`1024 U (a/2)` and the place `1024 U (a/2, 0, 0)`. -/
+theorem boostD_fiveDir_null (U a : ℝ) :
+    boostD fiveDir (3 / 5) (1024 * U * a, fivePlace U a 0 0)
+      = (1024 * U * (a / 2), fivePlace U (a / 2) 0 0) := by
+  obtain ⟨b1, b2⟩ := boostD_fiveDir_coords (1024 * U * a) (fivePlace U a 0 0)
+  refine Prod.ext ?_ ?_
+  · rw [b1, fivePlace_zero]
+    ring
+  · rw [b2, fivePlace_zero]
+    ext i
+    fin_cases i <;> simp [fivePlace, fiveDir]
+    ring
+
+set_option maxHeartbeats 1600000 in
+/-- ★★★ **One pair of events, read by both groups.** A messenger sent along the axis of the
+relative motion from the first event passes the points at the flow times `5120 Q k` and
+`5760 Q k`. At the first each group already has a clock (its fifth). Add a resting clock at
+`23040 Q k` sites on the axis and a moving clock started `9216 Q k` sites ahead: they are at the
+second. For every member `(Q, k)` and reading times in the windows, there are tick counts of the
+family's twenty flows and of the two added flows such that:
+
+* the resting group reads `|2560 Q k / (ρ − σ₄) − 1| ≤ 1/(23 k)`, `ρ` its added clock's reading
+  and `σ₄` its fifth clock's;
+* the moving group reads `|1280 Q k / (ρ' − σ'₄) − 1| ≤ 1/(11 k)`, `ρ'` its added clock's reading
+  and `σ'₄` its fifth clock's;
+* the two events are the same for both groups: the boost carries the resting group's times and
+  places `(20, 20)` and `(45/2, 45/2)` to the moving group's `(10, 10)` and `(45/4, 45/4)`, in
+  the unit `1024 Q k`. -/
+theorem torus_two_groups_read_same_pair {L : ℕ} [NeZero L] {a b Q k : ℕ} (hk : 1 ≤ k)
+    (hQ : 10 ^ 40 * k ^ 8 ≤ Q) (hL : L = 65536 * Q * k)
+    (e₁ : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) ≃ Fin (a + 1))
+    (e₂ : ((Fin 3 → ZMod L) × (Fin 2 × Fin 2)) × Fin 2 ≃ Fin (b + 1))
+    {t₁ t₂ s₁ s₂ : Fin 4 → ℝ} {tE₁ tE₂ sF₁ sF₂ : ℝ}
+    (hw : FamilyWindows Q k t₁ t₂ s₁ s₂ tE₁ tE₂ sF₁ sF₂) {tG tH : ℝ}
+    (htG1 : ((5760 : ℕ) : ℝ) * Q * k - ((5760 : ℕ) : ℝ) * Q * k / (46000 * k) ≤ tG)
+    (htG2 : tG ≤ ((5760 : ℕ) : ℝ) * Q * k + ((5760 : ℕ) : ℝ) * Q * k / (46000 * k))
+    (htH1 : ((5760 : ℕ) : ℝ) * Q * k - ((5760 : ℕ) : ℝ) * Q * k / (((32000 : ℕ) : ℝ) * k) ≤ tH)
+    (htH2 : tH ≤ ((5760 : ℕ) : ℝ) * Q * k
+      + ((5760 : ℕ) : ℝ) * Q * k / (((32000 : ℕ) : ℝ) * k)) :
+    ∃ (N₁ N₂ M₁ M₂ : Fin 4 → ℕ) (NE₁ NE₂ MF₁ MF₂ MG NH : ℕ),
+      FamilyTickCounts hk hQ hL e₁ e₂ t₁ t₂ s₁ s₂ tE₁ tE₂ sF₁ sF₂ N₁ N₂ M₁ M₂ NE₁ NE₂ MF₁ MF₂
+      ∧ IsTickCount {x : EchoSigma (a * (1 + 1) + 1) | x.2 ∈ readyArc 2}
+          {x : EchoSigma (a * (1 + 1) + 1) | x.2 ∈ displayArc}
+          (fun s => coincFlow e₁ (Equiv.refl (Fin 2))
+            (latticeDiracHam (L := L) (fun i : Fin 3 => pauli 0 ⊗ₖ pauli i)
+              (pauli 2 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) 2 (famMu k))
+            (tickClockH (50 / (Q : ℝ))) 0
+            (gateOp (Prod.fst : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) → Fin 3 → ZMod L)
+              (fun _ : Fin 2 => famSite L Q k (![23040, 0, 0] : Fin 3 → ℕ))
+              (fun k' k'' => ¬ torusNear L (fun _ => Real.pi / (20000 * k)) k' k'') tickClockY)
+            trainF_periodic (scaledTrainF_periodic (50 / (8 * (Q : ℝ)))) contDiff_trainF
+            (contDiff_scaledTrainF (50 / (8 * (Q : ℝ)))) s
+            ((idxArenaEquiv (prodIdx e₁ (Equiv.refl (Fin 2)))
+              (prodRay (Projectivization.mk ℂ _ (famPacket_ne_zero hk hQ hL 0))
+                (Projectivization.mk ℂ tickClockVec tickClockVec_ne_zero)), arrivalFibre),
+              ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ)))))
+          tG MG
+      ∧ IsTickCount {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ readyArc 2}
+          {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ displayArc}
+          (fun s => coincFlow e₁ e₂
+            (latticeDiracHam (L := L) (fun i : Fin 3 => pauli 0 ⊗ₖ pauli i)
+              (pauli 2 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) 2 (famMu k))
+            (deviceHamD (L := L) (fun i : Fin 3 => pauli 0 ⊗ₖ pauli i)
+              (pauli 2 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) 2 (famMovMu k)
+              (famMovMu k + 16 / (Q : ℝ))) 0
+            (gateOp (Prod.fst : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) → Fin 3 → ZMod L)
+              (shiftedDeviceSiteD (S := Fin 2 × Fin 2)
+                (famMovSite L Q k (![9216, 0, 0] : Fin 3 → ℤ)))
+              (fun k' k'' => ¬ torusNear L (fun _ => Real.pi / (20000 * k)) k' k'')
+              (levelSwap ((Fin 3 → ZMod L) × (Fin 2 × Fin 2))))
+            trainF_periodic (scaledTrainF_periodic (16 / (10 * (Q : ℝ)))) contDiff_trainF
+            (contDiff_scaledTrainF (16 / (10 * (Q : ℝ)))) s
+            ((idxArenaEquiv (prodIdx e₁ e₂)
+              (prodRay (Projectivization.mk ℂ _ (famPacket_ne_zero hk hQ hL 0))
+                (Projectivization.mk ℂ _ (famMovDevice_ne_zero hk hQ hL))), arrivalFibre),
+              ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ)))))
+          tH NH
+      ∧ |2560 * (Q : ℝ) * k / (restReading Q MG - famRestReadings Q M₁ MF₁ 4) - 1|
+          ≤ 1 / (23 * (k : ℝ))
+      ∧ |1280 * (Q : ℝ) * k
+            / (movReading ((Q : ℝ) * k) ((NH : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 9
+              - famMovReadings Q k N₁ NE₁ 4) - 1|
+          ≤ 1 / (11 * (k : ℝ))
+      ∧ boostD fiveDir (3 / 5) (1024 * ((Q : ℝ) * k) * 20, fivePlace ((Q : ℝ) * k) 20 0 0)
+          = (1024 * ((Q : ℝ) * k) * (20 / 2), fivePlace ((Q : ℝ) * k) (20 / 2) 0 0)
+      ∧ boostD fiveDir (3 / 5)
+            (1024 * ((Q : ℝ) * k) * (45 / 2), fivePlace ((Q : ℝ) * k) (45 / 2) 0 0)
+          = (1024 * ((Q : ℝ) * k) * (45 / 2 / 2), fivePlace ((Q : ℝ) * k) (45 / 2 / 2) 0 0) := by
+  obtain ⟨N₁, N₂, M₁, M₂, NE₁, NE₂, MF₁, MF₂, hc, hm₁, -, hr₁, -⟩ :=
+    torus_family_counts_readings hk hQ hL e₁ e₂ hw
+  have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have hQr : (10 : ℝ) ^ 40 * (k : ℝ) ^ 8 ≤ Q := by exact_mod_cast hQ
+  have hQ0 : (0 : ℝ) < Q := lt_of_lt_of_le (by positivity) hQr
+  have he : (0 : ℝ) ≤ 52 * Q := by positivity
+  obtain ⟨MG, hMG, hMGb⟩ := torus_family_count (τ := 5760) hk hQ hL e₁ 0
+    (![23040, 0, 0] : Fin 3 → ℕ) (fun l => by fin_cases l <;> decide) (by norm_num) 0
+    (by decide) htG1 htG2
+  have hrG : |restReading Q MG - 4 * (((5760 : ℕ) : ℝ) * Q * k)| ≤ 24 * Q :=
+    family_reading_le hk hQ0 (by norm_num) hMGb
+  have hE9 : ∀ l, famRelV 0 l * ((5760 : ℕ) : ℝ)
+      = (((![9216, 0, 0] : Fin 3 → ℤ) l : ℤ) : ℝ) := by
+    intro l
+    fin_cases l <;> norm_num [famRelV, isoDir]
+  obtain ⟨NH, hNH, hNHb⟩ := torus_family_moving_count (τ := 5760) (D := 2800) (W := 32000)
+    hk hQ hL 0 e₁ e₂ (![9216, 0, 0] : Fin 3 → ℤ) (by norm_num) (by norm_num) hE9
+    (fun l => by fin_cases l <;> norm_num)
+    0 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) htH1 htH2
+  have hB : famMovB ((5760 : ℕ) : ℝ) ((2800 : ℕ) : ℝ) ((32000 : ℕ) : ℝ) ≤ 13 := by
+    have hπ := Real.pi_lt_d2
+    unfold famMovB
+    norm_num
+    linarith
+  have hrH := family_mov_reading_le (k := k) hQ0 9 hB hNHb
+  have h4R := abs_le.1 (hr₁ 4)
+  have h4M := abs_le.1 (hm₁ 4)
+  have dR : restDistsFirst ((Q : ℝ) * k) 4 = 20480 * (Q : ℝ) * k := by
+    simp [restDistsFirst]
+    ring
+  have dM : movDists ((Q : ℝ) * k) 4 = 10240 * (Q : ℝ) * k := by
+    simp [movDists]
+    ring
+  rw [dR] at h4R
+  rw [dM] at h4M
+  have hG' := abs_le.1 hrG
+  have hH' := abs_le.1 hrH
+  refine ⟨N₁, N₂, M₁, M₂, NE₁, NE₂, MF₁, MF₂, MG, NH, hc, hMG, hNH, ?_, ?_,
+    boostD_fiveDir_null _ _, boostD_fiveDir_null _ _⟩
+  · have h1 : |(restReading Q MG - famRestReadings Q M₁ MF₁ 4) - 2560 * (Q : ℝ) * k|
+        ≤ 2 * (52 * Q) := by
+      push_cast at hG'
+      rw [abs_le]
+      constructor <;> linarith [hG'.1, hG'.2, h4R.1, h4R.2]
+    have hlt : 2 * (52 * (Q : ℝ)) < 2560 * (Q : ℝ) * k := by nlinarith
+    exact (abs_div_sub_one_le h1 he hlt).trans
+      (speed_error_le hQ0 hk1 (by norm_num) (by norm_num))
+  · have h1 : |(movReading ((Q : ℝ) * k) ((NH : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 9
+          - famMovReadings Q k N₁ NE₁ 4) - 1280 * (Q : ℝ) * k| ≤ 2 * (52 * Q) := by
+      push_cast at hH'
+      rw [abs_le]
+      constructor <;> linarith [hH'.1, hH'.2, h4M.1, h4M.2]
+    have hlt : 2 * (52 * (Q : ℝ)) < 1280 * (Q : ℝ) * k := by nlinarith
+    exact (abs_div_sub_one_le h1 he hlt).trans
+      (speed_error_le hQ0 hk1 (by norm_num) (by norm_num))
 
 end CSD.RecordLayer
 

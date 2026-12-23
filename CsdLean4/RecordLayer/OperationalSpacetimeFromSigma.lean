@@ -60,18 +60,23 @@ For every member `(Q, k)` of the family:
    "the clocks meet" and "the returning clock three units aside": a record arrives at the
    meeting pointer in the first run only, and at one common flow time the timer has counted
    less in the first run than in the second (`torus_meeting_record_stops_timer`).
-8. **N4 (the cone along an axis).** For the family's carrier (hop `2`, any rest energy), the
+8. **N4, N10 (one pair of events at the messengers' speed, read by both groups).** With a
+   resting clock and a moving clock added where the messenger along the axis is at the flow
+   time `5760 Q k`: both groups read the speed between that point and the point of their
+   fifth clocks, within `1/(23 k)` and `1/(11 k)` of `1`, and the boost carries one group's
+   times and places of the two events to the other's (`torus_two_groups_read_same_pair`).
+9. **N4 (the cone along an axis).** For the family's carrier (hop `2`, any rest energy), the
    amplitude to move a coordinate from ring distance `d₀` to `d₁` in the flow time `t` is at
    most `exp(−λ (d₁ − d₀) + 4 sinh(λ) t)` for every `λ ≥ 0`: the rate `2J = 4` sites per unit
    time along each axis (`torus_family_axis_cone`).
-9. **N4 (the cone in every direction).** The same for every direction `n` with `n_i ≥ 0`,
+10. **N4 (the cone in every direction).** The same for every direction `n` with `n_i ≥ 0`,
    `Σ_i n_i² ≤ 1`: the amplitude is at most
    `exp(−λ (Σ_i n_i dist(q_i) − Σ_i n_i dist(p_i)) + 4 sinh(λ) t)`. The cone is round, of
    radius `2J t` (`torus_family_round_cone`).
 
 Along any sequence of members with `k ≥ 3` and `k → ∞`:
 
-10. **N10, N11 (agreement, limit).** There are tick counts of every run such that, for any
+11. **N10, N11 (agreement, limit).** There are tick counts of every run such that, for any
    points fitting the readings: each group's chart of each event tends to the event in the
    unit `Q k`; the boost of velocity `3/5` carries the resting group's chart points to the
    moving group's, at both events; the velocity read from the resting charts tends to `3/5`;
@@ -84,11 +89,12 @@ Along any sequence of members with `k ≥ 3` and `k → ∞`:
   pointer's angle and nothing else; a record that switches a further measurement, or releases
   a carrier (UA-22), is proved on the rings of #437 and the towers of #445, not here. The two
   preparations differ in where the returning clock is placed.
-* **N4 (a limiting speed from the dynamics), in part.** Conjuncts 8 and 9 are the upper half:
-  one speed `2J` in every direction, as a bound on amplitudes. Conjunct 6 is a one-way speed
-      between two placed and synchronised clocks of
-  each group; the places are the fabric's, and the two groups read two different pairs of
-  receptions. The lower half as a remote record at the cone's rate is proved on the ring
+* **N4 (a limiting speed from the dynamics), in part.** Conjuncts 9 and 10 are the upper half:
+  one speed `2J` in every direction, as a bound on amplitudes. Conjuncts 6 and 8 are one-way speeds
+      between two placed and synchronised
+  clocks of each group; the places are the fabric's. In conjunct 8 the two groups read the
+  same two events, each reception in its own flow. The lower half as a remote record at the cone's
+      rate is proved on the ring
   (`RecordLayer/MasslessArrivalWindow.lean`), not on this family; here the messengers' group
   velocity is within `148/(10⁷ k²)` of `2J` (`abs_groupVelD_fam_sub_le`).
 * **A region of starts that does not shrink.** Conjunct 1 holds on a set whose radius falls as
@@ -98,9 +104,9 @@ Along any sequence of members with `k ≥ 3` and `k → ∞`:
   three clocks with six pointers; two clocks with a meeting pointer; thirteen clocks with
   thirty-six pointers; twenty flows of a messenger and a device; two clocks with a meeting
   pointer and a timer. They are not one flow.
-* **Conjuncts 5, 6 and 10 are on the fibre where the pointer profiles vanish**, a null set.
+* **Conjuncts 5, 6, 8 and 11 are on the fibre where the pointer profiles vanish**, a null set.
   Conjuncts 1, 3, 4 and 7 are not.
-* **Points that fit are supposed in conjunct 10**: it holds for every sequence of fitting
+* **Points that fit are supposed in conjunct 11**: it holds for every sequence of fitting
   points; that one exists for each member is not shown.
 
 ## The register of what is supplied (node N12)
@@ -133,7 +139,8 @@ S8); `specs/BACKLOG.md` #447, #298, #444, #445, #446; `specs/unified-record-spac
 (`torus_family_six_triangles_one_flow`); `RecordLayer/UnifiedTorusFamilyLimit.lean`
 (`torus_family_counts_readings`, `torus_two_groups_family_tendsto`);
 `RecordLayer/TwoGroupsLimitingSpeed.lean` (`torus_two_groups_read_limiting_speed`,
-`torus_family_axis_cone`, `torus_family_round_cone`); `RecordLayer/TorusRoundCone.lean`;
+`torus_two_groups_read_same_pair`, `torus_family_axis_cone`, `torus_family_round_cone`);
+    `RecordLayer/TorusRoundCone.lean`;
 `RecordLayer/TorusRecordControlledTimer.lean` (`torus_meeting_record_stops_timer`);
 `specs/future-work.md`.
 -/
@@ -324,6 +331,63 @@ theorem operationalSpacetime_from_sigma :
               (TickReadout.startFact (2 : Fin 3)
                 (2560 * (Q : ℝ) * k + 32 / 305 * Q + 16 / 1525 * Q) c')
           ∧ c < c')
+      ∧ (∀ {a b : ℕ} (e₁ : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) ≃ Fin (a + 1)) (e₂ : ((Fin 3 → ZMod
+          L) × (Fin 2 × Fin 2)) × Fin 2 ≃ Fin (b + 1)) {t₁ t₂ s₁ s₂ : Fin 4 → ℝ} {tE₁ tE₂ sF₁ sF₂ :
+          ℝ} (_hw : FamilyWindows Q k t₁ t₂ s₁ s₂ tE₁ tE₂ sF₁ sF₂) {tG tH : ℝ} (_htG1 : ((5760 : ℕ)
+          : ℝ) * Q * k - ((5760 : ℕ) : ℝ) * Q * k / (46000 * k) ≤ tG) (_htG2 : tG ≤ ((5760 : ℕ) :
+          ℝ) * Q * k + ((5760 : ℕ) : ℝ) * Q * k / (46000 * k)) (_htH1 : ((5760 : ℕ) : ℝ) * Q * k -
+          ((5760 : ℕ) : ℝ) * Q * k / (((32000 : ℕ) : ℝ) * k) ≤ tH) (_htH2 : tH ≤ ((5760 : ℕ) : ℝ) *
+          Q * k
+      + ((5760 : ℕ) : ℝ) * Q * k / (((32000 : ℕ) : ℝ) * k)),
+    ∃ (N₁ N₂ M₁ M₂ : Fin 4 → ℕ) (NE₁ NE₂ MF₁ MF₂ MG NH : ℕ),
+      FamilyTickCounts hk hQ hL e₁ e₂ t₁ t₂ s₁ s₂ tE₁ tE₂ sF₁ sF₂ N₁ N₂ M₁ M₂ NE₁ NE₂ MF₁ MF₂
+      ∧ IsTickCount {x : EchoSigma (a * (1 + 1) + 1) | x.2 ∈ readyArc 2}
+          {x : EchoSigma (a * (1 + 1) + 1) | x.2 ∈ displayArc}
+          (fun s => coincFlow e₁ (Equiv.refl (Fin 2))
+            (latticeDiracHam (L := L) (fun i : Fin 3 => pauli 0 ⊗ₖ pauli i)
+              (pauli 2 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) 2 (famMu k))
+            (tickClockH (50 / (Q : ℝ))) 0
+            (gateOp (Prod.fst : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) → Fin 3 → ZMod L)
+              (fun _ : Fin 2 => famSite L Q k (![23040, 0, 0] : Fin 3 → ℕ))
+              (fun k' k'' => ¬ torusNear L (fun _ => Real.pi / (20000 * k)) k' k'') tickClockY)
+            trainF_periodic (scaledTrainF_periodic (50 / (8 * (Q : ℝ)))) contDiff_trainF
+            (contDiff_scaledTrainF (50 / (8 * (Q : ℝ)))) s
+            ((idxArenaEquiv (prodIdx e₁ (Equiv.refl (Fin 2)))
+              (prodRay (Projectivization.mk ℂ _ (famPacket_ne_zero hk hQ hL 0))
+                (Projectivization.mk ℂ tickClockVec tickClockVec_ne_zero)), arrivalFibre),
+              ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ)))))
+          tG MG
+      ∧ IsTickCount {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ readyArc 2}
+          {x : EchoSigma (a * (b + 1) + b) | x.2 ∈ displayArc}
+          (fun s => coincFlow e₁ e₂
+            (latticeDiracHam (L := L) (fun i : Fin 3 => pauli 0 ⊗ₖ pauli i)
+              (pauli 2 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) 2 (famMu k))
+            (deviceHamD (L := L) (fun i : Fin 3 => pauli 0 ⊗ₖ pauli i)
+              (pauli 2 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) 2 (famMovMu k)
+              (famMovMu k + 16 / (Q : ℝ))) 0
+            (gateOp (Prod.fst : (Fin 3 → ZMod L) × (Fin 2 × Fin 2) → Fin 3 → ZMod L)
+              (shiftedDeviceSiteD (S := Fin 2 × Fin 2)
+                (famMovSite L Q k (![9216, 0, 0] : Fin 3 → ℤ)))
+              (fun k' k'' => ¬ torusNear L (fun _ => Real.pi / (20000 * k)) k' k'')
+              (levelSwap ((Fin 3 → ZMod L) × (Fin 2 × Fin 2))))
+            trainF_periodic (scaledTrainF_periodic (16 / (10 * (Q : ℝ)))) contDiff_trainF
+            (contDiff_scaledTrainF (16 / (10 * (Q : ℝ)))) s
+            ((idxArenaEquiv (prodIdx e₁ e₂)
+              (prodRay (Projectivization.mk ℂ _ (famPacket_ne_zero hk hQ hL 0))
+                (Projectivization.mk ℂ _ (famMovDevice_ne_zero hk hQ hL))), arrivalFibre),
+              ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ)))))
+          tH NH
+      ∧ |2560 * (Q : ℝ) * k / (restReading Q MG - famRestReadings Q M₁ MF₁ 4) - 1|
+          ≤ 1 / (23 * (k : ℝ))
+      ∧ |1280 * (Q : ℝ) * k
+            / (movReading ((Q : ℝ) * k) ((NH : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 9
+              - famMovReadings Q k N₁ NE₁ 4) - 1|
+          ≤ 1 / (11 * (k : ℝ))
+      ∧ boostD fiveDir (3 / 5) (1024 * ((Q : ℝ) * k) * 20, fivePlace ((Q : ℝ) * k) 20 0 0)
+          = (1024 * ((Q : ℝ) * k) * (20 / 2), fivePlace ((Q : ℝ) * k) (20 / 2) 0 0)
+      ∧ boostD fiveDir (3 / 5)
+            (1024 * ((Q : ℝ) * k) * (45 / 2), fivePlace ((Q : ℝ) * k) (45 / 2) 0 0)
+          = (1024 * ((Q : ℝ) * k) * (45 / 2 / 2), fivePlace ((Q : ℝ) * k) (45 / 2 / 2) 0 0))
       ∧ (∀ (μ : ℝ) (i₀ : Fin 3) {lam : ℝ} (_hlam : 0 ≤ lam) {t : ℝ} (_ht : 0 ≤ t) (q p : (Fin 3 →
           ZMod L) × (Fin 2 × Fin 2)),
     ‖(exp (t • ((-Complex.I) • latticeDiracHam (L := L) (fun i : Fin 3 => pauli 0 ⊗ₖ pauli i)
@@ -371,6 +435,7 @@ theorem operationalSpacetime_from_sigma :
     torus_family_counts_readings hk hQ hL,
     torus_two_groups_read_limiting_speed hk hQ hL,
     torus_meeting_record_stops_timer hk hQ hL,
+    torus_two_groups_read_same_pair hk hQ hL,
     torus_family_axis_cone,
     torus_family_round_cone⟩,
   torus_two_groups_family_tendsto⟩
