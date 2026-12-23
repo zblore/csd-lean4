@@ -35759,5 +35759,23 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.torus_family_round_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_round_cone
+/-- info: 'CSD.RecordLayer.stepShift_sector_eq_freeShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stepShift_sector_eq_freeShift
+/-- info: 'CSD.RecordLayer.integral_le_of_small' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.integral_le_of_small
+/-- info: 'CSD.RecordLayer.integral_le_of_small_then_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.integral_le_of_small_then_one
+/-- info: 'CSD.RecordLayer.le_integral_of_large' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_integral_of_large
+/-- info: 'CSD.RecordLayer.exists_mem_stampArrivalStarts_of_level' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_mem_stampArrivalStarts_of_level
+/-- info: 'CSD.RecordLayer.torus_meeting_record_stops_timer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_meeting_record_stops_timer
 
 end CSD.Tests.AxiomAudit

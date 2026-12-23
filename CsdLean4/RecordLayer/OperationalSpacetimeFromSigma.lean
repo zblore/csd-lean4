@@ -10,6 +10,7 @@ public import CsdLean4.RecordLayer.SixTrianglesOneFlow
 public import CsdLean4.RecordLayer.MeetingOperationalEvent
 public import CsdLean4.RecordLayer.UnifiedTorusFamilyLimit
 public import CsdLean4.RecordLayer.TwoGroupsLimitingSpeed
+public import CsdLean4.RecordLayer.TorusRecordControlledTimer
 
 /-!
 # Operational spacetime from Σ: what the torus family's flows establish
@@ -53,18 +54,24 @@ For every member `(Q, k)` of the family:
    twenty flows such that each group's two clocks on the axis of the relative motion give the
    messengers' speed between them as `1`: within `1/(38 k)` for the resting group and
    `1/(23 k)` for the moving group, at both events (`torus_two_groups_read_limiting_speed`).
-7. **N4 (the cone along an axis).** For the family's carrier (hop `2`, any rest energy), the
+7. **N2, N3 (a record that controls a later interaction, with its control).** The out clock
+   and the returning clock with a meeting pointer and a timer driven through a window of the
+   meeting pointer's angle, one energy. From open sets of starts around the two preparations
+   "the clocks meet" and "the returning clock three units aside": a record arrives at the
+   meeting pointer in the first run only, and at one common flow time the timer has counted
+   less in the first run than in the second (`torus_meeting_record_stops_timer`).
+8. **N4 (the cone along an axis).** For the family's carrier (hop `2`, any rest energy), the
    amplitude to move a coordinate from ring distance `d₀` to `d₁` in the flow time `t` is at
    most `exp(−λ (d₁ − d₀) + 4 sinh(λ) t)` for every `λ ≥ 0`: the rate `2J = 4` sites per unit
    time along each axis (`torus_family_axis_cone`).
-8. **N4 (the cone in every direction).** The same for every direction `n` with `n_i ≥ 0`,
+9. **N4 (the cone in every direction).** The same for every direction `n` with `n_i ≥ 0`,
    `Σ_i n_i² ≤ 1`: the amplitude is at most
    `exp(−λ (Σ_i n_i dist(q_i) − Σ_i n_i dist(p_i)) + 4 sinh(λ) t)`. The cone is round, of
    radius `2J t` (`torus_family_round_cone`).
 
 Along any sequence of members with `k ≥ 3` and `k → ∞`:
 
-9. **N10, N11 (agreement, limit).** There are tick counts of every run such that, for any
+10. **N10, N11 (agreement, limit).** There are tick counts of every run such that, for any
    points fitting the readings: each group's chart of each event tends to the event in the
    unit `Q k`; the boost of velocity `3/5` carries the resting group's chart points to the
    moving group's, at both events; the velocity read from the resting charts tends to `3/5`;
@@ -73,12 +80,11 @@ Along any sequence of members with `k ≥ 3` and `k → ∞`:
 
 ## What is not in the theorem, and why
 
-* **N2, N3 (a record that controls a later interaction; a record made at another place by a
-  change of preparation).** Proved, with both controls and a transmission window, on the
-  arenas of #437 (`RecordLayer/RecordTransmission.lean`,
-  `RecordLayer/RecordControlledTimer.lean`) and on the tower arenas of #445. Those are rings
-  and towers, not this family. The released term on the torus is owed (step S5).
-* **N4 (a limiting speed from the dynamics), in part.** Conjuncts 7 and 8 are the upper half:
+* **N2, N3 beyond conjunct 7.** The record there controls a timer that reads the meeting
+  pointer's angle and nothing else; a record that switches a further measurement, or releases
+  a carrier (UA-22), is proved on the rings of #437 and the towers of #445, not here. The two
+  preparations differ in where the returning clock is placed.
+* **N4 (a limiting speed from the dynamics), in part.** Conjuncts 8 and 9 are the upper half:
   one speed `2J` in every direction, as a bound on amplitudes. Conjunct 6 is a one-way speed
       between two placed and synchronised clocks of
   each group; the places are the fabric's, and the two groups read two different pairs of
@@ -88,12 +94,13 @@ Along any sequence of members with `k ≥ 3` and `k → ∞`:
 * **A region of starts that does not shrink.** Conjunct 1 holds on a set whose radius falls as
   `k⁻²`. The back-action on a clock's rate is computed for the tick clock alone
   (`RecordLayer/PerturbedClockRate.lean`), not for the triangle.
-* **One arena.** Conjuncts 1, 3, 4 and 5 are four arenas over the same lattice and carriers:
+* **One arena.** Conjuncts 1, 3, 4, 5 and 7 are five arenas over the same lattice and carriers:
   three clocks with six pointers; two clocks with a meeting pointer; thirteen clocks with
-  thirty-six pointers; and twenty flows of a messenger and a device. They are not one flow.
-* **Conjuncts 5, 6 and 9 are on the fibre where the pointer profiles vanish**, a null set.
-  Conjuncts 1, 3 and 4 are not.
-* **Points that fit are supposed in conjunct 9**: it holds for every sequence of fitting
+  thirty-six pointers; twenty flows of a messenger and a device; two clocks with a meeting
+  pointer and a timer. They are not one flow.
+* **Conjuncts 5, 6 and 10 are on the fibre where the pointer profiles vanish**, a null set.
+  Conjuncts 1, 3, 4 and 7 are not.
+* **Points that fit are supposed in conjunct 10**: it holds for every sequence of fitting
   points; that one exists for each member is not shown.
 
 ## The register of what is supplied (node N12)
@@ -101,7 +108,8 @@ Along any sequence of members with `k ≥ 3` and `k → ∞`:
 Assumed and used: UA-1 (the arena), UA-4 (preparations, arcs, windows), UA-7 (reading windows
 located in the flow time), UA-8 (the carrier's dispersion; Posit 11 stands behind it and is
 not discharged), UA-12 (the two-level clock), UA-18 (the gates, with (c′) for the meeting
-pointer). Not used: UA-2, UA-3, UA-5, UA-6, UA-10, UA-20, UA-22, UA-24; no weight or statistic
+pointer), UA-20 (the timer's window, conjunct 7). Not used: UA-2, UA-3, UA-5, UA-6, UA-10, UA-22,
+UA-24; no weight or statistic
 enters. Supplied and not read from records: the rest tick `2π/(16/Q)`; the velocity `3/5` in
 the boost comparison; the clocks' places and offsets (the fabric's, by the author's decision
 of 2026-12-09); the reading windows; the events `p`, `q`, `s` of conjunct 1, which enter only
@@ -112,9 +120,9 @@ as what the readings are compared with.
 * **An integration, not a new estimate.** Every conjunct is the cited theorem's statement
   with its hypotheses bound by `∀`; the proof applies the theorem.
 * **Not the theorem of the architecture note's §6.** Of its eight conjuncts this closes the
-  first, fourth, fifth, sixth and, in the limit and for two events, the seventh and eighth;
-  of the third (the limiting speed) it has the upper half in every direction and a speed read
-  by each group between two of its clocks. The second is absent.
+  first, the second for a timer, the fourth, fifth, sixth and, in the limit and for two events,
+  the seventh and eighth; of the third (the limiting speed) it has the upper half in every
+  direction and a speed read by each group between two of its clocks.
 
 References: `specs/operational-spacetime-architecture.md` (§1 to §7; N1 to N12, F1 to F7, S1 to
 S8); `specs/BACKLOG.md` #447, #298, #444, #445, #446; `specs/unified-record-spacetime-plan.md`
@@ -126,6 +134,7 @@ S8); `specs/BACKLOG.md` #447, #298, #444, #445, #446; `specs/unified-record-spac
 (`torus_family_counts_readings`, `torus_two_groups_family_tendsto`);
 `RecordLayer/TwoGroupsLimitingSpeed.lean` (`torus_two_groups_read_limiting_speed`,
 `torus_family_axis_cone`, `torus_family_round_cone`); `RecordLayer/TorusRoundCone.lean`;
+`RecordLayer/TorusRecordControlledTimer.lean` (`torus_meeting_record_stops_timer`);
 `specs/future-work.md`.
 -/
 
@@ -153,9 +162,10 @@ the cone of rate `2J`. Along any sequence with `k ≥ 3`, `k → ∞`: the two
 groups' charts tend to the events, the boost of velocity `3/5` carries one group's charts to
 the other's, and both read the squared interval `3072²`.
 
-Each conjunct is the statement of the theorem named in the module's header. A record that
-controls a later interaction on this family is not among them, and of the limiting speed
-(UO-32) only the parts named above. -/
+The record of the meeting of two clocks stops a timer, against the run in which they pass.
+
+Each conjunct is the statement of the theorem named in the module's header. Of the limiting
+speed (UO-32) it has only the parts named above. -/
 
 theorem operationalSpacetime_from_sigma :
     (∀ {L : ℕ} [NeZero L] {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 40 * k ^ 8 ≤ Q)
@@ -298,6 +308,22 @@ theorem operationalSpacetime_from_sigma :
           ≤ 1 / (23 * (k : ℝ))
       ∧ |2560 * (Q : ℝ) * k / (famMovReadings Q k N₂ NE₂ 4 - famMovReadings Q k N₂ NE₂ 0) - 1|
           ≤ 1 / (23 * (k : ℝ)))
+      ∧ (∀ {N : ℕ} (e : MeetIdx L ≃ Fin (N + 1)),
+    ∃ U V : Set (TriSigma N), IsOpen U ∧ IsOpen V
+      ∧ (torusTimerStart e (outBackRay hk hQ hL ![12288, 0, 0])) ∈ U
+      ∧ (torusTimerStart e (outBackRay hk hQ hL ![12288, 3, 0])) ∈ V
+      ∧ ∀ z ∈ U, ∀ z' ∈ V,
+        (torusTimerReadout L Q k e).RecordArrives (1 : Fin 3) z z'
+          (2560 * (Q : ℝ) * k - 32 / 55 * Q)
+          (2560 * (Q : ℝ) * k + 32 / 305 * Q + 16 / 1525 * Q)
+        ∧ ∃ c c' : ℕ,
+          z ∈ (torusTimerReadout L Q k e).semantics.event
+              (TickReadout.startFact (2 : Fin 3)
+                (2560 * (Q : ℝ) * k + 32 / 305 * Q + 16 / 1525 * Q) c)
+          ∧ z' ∈ (torusTimerReadout L Q k e).semantics.event
+              (TickReadout.startFact (2 : Fin 3)
+                (2560 * (Q : ℝ) * k + 32 / 305 * Q + 16 / 1525 * Q) c')
+          ∧ c < c')
       ∧ (∀ (μ : ℝ) (i₀ : Fin 3) {lam : ℝ} (_hlam : 0 ≤ lam) {t : ℝ} (_ht : 0 ≤ t) (q p : (Fin 3 →
           ZMod L) × (Fin 2 × Fin 2)),
     ‖(exp (t • ((-Complex.I) • latticeDiracHam (L := L) (fun i : Fin 3 => pauli 0 ⊗ₖ pauli i)
@@ -344,6 +370,7 @@ theorem operationalSpacetime_from_sigma :
     torus_family_six_triangles_one_flow hk hQ hL,
     torus_family_counts_readings hk hQ hL,
     torus_two_groups_read_limiting_speed hk hQ hL,
+    torus_meeting_record_stops_timer hk hQ hL,
     torus_family_axis_cone,
     torus_family_round_cone⟩,
   torus_two_groups_family_tendsto⟩
