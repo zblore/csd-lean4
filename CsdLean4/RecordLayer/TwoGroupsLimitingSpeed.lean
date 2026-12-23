@@ -6,7 +6,7 @@ Authors: Zayn Blore
 module
 
 public import CsdLean4.RecordLayer.UnifiedTorusFamilyLimit
-public import CsdLean4.RecordLayer.UniversalRecordSpeed
+public import CsdLean4.RecordLayer.TorusRoundCone
 
 /-!
 # Two groups read the messengers' speed from their counts
@@ -32,6 +32,10 @@ the difference of their readings.
   family's carrier (hop `2`, the Clifford family `cliffordThree`): along each axis the
   amplitude to move a coordinate from ring distance `d₀` to `d₁` is at most
   `exp(−λ (d₁ − d₀) + 4 sinh(λ) t)`, so the rate is `2J = 4` sites per unit of flow time;
+* ★★★ `torus_family_round_cone` — the same in every direction: for every `n` with `n_i ≥ 0`
+  and `Σ_i n_i² ≤ 1`, the amplitude is at most
+  `exp(−λ (Σ_i n_i dist(q_i) − Σ_i n_i dist(p_i)) + 4 sinh(λ) t)`
+  (`RecordLayer/TorusRoundCone.lean`);
 * ★★★ `torus_two_groups_read_limiting_speed` — **both groups read the speed `1`, at both
   events.** For every member `(Q, k)` of the family, `k ≥ 1`, there are tick counts of the twenty
   flows whose readings give: for the resting group, at each event,
@@ -48,7 +52,7 @@ the difference of their readings.
   one-way speed between two placed and synchronised clocks, not a speed from records alone.
 * **The speed `1` is `2J`.** The unit of the places is the messengers' speed; on the lattice
   the messengers move within `148/(10⁷ k²)` of `2J` (`abs_groupVelD_fam_sub_le`), which is the
-  rate of the cone along an axis (`norm_torus_propagator_apply_le_axis`).
+  rate of the cone in every direction (`torus_family_round_cone`).
 * **The two groups read two different pairs of receptions**, of messengers sent along the
   same axis from the same event. No single pair of events is read by both groups.
 * **Along the axis of the relative motion only.** The other three messengers of each group
@@ -179,6 +183,22 @@ theorem torus_family_axis_cone {L : ℕ} [NeZero L] (μ : ℝ) (i₀ : Fin 3) {l
       ≤ Real.exp (-lam * (ringDist0 L (q.1 i₀) - ringDist0 L (p.1 i₀))
           + 4 * Real.sinh lam * t) := by
   have h := norm_torus_propagator_apply_le_axis (L := L) cliffordThree 2 μ i₀ hlam ht q p
+  rwa [abs_of_pos (by norm_num : (0 : ℝ) < 2), show (2 : ℝ) * 2 = 4 by norm_num] at h
+
+/-- ★★★ **The cone of the family's carrier in every direction.** The lattice Dirac field of the
+torus family (hop `2`, any rest energy): for every `n` with `n_i ≥ 0` and `Σ_i n_i² ≤ 1`,
+`λ ≥ 0` and `t ≥ 0`, the amplitude between two indices is at most
+`exp(−λ (Σ_i n_i dist(q_i) − Σ_i n_i dist(p_i)) + 4 sinh(λ) t)`. -/
+theorem torus_family_round_cone {L : ℕ} [NeZero L] (μ : ℝ) {n : Fin 3 → ℝ}
+    (hn : ∀ i, 0 ≤ n i) (hn1 : ∑ i, n i ^ 2 ≤ 1) {lam : ℝ} (hlam : 0 ≤ lam) {t : ℝ}
+    (ht : 0 ≤ t) (q p : (Fin 3 → ZMod L) × (Fin 2 × Fin 2)) :
+    ‖(exp (t • ((-Complex.I) • latticeDiracHam (L := L) (fun i : Fin 3 => pauli 0 ⊗ₖ pauli i)
+          (pauli 2 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) 2 μ)) :
+        Matrix ((Fin 3 → ZMod L) × (Fin 2 × Fin 2)) ((Fin 3 → ZMod L) × (Fin 2 × Fin 2)) ℂ)
+          q p‖
+      ≤ Real.exp (-lam * (coordWeight L n q.1 - coordWeight L n p.1)
+          + 4 * Real.sinh lam * t) := by
+  have h := norm_torus_propagator_apply_le_dir (L := L) cliffordThree 2 μ hn hn1 hlam ht q p
   rwa [abs_of_pos (by norm_num : (0 : ℝ) < 2), show (2 : ℝ) * 2 = 4 by norm_num] at h
 
 end CSD.RecordLayer

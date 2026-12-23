@@ -35702,5 +35702,62 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.torus_family_axis_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_axis_cone
+/-- info: 'CSD.RecordLayer.norm_sum_sq_le_of_anticomm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_sum_sq_le_of_anticomm
+/-- info: 'CSD.RecordLayer.shiftM_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.shiftM_mul
+/-- info: 'CSD.RecordLayer.shiftM_mul_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.shiftM_mul_diagonal
+/-- info: 'CSD.RecordLayer.diag_shift_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diag_shift_mul
+/-- info: 'CSD.RecordLayer.diag_shift_comm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diag_shift_comm
+/-- info: 'CSD.RecordLayer.axisC_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.axisC_shift
+/-- info: 'CSD.RecordLayer.axisB_comm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.axisB_comm
+/-- info: 'CSD.RecordLayer.diag_mul_hopV_eq_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diag_mul_hopV_eq_kronecker
+/-- info: 'CSD.RecordLayer.torus_weighted_symm_eq_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_weighted_symm_eq_kronecker
+/-- info: 'CSD.RecordLayer.norm_axisB_kronecker_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_axisB_kronecker_le
+/-- info: 'CSD.RecordLayer.norm_torus_weighted_symm_le_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_torus_weighted_symm_le_sqrt
+/-- info: 'CSD.RecordLayer.norm_weighted_torus_propagator_le_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_weighted_torus_propagator_le_sqrt
+/-- info: 'CSD.RecordLayer.sinh_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sinh_mul_le
+/-- info: 'CSD.RecordLayer.coordWeight_add_single' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coordWeight_add_single
+/-- info: 'CSD.RecordLayer.axisLip_coordWeight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.axisLip_coordWeight
+/-- info: 'CSD.RecordLayer.stepV_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stepV_eq
+/-- info: 'CSD.RecordLayer.axisSep_coordWeight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.axisSep_coordWeight
+/-- info: 'CSD.RecordLayer.norm_torus_propagator_apply_le_dir' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_torus_propagator_apply_le_dir
+/-- info: 'CSD.RecordLayer.torus_family_round_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_round_cone
 
 end CSD.Tests.AxiomAudit

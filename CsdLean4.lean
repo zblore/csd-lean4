@@ -787,6 +787,7 @@ public import CsdLean4.RecordLayer.UniversalRecordSpeed
 public import CsdLean4.RecordLayer.MasslessArrivalWindow
 public import CsdLean4.RecordLayer.ObserverSpeedAgreement
 public import CsdLean4.RecordLayer.TwoGroupsLimitingSpeed
+public import CsdLean4.RecordLayer.TorusRoundCone
 public import CsdLean4.RecordLayer.HyperbolicNorm
 public import CsdLean4.RecordLayer.HyperbolicNormModels
 public import CsdLean4.RecordLayer.ProperTimeSeparation

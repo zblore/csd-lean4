@@ -43,15 +43,12 @@ the carrier of the torus family of the architecture note.
 * **Each coordinate obeys the chain's cone.** By the axis statement, for every axis the
   amplitude to move the coordinate by `d` sites is at most `exp(−λ d + 2|J| sinh(λ) t)`. So the
   amplitudes are small outside the cube `max_i |x_i| ≤ 2|J| t`.
-* **The bound depends on the direction.** In the Euclidean length the cube allows the speed
-  `2|J|` along an axis and `√d · 2|J|` along the diagonal. With a weight that grows along all
-  axes at once the rate is `2|J| d sinh(λ)`: nothing better than the cube comes out of this
-  argument.
-* **Whether the cube is attained off the axes is not settled here.** The band's group
-  velocity has every component at most `2|J|` in size; that it stays below `√d · 2|J|` along
-  the diagonal is the anisotropy of `CV/DiracAnisotropy.lean`, and no propagation bound with a
-  round cone is proved. So "one limiting speed in all directions" is **not** established on the
-  torus: the upper bound is `2|J|` along the axes only.
+* **Adding the axes' rates gives the cube, which is not the best bound.** With a weight that
+  grows along all axes at once the sum of rates is `2|J| d sinh(λ)`. For a weight that is a sum
+  of functions of the single coordinates the axes' terms anticommute and the rates add in
+  squares: that is `RecordLayer/TorusRoundCone.lean`, where the cone is round, of radius
+  `2|J| t` in the Euclidean length. (The first form of this module said that nothing rounder
+  came out of the argument; that was wrong.)
 
 ## Exact scope
 
