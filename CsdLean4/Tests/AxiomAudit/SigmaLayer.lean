@@ -35402,5 +35402,68 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.narrowMeeting_record_stops_timer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.narrowMeeting_record_stops_timer
+/-- info: 'CSD.RecordLayer.backActedRate_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.backActedRate_sq
+/-- info: 'CSD.RecordLayer.backActedRate_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.backActedRate_pos
+/-- info: 'CSD.RecordLayer.le_backActedRate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_backActedRate
+/-- info: 'CSD.RecordLayer.backActedRate_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.backActedRate_sub_le
+/-- info: 'CSD.RecordLayer.le_backActedRate_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_backActedRate_sub
+/-- info: 'CSD.RecordLayer.tickM_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tickM_mul_self
+/-- info: 'CSD.RecordLayer.tickClock_add_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tickClock_add_eq
+/-- info: 'CSD.RecordLayer.tickS_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tickS_mul_self
+/-- info: 'CSD.RecordLayer.tickClock_add_eq'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tickClock_add_eq'
+/-- info: 'CSD.RecordLayer.tickClock_add_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tickClock_add_isHermitian
+/-- info: 'CSD.RecordLayer.idxFreeU_tickClock_add_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idxFreeU_tickClock_add_val
+/-- info: 'CSD.RecordLayer.inner_tickClockY_re' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.inner_tickClockY_re
+/-- info: 'CSD.RecordLayer.idxFreeU_tickClock_add_vec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idxFreeU_tickClock_add_vec
+/-- info: 'CSD.RecordLayer.arenaObs_tickClockY_perturbed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_tickClockY_perturbed
+/-- info: 'CSD.RecordLayer.freeShift_tickClock_perturbed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_tickClock_perturbed
+/-- info: 'CSD.RecordLayer.freeShift_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_congr
+/-- info: 'CSD.RecordLayer.perturbed_clock_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.perturbed_clock_count
+/-- info: 'CSD.RecordLayer.perturbed_reading_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.perturbed_reading_bounds
+/-- info: 'CSD.RecordLayer.fibreH6_tickClock' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fibreH6_tickClock
+/-- info: 'CSD.RecordLayer.tickSix_pointer_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tickSix_pointer_reading
+/-- info: 'CSD.RecordLayer.tickClock_six_pointers_uniform' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tickClock_six_pointers_uniform
 
 end CSD.Tests.AxiomAudit

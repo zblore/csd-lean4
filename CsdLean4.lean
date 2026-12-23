@@ -778,6 +778,7 @@ public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival
 public import CsdLean4.RecordLayer.RecordTransmission
 public import CsdLean4.RecordLayer.RecordControlledTimer
+public import CsdLean4.RecordLayer.PerturbedClockRate
 public import CsdLean4.RecordLayer.HyperbolicNorm
 public import CsdLean4.RecordLayer.HyperbolicNormModels
 public import CsdLean4.RecordLayer.ProperTimeSeparation
