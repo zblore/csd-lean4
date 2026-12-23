@@ -35273,5 +35273,101 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.conserving_detector_reads_other_weight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.conserving_detector_reads_other_weight
+/-- info: 'CSD.RecordLayer.StableRecord.crossed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.StableRecord.crossed
+/-- info: 'CSD.RecordLayer.Crossed.displaced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.Crossed.displaced
+/-- info: 'CSD.RecordLayer.ExpectationChanged.disturbed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ExpectationChanged.disturbed
+/-- info: 'CSD.RecordLayer.disturbed_iff_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.disturbed_iff_of_injective
+/-- info: 'CSD.RecordLayer.abs_displacement_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_displacement_sub_le
+/-- info: 'CSD.RecordLayer.exists_expectationChanged_of_displaced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_expectationChanged_of_displaced
+/-- info: 'CSD.RecordLayer.le_abs_gated_response' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_abs_gated_response
+/-- info: 'CSD.RecordLayer.exists_disturbed_not_expectationChanged' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_disturbed_not_expectationChanged
+/-- info: 'CSD.RecordLayer.exists_displaced_not_crossed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_displaced_not_crossed
+/-- info: 'CSD.RecordLayer.exists_crossed_not_stable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_crossed_not_stable
+/-- info: 'CSD.RecordLayer.bddBelow_detectSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bddBelow_detectSet
+/-- info: 'CSD.RecordLayer.detectTime_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.detectTime_nonneg
+/-- info: 'CSD.RecordLayer.detectTime_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.detectTime_le
+/-- info: 'CSD.RecordLayer.le_detectTime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_detectTime
+/-- info: 'CSD.RecordLayer.detectTime_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.detectTime_mono
+/-- info: 'CSD.RecordLayer.detectTime_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.detectTime_mem
+/-- info: 'CSD.RecordLayer.abs_detectTime_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_detectTime_eq
+/-- info: 'CSD.RecordLayer.detectTime_le_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.detectTime_le_of_margin
+/-- info: 'CSD.RecordLayer.le_detectTime_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_detectTime_of_margin
+/-- info: 'CSD.RecordLayer.detectTime_mem_Icc_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.detectTime_mem_Icc_of_margin
+/-- info: 'CSD.RecordLayer.tendsto_detectTime_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_detectTime_zero
+/-- info: 'CSD.RecordLayer.le_detectTime_kickResponse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_detectTime_kickResponse
+/-- info: 'CSD.RecordLayer.disjoint_growIter_zero_pred' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.disjoint_growIter_zero_pred
+/-- info: 'CSD.RecordLayer.detectTime_arrival_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.detectTime_arrival_mem_Icc
+/-- info: 'CSD.RecordLayer.tendsto_detectTime_arrival_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_detectTime_arrival_zero
+/-- info: 'CSD.RecordLayer.IsTickCount.zero_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsTickCount.zero_of_le
+/-- info: 'CSD.RecordLayer.IsTickCount.not_zero_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsTickCount.not_zero_of_ge
+/-- info: 'CSD.RecordLayer.recordDiffTime_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.recordDiffTime_mem_Icc
+/-- info: 'CSD.RecordLayer.TickReadout.recordArrives_of_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.TickReadout.recordArrives_of_facts
+/-- info: 'CSD.RecordLayer.transmission_times' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.transmission_times
+/-- info: 'CSD.RecordLayer.narrowMeeting_record_transmission' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.narrowMeeting_record_transmission
+/-- info: 'CSD.RecordLayer.meeting_record_both_controls' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.meeting_record_both_controls
 
 end CSD.Tests.AxiomAudit
