@@ -1092,6 +1092,8 @@ isSymplectic"
 #   through IsSymplectic.preservesForm_hamiltonianFlow (the flow preserves the form on tangent
 #   vectors, Mathlib/Geometry/Manifold/HamiltonianFlowSymplectic.lean) — EARNED; they exclude a
 #   reset for every carrier only, in the product form of FreshPointerPrice.lean.
+#   #445 RecordLayer/GainDetector.lean (RS4): schrodingerHamiltonian_gainB evaluates the function
+#   schrodingerHamiltonian (= -2<.>) of -c/2 - (g/2)P as c + g<P>; the word names that function.
 DECLARED_VOCAB_THEOREMS="arenaLiouville_cylinder
 hamiltonianFlow_stepEnergy_of_lift_eq_zero
 schrodingerHamiltonian_swapRead_orbit
@@ -1369,7 +1371,8 @@ schrodingerHamiltonian_edgeB
 snd_mfderiv_hamiltonianVectorField_edgeEnergy
 no_fresh_reset_hamiltonianFlow
 no_fresh_reset_hamiltonianFlow_comp
-no_fresh_reset_hamiltonianFlow_threeQubit"
+no_fresh_reset_hamiltonianFlow_threeQubit
+schrodingerHamiltonian_gainB"
 
 OPEN_SCOPE_PHRASES='remains open|recorded extension|not claimed here'
 

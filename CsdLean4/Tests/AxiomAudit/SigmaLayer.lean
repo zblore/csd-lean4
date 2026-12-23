@@ -35147,4 +35147,131 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.no_fresh_reset_hamiltonianFlow_threeQubit
 
+/-- info: 'CSD.RecordLayer.clamp01_of_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clamp01_of_nonpos
+/-- info: 'CSD.RecordLayer.clamp01_of_one_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clamp01_of_one_le
+/-- info: 'CSD.RecordLayer.clamp01_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clamp01_of_mem
+/-- info: 'CSD.RecordLayer.clamp01_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clamp01_nonneg
+/-- info: 'CSD.RecordLayer.clamp01_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clamp01_le_one
+/-- info: 'CSD.RecordLayer.clamp01_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clamp01_eq_zero_iff
+/-- info: 'CSD.RecordLayer.clamp01_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clamp01_eq_one_iff
+/-- info: 'CSD.RecordLayer.abs_clamp01_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_clamp01_sub_le
+/-- info: 'CSD.RecordLayer.isProbabilityMeasure_intervalLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isProbabilityMeasure_intervalLaw
+/-- info: 'CSD.RecordLayer.intervalLaw_real_Ioi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.intervalLaw_real_Ioi
+/-- info: 'CSD.RecordLayer.yesWeight_intervalLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.yesWeight_intervalLaw
+/-- info: 'CSD.RecordLayer.yesWeight_matched' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.yesWeight_matched
+/-- info: 'CSD.RecordLayer.matched_iff_calibrated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.matched_iff_calibrated
+/-- info: 'CSD.RecordLayer.yesWeight_eq_iff_intervalLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.yesWeight_eq_iff_intervalLaw
+/-- info: 'CSD.RecordLayer.measureReal_ofReal_smul_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measureReal_ofReal_smul_add
+/-- info: 'CSD.RecordLayer.isProbabilityMeasure_twoStepLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isProbabilityMeasure_twoStepLaw
+/-- info: 'CSD.RecordLayer.yesWeight_twoStepLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.yesWeight_twoStepLaw
+/-- info: 'CSD.RecordLayer.exists_calibrated_not_born' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_calibrated_not_born
+/-- info: 'CSD.RecordLayer.abs_yesWeight_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_yesWeight_sub_le
+/-- info: 'CSD.RecordLayer.yesWeight_after_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.yesWeight_after_yes
+/-- info: 'CSD.RecordLayer.yesWeight_after_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.yesWeight_after_no
+/-- info: 'CSD.RecordLayer.yesWeight_after_record_avg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.yesWeight_after_record_avg
+/-- info: 'CSD.RecordLayer.mul_coupledMatrix_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mul_coupledMatrix_self
+/-- info: 'CSD.RecordLayer.coupledAccum_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coupledAccum_self
+/-- info: 'CSD.RecordLayer.detectorFlow_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.detectorFlow_apply
+/-- info: 'CSD.RecordLayer.detectorFlow_snd_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.detectorFlow_snd_fst
+/-- info: 'CSD.RecordLayer.binaryFlow_eq_detectorFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryFlow_eq_detectorFlow
+/-- info: 'CSD.RecordLayer.detectorYes_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.detectorYes_congr
+/-- info: 'CSD.RecordLayer.prod_detectorYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prod_detectorYes
+/-- info: 'CSD.RecordLayer.volume_detectorYes_haar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_detectorYes_haar
+/-- info: 'CSD.RecordLayer.gainB_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gainB_isHermitian
+/-- info: 'CSD.RecordLayer.schrodingerHamiltonian_gainB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.schrodingerHamiltonian_gainB
+/-- info: 'CSD.RecordLayer.binaryB_eq_gainB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.binaryB_eq_gainB
+/-- info: 'CSD.RecordLayer.real_detectorYes_gain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.real_detectorYes_gain
+/-- info: 'CSD.RecordLayer.gainDetector_exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gainDetector_exact_iff
+/-- info: 'CSD.RecordLayer.intervalLaw_compl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.intervalLaw_compl
+/-- info: 'CSD.RecordLayer.gainDetector_calibrated_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gainDetector_calibrated_iff
+/-- info: 'CSD.RecordLayer.exists_expectation_sysYes_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_expectation_sysYes_eq
+/-- info: 'Mixing.tendsto_cond_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Mixing.tendsto_cond_ratio
+/-- info: 'CSD.RecordLayer.tendsto_share_after_cat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_share_after_cat
+/-- info: 'CSD.RecordLayer.real_detectorYes_matched' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.real_detectorYes_matched
+/-- info: 'CSD.RecordLayer.conserving_detector_reads_other_weight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.conserving_detector_reads_other_weight
+
 end CSD.Tests.AxiomAudit

@@ -957,6 +957,18 @@ what would discharge or constrain it.
   another gain, time or density the same computation gives another function of `p`. The result is
   a property of the calibration and derives no weight from the arena: Posit 1 and UO-20 are
   unchanged. No record persistence, conditional update or repeat is shown.
+* **Reduced, not derived (RS4, 2026-12-23).** `RecordLayer/PointerCalibration.lean`,
+  `RecordLayer/GainDetector.lean`, `RecordLayer/ReadyLawFromMixing.lean`. In the family with any
+  gain, background, slope, time, ready law and readout interval, the four matched choices come
+  down to two equations, `s T g = L` and `j − s T c = u₀ + L`, and these follow from three
+  calibrations against preparations once the first angle is uniform on the ready interval
+  (`gainDetector_calibrated_iff`). The uniform law is necessary for the exact weight
+  (`gainDetector_exact_iff`), is not given by the calibrations (`exists_calibrated_not_born`)
+  and is not given by mixing of the pointer over its circle (`volume_detectorYes_haar`); mixing
+  together with an earlier record that the pointer is ready gives it in the limit
+  (`tendsto_share_after_cat`). What stays assumed: the coupling is through `P` itself, and the
+  law of the pointer is the volume of its ready cell. UA-24 stays an assumption; Posit 1 is
+  unchanged.
 
 ## 4. Register 2 — derived properties
 
