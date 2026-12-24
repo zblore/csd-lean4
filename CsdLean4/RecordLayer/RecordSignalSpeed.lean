@@ -48,7 +48,12 @@ events needs more:
   ★★ `accelRecord_interval` — **the accelerated observer's chart**: its radar time `τ` and
   radar distance `ρ` of an event of its wedge satisfy `t = e^ρ sinh τ`, `x = e^ρ cosh τ`; two
   events with one chart are one event; and `x² − t² = e^{2ρ}`, so its chart shows the flat
-  geometry times a factor that depends on the distance.
+  geometry times a factor that depends on the distance;
+* ★★ `medium_speed_bound` — **from the test to the speed**: if the square of the tick ratio read
+  for two clocks of one construction is within `η` of `1`, then `1/u²` is within `η/v²` of `1`;
+* `accelRecordOf`, ★★★ `accel_related`, `accel_velocity_and_ticks` — **two uniformly accelerated
+  observers of one wedge** have logs related by the one scale `1/g` on both counts: between
+  them the reconstruction applies, with velocity read `0` and tick ratio read `1/g`.
 
 ## Exact scope
 
@@ -59,8 +64,9 @@ events needs more:
 * **Nothing is said about which carrier of an arena is at the limiting speed**; that is UO-32
   on the arenas (`RecordLayer/TwoGroupsLimitingSpeed.lean`).
 * **One accelerated observer**, of unit acceleration, and the events of its wedge. Its chart
-  is compared with the latent coordinates; no second accelerated observer and no transformation
-  between two such charts is treated.
+  is compared with the latent coordinates. A second accelerated observer of the same wedge is
+  related to it by one rescaling (`accel_related`); observers of different wedges, and motion
+  that is not uniformly accelerated, are not treated.
 
 References: `specs/BACKLOG.md` #447 (RS8); `specs/unified-record-spacetime-plan.md` (UO-28, UO-32,
 §9.7); `RecordLayer/RecordCoordinateReconstruction.lean` (`relVelocity`, `tickRatio`,
@@ -316,6 +322,77 @@ theorem accelRecord_interval {t x : ℝ} (hU : t - x < 0) (hW : 0 < t + x) :
     ring
   rw [e, Real.exp_add, Real.exp_log hW, Real.exp_log (by linarith)]
   ring
+
+/-! ### From the unit test to the signal's speed; two accelerated observers -/
+
+/-- ★★ **A bound on the signal's speed from the test of the unit.** If, for two clocks of one
+construction with relative velocity `v ≠ 0`, the square of the tick ratio read is within `η` of
+`1`, then `1/u²` is within `η / v²` of `1`. -/
+theorem medium_speed_bound {u v η : ℝ} (hu : 0 < u) (hvu : |v| < u) (hv0 : v ≠ 0)
+    (h : |(1 - v ^ 2) / ((1 - v / u) * (1 + v / u)) - 1| ≤ η) : |1 / u ^ 2 - 1| ≤ η / v ^ 2 := by
+  have hq : |v / u| < 1 := by
+    rw [abs_div, abs_of_pos hu, div_lt_one hu]
+    exact hvu
+  have hq' := abs_lt.1 hq
+  have hden : 0 < (1 - v / u) * (1 + v / u) := mul_pos (by linarith) (by linarith)
+  have hden1 : (1 - v / u) * (1 + v / u) ≤ 1 := by nlinarith [sq_nonneg (v / u)]
+  have hv2 : 0 < v ^ 2 := by positivity
+  have e : (1 - v ^ 2) / ((1 - v / u) * (1 + v / u)) - 1
+      = v ^ 2 * (1 / u ^ 2 - 1) / ((1 - v / u) * (1 + v / u)) := by
+    have hd2 : (1 - v / u) * (1 + v / u) = 1 - v ^ 2 / u ^ 2 := by
+      field_simp
+      ring
+    rw [div_sub_one hden.ne']
+    congr 1
+    rw [hd2]
+    ring
+  rw [e, abs_div, abs_of_pos hden, abs_mul, abs_of_pos hv2, div_le_iff₀ hden] at h
+  rw [le_div_iff₀ hv2]
+  have hη : 0 ≤ η := by
+    by_contra hneg
+    have : 0 ≤ v ^ 2 * |1 / u ^ 2 - 1| := by positivity
+    nlinarith
+  nlinarith [abs_nonneg (1 / u ^ 2 - 1)]
+
+/-- The record held by the observer of uniform acceleration `g` in the same wedge: its proper
+times at which its line `(sinh(g s)/g, cosh(g s)/g)` meets the two signals. -/
+def accelRecordOf (g : ℝ) (n : ℝ × ℝ) : RadarRecord :=
+  ⟨-Real.log (-(g * n.1)) / g, Real.log (g * n.2) / g, true⟩
+
+/-- ★ Where the line of acceleration `g` meets the two signals: its signal coordinates at the
+proper time `s` are `−e^{−g s}/g` and `e^{g s}/g`. -/
+theorem accelPointOf_null {g : ℝ} (s : ℝ) :
+    (Real.sinh (g * s) / g - Real.cosh (g * s) / g, Real.sinh (g * s) / g + Real.cosh (g * s) / g)
+      = (-Real.exp (-(g * s)) / g, Real.exp (g * s) / g) := by
+  refine Prod.ext ?_ ?_
+  · show Real.sinh (g * s) / g - Real.cosh (g * s) / g = -Real.exp (-(g * s)) / g
+    rw [← Real.cosh_sub_sinh]
+    ring
+  · show Real.sinh (g * s) / g + Real.cosh (g * s) / g = Real.exp (g * s) / g
+    rw [← Real.cosh_add_sinh]
+    ring
+
+/-- ★★★ **Two uniformly accelerated observers of one wedge have one transformation.** Their logs
+are related by the same scale `1/g` on both counts and two shifts. So between them the
+reconstruction of `RecordLayer/SharedObserverGeometry.lean` applies: the velocity read is `0`
+and the tick ratio read is `1/g`, the ratio of their clock rates. -/
+theorem accel_related {g : ℝ} (hg : 0 < g) {n : ℝ × ℝ} (hU : n.1 < 0) (hW : 0 < n.2) :
+    (accelRecordOf g n).null
+      = nullMap (1 / g) (1 / g) (-Real.log g / g) (Real.log g / g) (accelRecord n).null := by
+  show (-Real.log (-(g * n.1)) / g, Real.log (g * n.2) / g)
+    = (1 / g * -Real.log (-n.1) + -Real.log g / g, 1 / g * Real.log n.2 + Real.log g / g)
+  have e1 : Real.log (-(g * n.1)) = Real.log g + Real.log (-n.1) := by
+    rw [show -(g * n.1) = g * -n.1 by ring, Real.log_mul hg.ne' (by linarith)]
+  have e2 : Real.log (g * n.2) = Real.log g + Real.log n.2 := Real.log_mul hg.ne' hW.ne'
+  rw [e1, e2, Prod.mk.injEq]
+  constructor <;> ring
+
+theorem accel_velocity_and_ticks {g : ℝ} (hg : 0 < g) :
+    relVelocity (1 / g) (1 / g) = 0 ∧ tickRatio (1 / g) (1 / g) = 1 / g := by
+  constructor
+  · simp [relVelocity]
+  · unfold tickRatio
+    exact Real.sqrt_mul_self (by positivity)
 
 end CSD.RecordLayer
 

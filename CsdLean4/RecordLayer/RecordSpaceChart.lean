@@ -53,7 +53,12 @@ apparatus (`SpaceRecord`). The space `E` of directions is any real inner product
 * `mirrorAt`, `minkowskiInner_mirrorLin`, ★★★ `ChartsRelated.mirror_fits` — **events whose
   places lie in one hyperplane do not fix the transformation**: the mirror in that hyperplane
   keeps the interval and those events, and changes every event off it. In `d` dimensions of
-  space any `d` places lie in a hyperplane.
+  space any `d` places lie in a hyperplane;
+* ★★★ `eq_id_or_mirrorLin` — **and the mirror is the only freedom**: a map that keeps the
+  interval and fixes every vector whose place is orthogonal to `m` is the identity or the
+  mirror;
+* ★★ `ChartsRelated.comp_symmetry` — a symmetry of the configuration that permutes the events
+  gives a second matching.
 
 ## Exact scope
 
@@ -65,11 +70,13 @@ apparatus (`SpaceRecord`). The space `E` of directions is any real inner product
 * **The identity of the events needs the keys to differ.** In `1 + 1` the ranks of the counts
   give the identity (`RecordLayer/RecordEventIdentity.lean`); in more dimensions the order of
   an observer's outgoing counts is not the same for two observers, and the identity is read
-  from the intervals (`ChartsRelated.apply_eq_iff_intervalKey`). Two events with one key, as in
-  a configuration with a symmetry, are not told apart.
+  from the intervals (`ChartsRelated.apply_eq_iff_intervalKey`). Two events exchanged by a
+  symmetry of the configuration cannot be told apart by any records
+  (`ChartsRelated.comp_symmetry`).
 * **How many events fix the transformation.** `d + 2` events in general position do
-  (`ChartsRelated.predict`). `d` events never do (`ChartsRelated.mirror_fits`). Whether `d + 1`
-  do, up to the mirror in their hyperplane, is not settled here.
+  (`ChartsRelated.predict`). `d` events never do (`ChartsRelated.mirror_fits`). Events that span
+  a hyperplane containing the direction of time fix it up to the mirror in that hyperplane
+  (`eq_id_or_mirrorLin`); a hyperplane in any other position is not treated.
 * **The second observer's apparatus is taken parallel to the first's.** A rotation between the
   two is a further affine map and changes nothing in `ChartsRelated.predict`; it is not put in
   the comparison.
@@ -409,6 +416,86 @@ theorem ChartsRelated.mirror_fits {ι ι' : Type*} {F : (ℝ × E) →ᵃ[ℝ] (
     rcases smul_eq_zero.1 e3 with h0 | h0
     · exact hj (by linarith)
     · exact hm h0
+
+/-! ### What `d + 1` events leave open, and events that cannot be told apart -/
+
+/-- ★★★ **Events that span a hyperplane fix the transformation up to the mirror in it.** A
+linear map of `ℝ × E` that keeps the interval and fixes every vector whose place is orthogonal
+to the unit vector `m` is the identity or the mirror. So two transformations that agree on
+events spanning such a hyperplane agree, or differ by its mirror, and one further event off the
+hyperplane decides. -/
+theorem eq_id_or_mirrorLin {m : E} (hm : ‖m‖ = 1) (K : (ℝ × E) →ₗ[ℝ] (ℝ × E))
+    (hfix : ∀ h : ℝ × E, ⟪m, h.2⟫ = 0 → K h = h)
+    (hform : ∀ e f, minkowskiInner (K e) (K f) = minkowskiInner e f) :
+    K = LinearMap.id ∨ K = mirrorLin m := by
+  have hmm : ⟪m, m⟫ = 1 := by rw [real_inner_self_eq_norm_sq, hm, one_pow]
+  obtain ⟨y, hy⟩ : ∃ y : ℝ × E, y = K ((0 : ℝ), m) := ⟨_, rfl⟩
+  -- the time part of the image of the normal vanishes
+  have hs : y.1 = 0 := by
+    have h1 := hform ((0 : ℝ), m) ((1 : ℝ), (0 : E))
+    rw [hfix ((1 : ℝ), (0 : E)) (by simp), ← hy] at h1
+    simpa [minkowskiInner] using h1
+  -- its place is along `m`
+  have hx0 : ⟪m, y.2 - ⟪m, y.2⟫ • m⟫ = 0 := by
+    rw [inner_sub_right, real_inner_smul_right, hmm]
+    ring
+  have hyx : ⟪y.2, y.2 - ⟪m, y.2⟫ • m⟫ = 0 := by
+    have h1 := hform ((0 : ℝ), m) ((0 : ℝ), y.2 - ⟪m, y.2⟫ • m)
+    rw [hfix ((0 : ℝ), y.2 - ⟪m, y.2⟫ • m) hx0, ← hy] at h1
+    simp only [minkowskiInner, mul_zero, zero_sub, neg_inj] at h1
+    rw [h1, hx0]
+  have hxx : y.2 - ⟪m, y.2⟫ • m = 0 := by
+    have : ⟪y.2 - ⟪m, y.2⟫ • m, y.2 - ⟪m, y.2⟫ • m⟫ = 0 := by
+      rw [inner_sub_left, real_inner_smul_left, hyx, hx0]
+      ring
+    exact inner_self_eq_zero.1 this
+  have hy2 : y.2 = ⟪m, y.2⟫ • m := sub_eq_zero.1 hxx
+  -- and the coefficient is `±1`
+  have hc : ⟪m, y.2⟫ ^ 2 = 1 := by
+    have h1 := hform ((0 : ℝ), m) ((0 : ℝ), m)
+    rw [← hy] at h1
+    simp only [minkowskiInner, hs, mul_zero, zero_sub, neg_inj, hmm] at h1
+    rw [hy2, real_inner_smul_left, real_inner_smul_right, hmm] at h1
+    nlinarith
+  -- every vector is one fixed vector plus a multiple of the normal
+  have hdec : ∀ e : ℝ × E, K e = (e.1, e.2 - ⟪m, e.2⟫ • m) + ⟪m, e.2⟫ • y := fun e => by
+    have e1 : e = (e.1, e.2 - ⟪m, e.2⟫ • m) + ⟪m, e.2⟫ • ((0 : ℝ), m) := by
+      refine Prod.ext ?_ ?_
+      · simp
+      · simp
+    have hfx : ⟪m, e.2 - ⟪m, e.2⟫ • m⟫ = 0 := by
+      rw [inner_sub_right, real_inner_smul_right, hmm]
+      ring
+    conv_lhs => rw [e1]
+    rw [map_add, map_smul, hfix (e.1, e.2 - ⟪m, e.2⟫ • m) hfx, ← hy]
+  have hy' : y = ((0 : ℝ), ⟪m, y.2⟫ • m) := Prod.ext hs hy2
+  rcases mul_self_eq_one_iff.1 (show ⟪m, y.2⟫ * ⟪m, y.2⟫ = 1 by nlinarith) with h1 | h1
+  · left
+    refine LinearMap.ext fun e => ?_
+    rw [hdec e, hy', h1, one_smul]
+    refine Prod.ext ?_ ?_
+    · simp
+    · simp
+  · right
+    refine LinearMap.ext fun e => ?_
+    rw [hdec e, hy', h1, mirrorLin_apply]
+    refine Prod.ext ?_ ?_
+    · simp
+    · show e.2 - ⟪m, e.2⟫ • m + ⟪m, e.2⟫ • ((-1 : ℝ) • m) = e.2 - (2 * ⟪m, e.2⟫) • m
+      rw [smul_smul, two_mul, add_smul]
+      simp only [mul_neg, mul_one, neg_smul]
+      abel
+
+/-- ★★ **A symmetry of the configuration makes two matchings.** If an affine map carries the
+first observer's chart of every event to its chart of another event, by the permutation `π`,
+then the transformation after that map relates the logs through the other matching. The
+records cannot tell the events of an orbit of `π` apart. -/
+theorem ChartsRelated.comp_symmetry {ι ι' : Type*} {F M : (ℝ × E) →ᵃ[ℝ] (ℝ × E)}
+    {L : ι → SpaceRecord E} {L' : ι' → SpaceRecord E} {σ : ι ≃ ι'}
+    (h : ChartsRelated F L L' σ) (π : ι ≃ ι) (hM : ∀ i, (L (π i)).chart = M (L i).chart) :
+    ChartsRelated (F.comp M) L L' (π.trans σ) := fun i => by
+  show (L' (σ (π i))).chart = F (M (L i).chart)
+  rw [h (π i), hM i]
 
 end CSD.RecordLayer
 
