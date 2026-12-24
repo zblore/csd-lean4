@@ -796,6 +796,7 @@ public import CsdLean4.RecordLayer.TorusOneArenaRecord
 public import CsdLean4.RecordLayer.TorusReceptionHistory
 public import CsdLean4.RecordLayer.TorusOneArenaOpenStarts
 public import CsdLean4.RecordLayer.TorusOneArenaLimit
+public import CsdLean4.RecordLayer.TorusRecordStopsClock
 public import CsdLean4.RecordLayer.HyperbolicNorm
 public import CsdLean4.RecordLayer.HyperbolicNormModels
 public import CsdLean4.RecordLayer.ProperTimeSeparation

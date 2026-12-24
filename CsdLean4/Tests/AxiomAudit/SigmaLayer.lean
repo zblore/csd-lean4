@@ -36113,5 +36113,14 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.torus_one_arena_rates_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_one_arena_rates_tendsto
+/-- info: 'CSD.RecordLayer.stampShift_sector_of_lift_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stampShift_sector_of_lift_eq_zero
+/-- info: 'CSD.RecordLayer.freeShift_famGate_prodRay'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_famGate_prodRay'
+/-- info: 'CSD.RecordLayer.torus_record_stops_clock' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_record_stops_clock
 
 end CSD.Tests.AxiomAudit
