@@ -775,6 +775,14 @@ public import CsdLean4.RecordLayer.NoSymplecticReset
 public import CsdLean4.RecordLayer.PointerCalibration
 public import CsdLean4.RecordLayer.GainDetector
 public import CsdLean4.RecordLayer.CouplingFromWeight
+public import CsdLean4.RecordLayer.RecordEventDependence
+public import CsdLean4.RecordLayer.RecordCausalOrder
+public import CsdLean4.RecordLayer.CausalRecordNetwork
+public import CsdLean4.RecordLayer.CausalRecordNetworkRun
+public import CsdLean4.RecordLayer.CausalRecordNetworkOpen
+public import CsdLean4.RecordLayer.CausalRecordNetworkPlaces
+public import CsdLean4.RecordLayer.RecordReleaseChain
+public import CsdLean4.RecordLayer.RecordReleaseChainRun
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival

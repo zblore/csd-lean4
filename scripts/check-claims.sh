@@ -1094,7 +1094,20 @@ isSymplectic"
 #   reset for every carrier only, in the product form of FreshPointerPrice.lean.
 #   #445 RecordLayer/GainDetector.lean (RS4): schrodingerHamiltonian_gainB evaluates the function
 #   schrodingerHamiltonian (= -2<.>) of -c/2 - (g/2)P as c + g<P>; the word names that function.
+#   #447 RecordLayer/RecordReleaseChain.lean (RS7, UD-395): isHamiltonianVectorField_releaseStep is
+#   the corpus's IsHamiltonianVectorField (iota_X omega = dH) for stepForm of a symplectic base and
+#   the energy H + G g(psi_2) + c w(psi_1) K, the sum of isHamiltonianVectorField_step and
+#   isHamiltonianVectorField_windowTerm; hamiltonianFlow_releaseStep is the closed form of
+#   IsSymplectic.hamiltonianFlow of that energy on a fibre g(psi_2) = 0 along a curve with K = 0,
+#   by uniqueness of integral curves (EARNED: stepForm of a symplectic form is symplectic).
+#   schrodingerHamiltonian_smul_of_commute and schrodingerHamiltonian_two_smul_of_commute say that
+#   the function schrodingerHamiltonian (= -2<.>) of a matrix is unchanged by the unitaries of
+#   matrices that commute with it; the word names that function.
 DECLARED_VOCAB_THEOREMS="arenaLiouville_cylinder
+isHamiltonianVectorField_releaseStep
+hamiltonianFlow_releaseStep
+schrodingerHamiltonian_smul_of_commute
+schrodingerHamiltonian_two_smul_of_commute
 hamiltonianFlow_stepEnergy_of_lift_eq_zero
 schrodingerHamiltonian_swapRead_orbit
 hamiltonianFlow_coupledEnergy_reindex
