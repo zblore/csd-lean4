@@ -787,6 +787,9 @@ public import CsdLean4.RecordLayer.InternalObserver
 public import CsdLean4.RecordLayer.RecordEventIdentity
 public import CsdLean4.RecordLayer.RecordCoordinateReconstruction
 public import CsdLean4.RecordLayer.SharedObserverGeometry
+public import CsdLean4.RecordLayer.RecordSignalSpeed
+public import CsdLean4.RecordLayer.RecordSpaceChart
+public import CsdLean4.RecordLayer.TwoClockRun
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival

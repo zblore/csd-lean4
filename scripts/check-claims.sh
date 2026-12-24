@@ -1103,7 +1103,11 @@ isSymplectic"
 #   schrodingerHamiltonian_smul_of_commute and schrodingerHamiltonian_two_smul_of_commute say that
 #   the function schrodingerHamiltonian (= -2<.>) of a matrix is unchanged by the unitaries of
 #   matrices that commute with it; the word names that function.
+#   #447 RecordLayer/TwoClockRun.lean (RS8, UD-398): schrodingerHamiltonian_scalarObs evaluates the
+#   function schrodingerHamiltonian (= -2<.>) of k times the identity as -2k; the word names that
+#   function.
 DECLARED_VOCAB_THEOREMS="arenaLiouville_cylinder
+schrodingerHamiltonian_scalarObs
 isHamiltonianVectorField_releaseStep
 hamiltonianFlow_releaseStep
 schrodingerHamiltonian_smul_of_commute

@@ -64,20 +64,21 @@ observers of latent events.
   and both controls; errors tending to zero along an instantiated family):** not met by this
   module, which has no arena. The wall run meets 1 and, for one event, 7
   (`csd_operational_lorentz_from_records`); its one event is the relay, read in
-  `movingEvent_eq_chart`. A run with three or more events read by two observers is not in the
-  corpus, so **the seven are not met jointly**. What an arena must supply for that is exactly
-  the hypothesis of `abs_predictCount_sub_le`: counts within stated errors of counts related by
-  one `nullMap`.
+  `movingEvent_eq_chart`. `RecordLayer/TwoClockRun.lean` meets 1, 5 and 7 together for two
+  clocks at one place with no relative motion (`two_clock_run`, `two_clock_run_scaled`). A run
+  with three or more events read by two observers **in relative motion**, the events being
+  encounters with their controls, is not in the corpus, so **the seven are not met jointly**.
+  What an arena must supply for that is exactly the hypothesis of `abs_predictCount_sub_le`:
+  counts within stated errors of counts related by one `nullMap`.
 
 ## Exact scope
 
-* **`1 + 1`.** In `2 + 1` and `3 + 1` the corpus's charts are those of
-  `RecordLayer/ReceptionChart.lean` (`reception_charts_boost`, `reception_chart_boostD_stable`),
-  with the observers' places in their group and the group's velocity supplied. The count
-  method of this module is not extended to them.
+* **`1 + 1`.** `2 + 1` and `3 + 1` are in `RecordLayer/RecordSpaceChart.lean`, with the
+  direction of the return read off the observer's own detectors.
 * **`LogsRelated` is a hypothesis**, proved for latent inertial observers. It is not proved for
   the records of an arena beyond the one event of the wall run.
-* **The signal's speed is the unit** and is not shown to be a limiting speed (UO-32).
+* **The signal's speed is the unit.** Which signal is at the limiting speed is tested from
+  records in `RecordLayer/RecordSignalSpeed.lean` (`medium_tickRatio_eq_iff`).
 
 References: `specs/BACKLOG.md` #447 (RS8), #443, #423; `specs/unified-record-spacetime-plan.md`
 (UO-27, UO-28, UO-29, UO-30, UO-31, §9.6); `RecordLayer/InternalObserver.lean`;
