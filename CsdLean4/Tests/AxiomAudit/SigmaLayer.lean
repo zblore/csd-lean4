@@ -36107,5 +36107,11 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.torus_record_and_two_groups_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_record_and_two_groups_open_starts
+/-- info: 'CSD.RecordLayer.tendsto_of_abs_sub_le_div' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_of_abs_sub_le_div
+/-- info: 'CSD.RecordLayer.torus_one_arena_rates_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_one_arena_rates_tendsto
 
 end CSD.Tests.AxiomAudit

@@ -15,6 +15,7 @@ public import CsdLean4.RecordLayer.TorusRemoteRecordSpeed
 public import CsdLean4.RecordLayer.TorusConeRecord
 public import CsdLean4.RecordLayer.TorusOneArenaRecord
 public import CsdLean4.RecordLayer.TorusOneArenaOpenStarts
+public import CsdLean4.RecordLayer.TorusOneArenaLimit
 
 /-!
 # Operational spacetime from Σ: what the torus family's flows establish
@@ -123,6 +124,14 @@ Along any sequence of members with `k ≥ 3` and `k → ∞`:
    and the squared interval between the two events read by each group tends to `3072²` for
    both (`torus_two_groups_family_tendsto`).
 
+16. **N4, N10, N11 (the readings of the rate tend to `2J`; `k ≥ 1` suffices).** The detector's
+    distance over
+   either end of the record's window tends to `2 · 2`; and from any starts in the sets of
+   conjunct 12 there are tick counts, recorded facts of the runs, whose readings of the rate
+   tend to `2 · 2`: the resting pair, the resting clock at the detector and the moving pair
+   along the motion, the resting pair and the moving pair across it
+   (`torus_one_arena_rates_tendsto`).
+
 ## What is not in the theorem, and why
 
 * **N2, N3 beyond conjunct 7.** The record there controls a timer that reads the meeting
@@ -196,6 +205,7 @@ S8); `specs/BACKLOG.md` #447, #298, #444, #445, #446; `specs/unified-record-spac
 `RecordLayer/TorusConeRecord.lean` (`torus_confined_messenger_record`);
 `RecordLayer/TorusOneArenaRecord.lean` (`torus_record_and_two_groups_one_flow`);
 `RecordLayer/TorusOneArenaOpenStarts.lean` (`torus_record_and_two_groups_open_starts`);
+`RecordLayer/TorusOneArenaLimit.lean` (`torus_one_arena_rates_tendsto`);
 `RecordLayer/TorusReceptionHistory.lean`;
 `RecordLayer/StarCarrier.lean`;
 `RecordLayer/TorusRecordControlledTimer.lean` (`torus_meeting_record_stops_timer`);
@@ -720,7 +730,107 @@ theorem operationalSpacetime_from_sigma :
         (∀ n, FitsFive (movPlaces ((Q n : ℝ) * k n)) (famMovReadings (Q n) (k n) (N₂ n) (NE₂ n)) (52
             * Q n)
           (T₂' n) (y₂' n)) →
-        TwoGroupsLimits Q k T₁ T₂ T₁' T₂' y₁ z₂ y₁' y₂') :=
+        TwoGroupsLimits Q k T₁ T₂ T₁' T₂' y₁ z₂ y₁' y₂')
+    ∧ (∀ {L Q k N : ℕ → ℕ} [∀ n, NeZero (L n)] (hk1 : ∀ n, 1 ≤ k n) (_hk : Tendsto k atTop atTop)
+        (hQ : ∀ n, 10 ^ 40 * k n ^ 8 ≤ Q n) (hL : ∀ n, L n = 65536 * Q n * k n) (e : ∀ n, OneIdx (L
+        n) ≃ Fin (N n + 1)) (q : ℕ → GenArena (Fin 1)),
+    Tendsto (fun n => 24576 * (Q n : ℝ) * (k n : ℝ)
+          / ((6144 * (Q n : ℝ) * (k n : ℝ) - (Q n : ℝ)) * (1 - 1 / (1000 * (k n : ℝ))))) atTop (𝓝
+              (2 * 2))
+      ∧ Tendsto (fun n => 24576 * (Q n : ℝ) * (k n : ℝ)
+          / (6144 * (Q n : ℝ) * (k n : ℝ) + 384 / 2875 * (Q n : ℝ) + 192 / 14375 * (Q n : ℝ)))
+          atTop (𝓝 (2 * 2))
+      ∧ (∀ (z : ∀ n, Tower (N n) 9), (∀ n, z n ∈ turnedStartSet (e n) (oneRay (hk1 n) (hQ n) (hL n)
+          (q n)
+            (Projectivization.mk ℂ (famVec (L n) (Q n) (k n) 0)
+              (famVec_ne_zero (hk1 n) (hQ n) (hL n) 0))) 9
+            (1 / (10 ^ 9 * (k n : ℝ))) (1 / (10 ^ 15 * (k n : ℝ) ^ 2))) →
+          ∀ {tA tB tD sA sB : ℕ → ℝ},
+          (∀ n, ((5120 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) - ((5120 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ)
+              / (46000 * (k n : ℝ)) ≤ tA n) →
+          (∀ n, tA n ≤ ((5120 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) + ((5120 : ℕ) : ℝ) * (Q n : ℝ) * (k
+              n : ℝ) / (46000 * (k n : ℝ))) →
+          (∀ n, ((5760 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) - ((5760 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ)
+              / (46000 * (k n : ℝ)) ≤ tB n) →
+          (∀ n, tB n ≤ ((5760 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) + ((5760 : ℕ) : ℝ) * (Q n : ℝ) * (k
+              n : ℝ) / (46000 * (k n : ℝ))) →
+          (∀ n, ((6144 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) - ((6144 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ)
+              / (46000 * (k n : ℝ)) ≤ tD n) →
+          (∀ n, tD n ≤ ((6144 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) + ((6144 : ℕ) : ℝ) * (Q n : ℝ) * (k
+              n : ℝ) / (46000 * (k n : ℝ))) →
+          (∀ n, ((5120 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) - ((5120 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ)
+              / (((32000 : ℕ) : ℝ) * (k n : ℝ)) ≤ sA n) →
+          (∀ n, sA n ≤ ((5120 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) + ((5120 : ℕ) : ℝ) * (Q n : ℝ) * (k
+              n : ℝ) / (((32000 : ℕ) : ℝ) * (k n : ℝ))) →
+          (∀ n, ((5760 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) - ((5760 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ)
+              / (((32000 : ℕ) : ℝ) * (k n : ℝ)) ≤ sB n) →
+          (∀ n, sB n ≤ ((5760 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) + ((5760 : ℕ) : ℝ) * (Q n : ℝ) * (k
+              n : ℝ) / (((32000 : ℕ) : ℝ) * (k n : ℝ))) →
+          ∃ MA MB MD NA NB : ℕ → ℕ,
+            (∀ n, z n ∈ (oneReadout (L n) (Q n) (k n) (e n)).semantics.event
+                (TickReadout.startFact (1 : Fin 10) (tA n) (MA n))
+              ∧ z n ∈ (oneReadout (L n) (Q n) (k n) (e n)).semantics.event
+                (TickReadout.startFact (2 : Fin 10) (tB n) (MB n))
+              ∧ z n ∈ (oneReadout (L n) (Q n) (k n) (e n)).semantics.event
+                (TickReadout.startFact (3 : Fin 10) (tD n) (MD n))
+              ∧ z n ∈ (oneReadout (L n) (Q n) (k n) (e n)).semantics.event
+                (TickReadout.startFact (6 : Fin 10) (sA n) (NA n))
+              ∧ z n ∈ (oneReadout (L n) (Q n) (k n) (e n)).semantics.event
+                (TickReadout.startFact (7 : Fin 10) (sB n) (NB n)))
+            ∧ Tendsto (fun n => 2560 * (Q n : ℝ) * (k n : ℝ)
+                / ((MB n : ℝ) * (2 * Real.pi / (50 / (Q n : ℝ))) - (MA n : ℝ) * (2 * Real.pi / (50
+                    / (Q n : ℝ)))))
+              atTop (𝓝 (2 * 2))
+            ∧ Tendsto (fun n => 24576 * (Q n : ℝ) * (k n : ℝ) / ((MD n : ℝ) * (2 * Real.pi / (50 /
+                (Q n : ℝ)))))
+              atTop (𝓝 (2 * 2))
+            ∧ Tendsto (fun n => 1280 * (Q n : ℝ) * (k n : ℝ)
+                / ((movReading ((Q n : ℝ) * (k n : ℝ)) ((NB n : ℝ) * (2 * Real.pi / (16 / (Q n :
+                    ℝ)))) 9
+                  - movReading ((Q n : ℝ) * (k n : ℝ)) ((NA n : ℝ) * (2 * Real.pi / (16 / (Q n :
+                      ℝ)))) 8) / 4))
+              atTop (𝓝 (2 * 2)))
+      ∧ (∀ (z' : ∀ n, Tower (N n) 9), (∀ n, z' n ∈ turnedStartSet (e n) (oneRay (hk1 n) (hQ n) (hL
+          n) (q n)
+            (Projectivization.mk ℂ (famVec (L n) (Q n) (k n) 1)
+              (famVec_ne_zero (hk1 n) (hQ n) (hL n) 1))) 9
+            (1 / (10 ^ 9 * (k n : ℝ))) (1 / (10 ^ 15 * (k n : ℝ) ^ 2))) →
+          ∀ {tA tB sA sB : ℕ → ℝ},
+          (∀ n, ((5120 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) - ((5120 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ)
+              / (46000 * (k n : ℝ)) ≤ tA n) →
+          (∀ n, tA n ≤ ((5120 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) + ((5120 : ℕ) : ℝ) * (Q n : ℝ) * (k
+              n : ℝ) / (46000 * (k n : ℝ))) →
+          (∀ n, ((5760 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) - ((5760 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ)
+              / (46000 * (k n : ℝ)) ≤ tB n) →
+          (∀ n, tB n ≤ ((5760 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) + ((5760 : ℕ) : ℝ) * (Q n : ℝ) * (k
+              n : ℝ) / (46000 * (k n : ℝ))) →
+          (∀ n, ((5120 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) - ((5120 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ)
+              / (((64000 : ℕ) : ℝ) * (k n : ℝ)) ≤ sA n) →
+          (∀ n, sA n ≤ ((5120 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) + ((5120 : ℕ) : ℝ) * (Q n : ℝ) * (k
+              n : ℝ) / (((64000 : ℕ) : ℝ) * (k n : ℝ))) →
+          (∀ n, ((5760 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) - ((5760 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ)
+              / (((64000 : ℕ) : ℝ) * (k n : ℝ)) ≤ sB n) →
+          (∀ n, sB n ≤ ((5760 : ℕ) : ℝ) * (Q n : ℝ) * (k n : ℝ) + ((5760 : ℕ) : ℝ) * (Q n : ℝ) * (k
+              n : ℝ) / (((64000 : ℕ) : ℝ) * (k n : ℝ))) →
+          ∃ MA MB NA NB : ℕ → ℕ,
+            (∀ n, z' n ∈ (oneReadout (L n) (Q n) (k n) (e n)).semantics.event
+                (TickReadout.startFact (4 : Fin 10) (tA n) (MA n))
+              ∧ z' n ∈ (oneReadout (L n) (Q n) (k n) (e n)).semantics.event
+                (TickReadout.startFact (5 : Fin 10) (tB n) (MB n))
+              ∧ z' n ∈ (oneReadout (L n) (Q n) (k n) (e n)).semantics.event
+                (TickReadout.startFact (8 : Fin 10) (sA n) (NA n))
+              ∧ z' n ∈ (oneReadout (L n) (Q n) (k n) (e n)).semantics.event
+                (TickReadout.startFact (9 : Fin 10) (sB n) (NB n)))
+            ∧ Tendsto (fun n => 2560 * (Q n : ℝ) * (k n : ℝ)
+                / ((MB n : ℝ) * (2 * Real.pi / (50 / (Q n : ℝ))) - (MA n : ℝ) * (2 * Real.pi / (50
+                    / (Q n : ℝ)))))
+              atTop (𝓝 (2 * 2))
+            ∧ Tendsto (fun n => 3200 * (Q n : ℝ) * (k n : ℝ)
+                / ((movReading ((Q n : ℝ) * (k n : ℝ)) ((NB n : ℝ) * (2 * Real.pi / (16 / (Q n :
+                    ℝ)))) (-(27 / 2))
+                  - movReading ((Q n : ℝ) * (k n : ℝ)) ((NA n : ℝ) * (2 * Real.pi / (16 / (Q n :
+                      ℝ)))) (-12)) / 4))
+              atTop (𝓝 (2 * 2)))) :=
   ⟨fun {L} [NeZero L] {_ _} hk hQ hL =>
     ⟨torus_family_triangle_robust hk hQ hL,
     hexaMuL_placedStartSet_pos hk hQ hL,
@@ -736,7 +846,8 @@ theorem operationalSpacetime_from_sigma :
     torus_record_and_two_groups_open_starts hk hQ hL,
     torus_family_axis_cone,
     torus_family_round_cone⟩,
-  torus_two_groups_family_tendsto⟩
+  torus_two_groups_family_tendsto,
+  torus_one_arena_rates_tendsto⟩
 
 end CSD.RecordLayer
 
