@@ -796,6 +796,7 @@ public import CsdLean4.RecordLayer.RotorCascade
 public import CsdLean4.RecordLayer.RotorSignalRun
 public import CsdLean4.RecordLayer.RotorSignalOpen
 public import CsdLean4.RecordLayer.WallRunsJoined
+public import CsdLean4.RecordLayer.TwoSiteRelay
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival

@@ -37678,5 +37678,15 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.wall_family_meeting_before_second_overtake' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.wall_family_meeting_before_second_overtake
+-- RS8, two clocks at two sites (BACKLOG #447, UD-404)
+/-- info: 'CSD.RecordLayer.tri_two_relay_counts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tri_two_relay_counts
+/-- info: 'CSD.RecordLayer.site_relay_conditions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.site_relay_conditions
+/-- info: 'CSD.RecordLayer.two_site_relay_family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.two_site_relay_family
 
 end CSD.Tests.AxiomAudit
