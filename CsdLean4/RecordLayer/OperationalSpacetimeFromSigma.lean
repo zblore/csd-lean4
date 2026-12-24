@@ -17,6 +17,7 @@ public import CsdLean4.RecordLayer.TorusOneArenaRecord
 public import CsdLean4.RecordLayer.TorusOneArenaOpenStarts
 public import CsdLean4.RecordLayer.TorusOneArenaLimit
 public import CsdLean4.RecordLayer.TorusRecordStopsClock
+public import CsdLean4.RecordLayer.PerturbedClockErrorGrows
 
 /-!
 # Operational spacetime from Σ: what the torus family's flows establish
@@ -126,16 +127,23 @@ For every member `(Q, k)` of the family:
    `exp(−λ (Σ_i n_i dist(q_i) − Σ_i n_i dist(p_i)) + 4 sinh(λ) t)`. The cone is round, of
    radius `2J t` (`torus_family_round_cone`).
 
+16. **N1, F7 (why the sets of starts shrink).** A tick clock of any rate `R` with six
+   pointers on its quadrature, in one flow, all six started at `(1/12, x)`, `|x| < 1/100`: at
+   every flow time `T` the first pointer has a count whose reading exceeds `T` by at least
+   `((6/10) trainF x)² T − 2π/R` and at most `2 ((6/10) trainF x)² T + 2π/R`. At a fixed
+   offset the error grows in proportion to the run
+   (`tickClock_six_pointers_error_grows`).
+
 Along any sequence of members with `k ≥ 3` and `k → ∞`:
 
-16. **N10, N11 (agreement, limit).** There are tick counts of every run such that, for any
+17. **N10, N11 (agreement, limit).** There are tick counts of every run such that, for any
    points fitting the readings: each group's chart of each event tends to the event in the
    unit `Q k`; the boost of velocity `3/5` carries the resting group's chart points to the
    moving group's, at both events; the velocity read from the resting charts tends to `3/5`;
    and the squared interval between the two events read by each group tends to `3072²` for
    both (`torus_two_groups_family_tendsto`).
 
-17. **N4, N10, N11 (the readings of the rate tend to `2J`; `k ≥ 1` suffices).** The detector's
+18. **N4, N10, N11 (the readings of the rate tend to `2J`; `k ≥ 1` suffices).** The detector's
     distance over
    either end of the record's window tends to `2 · 2`; and from any starts in the sets of
    conjunct 12 there are tick counts, recorded facts of the runs, whose readings of the rate
@@ -164,9 +172,12 @@ Along any sequence of members with `k ≥ 3` and `k → ∞`:
   starts of non-zero volume; there the record's lower end for the family's messenger is
   the packet's estimate, and the clocks read two points of the path before the detector.
   The messenger in the direction `(2, 2, 1)/3` has one clock of each group.
-* **A region of starts that does not shrink.** Conjunct 1 holds on a set whose radius falls as
-  `k⁻²`. The back-action on a clock's rate is computed for the tick clock alone
-  (`RecordLayer/PerturbedClockRate.lean`), not for the triangle.
+* **A region of starts that does not shrink is not possible at an error fixed in ticks.**
+  Conjunct 16 is the reason, for a clock alone: at a fixed pointer offset the reading's error
+  grows in proportion to the run, so the offsets must fall at least as `1/√T`, and for that
+  clock they need not fall faster. The sets of conjuncts 1, 4 and 12 fall as `k⁻²` for the
+  pointers, which suffices; that this rate is needed is not shown, and the orbit of a moving
+  clock with the pointers' terms is not solved.
 * **One arena.** Conjunct 12 is one arena for the record of 11 (without its timer) and the
   clocks of 8 and 10, with one resting clock at the detector. Conjuncts 1, 3, 4, 5, 7, 11 and 13
   stay on their own arenas over the same lattice and carriers: three clocks with six pointers;
@@ -174,10 +185,10 @@ Along any sequence of members with `k ≥ 3` and `k → ∞`:
   a messenger and a device; two clocks with a meeting pointer and a timer; a messenger with a
   detector pointer and a timer; a messenger with a clock, a detector pointer and a reading
   pointer. They are not joined to conjunct 12's flow.
-* **Conjuncts 5, 6, 8, 9, 10 and 16 are on the fibre where the pointer profiles vanish**, a
+* **Conjuncts 5, 6, 8, 9, 10 and 17 are on the fibre where the pointer profiles vanish**, a
   null set. Conjuncts 1, 3, 4, 7, 12, 13 and the last part of 11 are not; the sets of starts of 1,
   4 and 12 shrink with `k`.
-* **Points that fit are supposed in conjunct 16**: it holds for every sequence of fitting
+* **Points that fit are supposed in conjunct 17**: it holds for every sequence of fitting
   points; that one exists for each member is not shown.
 
 ## The register of what is supplied (node N12)
@@ -221,6 +232,7 @@ S8); `specs/BACKLOG.md` #447, #298, #444, #445, #446; `specs/unified-record-spac
 `RecordLayer/TorusOneArenaOpenStarts.lean` (`torus_record_and_two_groups_open_starts`);
 `RecordLayer/TorusOneArenaLimit.lean` (`torus_one_arena_rates_tendsto`);
 `RecordLayer/TorusRecordStopsClock.lean` (`torus_record_stops_clock`);
+`RecordLayer/PerturbedClockErrorGrows.lean` (`tickClock_six_pointers_error_grows`);
 `RecordLayer/TorusReceptionHistory.lean`;
 `RecordLayer/StarCarrier.lean`;
 `RecordLayer/TorusRecordControlledTimer.lean` (`torus_meeting_record_stops_timer`);
@@ -745,7 +757,19 @@ theorem operationalSpacetime_from_sigma :
         Matrix ((Fin 3 → ZMod L) × (Fin 2 × Fin 2)) ((Fin 3 → ZMod L) × (Fin 2 × Fin 2)) ℂ)
           q p‖
       ≤ Real.exp (-lam * (coordWeight L n q.1 - coordWeight L n p.1)
-          + 4 * Real.sinh lam * t)))
+          + 4 * Real.sinh lam * t))
+      ∧ (∀ {R : ℝ} (_hR : 0 < R) {x : ℝ} (_hx : |x| < 1 / 100) {T : ℝ} (_hT : 0 ≤ T),
+    ∃ N : ℕ, IsTickCount {y : HexaSigma 1 | y.1.1.1.1.1.2 ∈ readyArc 2}
+          {y : HexaSigma 1 | y.1.1.1.1.1.2 ∈ displayArc}
+          (tickSix R ((((1 / 12 : ℝ) : CircleFibre)), ((x : ℝ) : AddCircle (1 : ℝ)))
+            ((((1 / 12 : ℝ) : CircleFibre)), ((x : ℝ) : AddCircle (1 : ℝ)))
+            ((((1 / 12 : ℝ) : CircleFibre)), ((x : ℝ) : AddCircle (1 : ℝ)))
+            ((((1 / 12 : ℝ) : CircleFibre)), ((x : ℝ) : AddCircle (1 : ℝ)))
+            ((((1 / 12 : ℝ) : CircleFibre)), ((x : ℝ) : AddCircle (1 : ℝ)))
+            ((((1 / 12 : ℝ) : CircleFibre)), ((x : ℝ) : AddCircle (1 : ℝ)))) T N
+      ∧ (6 / 10 * trainF x) ^ 2 * T - 2 * Real.pi / R ≤ (N : ℝ) * (2 * Real.pi / R) - T
+      ∧ (N : ℝ) * (2 * Real.pi / R) - T
+          ≤ 2 * Real.pi / R + 2 * (6 / 10 * trainF x) ^ 2 * T))
     ∧ (∀ {L a b Q k : ℕ → ℕ} [∀ n, NeZero (L n)] (hk3 : ∀ n, 3 ≤ k n) (_hk : Tendsto k atTop atTop)
         (hQ : ∀ n, 10 ^ 40 * k n ^ 8 ≤ Q n) (hL : ∀ n, L n = 65536 * Q n * k n) (e₁ : ∀ n, (Fin 3 →
         ZMod (L n)) × (Fin 2 × Fin 2) ≃ Fin (a n + 1)) (e₂ : ∀ n, ((Fin 3 → ZMod (L n)) × (Fin 2 ×
@@ -884,7 +908,8 @@ theorem operationalSpacetime_from_sigma :
     torus_record_and_two_groups_open_starts hk hQ hL,
     torus_record_stops_clock hk hQ hL,
     torus_family_axis_cone,
-    torus_family_round_cone⟩,
+    torus_family_round_cone,
+    tickClock_six_pointers_error_grows⟩,
   torus_two_groups_family_tendsto,
   torus_one_arena_rates_tendsto⟩
 

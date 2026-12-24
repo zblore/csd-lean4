@@ -36122,5 +36122,8 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.torus_record_stops_clock' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_record_stops_clock
+/-- info: 'CSD.RecordLayer.tickClock_six_pointers_error_grows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tickClock_six_pointers_error_grows
 
 end CSD.Tests.AxiomAudit
