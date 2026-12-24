@@ -48,8 +48,9 @@ record interface of `RecordLayer/TowerRecordDynamics.lean`.
 * **Prepared starts on the fibre where every pointer's profile vanishes.** Each statement is
   about the run from one prepared start: the product ray, every pointer at `(1/12, 0)`. On
   that fibre the pointers do not act back on the carrier, which is why a count of the one flow
-  equals the count of the flow of two systems alone. The starts are a null set. The record on
-  open sets of starts is `torus_confined_messenger_record`, on its own arena.
+  equals the count of the flow of two systems alone. The starts are a null set. From starts
+  of non-zero volume the same statements are `torus_record_and_two_groups_open_starts` of
+  `RecordLayer/TorusOneArenaOpenStarts.lean`.
 * **No new estimate.** The counts are those of `torus_family_count` and
   `torus_family_moving_count`, carried over by equality of the pointers' angles at every time
   (`isTickCount_congr_proj`); the detector's bounds are those of `famCone_arenaObs_le`,

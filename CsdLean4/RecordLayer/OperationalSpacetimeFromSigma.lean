@@ -14,6 +14,7 @@ public import CsdLean4.RecordLayer.TorusRecordControlledTimer
 public import CsdLean4.RecordLayer.TorusRemoteRecordSpeed
 public import CsdLean4.RecordLayer.TorusConeRecord
 public import CsdLean4.RecordLayer.TorusOneArenaRecord
+public import CsdLean4.RecordLayer.TorusOneArenaOpenStarts
 
 /-!
 # Operational spacetime from Σ: what the torus family's flows establish
@@ -90,17 +91,20 @@ For every member `(Q, k)` of the family:
    sent along the second axis, a record arrives at the detector pointer in the first run
    only, in `[t₀, t₁]`, and the timer has counted less in the first run
    (`torus_confined_messenger_record`).
-12. **N3, N4, N10 (the record and both groups' clocks in one flow).** One arena: the
-   messenger, five resting clocks, four moving clocks, ten pointers, one energy. With `t₀`,
-   `t₁` of conjunct 11 and the prepared starts `z₀`, `z₁` with the family's messenger along
-   the first axis and along the second: for every vector inside the source box "the detector
-   pointer has counted `0` at `t₀`" is a recorded fact; a record arrives at the detector
-   pointer in the run from `z₀` and not in the run from `z₁`, in `[t₀, t₁]`; in the run from
-   `z₀` the two groups' clocks on the messenger's path have tick counts that are recorded
-   facts of that run, giving distance over elapsed clock time within `4/(23 k)` (the resting
-   pair), `4/(235 k)` (the resting clock at the detector) and `4/(11 k)` (the moving pair) of
-   `2 · 2`; in the run from `z₁` the clocks across the motion give it within `4/(23 k)` and
-   `4/(29 k)` (`torus_record_and_two_groups_one_flow`).
+12. **N1, N3, N4, N10 (the record and both groups' clocks in one flow, from starts of
+   non-zero volume).** One arena: the messenger, five resting clocks, four moving clocks, ten
+   pointers, one energy. With `t₀`, `t₁` of conjunct 11, and `U₀`, `U₁` the starts with the
+   carrier's ray turned within `1/(10⁹ k)` from the prepared ray with the family's messenger
+   along the first axis, along the second, and every pointer within `1/(10¹⁵ k²)` of
+   `(1/12, 0)`: `U₀` and `U₁` have non-zero symplectic volume; for every vector inside the
+   source box, from every such start around its prepared ray, "the detector pointer has
+   counted `0` at `t₀`" is a recorded fact; for every `z ∈ U₀` and `z' ∈ U₁` a record arrives
+   at the detector pointer in the run from `z` and not in the run from `z'`, in `[t₀, t₁]`; in
+   the run from `z` the two groups' clocks on the messenger's path have tick counts that are
+   recorded facts of that run, giving distance over elapsed clock time within `4/(23 k)` (the
+   resting pair), `4/(235 k)` (the resting clock at the detector) and `4/(11 k)` (the moving
+   pair) of `2 · 2`; in the run from `z'` the clocks across the motion give it within
+   `4/(23 k)` and `4/(29 k)` (`torus_record_and_two_groups_open_starts`).
 13. **N4 (the cone along an axis).** For the family's carrier (hop `2`, any rest energy), the
    amplitude to move a coordinate from ring distance `d₀` to `d₁` in the flow time `t` is at
    most `exp(−λ (d₁ − d₀) + 4 sinh(λ) t)` for every `λ ≥ 0`: the rate `2J = 4` sites per unit
@@ -135,8 +139,8 @@ Along any sequence of members with `k ≥ 3` and `k → ∞`:
   with the packet's lower bound and an earliest distinguishing time. Conjuncts 6, 8 and 10 are
   one-way speeds between two placed and synchronised clocks of each group, the places the
   fabric's; in 8 and 10 both groups read the same two events, each reception in its own flow.
-  Conjunct 12 has the record and those receptions as facts of one run of one arena, from a
-  prepared start on the fibre; there the record's lower end for the family's messenger is
+  Conjunct 12 has the record and those receptions as facts of one run of one arena, from
+  starts of non-zero volume; there the record's lower end for the family's messenger is
   the packet's estimate, and the clocks read two points of the path before the detector.
   The messenger in the direction `(2, 2, 1)/3` has one clock of each group.
 * **A region of starts that does not shrink.** Conjunct 1 holds on a set whose radius falls as
@@ -148,8 +152,9 @@ Along any sequence of members with `k ≥ 3` and `k → ∞`:
   two clocks with a meeting pointer; thirteen clocks with thirty-six pointers; twenty flows of
   a messenger and a device; two clocks with a meeting pointer and a timer; a messenger with a
   detector pointer and a timer. They are not joined to conjunct 12's flow.
-* **Conjuncts 5, 6, 8, 9, 10, 12 and 15 are on the fibre where the pointer profiles
-  vanish**, a null set. Conjuncts 1, 3, 4, 7 and the last part of 11 are not.
+* **Conjuncts 5, 6, 8, 9, 10 and 15 are on the fibre where the pointer profiles vanish**, a
+  null set. Conjuncts 1, 3, 4, 7, 12 and the last part of 11 are not; the sets of starts of 1,
+  4 and 12 shrink with `k`.
 * **Points that fit are supposed in conjunct 15**: it holds for every sequence of fitting
   points; that one exists for each member is not shown.
 
@@ -190,6 +195,8 @@ S8); `specs/BACKLOG.md` #447, #298, #444, #445, #446; `specs/unified-record-spac
 `RecordLayer/TorusRemoteRecordSpeed.lean` (`torus_family_record_at_cone_rate`);
 `RecordLayer/TorusConeRecord.lean` (`torus_confined_messenger_record`);
 `RecordLayer/TorusOneArenaRecord.lean` (`torus_record_and_two_groups_one_flow`);
+`RecordLayer/TorusOneArenaOpenStarts.lean` (`torus_record_and_two_groups_open_starts`);
+`RecordLayer/TorusReceptionHistory.lean`;
 `RecordLayer/StarCarrier.lean`;
 `RecordLayer/TorusRecordControlledTimer.lean` (`torus_meeting_record_stops_timer`);
 `specs/future-work.md`.
@@ -223,8 +230,8 @@ The record of the meeting of two clocks stops a timer, against the run in which 
 A record at a distance is made at the cone's rate `2J` within `1/(1000 k)`, and both groups read
 that rate for one pair of events across the motion. No preparation confined to the source box
 is recorded at the detector before the cone's time, and the cut messenger is recorded just
-after it. In one flow of the messenger with nine clocks and ten pointers, the record and both
-groups' readings of the rate are facts of the same two runs.
+after it. In one flow of the messenger with nine clocks and ten pointers, from starts of non-zero
+volume, the record and both groups' readings of the rate are facts of the same runs.
 
 Each conjunct is the statement of the theorem named in the module's header. Of the limiting
 speed (UO-32) it has only the parts named above. -/
@@ -587,24 +594,32 @@ theorem operationalSpacetime_from_sigma :
                   (6144 * (Q : ℝ) * k + 384 / 2875 * Q + 192 / 14375 * Q) c')
             ∧ c < c')
       ∧ (∀ {N : ℕ} (e : OneIdx L ≃ Fin (N + 1)) (q : GenArena (Fin 1)),
-    (∀ (v : EuclideanSpace ℂ (MsgIdx L)) (hv : v ≠ 0),
+    (0 < towerVolume N 9 (turnedStartSet e (oneRay hk hQ hL q
+          (Projectivization.mk ℂ (famVec L Q k 0) (famVec_ne_zero hk hQ hL 0))) 9
+          (1 / (10 ^ 9 * (k : ℝ))) (1 / (10 ^ 15 * (k : ℝ) ^ 2)))
+        ∧ 0 < towerVolume N 9 (turnedStartSet e (oneRay hk hQ hL q
+          (Projectivization.mk ℂ (famVec L Q k 1) (famVec_ne_zero hk hQ hL 1))) 9
+          (1 / (10 ^ 9 * (k : ℝ))) (1 / (10 ^ 15 * (k : ℝ) ^ 2))))
+      ∧ (∀ (v : EuclideanSpace ℂ (MsgIdx L)) (hv : v ≠ 0),
         Matrix.toEuclideanLin (famSrcProj L k) v = v →
-        oneStart e (oneRay hk hQ hL q (Projectivization.mk ℂ v hv))
-          ∈ (oneReadout L Q k e).semantics.event
+        ∀ z ∈ turnedStartSet e (oneRay hk hQ hL q (Projectivization.mk ℂ v hv)) 9
+            (1 / (10 ^ 9 * (k : ℝ))) (1 / (10 ^ 15 * (k : ℝ) ^ 2)),
+          z ∈ (oneReadout L Q k e).semantics.event
             (TickReadout.startFact (0 : Fin 10)
               ((6144 * (Q : ℝ) * k - Q) * (1 - 1 / (1000 * k))) 0))
-      ∧ (oneReadout L Q k e).RecordArrives (0 : Fin 10)
-          (oneStart e (oneRay hk hQ hL q
-            (Projectivization.mk ℂ (famVec L Q k 0) (famVec_ne_zero hk hQ hL 0))))
-          (oneStart e (oneRay hk hQ hL q
-            (Projectivization.mk ℂ (famVec L Q k 1) (famVec_ne_zero hk hQ hL 1))))
-          ((6144 * (Q : ℝ) * k - Q) * (1 - 1 / (1000 * k)))
-          (6144 * (Q : ℝ) * k + 384 / 2875 * Q + 192 / 14375 * Q)
-      ∧ |24576 * (Q : ℝ) * k / ((6144 * (Q : ℝ) * k - Q) * (1 - 1 / (1000 * k))) - 2 * 2|
-          ≤ 1 / (200 * (k : ℝ))
-      ∧ |24576 * (Q : ℝ) * k / (6144 * (Q : ℝ) * k + 384 / 2875 * Q + 192 / 14375 * Q) - 2 * 2|
-          ≤ 1 / (200 * (k : ℝ))
-      ∧ (∀ {tA tB tD sA sB : ℝ},
+      ∧ (∀ z ∈ turnedStartSet e (oneRay hk hQ hL q
+            (Projectivization.mk ℂ (famVec L Q k 0) (famVec_ne_zero hk hQ hL 0))) 9
+            (1 / (10 ^ 9 * (k : ℝ))) (1 / (10 ^ 15 * (k : ℝ) ^ 2)),
+          ∀ z' ∈ turnedStartSet e (oneRay hk hQ hL q
+            (Projectivization.mk ℂ (famVec L Q k 1) (famVec_ne_zero hk hQ hL 1))) 9
+            (1 / (10 ^ 9 * (k : ℝ))) (1 / (10 ^ 15 * (k : ℝ) ^ 2)),
+          (oneReadout L Q k e).RecordArrives (0 : Fin 10) z z'
+            ((6144 * (Q : ℝ) * k - Q) * (1 - 1 / (1000 * k)))
+            (6144 * (Q : ℝ) * k + 384 / 2875 * Q + 192 / 14375 * Q))
+      ∧ (∀ z ∈ turnedStartSet e (oneRay hk hQ hL q
+            (Projectivization.mk ℂ (famVec L Q k 0) (famVec_ne_zero hk hQ hL 0))) 9
+            (1 / (10 ^ 9 * (k : ℝ))) (1 / (10 ^ 15 * (k : ℝ) ^ 2)),
+          ∀ {tA tB tD sA sB : ℝ},
           ((5120 : ℕ) : ℝ) * Q * k - ((5120 : ℕ) : ℝ) * Q * k / (46000 * k) ≤ tA →
           tA ≤ ((5120 : ℕ) : ℝ) * Q * k + ((5120 : ℕ) : ℝ) * Q * k / (46000 * k) →
           ((5760 : ℕ) : ℝ) * Q * k - ((5760 : ℕ) : ℝ) * Q * k / (46000 * k) ≤ tB →
@@ -616,21 +631,15 @@ theorem operationalSpacetime_from_sigma :
           ((5760 : ℕ) : ℝ) * Q * k - ((5760 : ℕ) : ℝ) * Q * k / (((32000 : ℕ) : ℝ) * k) ≤ sB →
           sB ≤ ((5760 : ℕ) : ℝ) * Q * k + ((5760 : ℕ) : ℝ) * Q * k / (((32000 : ℕ) : ℝ) * k) →
           ∃ MA MB MD NA NB : ℕ,
-            oneStart e (oneRay hk hQ hL q
-                (Projectivization.mk ℂ (famVec L Q k 0) (famVec_ne_zero hk hQ hL 0)))
-              ∈ (oneReadout L Q k e).semantics.event (TickReadout.startFact (1 : Fin 10) tA MA)
-            ∧ oneStart e (oneRay hk hQ hL q
-                (Projectivization.mk ℂ (famVec L Q k 0) (famVec_ne_zero hk hQ hL 0)))
-              ∈ (oneReadout L Q k e).semantics.event (TickReadout.startFact (2 : Fin 10) tB MB)
-            ∧ oneStart e (oneRay hk hQ hL q
-                (Projectivization.mk ℂ (famVec L Q k 0) (famVec_ne_zero hk hQ hL 0)))
-              ∈ (oneReadout L Q k e).semantics.event (TickReadout.startFact (3 : Fin 10) tD MD)
-            ∧ oneStart e (oneRay hk hQ hL q
-                (Projectivization.mk ℂ (famVec L Q k 0) (famVec_ne_zero hk hQ hL 0)))
-              ∈ (oneReadout L Q k e).semantics.event (TickReadout.startFact (6 : Fin 10) sA NA)
-            ∧ oneStart e (oneRay hk hQ hL q
-                (Projectivization.mk ℂ (famVec L Q k 0) (famVec_ne_zero hk hQ hL 0)))
-              ∈ (oneReadout L Q k e).semantics.event (TickReadout.startFact (7 : Fin 10) sB NB)
+            z ∈ (oneReadout L Q k e).semantics.event (TickReadout.startFact (1 : Fin 10) tA MA)
+            ∧ z ∈ (oneReadout L Q k e).semantics.event
+                (TickReadout.startFact (2 : Fin 10) tB MB)
+            ∧ z ∈ (oneReadout L Q k e).semantics.event
+                (TickReadout.startFact (3 : Fin 10) tD MD)
+            ∧ z ∈ (oneReadout L Q k e).semantics.event
+                (TickReadout.startFact (6 : Fin 10) sA NA)
+            ∧ z ∈ (oneReadout L Q k e).semantics.event
+                (TickReadout.startFact (7 : Fin 10) sB NB)
             ∧ |2560 * (Q : ℝ) * k
                   / ((MB : ℝ) * (2 * Real.pi / (50 / (Q : ℝ)))
                     - (MA : ℝ) * (2 * Real.pi / (50 / (Q : ℝ)))) - 2 * 2|
@@ -642,7 +651,10 @@ theorem operationalSpacetime_from_sigma :
                     - movReading ((Q : ℝ) * k) ((NA : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))) 8)
                       / 4) - 2 * 2|
                 ≤ 4 / (11 * (k : ℝ)))
-      ∧ (∀ {tA tB sA sB : ℝ},
+      ∧ (∀ z' ∈ turnedStartSet e (oneRay hk hQ hL q
+            (Projectivization.mk ℂ (famVec L Q k 1) (famVec_ne_zero hk hQ hL 1))) 9
+            (1 / (10 ^ 9 * (k : ℝ))) (1 / (10 ^ 15 * (k : ℝ) ^ 2)),
+          ∀ {tA tB sA sB : ℝ},
           ((5120 : ℕ) : ℝ) * Q * k - ((5120 : ℕ) : ℝ) * Q * k / (46000 * k) ≤ tA →
           tA ≤ ((5120 : ℕ) : ℝ) * Q * k + ((5120 : ℕ) : ℝ) * Q * k / (46000 * k) →
           ((5760 : ℕ) : ℝ) * Q * k - ((5760 : ℕ) : ℝ) * Q * k / (46000 * k) ≤ tB →
@@ -652,18 +664,14 @@ theorem operationalSpacetime_from_sigma :
           ((5760 : ℕ) : ℝ) * Q * k - ((5760 : ℕ) : ℝ) * Q * k / (((64000 : ℕ) : ℝ) * k) ≤ sB →
           sB ≤ ((5760 : ℕ) : ℝ) * Q * k + ((5760 : ℕ) : ℝ) * Q * k / (((64000 : ℕ) : ℝ) * k) →
           ∃ MA MB NA NB : ℕ,
-            oneStart e (oneRay hk hQ hL q
-                (Projectivization.mk ℂ (famVec L Q k 1) (famVec_ne_zero hk hQ hL 1)))
-              ∈ (oneReadout L Q k e).semantics.event (TickReadout.startFact (4 : Fin 10) tA MA)
-            ∧ oneStart e (oneRay hk hQ hL q
-                (Projectivization.mk ℂ (famVec L Q k 1) (famVec_ne_zero hk hQ hL 1)))
-              ∈ (oneReadout L Q k e).semantics.event (TickReadout.startFact (5 : Fin 10) tB MB)
-            ∧ oneStart e (oneRay hk hQ hL q
-                (Projectivization.mk ℂ (famVec L Q k 1) (famVec_ne_zero hk hQ hL 1)))
-              ∈ (oneReadout L Q k e).semantics.event (TickReadout.startFact (8 : Fin 10) sA NA)
-            ∧ oneStart e (oneRay hk hQ hL q
-                (Projectivization.mk ℂ (famVec L Q k 1) (famVec_ne_zero hk hQ hL 1)))
-              ∈ (oneReadout L Q k e).semantics.event (TickReadout.startFact (9 : Fin 10) sB NB)
+            z' ∈ (oneReadout L Q k e).semantics.event
+                (TickReadout.startFact (4 : Fin 10) tA MA)
+            ∧ z' ∈ (oneReadout L Q k e).semantics.event
+                (TickReadout.startFact (5 : Fin 10) tB MB)
+            ∧ z' ∈ (oneReadout L Q k e).semantics.event
+                (TickReadout.startFact (8 : Fin 10) sA NA)
+            ∧ z' ∈ (oneReadout L Q k e).semantics.event
+                (TickReadout.startFact (9 : Fin 10) sB NB)
             ∧ |2560 * (Q : ℝ) * k
                   / ((MB : ℝ) * (2 * Real.pi / (50 / (Q : ℝ)))
                     - (MA : ℝ) * (2 * Real.pi / (50 / (Q : ℝ)))) - 2 * 2|
@@ -725,7 +733,7 @@ theorem operationalSpacetime_from_sigma :
     torus_family_record_at_cone_rate hk hQ hL,
     torus_two_groups_read_transverse_pair hk hQ hL,
     torus_confined_messenger_record hk hQ hL,
-    torus_record_and_two_groups_one_flow hk hQ hL,
+    torus_record_and_two_groups_open_starts hk hQ hL,
     torus_family_axis_cone,
     torus_family_round_cone⟩,
   torus_two_groups_family_tendsto⟩
