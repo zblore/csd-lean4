@@ -798,6 +798,8 @@ public import CsdLean4.RecordLayer.TorusOneArenaOpenStarts
 public import CsdLean4.RecordLayer.TorusOneArenaLimit
 public import CsdLean4.RecordLayer.TorusRecordStopsClock
 public import CsdLean4.RecordLayer.PerturbedClockErrorGrows
+public import CsdLean4.RecordLayer.JoinedArenas
+public import CsdLean4.RecordLayer.MetricAndSpeedOneArena
 public import CsdLean4.RecordLayer.HyperbolicNorm
 public import CsdLean4.RecordLayer.HyperbolicNormModels
 public import CsdLean4.RecordLayer.ProperTimeSeparation

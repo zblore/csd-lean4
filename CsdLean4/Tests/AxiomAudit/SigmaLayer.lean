@@ -36125,5 +36125,38 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.tickClock_six_pointers_error_grows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.tickClock_six_pointers_error_grows
+/-- info: 'CSD.RecordLayer.joinGate_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.joinGate_isHermitian
+/-- info: 'CSD.RecordLayer.freeShift_one_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_one_kronecker
+/-- info: 'CSD.RecordLayer.soloRun_pointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.soloRun_pointer
+/-- info: 'CSD.RecordLayer.joinRun_eq_soloRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.joinRun_eq_soloRun
+/-- info: 'CSD.RecordLayer.joinRun_pointer_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.joinRun_pointer_left
+/-- info: 'CSD.RecordLayer.joinRun_pointer_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.joinRun_pointer_right
+/-- info: 'CSD.RecordLayer.isTickCount_joinRun_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isTickCount_joinRun_left
+/-- info: 'CSD.RecordLayer.isTickCount_joinRun_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isTickCount_joinRun_right
+/-- info: 'CSD.RecordLayer.grand_fact_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.grand_fact_left
+/-- info: 'CSD.RecordLayer.grand_fact_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.grand_fact_right
+/-- info: 'CSD.RecordLayer.torus_metric_and_speed_one_arena' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_metric_and_speed_one_arena
 
 end CSD.Tests.AxiomAudit
