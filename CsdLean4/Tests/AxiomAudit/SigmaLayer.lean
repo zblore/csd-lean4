@@ -36161,6 +36161,141 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.release_chain_dependence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.release_chain_dependence
+/-- info: 'CSD.RecordLayer.RadarRecord.time_eq_null' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RadarRecord.time_eq_null
+/-- info: 'CSD.RecordLayer.RadarRecord.place_of_fwd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RadarRecord.place_of_fwd
+/-- info: 'CSD.RecordLayer.RadarRecord.place_of_not_fwd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RadarRecord.place_of_not_fwd
+/-- info: 'CSD.RecordLayer.RadarRecord.abs_place' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RadarRecord.abs_place
+/-- info: 'CSD.RecordLayer.RadarRecord.time_sq_sub_place_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RadarRecord.time_sq_sub_place_sq
+/-- info: 'CSD.RecordLayer.RadarRecord.chartEps_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RadarRecord.chartEps_half
+/-- info: 'CSD.RecordLayer.RadarRecord.chartEps_eq_chart_shear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RadarRecord.chartEps_eq_chart_shear
+/-- info: 'CSD.RecordLayer.RadarRecord.chartEps_eq_iff_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RadarRecord.chartEps_eq_iff_chart
+/-- info: 'CSD.RecordLayer.RadarRecord.eps_out_add_back' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RadarRecord.eps_out_add_back
+/-- info: 'CSD.RecordLayer.latentRecord_null' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latentRecord_null
+/-- info: 'CSD.RecordLayer.latentRecord_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latentRecord_chart
+/-- info: 'CSD.RecordLayer.latentRecord_emit_le_ret' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latentRecord_emit_le_ret
+/-- info: 'CSD.RecordLayer.latentRecord_own' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latentRecord_own
+/-- info: 'CSD.RecordLayer.LogsRelated.lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.LogsRelated.lt_iff
+/-- info: 'CSD.RecordLayer.LogsRelated.emitRank_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.LogsRelated.emitRank_eq
+/-- info: 'CSD.RecordLayer.emitRank_lt_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.emitRank_lt_of_lt
+/-- info: 'CSD.RecordLayer.emitRank_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.emitRank_injective
+/-- info: 'CSD.RecordLayer.LogsRelated.apply_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.LogsRelated.apply_eq_iff
+/-- info: 'CSD.RecordLayer.LogsRelated.matching_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.LogsRelated.matching_unique
+/-- info: 'CSD.RecordLayer.not_unique_of_equal_records' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_unique_of_equal_records
+/-- info: 'CSD.RecordLayer.lt_iff_of_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lt_iff_of_near
+/-- info: 'CSD.RecordLayer.fitScale_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fitScale_exact
+/-- info: 'CSD.RecordLayer.predictCount_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.predictCount_exact
+/-- info: 'CSD.RecordLayer.abs_relVelocity_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_relVelocity_lt_one
+/-- info: 'CSD.RecordLayer.tickRatio_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tickRatio_pos
+/-- info: 'CSD.RecordLayer.tickRatio_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tickRatio_sq
+/-- info: 'CSD.RecordLayer.sqrt_one_sub_relVelocity_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqrt_one_sub_relVelocity_sq
+/-- info: 'CSD.RecordLayer.chart_eq_lorentzBoost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chart_eq_lorentzBoost
+/-- info: 'CSD.RecordLayer.interval_related' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.interval_related
+/-- info: 'CSD.RecordLayer.LogsRelated.fit_and_predict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.LogsRelated.fit_and_predict
+/-- info: 'CSD.RecordLayer.LogsRelated.params_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.LogsRelated.params_unique
+/-- info: 'CSD.RecordLayer.latent_null_related' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latent_null_related
+/-- info: 'CSD.RecordLayer.latent_velocity_and_ticks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latent_velocity_and_ticks
+/-- info: 'CSD.RecordLayer.abs_predictCount_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_predictCount_sub_le
+/-- info: 'CSD.RecordLayer.abs_predictCount_sub_le_scaled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_predictCount_sub_le_scaled
+/-- info: 'CSD.RecordLayer.tendsto_scaled_relative_error' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_scaled_relative_error
+/-- info: 'CSD.RecordLayer.diffRecord_null' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diffRecord_null
+/-- info: 'CSD.RecordLayer.shared_geometry_from_records' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.shared_geometry_from_records
+/-- info: 'CSD.RecordLayer.LogsRelated.rescale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.LogsRelated.rescale
+/-- info: 'CSD.RecordLayer.relVelocity_div' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relVelocity_div
+/-- info: 'CSD.RecordLayer.tickRatio_div' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tickRatio_div
+/-- info: 'CSD.RecordLayer.latent_logsRelated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latent_logsRelated
+/-- info: 'CSD.RecordLayer.latent_shared_geometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latent_shared_geometry
+/-- info: 'CSD.RecordLayer.restEvent_eq_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.restEvent_eq_chart
+/-- info: 'CSD.RecordLayer.movingEvent_eq_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.movingEvent_eq_chart
 /-- info: 'CSD.RecordLayer.StableRecord.crossed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.StableRecord.crossed

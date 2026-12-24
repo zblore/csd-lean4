@@ -783,6 +783,10 @@ public import CsdLean4.RecordLayer.CausalRecordNetworkOpen
 public import CsdLean4.RecordLayer.CausalRecordNetworkPlaces
 public import CsdLean4.RecordLayer.RecordReleaseChain
 public import CsdLean4.RecordLayer.RecordReleaseChainRun
+public import CsdLean4.RecordLayer.InternalObserver
+public import CsdLean4.RecordLayer.RecordEventIdentity
+public import CsdLean4.RecordLayer.RecordCoordinateReconstruction
+public import CsdLean4.RecordLayer.SharedObserverGeometry
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival
