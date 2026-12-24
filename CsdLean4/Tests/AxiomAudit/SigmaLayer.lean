@@ -35010,6 +35010,33 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.volume_autoHistory_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.volume_autoHistory_one
+/-- info: 'CSD.RecordLayer.autoHistory_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.autoHistory_iff
+/-- info: 'CSD.RecordLayer.marginGood_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.marginGood_subset
+/-- info: 'CSD.RecordLayer.measurableSet_marginGood' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.measurableSet_marginGood
+/-- info: 'CSD.RecordLayer.mem_marginGood_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_marginGood_iff
+/-- info: 'CSD.RecordLayer.volume_marginGood_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_marginGood_ge
+/-- info: 'CSD.RecordLayer.volume_autoHistory_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_autoHistory_ge
+/-- info: 'CSD.RecordLayer.volume_autoHistory_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_autoHistory_le_one
+/-- info: 'CSD.RecordLayer.continuous_autoRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_autoRun
+/-- info: 'CSD.RecordLayer.autoRun_iterate_stable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.autoRun_iterate_stable
 /-- info: 'CSD.RecordLayer.abs_rampF_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.abs_rampF_le
@@ -35273,6 +35300,51 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.conserving_detector_reads_other_weight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.conserving_detector_reads_other_weight
+/-- info: 'CSD.RecordLayer.inner_toEuclideanLin_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.inner_toEuclideanLin_conj
+/-- info: 'CSD.RecordLayer.eq_zero_of_forall_inner_re' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eq_zero_of_forall_inner_re
+/-- info: 'CSD.RecordLayer.eq_of_forall_inner_re' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eq_of_forall_inner_re
+/-- info: 'CSD.RecordLayer.toEuclideanLin_one_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.toEuclideanLin_one_apply
+/-- info: 'CSD.RecordLayer.inner_self_re' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.inner_self_re
+/-- info: 'CSD.RecordLayer.norm_toEuclideanLin_refl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_toEuclideanLin_refl
+/-- info: 'CSD.RecordLayer.inner_proj_re' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.inner_proj_re
+/-- info: 'CSD.RecordLayer.expectation_proj_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_proj_mk
+/-- info: 'CSD.RecordLayer.expectation_compl_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_compl_mk
+/-- info: 'CSD.RecordLayer.proj_mul_mul_eq_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.proj_mul_mul_eq_smul
+/-- info: 'CSD.RecordLayer.coupling_affine_of_expectation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coupling_affine_of_expectation
+/-- info: 'CSD.RecordLayer.expectation_of_coupling_affine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expectation_of_coupling_affine
+/-- info: 'CSD.RecordLayer.coupling_affine_of_share' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coupling_affine_of_share
+/-- info: 'CSD.RecordLayer.coupling_affine_of_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coupling_affine_of_symmetry
+/-- info: 'CSD.RecordLayer.symmetry_of_coupling_affine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.symmetry_of_coupling_affine
 /-- info: 'CSD.RecordLayer.StableRecord.crossed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.StableRecord.crossed
