@@ -38,14 +38,20 @@ the other run's records.
 * ★★★ `wall_family_joined` — **for the family: the fitting run with `k₁ ≥ 2000`, the tested run
   with `k₂ ≥ 100`; the read velocity is within `90/k₁` of the band velocity and the prediction
   within `K₂ (151/k₂ + 480/k₁)` and `K₂ (151/k₂ + 960/k₁)`.** Against the distance `π K₂` of the
-  tested run these are `(151/k₂ + 960/k₁)/π` at most, which tends to `0`.
+  tested run these are `(151/k₂ + 960/k₁)/π` at most, which tends to `0`;
+* ★★ `meeting_before_second_overtake_iff`, ★★ `wall_family_meeting_before_second_overtake` —
+  **on a chain, the moving clock reaches the far clock before the messenger can overtake it a
+  second time exactly when its speed exceeds a third of the messenger's; the family's does.**
 
 ## Exact scope
 
 * **The events are on different arenas.** Each member of the family is its own ring with its own
   messenger; one event is read in each. The statement is that one boost, fitted on one
-  experiment, predicts the records of the others. It is not several events of one run: a second
-  relay on one arena (UD-310 to UD-312) is still owed.
+  experiment, predicts the records of the others. It is not several events of one run. A second
+  relay on the family's arena is not available: by `wall_family_meeting_before_second_overtake`
+  the clocks meet before the messenger can come round again (kinematic times, messenger at the
+  speed `1`). A second event of one run needs a clock slower than a third of the limiting
+  speed, or a different arena.
 * **Every event is at the rest observer's own place, with the meeting as the origin.** So the
   rest coordinates are all of the form `(T, 0)`. What is fitted is one number, the velocity, a
   ratio of two of the moving observer's counts; what is tested is that the same velocity and the
@@ -441,6 +447,32 @@ theorem wall_family_joined {k₁ k₂ : ℕ} (hk₁ : 2000 ≤ k₁) (hk₂ : 10
   rw [e1] at p1 p2
   exact ⟨Ne, Nr, Nμ, Nρ, Nm, Ne', Nr', Nμ', Nρ', Nm', C, C', hvel, p1.trans (by linarith),
     p2.trans (by linarith)⟩
+
+/-! ### No second relay before the meeting -/
+
+/-- ★★ **When a second relay fits before the meeting.** Kinematic times on a chain of length
+`L`, with no arena: a messenger at the speed `1` and a clock at the speed `v` leave the near
+wall together. The messenger reflects at the far wall, passes the clock, reflects at the near
+wall at `2L` and overtakes the clock at `2L / (1 − v)`; only then can it reach the far wall a
+second time. The clock reaches the far wall, where the other clock is, at `L / v`. The clock
+arrives before the second overtaking exactly when `v > 1/3`. -/
+theorem meeting_before_second_overtake_iff {L v : ℝ} (hL : 0 < L) (hv0 : 0 < v) (hv1 : v < 1) :
+    L / v < 2 * L / (1 - v) ↔ 1 / 3 < v := by
+  rw [div_lt_div_iff₀ hv0 (by linarith)]
+  constructor
+  · intro h
+    by_contra hc
+    rw [not_lt] at hc
+    nlinarith
+  · intro h
+    nlinarith
+
+/-- ★★ **The wall family has no second relay before the meeting**: its clock moves at the band
+velocity, which is at least `2/5`. -/
+theorem wall_family_meeting_before_second_overtake {L : ℝ} (hL : 0 < L) :
+    L / vRel 1 1 (1 / 2) < 2 * L / (1 - vRel 1 1 (1 / 2)) :=
+  (meeting_before_second_overtake_iff hL vRel_half_one.1
+    (by linarith [vRel_half_one.2])).2 (by linarith [two_fifths_le_vRel_half_one])
 
 end CSD.RecordLayer
 
