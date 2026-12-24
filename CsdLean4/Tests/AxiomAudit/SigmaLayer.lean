@@ -36350,6 +36350,15 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.accelerated_not_affine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.accelerated_not_affine
+/-- info: 'CSD.RecordLayer.accelRecord_inverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.accelRecord_inverse
+/-- info: 'CSD.RecordLayer.accelRecord_chart_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.accelRecord_chart_injective
+/-- info: 'CSD.RecordLayer.accelRecord_interval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.accelRecord_interval
 /-- info: 'CSD.RecordLayer.SpaceRecord.time_sq_sub_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.SpaceRecord.time_sq_sub_norm_sq
@@ -36386,6 +36395,30 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.minkowskiInner_latentMap_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.minkowskiInner_latentMap_linear
+/-- info: 'CSD.RecordLayer.latentSpaceRecord_counts_of_norm_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latentSpaceRecord_counts_of_norm_eq
+/-- info: 'CSD.RecordLayer.ChartsRelated.pairInterval_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ChartsRelated.pairInterval_eq
+/-- info: 'CSD.RecordLayer.ChartsRelated.intervalKey_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ChartsRelated.intervalKey_eq
+/-- info: 'CSD.RecordLayer.ChartsRelated.apply_eq_iff_intervalKey' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ChartsRelated.apply_eq_iff_intervalKey
+/-- info: 'CSD.RecordLayer.mirrorLin_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mirrorLin_apply
+/-- info: 'CSD.RecordLayer.mirrorAt_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mirrorAt_apply
+/-- info: 'CSD.RecordLayer.minkowskiInner_mirrorLin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.minkowskiInner_mirrorLin
+/-- info: 'CSD.RecordLayer.ChartsRelated.mirror_fits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ChartsRelated.mirror_fits
 /-- info: 'CSD.RecordLayer.abs_card_tickIndices_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.abs_card_tickIndices_sub_le
@@ -36407,6 +36440,57 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.two_clock_run_scaled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.two_clock_run_scaled
+/-- info: 'CSD.RecordLayer.radarInterval_restEvent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.radarInterval_restEvent
+/-- info: 'CSD.RecordLayer.radarInterval_movingEvent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.radarInterval_movingEvent
+/-- info: 'CSD.RecordLayer.wall_scales_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.wall_scales_mul
+/-- info: 'CSD.RecordLayer.abs_div_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_div_sub_one_le
+/-- info: 'CSD.RecordLayer.WallRadarGeometry.unit_test' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.WallRadarGeometry.unit_test
+/-- info: 'CSD.RecordLayer.RecordNet.contMDiff_energy4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordNet.contMDiff_energy4
+/-- info: 'CSD.RecordLayer.RecordNet.contMDiff_energy5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordNet.contMDiff_energy5
+/-- info: 'CSD.RecordLayer.RecordNet.carrierEnergy_scalarObs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordNet.carrierEnergy_scalarObs
+/-- info: 'CSD.RecordLayer.RecordNet.clockedFlow_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordNet.clockedFlow_apply
+/-- info: 'CSD.RecordLayer.RecordNet.towerPointers_clocked_net' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordNet.towerPointers_clocked_net
+/-- info: 'CSD.RecordLayer.RecordNet.towerPointers_clocked_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordNet.towerPointers_clocked_four
+/-- info: 'CSD.RecordLayer.RecordNet.towerPointers_clocked_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordNet.towerPointers_clocked_five
+/-- info: 'CSD.RecordLayer.RecordNet.clocked_disp_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordNet.clocked_disp_iff
+/-- info: 'CSD.RecordLayer.RecordNet.clocked_firstDisplay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordNet.clocked_firstDisplay
+/-- info: 'CSD.RecordLayer.RecordNet.clocked_counts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordNet.clocked_counts
+/-- info: 'CSD.RecordLayer.ev_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ev_bounds
+/-- info: 'CSD.RecordLayer.clocked_network_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clocked_network_run
 /-- info: 'CSD.RecordLayer.StableRecord.crossed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.StableRecord.crossed
@@ -36824,9 +36908,9 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.abs_sub_sub_le_of_fiveReadingsNear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.abs_sub_sub_le_of_fiveReadingsNear
-/-- info: 'CSD.RecordLayer.abs_div_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'CSD.RecordLayer.abs_ratio_sub_one_le_of_unit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms CSD.RecordLayer.abs_div_sub_one_le
+#print axioms CSD.RecordLayer.abs_ratio_sub_one_le_of_unit
 /-- info: 'CSD.RecordLayer.speed_error_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.speed_error_le

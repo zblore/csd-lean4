@@ -43,7 +43,12 @@ events needs more:
   event with outgoing count `U < 0` at the inertial observer is `−log(−U)`;
 * ★ `accelCount_strictMonoOn` — it is increasing, so identity and causal character hold;
 * ★★★ `accelerated_not_affine` — **it is not one rescaling**: fitted on the events with `U = −1`
-  and `U = −2`, the prediction for `U = −4` is `−3 log 2` and the count is `−2 log 2`.
+  and `U = −2`, the prediction for `U = −4` is `−3 log 2` and the count is `−2 log 2`;
+* `accelRecord`, ★★★ `accelRecord_inverse`, ★★ `accelRecord_chart_injective`,
+  ★★ `accelRecord_interval` — **the accelerated observer's chart**: its radar time `τ` and
+  radar distance `ρ` of an event of its wedge satisfy `t = e^ρ sinh τ`, `x = e^ρ cosh τ`; two
+  events with one chart are one event; and `x² − t² = e^{2ρ}`, so its chart shows the flat
+  geometry times a factor that depends on the distance.
 
 ## Exact scope
 
@@ -53,7 +58,9 @@ events needs more:
   is a number with nothing to compare it to, and every signal gives a consistent geometry.
 * **Nothing is said about which carrier of an arena is at the limiting speed**; that is UO-32
   on the arenas (`RecordLayer/TwoGroupsLimitingSpeed.lean`).
-* **One accelerated observer, one counterexample.** No chart is built for it.
+* **One accelerated observer**, of unit acceleration, and the events of its wedge. Its chart
+  is compared with the latent coordinates; no second accelerated observer and no transformation
+  between two such charts is treated.
 
 References: `specs/BACKLOG.md` #447 (RS8); `specs/unified-record-spacetime-plan.md` (UO-28, UO-32,
 §9.7); `RecordLayer/RecordCoordinateReconstruction.lean` (`relVelocity`, `tickRatio`,
@@ -253,6 +260,62 @@ theorem accelerated_not_affine :
     ring
   rw [e] at h
   linarith
+
+/-! ### The accelerated observer's chart -/
+
+/-- **The record that the uniformly accelerated observer holds of the event whose two signal
+coordinates at the inertial observer are `n = (U, W)`**, for `U < 0 < W`: its proper times at
+which its line meets the two signals (`accelPoint_null`). -/
+def accelRecord (n : ℝ × ℝ) : RadarRecord := ⟨-Real.log (-n.1), Real.log n.2, true⟩
+
+/-- ★★★ **The accelerated observer's radar chart is a chart of its wedge.** For a latent event
+`(t, x)` with `t − x < 0 < t + x`, its radar time `τ` and radar distance `ρ`, both functions
+of its two counts, satisfy `t = e^ρ sinh τ` and `x = e^ρ cosh τ`. -/
+theorem accelRecord_inverse {t x : ℝ} (hU : t - x < 0) (hW : 0 < t + x) :
+    t = Real.exp (accelRecord (t - x, t + x)).dist
+        * Real.sinh (accelRecord (t - x, t + x)).time
+      ∧ x = Real.exp (accelRecord (t - x, t + x)).dist
+        * Real.cosh (accelRecord (t - x, t + x)).time := by
+  obtain ⟨d, hd⟩ : ∃ d : ℝ, d = (accelRecord (t - x, t + x)).dist := ⟨_, rfl⟩
+  obtain ⟨s, hs⟩ : ∃ s : ℝ, s = (accelRecord (t - x, t + x)).time := ⟨_, rfl⟩
+  have e1 : d + s = Real.log (t + x) := by
+    rw [hd, hs]
+    show (Real.log (t + x) - -Real.log (-(t - x))) / 2
+      + (-Real.log (-(t - x)) + Real.log (t + x)) / 2 = _
+    ring
+  have e2 : d + -s = Real.log (-(t - x)) := by
+    rw [hd, hs]
+    show (Real.log (t + x) - -Real.log (-(t - x))) / 2
+      + -((-Real.log (-(t - x)) + Real.log (t + x)) / 2) = _
+    ring
+  have h1 : Real.exp d * Real.exp s = t + x := by
+    rw [← Real.exp_add, e1, Real.exp_log hW]
+  have h2 : Real.exp d * Real.exp (-s) = -(t - x) := by
+    rw [← Real.exp_add, e2, Real.exp_log (by linarith)]
+  rw [← hd, ← hs, Real.sinh_eq, Real.cosh_eq]
+  constructor <;> linarith
+
+/-- ★★ **Two events of the wedge with the same accelerated chart are the same event.** -/
+theorem accelRecord_chart_injective {t x t' x' : ℝ} (hU : t - x < 0) (hW : 0 < t + x)
+    (hU' : t' - x' < 0) (hW' : 0 < t' + x')
+    (h : (accelRecord (t - x, t + x)).time = (accelRecord (t' - x', t' + x')).time
+      ∧ (accelRecord (t - x, t + x)).dist = (accelRecord (t' - x', t' + x')).dist) :
+    t = t' ∧ x = x' := by
+  obtain ⟨a1, a2⟩ := accelRecord_inverse hU hW
+  obtain ⟨b1, b2⟩ := accelRecord_inverse hU' hW'
+  rw [h.1, h.2] at a1 a2
+  exact ⟨a1.trans b1.symm, a2.trans b2.symm⟩
+
+/-- ★★ **The interval from the accelerated observer's origin of the wedge** is the exponential of
+twice its radar distance: `x² − t² = e^{2ρ}`. In its chart the geometry is the flat one times
+the factor `e^{2ρ}`. -/
+theorem accelRecord_interval {t x : ℝ} (hU : t - x < 0) (hW : 0 < t + x) :
+    x ^ 2 - t ^ 2 = Real.exp (2 * (accelRecord (t - x, t + x)).dist) := by
+  have e : 2 * (accelRecord (t - x, t + x)).dist = Real.log (t + x) + Real.log (-(t - x)) := by
+    show 2 * ((Real.log (t + x) - -Real.log (-(t - x))) / 2) = _
+    ring
+  rw [e, Real.exp_add, Real.exp_log hW, Real.exp_log (by linarith)]
+  ring
 
 end CSD.RecordLayer
 

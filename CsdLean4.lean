@@ -790,6 +790,8 @@ public import CsdLean4.RecordLayer.SharedObserverGeometry
 public import CsdLean4.RecordLayer.RecordSignalSpeed
 public import CsdLean4.RecordLayer.RecordSpaceChart
 public import CsdLean4.RecordLayer.TwoClockRun
+public import CsdLean4.RecordLayer.WallRunUnitTest
+public import CsdLean4.RecordLayer.ClockedRecordNetwork
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival

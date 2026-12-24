@@ -42,20 +42,34 @@ apparatus (`SpaceRecord`). The space `E` of directions is any real inner product
 * `velocityRead`, ★★★ `velocityRead_latentMap` — **the velocity, as a vector, read from the
   fitted map** is `v · n`;
 * ★★★ `minkowskiInner_latentMap_linear` — the fitted map multiplies the interval by the square
-  of the tick ratio `τ/τ'`, so the ratio is read from any pair of events of non-zero interval.
+  of the tick ratio `τ/τ'`, so the ratio is read from any pair of events of non-zero interval;
+* ★★ `latentSpaceRecord_counts_of_norm_eq` — **two counts do not give a direction**: events at
+  one time and one distance, in any two directions, have the same two counts;
+* `pairInterval`, `intervalKey`, ★★ `ChartsRelated.intervalKey_eq`,
+  ★★★ `ChartsRelated.apply_eq_iff_intervalKey` — **the identity of every event, the fitting ones
+  included, from the intervals alone**: an event's key is the sum of its intervals to all the
+  events over the sum of all the intervals; it is the same for both observers, and where the
+  keys differ it names the event;
+* `mirrorAt`, `minkowskiInner_mirrorLin`, ★★★ `ChartsRelated.mirror_fits` — **events whose
+  places lie in one hyperplane do not fix the transformation**: the mirror in that hyperplane
+  keeps the interval and those events, and changes every event off it. In `d` dimensions of
+  space any `d` places lie in a hyperplane.
 
 ## Exact scope
 
 * **The direction is supplied by the observer's own detectors.** How the detectors of an
   observer are arranged, so that "which detector" is a vector, is an assumption about its
   apparatus and is listed as one. It is not a place of an event, a place in a group, or a
-  velocity.
-* **Which `d + 2` events are used for the fit is given with their matching.** The identity of
-  those events is not derived here; that of every other event is. In `1 + 1` the ranks give all
-  of it (`RecordLayer/RecordEventIdentity.lean`); in more dimensions the order of an
-  observer's outgoing counts is not the same for two observers.
-* **An affine map has more numbers than a change of inertial observer.** So `d + 2` events are
-  more than are needed in principle; the fewest are not found.
+  velocity. It cannot be dropped: the two counts do not determine a direction
+  (`latentSpaceRecord_counts_of_norm_eq`).
+* **The identity of the events needs the keys to differ.** In `1 + 1` the ranks of the counts
+  give the identity (`RecordLayer/RecordEventIdentity.lean`); in more dimensions the order of
+  an observer's outgoing counts is not the same for two observers, and the identity is read
+  from the intervals (`ChartsRelated.apply_eq_iff_intervalKey`). Two events with one key, as in
+  a configuration with a symmetry, are not told apart.
+* **How many events fix the transformation.** `d + 2` events in general position do
+  (`ChartsRelated.predict`). `d` events never do (`ChartsRelated.mirror_fits`). Whether `d + 1`
+  do, up to the mirror in their hyperplane, is not settled here.
 * **The second observer's apparatus is taken parallel to the first's.** A rotation between the
   two is a further affine map and changes nothing in `ChartsRelated.predict`; it is not put in
   the comparison.
@@ -265,6 +279,136 @@ theorem minkowskiInner_latentMap_linear {n : E} (hn : ‖n‖ = 1) {v : ℝ} (hv
   simp only [minkowskiInner, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, inner_smul_left,
     inner_smul_right, RCLike.conj_to_real]
   ring
+
+/-! ### Direction is not a function of the two counts -/
+
+/-- ★★ **Two counts do not give a direction.** Two latent events at one time and at one distance
+from the observer, in any two directions, have the same two counts. So the direction of the
+return is a further datum, and without it an observer cannot place an event. -/
+theorem latentSpaceRecord_counts_of_norm_eq (τ : ℝ) {t : ℝ} {x y : E} (h : ‖x‖ = ‖y‖) :
+    (latentSpaceRecord τ (t, x)).emit = (latentSpaceRecord τ (t, y)).emit
+      ∧ (latentSpaceRecord τ (t, x)).ret = (latentSpaceRecord τ (t, y)).ret := by
+  unfold latentSpaceRecord
+  simp [h]
+
+/-! ### Which events are which, from the intervals alone -/
+
+section Key
+
+variable {ι ι' : Type*} [Fintype ι] [Fintype ι']
+
+/-- The interval between two events in an observer's chart. -/
+def pairInterval (L : ι → SpaceRecord E) (i k : ι) : ℝ :=
+  minkowskiSqD ((L k).chart - (L i).chart)
+
+/-- **The key of an event**: the sum of its intervals to all the events, over the sum of all
+the intervals. A function of the observer's own records. -/
+def intervalKey (L : ι → SpaceRecord E) (i : ι) : ℝ :=
+  (∑ k, pairInterval L i k) / ∑ i', ∑ k, pairInterval L i' k
+
+variable {F : (ℝ × E) →ᵃ[ℝ] (ℝ × E)} {L : ι → SpaceRecord E} {L' : ι' → SpaceRecord E}
+  {σ : ι ≃ ι'}
+
+omit [Fintype ι] [Fintype ι'] in
+theorem ChartsRelated.pairInterval_eq (h : ChartsRelated F L L' σ) {ρ2 : ℝ}
+    (hconf : ∀ e f, minkowskiInner (F.linear e) (F.linear f) = ρ2 * minkowskiInner e f)
+    (i k : ι) : pairInterval L' (σ i) (σ k) = ρ2 * pairInterval L i k := by
+  unfold pairInterval minkowskiSqD
+  rw [h k, h i]
+  have e : F (L k).chart - F (L i).chart = F.linear ((L k).chart - (L i).chart) :=
+    (F.linearMap_vsub _ _).symm
+  rw [e, hconf]
+
+/-- ★★ **The key is the same for both observers.** -/
+theorem ChartsRelated.intervalKey_eq (h : ChartsRelated F L L' σ) {ρ2 : ℝ} (hρ : ρ2 ≠ 0)
+    (hconf : ∀ e f, minkowskiInner (F.linear e) (F.linear f) = ρ2 * minkowskiInner e f)
+    (i : ι) : intervalKey L' (σ i) = intervalKey L i := by
+  have hrow : ∀ i, ∑ k', pairInterval L' (σ i) k' = ρ2 * ∑ k, pairInterval L i k := fun i => by
+    rw [← Equiv.sum_comp σ, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun k _ => h.pairInterval_eq hconf i k
+  unfold intervalKey
+  rw [hrow i, ← Equiv.sum_comp σ (fun i' => ∑ k, pairInterval L' i' k)]
+  simp only [hrow]
+  rw [← Finset.mul_sum, mul_div_mul_left _ _ hρ]
+
+/-- ★★★ **The identity of every event, the fitting ones included, from the intervals alone.**
+If the transformation multiplies the interval by a non-zero number and no two events of the
+second observer have the same key, the label that names the event of `i` is the one with the
+same key. No fitted map, no order of counts and no dimension enters. -/
+theorem ChartsRelated.apply_eq_iff_intervalKey (h : ChartsRelated F L L' σ) {ρ2 : ℝ}
+    (hρ : ρ2 ≠ 0)
+    (hconf : ∀ e f, minkowskiInner (F.linear e) (F.linear f) = ρ2 * minkowskiInner e f)
+    (hinj : Function.Injective (intervalKey L')) (i : ι) (j : ι') :
+    σ i = j ↔ intervalKey L' j = intervalKey L i := by
+  constructor
+  · rintro rfl
+    exact h.intervalKey_eq hρ hconf i
+  · intro hj
+    exact hinj ((h.intervalKey_eq hρ hconf i).trans hj.symm)
+
+end Key
+
+/-! ### Events in a hyperplane do not fix the transformation -/
+
+/-- The mirror of space in the hyperplane orthogonal to `m`, as a linear map of `ℝ × E`. -/
+def mirrorLin (m : E) : (ℝ × E) →ₗ[ℝ] (ℝ × E) :=
+  LinearMap.prodMap LinearMap.id
+    ((ContinuousLinearMap.id ℝ E - (2 : ℝ) • (innerSL ℝ m).smulRight m).toLinearMap)
+
+theorem mirrorLin_apply (m : E) (e : ℝ × E) :
+    mirrorLin m e = (e.1, e.2 - (2 * ⟪m, e.2⟫) • m) := by
+  refine Prod.ext rfl ?_
+  show e.2 - (2 : ℝ) • (⟪m, e.2⟫ • m) = e.2 - (2 * ⟪m, e.2⟫) • m
+  rw [smul_smul]
+
+/-- **The mirror in the hyperplane through the place `x₀` orthogonal to `m`.** -/
+def mirrorAt (m x₀ : E) : (ℝ × E) →ᵃ[ℝ] (ℝ × E) :=
+  (mirrorLin m).toAffineMap + AffineMap.const ℝ (ℝ × E) ((0 : ℝ), (2 * ⟪m, x₀⟫) • m)
+
+theorem mirrorAt_apply (m x₀ : E) (e : ℝ × E) :
+    mirrorAt m x₀ e = (e.1, e.2 - (2 * ⟪m, e.2 - x₀⟫) • m) := by
+  show mirrorLin m e + ((0 : ℝ), (2 * ⟪m, x₀⟫) • m) = _
+  rw [mirrorLin_apply]
+  refine Prod.ext (by simp) ?_
+  show e.2 - (2 * ⟪m, e.2⟫) • m + (2 * ⟪m, x₀⟫) • m = e.2 - (2 * ⟪m, e.2 - x₀⟫) • m
+  rw [inner_sub_right, mul_sub, sub_smul]
+  abel
+
+/-- The mirror keeps the interval. -/
+theorem minkowskiInner_mirrorLin {m : E} (hm : ‖m‖ = 1) (e f : ℝ × E) :
+    minkowskiInner (mirrorLin m e) (mirrorLin m f) = minkowskiInner e f := by
+  have hmm : ⟪m, m⟫ = 1 := by rw [real_inner_self_eq_norm_sq, hm, one_pow]
+  rw [mirrorLin_apply, mirrorLin_apply]
+  simp only [minkowskiInner, inner_sub_left, inner_sub_right, real_inner_smul_left,
+    real_inner_smul_right, hmm, real_inner_comm m e.2]
+  ring
+
+/-- ★★★ **Events whose places lie in one hyperplane do not fix the transformation.** If the
+first observer's places of the events of `s` are all in the hyperplane through `x₀` orthogonal
+to `m`, then the transformation followed after the mirror in that hyperplane fits the events of
+`s` as well; and for an event off the hyperplane, with `m ≠ 0` and an injective
+transformation, it gives a different chart. In `d` dimensions of space any `d` places lie in a
+hyperplane, so `d` events never fix the transformation. -/
+theorem ChartsRelated.mirror_fits {ι ι' : Type*} {F : (ℝ × E) →ᵃ[ℝ] (ℝ × E)}
+    {L : ι → SpaceRecord E} {L' : ι' → SpaceRecord E} {σ : ι ≃ ι'}
+    (h : ChartsRelated F L L' σ) (m x₀ : E) {s : Set ι}
+    (hs : ∀ i ∈ s, ⟪m, (L i).chart.2 - x₀⟫ = 0) :
+    (∀ i ∈ s, (L' (σ i)).chart = (F.comp (mirrorAt m x₀)) (L i).chart)
+      ∧ ∀ j, m ≠ 0 → Function.Injective F → ⟪m, (L j).chart.2 - x₀⟫ ≠ 0 →
+        (F.comp (mirrorAt m x₀)) (L j).chart ≠ (L' (σ j)).chart := by
+  refine ⟨fun i hi => ?_, fun j hm hF hj hcon => ?_⟩
+  · show _ = F (mirrorAt m x₀ (L i).chart)
+    rw [mirrorAt_apply, hs i hi, mul_zero, zero_smul, sub_zero]
+    exact h i
+  · have e : F (mirrorAt m x₀ (L j).chart) = F (L j).chart := hcon.trans (h j)
+    have e2 := congrArg Prod.snd (hF e)
+    rw [mirrorAt_apply] at e2
+    have e3 : (2 * ⟪m, (L j).chart.2 - x₀⟫) • m = 0 := by
+      have : (L j).chart.2 - (2 * ⟪m, (L j).chart.2 - x₀⟫) • m = (L j).chart.2 := e2
+      exact sub_eq_self.1 this
+    rcases smul_eq_zero.1 e3 with h0 | h0
+    · exact hj (by linarith)
+    · exact hm h0
 
 end CSD.RecordLayer
 
