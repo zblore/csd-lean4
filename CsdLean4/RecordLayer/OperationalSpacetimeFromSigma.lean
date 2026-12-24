@@ -12,6 +12,7 @@ public import CsdLean4.RecordLayer.UnifiedTorusFamilyLimit
 public import CsdLean4.RecordLayer.TwoGroupsLimitingSpeed
 public import CsdLean4.RecordLayer.TorusRecordControlledTimer
 public import CsdLean4.RecordLayer.TorusRemoteRecordSpeed
+public import CsdLean4.RecordLayer.TorusConeRecord
 
 /-!
 # Operational spacetime from Σ: what the torus family's flows establish
@@ -71,25 +72,35 @@ For every member `(Q, k)` of the family:
    the messenger aimed at the detector and a messenger sent along another axis. The first
    flow time `t_d` at which the two runs' pointer displacements differ by `1/4` is within
    `[T − T/(5900 k), T + T/(46000 k)]`, `T = τ Q k`, and `|4 τ Q k / t_d − 2 · 2| ≤ 1/(1000 k)`:
-   distance over the record's time is the rate `2J` of conjuncts 11 and 12
+   distance over the record's time is the rate `2J` of conjuncts 12 and 13
    (`torus_family_record_at_cone_rate`).
 10. **N4, N10 (one pair of events off the axis of the motion, read by both groups at the
    cone's rate).** For the messenger sent across the motion and two clocks of each group on
    its path: the resting group's distance over its elapsed clock time is within `4/(23 k)` of
    `2 · 2`, the moving group's within `4/(29 k)`, and the boost carries one group's times and
    places of the two events to the other's (`torus_two_groups_read_transverse_pair`).
-11. **N4 (the cone along an axis).** For the family's carrier (hop `2`, any rest energy), the
+11. **N3, N4 (the record of a confined messenger: not before the cone, and then it is
+   there).** A one-level detector `24576 Q k` sites from the origin, a detector pointer and a
+   timer, one energy; `t₀ = (6144 Q k − Q)(1 − 1/(1000 k))`,
+   `t₁ = 6144 Q k + (384/2875) Q + (192/14375) Q`. For every vector inside the source box,
+   whatever it is, "the detector pointer has counted `0` at `t₀`" is a recorded fact of its
+   run. The distance over `t₀`, and over `t₁`, is within `1/(200 k)` of `2 · 2`. And from open
+   sets of starts around the family's messenger cut down to the box and around the messenger
+   sent along the second axis, a record arrives at the detector pointer in the first run
+   only, in `[t₀, t₁]`, and the timer has counted less in the first run
+   (`torus_confined_messenger_record`).
+12. **N4 (the cone along an axis).** For the family's carrier (hop `2`, any rest energy), the
    amplitude to move a coordinate from ring distance `d₀` to `d₁` in the flow time `t` is at
    most `exp(−λ (d₁ − d₀) + 4 sinh(λ) t)` for every `λ ≥ 0`: the rate `2J = 4` sites per unit
    time along each axis (`torus_family_axis_cone`).
-12. **N4 (the cone in every direction).** The same for every direction `n` with `n_i ≥ 0`,
+13. **N4 (the cone in every direction).** The same for every direction `n` with `n_i ≥ 0`,
    `Σ_i n_i² ≤ 1`: the amplitude is at most
    `exp(−λ (Σ_i n_i dist(q_i) − Σ_i n_i dist(p_i)) + 4 sinh(λ) t)`. The cone is round, of
    radius `2J t` (`torus_family_round_cone`).
 
 Along any sequence of members with `k ≥ 3` and `k → ∞`:
 
-13. **N10, N11 (agreement, limit).** There are tick counts of every run such that, for any
+14. **N10, N11 (agreement, limit).** There are tick counts of every run such that, for any
    points fitting the readings: each group's chart of each event tends to the event in the
    unit `Q k`; the boost of velocity `3/5` carries the resting group's chart points to the
    moving group's, at both events; the velocity read from the resting charts tends to `3/5`;
@@ -102,27 +113,29 @@ Along any sequence of members with `k ≥ 3` and `k → ∞`:
   pointer's angle and nothing else; a record that switches a further measurement, or releases
   a carrier (UA-22), is proved on the rings of #437 and the towers of #445, not here. The two
   preparations differ in where the returning clock is placed.
-* **N4 (a limiting speed from the dynamics): what the conjuncts do not say.** Conjuncts 11
-  and 12 are the upper half, one rate `2J` in every direction, as a bound on amplitudes between
-  sites. Conjunct 9 is the lower half on this family: a record at a distance at that rate
-  within `1/(1000 k)`. Its lower bound on the record's time is the messenger packet's and not
-  the cone's, since the packet is not confined to a bounded region at the start; and its
-  record is the first time at which two runs' displacements differ on the fibre, not a recorded
-  fact of an open set of starts. Conjuncts 6, 8 and 10 are one-way speeds between two placed
-  and synchronised clocks of each group, the places the fabric's; in 8 and 10 both groups read
-  the same two events, each reception in its own flow. The messenger in the direction
-  `(2, 2, 1)/3` has one clock of each group.
+* **N4 (a limiting speed from the dynamics): what the conjuncts do not say.** Conjuncts 12
+  and 13 are the cone, one rate `2J` in every direction, as a bound on amplitudes between
+  sites. Conjunct 11 puts the two halves in one statement: no preparation confined to the
+  source box is recorded before `t₀`, by the cone; the cut messenger is recorded by `t₁`, by the
+  family's packet estimate; both times are at the rate `2J` within `1/(200 k)`. Its first part
+  is a fact of one prepared start for each vector, on the fibre; its last part is on open sets.
+  It is for one distance, `24576 Q k`, along the first axis. Conjunct 9 is the earlier form,
+  with the packet's lower bound and an earliest distinguishing time. Conjuncts 6, 8 and 10 are
+  one-way speeds between two placed and synchronised clocks of each group, the places the
+  fabric's; in 8 and 10 both groups read the same two events, each reception in its own flow.
+  The messenger in the direction `(2, 2, 1)/3` has one clock of each group.
 * **A region of starts that does not shrink.** Conjunct 1 holds on a set whose radius falls as
   `k⁻²`. The back-action on a clock's rate is computed for the tick clock alone
   (`RecordLayer/PerturbedClockRate.lean`), not for the triangle.
-* **One arena.** Conjuncts 1, 3, 4, 5 and 7 are five arenas over the same lattice and carriers:
+* **One arena.** Conjuncts 1, 3, 4, 5, 7 and 11 are six arenas over the same lattice and carriers:
   three clocks with six pointers; two clocks with a meeting pointer; thirteen clocks with
   thirty-six pointers; twenty flows of a messenger and a device; two clocks with a meeting
-  pointer and a timer. They are not one flow.
-* **Conjuncts 5, 6, 8, 9, 10 and 13 are on the fibre where the pointer profiles vanish**, a null
+  pointer and a timer; a messenger with a one-level detector, a detector pointer and a timer. They
+      are not one flow.
+* **Conjuncts 5, 6, 8, 9, 10 and 14 are on the fibre where the pointer profiles vanish**, a null
     set.
-  Conjuncts 1, 3, 4 and 7 are not.
-* **Points that fit are supposed in conjunct 13**: it holds for every sequence of fitting
+  Conjuncts 1, 3, 4, 7 and the last part of 11 are not.
+* **Points that fit are supposed in conjunct 14**: it holds for every sequence of fitting
   points; that one exists for each member is not shown.
 
 ## The register of what is supplied (node N12)
@@ -144,8 +157,9 @@ as what the readings are compared with.
 * **Not the theorem of the architecture note's §6.** Of its eight conjuncts this closes the
   first, the second for a timer, the fourth, fifth, sixth and, in the limit and for two events,
   the seventh and eighth; of the third (the limiting speed) it has the upper half in every
-  direction, a remote record at that rate, and the rate read by both groups for one pair of
-  events along the motion and one across it.
+  direction, a record that no confined preparation makes before the cone's time and that the
+  cut messenger makes just after it, and the rate read by both groups for one pair of events
+  along the motion and one across it.
 
 References: `specs/operational-spacetime-architecture.md` (§1 to §7; N1 to N12, F1 to F7, S1 to
 S8); `specs/BACKLOG.md` #447, #298, #444, #445, #446; `specs/unified-record-spacetime-plan.md`
@@ -159,6 +173,7 @@ S8); `specs/BACKLOG.md` #447, #298, #444, #445, #446; `specs/unified-record-spac
 `torus_two_groups_read_same_pair`, `torus_two_groups_read_transverse_pair`,
 `torus_family_axis_cone`, `torus_family_round_cone`); `RecordLayer/TorusRoundCone.lean`;
 `RecordLayer/TorusRemoteRecordSpeed.lean` (`torus_family_record_at_cone_rate`);
+`RecordLayer/TorusConeRecord.lean` (`torus_confined_messenger_record`);
 `RecordLayer/TorusRecordControlledTimer.lean` (`torus_meeting_record_stops_timer`);
 `specs/future-work.md`.
 -/
@@ -189,7 +204,9 @@ the other's, and both read the squared interval `3072²`.
 
 The record of the meeting of two clocks stops a timer, against the run in which they pass.
 A record at a distance is made at the cone's rate `2J` within `1/(1000 k)`, and both groups read
-that rate for one pair of events across the motion.
+that rate for one pair of events across the motion. No preparation confined to the source box
+is recorded at the detector before the cone's time, and the cut messenger is recorded just
+after it.
 
 Each conjunct is the statement of the theorem named in the module's header. Of the limiting
 speed (UO-32) it has only the parts named above. -/
@@ -523,6 +540,34 @@ theorem operationalSpacetime_from_sigma :
       ∧ ‖fivePlace ((Q : ℝ) * k) (-(3 / 4 * (45 / 2))) (45 / 2) 0
             - fivePlace ((Q : ℝ) * k) (-(3 / 4 * 20)) 20 0‖
           = 1024 * ((Q : ℝ) * k) * (25 / 8))
+      ∧ (∀ {N : ℕ} (e : DetIdx L ≃ Fin (N + 1)) (q : GenArena (Fin 1)),
+    (∀ (v : EuclideanSpace ℂ ((Fin 3 → ZMod L) × (Fin 2 × Fin 2))) (hv : v ≠ 0),
+        Matrix.toEuclideanLin (famSrcProj L k) v = v →
+        coneStart e (prodRay (Projectivization.mk ℂ v hv) q)
+          ∈ (coneReadout L Q k e).semantics.event
+            (TickReadout.startFact (1 : Fin 3)
+              ((6144 * (Q : ℝ) * k - Q) * (1 - 1 / (1000 * k))) 0))
+      ∧ |24576 * (Q : ℝ) * k / ((6144 * (Q : ℝ) * k - Q) * (1 - 1 / (1000 * k))) - 2 * 2| ≤ 1 /
+          (200 * (k : ℝ))
+      ∧ |24576 * (Q : ℝ) * k / (6144 * (Q : ℝ) * k + 384 / 2875 * Q + 192 / 14375 * Q) - 2 * 2| ≤ 1
+          / (200 * (k : ℝ))
+      ∧ ∃ U V : Set (TriSigma N), IsOpen U ∧ IsOpen V
+        ∧ (coneStart e (prodRay (Projectivization.mk ℂ (famCutVec L Q k 0) (famCutVec_ne_zero hk hQ
+            hL 0)) q)) ∈ U
+        ∧ (coneStart e (prodRay (Projectivization.mk ℂ (famVec L Q k 1) (famVec_ne_zero hk hQ hL
+            1)) q)) ∈ V
+        ∧ ∀ z ∈ U, ∀ z' ∈ V,
+          (coneReadout L Q k e).RecordArrives (1 : Fin 3) z z'
+            ((6144 * (Q : ℝ) * k - Q) * (1 - 1 / (1000 * k)))
+            (6144 * (Q : ℝ) * k + 384 / 2875 * Q + 192 / 14375 * Q)
+          ∧ ∃ c c' : ℕ,
+            z ∈ (coneReadout L Q k e).semantics.event
+                (TickReadout.startFact (2 : Fin 3)
+                  (6144 * (Q : ℝ) * k + 384 / 2875 * Q + 192 / 14375 * Q) c)
+            ∧ z' ∈ (coneReadout L Q k e).semantics.event
+                (TickReadout.startFact (2 : Fin 3)
+                  (6144 * (Q : ℝ) * k + 384 / 2875 * Q + 192 / 14375 * Q) c')
+            ∧ c < c')
       ∧ (∀ (μ : ℝ) (i₀ : Fin 3) {lam : ℝ} (_hlam : 0 ≤ lam) {t : ℝ} (_ht : 0 ≤ t) (q p : (Fin 3 →
           ZMod L) × (Fin 2 × Fin 2)),
     ‖(exp (t • ((-Complex.I) • latticeDiracHam (L := L) (fun i : Fin 3 => pauli 0 ⊗ₖ pauli i)
@@ -573,6 +618,7 @@ theorem operationalSpacetime_from_sigma :
     torus_two_groups_read_same_pair hk hQ hL,
     torus_family_record_at_cone_rate hk hQ hL,
     torus_two_groups_read_transverse_pair hk hQ hL,
+    torus_confined_messenger_record hk hQ hL,
     torus_family_axis_cone,
     torus_family_round_cone⟩,
   torus_two_groups_family_tendsto⟩

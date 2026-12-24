@@ -35810,5 +35810,86 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.torus_two_groups_read_transverse_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_two_groups_read_transverse_pair
+/-- info: 'CSD.RecordLayer.sinh_le_div_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sinh_le_div_one_sub
+/-- info: 'CSD.RecordLayer.exp_neg_le_one_div' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exp_neg_le_one_div
+/-- info: 'CSD.RecordLayer.arenaObs_coincProj_const_prodRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_coincProj_const_prodRay
+/-- info: 'CSD.RecordLayer.norm_toEuclideanLin_proj_unitary_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_toEuclideanLin_proj_unitary_le
+/-- info: 'CSD.RecordLayer.projAmp_cut_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.projAmp_cut_bounds
+/-- info: 'CSD.RecordLayer.projAmp_le_norm_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.projAmp_le_norm_of_fixed
+/-- info: 'CSD.RecordLayer.norm_siteSetProj_torus_propagator_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_siteSetProj_torus_propagator_le
+/-- info: 'CSD.RecordLayer.ringDist0_le_of_mem_ringArc_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringDist0_le_of_mem_ringArc_zero
+/-- info: 'CSD.RecordLayer.le_ringDist0_of_ringNear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_ringDist0_of_ringNear
+/-- info: 'CSD.RecordLayer.coordWeight_single_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coordWeight_single_zero
+/-- info: 'CSD.RecordLayer.famSrcProj_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famSrcProj_isHermitian
+/-- info: 'CSD.RecordLayer.famSrcProj_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famSrcProj_mul_self
+/-- info: 'CSD.RecordLayer.norm_famSrcProj_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_famSrcProj_le
+/-- info: 'CSD.RecordLayer.famDetProj_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famDetProj_isHermitian
+/-- info: 'CSD.RecordLayer.famDetProj_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famDetProj_mul_self
+/-- info: 'CSD.RecordLayer.norm_famDetProj_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_famDetProj_le
+/-- info: 'CSD.RecordLayer.arenaObs_famGate_prodRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_famGate_prodRay
+/-- info: 'CSD.RecordLayer.famVec_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famVec_ne_zero
+/-- info: 'CSD.RecordLayer.famSrcProj_famCutVec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famSrcProj_famCutVec
+/-- info: 'CSD.RecordLayer.norm_famVec_sub_famCutVec_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_famVec_sub_famCutVec_le
+/-- info: 'CSD.RecordLayer.famCutVec_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famCutVec_ne_zero
+/-- info: 'CSD.RecordLayer.torus_family_aimed_obs_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_aimed_obs_far
+/-- info: 'CSD.RecordLayer.famCone_arenaObs_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famCone_arenaObs_le
+/-- info: 'CSD.RecordLayer.famCut_arenaObs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famCut_arenaObs
+/-- info: 'CSD.RecordLayer.freeShift_famGate_prodRay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_famGate_prodRay
+/-- info: 'CSD.RecordLayer.famConeWindow_rate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famConeWindow_rate
+/-- info: 'CSD.RecordLayer.torus_confined_messenger_record' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_confined_messenger_record
 
 end CSD.Tests.AxiomAudit

@@ -47,11 +47,13 @@ not move along the axis `i₀`.
   `1/4`** (`detectTime`, UD-373), on the fibre where the pointer's profile vanishes
   (UA-18 (c′)): the displacement is the accumulated expectation along the carrier's own
   orbit. It is not a recorded fact of an open set of starts; that form is
-  `torus_meeting_record_stops_timer` for a meeting.
+  `torus_confined_messenger_record` of `RecordLayer/TorusConeRecord.lean`.
 * **The messenger is the family's**, a flat packet of momentum width `10¹⁷ k³ · 2π/L` with
   rest energy `10⁻⁶/k²`. It is not confined to a bounded region at the start, so the lower
   bound on `t_d` is the packet's, not the cone's: `torus_family_round_cone` bounds the
-  propagator between sites and is not used here.
+  propagator between sites and is not used here. The lower bound from the cone, for every
+  preparation confined to a box, is `famCone_arenaObs_le` of
+  `RecordLayer/TorusConeRecord.lean`.
 * **The control is a messenger sent in another direction**, not the absence of a messenger.
 * `τ` with `τ n̂_{j,i₀} ≥ 12288` and `τ ≤ 6144`: along an axis `4096 ≤ τ ≤ 6144`; in the
   direction `(2, 2, 1)/3` only `τ = 6144`.
