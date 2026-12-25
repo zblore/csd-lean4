@@ -38497,4 +38497,105 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_radar_intervals
 
+-- RS9: a clock along a face diagonal (UD-426 to UD-428)
+/-- info: 'CSD.RecordLayer.famDevice_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famDevice_ne_zero
+
+/-- info: 'CSD.RecordLayer.torus_family_device_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_device_count
+
+/-- info: 'CSD.RecordLayer.diagMu_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diagMu_pos
+
+/-- info: 'CSD.RecordLayer.one_div_le_diagMu' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_div_le_diagMu
+
+/-- info: 'CSD.RecordLayer.diagMom_eq_angle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diagMom_eq_angle
+
+/-- info: 'CSD.RecordLayer.IsFaceDiagonal.cast_sq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsFaceDiagonal.cast_sq_sum
+
+/-- info: 'CSD.RecordLayer.IsFaceDiagonal.abs_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsFaceDiagonal.abs_le_one
+
+/-- info: 'CSD.RecordLayer.IsFaceDiagonal.sin_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IsFaceDiagonal.sin_sq
+
+/-- info: 'CSD.RecordLayer.diagMom_sq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diagMom_sq_sum
+
+/-- info: 'CSD.RecordLayer.latticeED_diagMom_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeED_diagMom_sq
+
+/-- info: 'CSD.RecordLayer.abs_groupVelD_diag_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_groupVelD_diag_sub_le
+
+/-- info: 'CSD.RecordLayer.diagRate_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diagRate_mem
+
+/-- info: 'CSD.RecordLayer.diagRelV_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diagRelV_mul
+
+/-- info: 'CSD.RecordLayer.isoDir_three_cast_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isoDir_three_cast_le
+
+/-- info: 'CSD.RecordLayer.diag_rel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diag_rel_le
+
+/-- info: 'CSD.RecordLayer.abs_diagStart_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_diagStart_le
+
+/-- info: 'CSD.RecordLayer.le_abs_diagStart_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_abs_diagStart_zero
+
+/-- info: 'CSD.RecordLayer.norm_diagVel_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_diagVel_sq
+
+/-- info: 'CSD.RecordLayer.properTime_diag' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.properTime_diag
+
+/-- info: 'CSD.RecordLayer.abs_clockVel_diag_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_clockVel_diag_sub_le
+
+/-- info: 'CSD.RecordLayer.movDevB_diag' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.movDevB_diag
+
+/-- info: 'CSD.RecordLayer.torus_diagonal_clock_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_diagonal_clock_reading
+
+/-- info: 'CSD.RecordLayer.form_entry_of_leg_readings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.form_entry_of_leg_readings
+
+/-- info: 'CSD.RecordLayer.form_cross_of_diagonal_legs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.form_cross_of_diagonal_legs
+
+/-- info: 'CSD.RecordLayer.form_spatial_of_axis_and_diagonal_legs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.form_spatial_of_axis_and_diagonal_legs
+
 end CSD.Tests.AxiomAudit

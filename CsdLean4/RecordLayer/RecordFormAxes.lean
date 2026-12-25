@@ -30,9 +30,11 @@ This file says how far finitely many directions go.
 ## Exact scope
 
 * **The readings are hypotheses on a form.** Those along the axes are derived in
-  `RecordLayer/SecondAxisClocks.lean`. A reading along a diagonal between two axes is not
-  derived anywhere in this library: the lattice has no symmetry that carries an axis to a
-  diagonal, and its dispersion differs there at second order in the momentum.
+  `RecordLayer/SecondAxisClocks.lean`. A reading along a diagonal between two axes does not
+  follow from them by symmetry: the lattice has no symmetry that carries an axis to a
+  diagonal. It is derived as a separate run in `RecordLayer/DiagonalClock.lean`
+  (`torus_diagonal_clock_reading`), at the speed `4√2/9`, and used in
+  `RecordLayer/RecordFormDiagonal.lean`.
 * **The counterexample is exact**: it is not a statement about errors.
 
 References: `specs/BACKLOG.md` #446, #447; `specs/unified-record-spacetime-plan.md` (UD-421,

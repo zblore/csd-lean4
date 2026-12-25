@@ -820,6 +820,9 @@ public import CsdLean4.RecordLayer.RecordFormAxes
 public import CsdLean4.RecordLayer.ApproximateNullBoundary
 public import CsdLean4.RecordLayer.ClockRelativeError
 public import CsdLean4.RecordLayer.ReleasedRadarIntervals
+public import CsdLean4.RecordLayer.FamilyDeviceCount
+public import CsdLean4.RecordLayer.DiagonalClock
+public import CsdLean4.RecordLayer.RecordFormDiagonal
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival
