@@ -37898,5 +37898,26 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.two_site_relay_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.two_site_relay_open
+/-- info: 'CSD.RecordLayer.mid_meeting_conditions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mid_meeting_conditions
+/-- info: 'CSD.RecordLayer.mid_meeting_histories' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mid_meeting_histories
+/-- info: 'CSD.RecordLayer.arenaObs_gateOp_tri_thd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_gateOp_tri_thd
+/-- info: 'CSD.RecordLayer.arenaObs_gateOpL_tri_thd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_gateOpL_tri_thd
+/-- info: 'CSD.RecordLayer.relRadar_shift_passB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relRadar_shift_passB
+/-- info: 'CSD.RecordLayer.relRadar_shift_passA' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relRadar_shift_passA
+/-- info: 'CSD.RecordLayer.pass_lorentz_error' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pass_lorentz_error
 
 end CSD.Tests.AxiomAudit

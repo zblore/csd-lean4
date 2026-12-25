@@ -8,7 +8,7 @@ module
 public import CsdLean4.RecordLayer.ReleasedWallRun
 
 /-!
-# The released radar arena: five carriers, an event pointer and seven further pointers
+# The released radar arena: five carriers, an event pointer and nine further pointers
 
 **TERM-SCOPE(Hamiltonian)** — this module uses the *restricted* sense of "Hamiltonian";
 `specs/TERMS.md` records what is backed and what is not.
@@ -21,8 +21,9 @@ and 5.
 The released wall arena (`RecordLayer/ReleasedWallRun.lean`) has a messenger, a mid clock, the
 moving clock and a return carrier. The wall run (#423) has a messenger, a clock at the far
 wall and the moving clock. Here the two are one arena: the wall run's three carriers, then the
-mid clock, then the return carrier, under one energy, with the event pointer and seven further
-pointers. On the fibres where the profiles vanish each further pointer's displacement is a
+mid clock, then the return carrier, under one energy, with the event pointer and nine further
+pointers (the last two, UD-414, read the moving clock's passing of the mid clock). On the fibres
+    where the profiles vanish each further pointer's displacement is a
 two-carrier gate displacement that the earlier modules already read.
 
 * `arenaObs_gateOp_tri_fst`, `arenaObs_coincProj_tri_fst`, `arenaObs_gateOpL_tri` — gates
@@ -31,7 +32,8 @@ two-carrier gate displacement that the earlier modules already read.
 * `relRay_radar` — the five carriers along the run;
 * ★★ `relRadar_shift_mid`, `relRadar_shift_ret`, `relRadar_shift_emit`,
   `relRadar_shift_back`, `relRadar_shift_meetB`, `relRadar_shift_relay`,
-  `relRadar_shift_meetF` — **each further pointer's displacement**: the mid clock's and the five
+  `relRadar_shift_meetF`, `relRadar_shift_passB`, `relRadar_shift_passA` — **each further
+  pointer's displacement**: the mid clock's and the five
   of the wall run are `coincShift`s of two carriers; the moving clock's pointer for the return
   carrier is the `pathShift` along the return carrier read at the released clock;
 * `relRadar_event_obs`, `relClock_congr` — the event pointer reads the messenger and the mid
@@ -117,6 +119,31 @@ theorem arenaObs_gateOpL_tri (Y : Matrix κb κb ℂ) (m : GenArena ιm) (qf : G
       one_mul, one_mul, one_mul]
   rw [e, arenaObs_kronecker_one, arenaObs_one_kronecker, arenaObs_one_kronecker]
 
+/-- A gate between the third of three carriers and a fourth, coupled to the fourth, reads those
+two only, on a product ray. -/
+theorem arenaObs_gateOp_tri_thd (Y : Matrix κa κa ℂ) (m : GenArena ιm) (qf : GenArena κf)
+    (qb : GenArena κb) (qa : GenArena κa) :
+    arenaObs (gateOp (fun w : ιm × (κf × κb) => β w.2.2) α r Y)
+        (prodRay (prodRay m (prodRay qf qb)) qa)
+      = arenaObs (gateOp β α r Y) (prodRay qb qa) := by
+  rw [arenaObs_gateOp_prodRay, arenaObs_gateOp_prodRay]
+  refine Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun s' _ => ?_
+  rw [siteSel_snd (κa := ιm) (fun x : κf × κb => β x.2) s, siteSel_snd (κa := κf) β s,
+    arenaObs_one_kronecker, arenaObs_one_kronecker]
+
+/-- A gate between the third of three carriers and a fourth, coupled to the third, reads those
+two only, on a product ray. -/
+theorem arenaObs_gateOpL_tri_thd (Y : Matrix κb κb ℂ) (m : GenArena ιm) (qf : GenArena κf)
+    (qb : GenArena κb) (qa : GenArena κa) :
+    arenaObs (gateOpL (fun w : ιm × (κf × κb) => β w.2.2) α r
+        ((1 : Matrix ιm ιm ℂ) ⊗ₖ ((1 : Matrix κf κf ℂ) ⊗ₖ Y)))
+        (prodRay (prodRay m (prodRay qf qb)) qa)
+      = arenaObs (gateOp α β (fun s s' => r s' s) Y) (prodRay qa qb) := by
+  rw [arenaObs_gateOpL_prodRay]
+  exact (arenaObs_gateOp_snd α (fun x : κf × κb => β x.2) (fun s s' => r s' s)
+    ((1 : Matrix κf κf ℂ) ⊗ₖ Y) qa m (prodRay qf qb)).trans
+    (arenaObs_gateOp_snd α β (fun s s' => r s' s) Y qa qf qb)
+
 end Reduce
 
 /-! ### The released radar arena -/
@@ -129,11 +156,11 @@ variable {ιm κf κb κa κr S : Type*} [Fintype ιm] [DecidableEq ιm] [Fintyp
   {M₀ : Matrix ιm ιm ℂ} {F₀ : Matrix κf κf ℂ} {B₀ : Matrix κb κb ℂ} {A₀ : Matrix κa κa ℂ}
   {HR : Matrix κr κr ℂ}
   (σ : ιm → S) (φf : κf → S) (β : κb → S) (α : κa → S) (ρ : κr → S)
-  (rE r₁ r₂ r₃ r₄ r₅ r₆ r₇ : S → S → Prop) [DecidableRel rE] [DecidableRel r₁]
+  (rE r₁ r₂ r₃ r₄ r₅ r₆ r₇ r₈ r₉ : S → S → Prop) [DecidableRel rE] [DecidableRel r₁]
   [DecidableRel r₂] [DecidableRel r₃] [DecidableRel r₄] [DecidableRel r₅] [DecidableRel r₆]
-  [DecidableRel r₇]
+  [DecidableRel r₇] [DecidableRel r₈] [DecidableRel r₉]
 
-/-- **The seven further pointers' observables.** The carriers are the messenger, the far clock,
+/-- **The nine further pointers' observables.** The carriers are the messenger, the far clock,
 the moving clock, then the mid clock, then the return carrier.
 
 * `0`: gated by `r₁` between the messenger and the mid clock, coupled to the mid clock's `Ya`;
@@ -142,11 +169,13 @@ the moving clock, then the mid clock, then the return carrier.
 * `2`, `3`: gated by `r₃`, `r₄` between the messenger and the moving clock, coupled to `Yb`;
 * `4`: gated by `r₅` between the far clock and the moving clock, coupled to `Yb`;
 * `5`: gated by `r₆` between the messenger and the far clock, coupled to the far clock's `Yf`;
-* `6`: gated by `r₇` between the far clock and the moving clock, coupled to `Yf`.
+* `6`: gated by `r₇` between the far clock and the moving clock, coupled to `Yf`;
+* `7`: gated by `r₈` between the moving clock and the mid clock, coupled to `Yb`;
+* `8`: gated by `r₉` between the moving clock and the mid clock, coupled to `Ya`.
 
 The last five are the five gates of `triRun` (#423). -/
 def relRadarDrive (Yf : Matrix κf κf ℂ) (Yb : Matrix κb κb ℂ) (Ya : Matrix κa κa ℂ)
-    (gA gC gW gF : ℝ) :
+    (gA gC gW gF gV gP : ℝ) :
     ℕ → Matrix (((ιm × (κf × κb)) × κa) × κr) (((ιm × (κf × κb)) × κa) × κr) ℂ
   | 0 => (gA • gateOp (fun k : ιm × (κf × κb) => σ k.1) α r₁ Ya) ⊗ₖ (1 : Matrix κr κr ℂ)
   | 1 => gC • gateOpL (fun k : (ιm × (κf × κb)) × κa => β k.1.2.2) ρ r₂
@@ -161,7 +190,10 @@ def relRadarDrive (Yf : Matrix κf κf ℂ) (Yb : Matrix κb κb ℂ) (Ya : Matr
       ⊗ₖ (1 : Matrix κa κa ℂ)) ⊗ₖ (1 : Matrix κr κr ℂ)
   | 6 => ((gF • ((1 : Matrix ιm ιm ℂ) ⊗ₖ gateOpL φf β r₇ Yf))
       ⊗ₖ (1 : Matrix κa κa ℂ)) ⊗ₖ (1 : Matrix κr κr ℂ)
-  | _ + 7 => 0
+  | 7 => (gV • gateOpL (fun w : ιm × (κf × κb) => β w.2.2) α r₈
+      ((1 : Matrix ιm ιm ℂ) ⊗ₖ ((1 : Matrix κf κf ℂ) ⊗ₖ Yb))) ⊗ₖ (1 : Matrix κr κr ℂ)
+  | 8 => (gP • gateOp (fun w : ιm × (κf × κb) => β w.2.2) α r₉ Ya) ⊗ₖ (1 : Matrix κr κr ℂ)
+  | _ + 9 => 0
 
 variable (hM : M₀.IsHermitian) (hF : F₀.IsHermitian) (hB : B₀.IsHermitian)
   (hA : A₀.IsHermitian) (hHR : HR.IsHermitian) {f b : ℝ → ℝ} (hf : Function.Periodic f 1)
@@ -191,7 +223,7 @@ theorem relRay_radar {φ : AddCircle (1 : ℝ)} (hφ : hf.lift φ = 0) (c : ℝ)
     arenaKick_idxFreeU_composite hF hB]
 
 variable {φ : AddCircle (1 : ℝ)} (hφ : hf.lift φ = 0) (c : ℝ) (Yf : Matrix κf κf ℂ)
-  (Yb : Matrix κb κb ℂ) (Ya : Matrix κa κa ℂ) (gA gC gW gF z : ℝ) (m : GenArena ιm)
+  (Yb : Matrix κb κb ℂ) (Ya : Matrix κa κa ℂ) (gA gC gW gF gV gP z : ℝ) (m : GenArena ιm)
   (qf : GenArena κf) (qb : GenArena κb) (qa : GenArena κa) (q : GenArena κr) (a₀ t : ℝ)
 
 include hφ
@@ -199,7 +231,7 @@ include hφ
 /-- ★★ **Pointer `0` reads the messenger and the mid clock.** -/
 theorem relRadar_shift_mid :
     z * ∫ u in (0 : ℝ)..t, -2 * arenaObs
-        (relRadarDrive σ φf β α ρ r₁ r₂ r₃ r₄ r₅ r₆ r₇ Yf Yb Ya gA gC gW gF 0)
+        (relRadarDrive σ φf β α ρ r₁ r₂ r₃ r₄ r₅ r₆ r₇ r₈ r₉ Yf Yb Ya gA gC gW gF gV gP 0)
         (relRay (compositeH_isHermitian
             (compositeH_isHermitian hM (compositeH_isHermitian hF hB)) hA)
           (coincProj_isHermitian (fun k : ιm × (κf × κb) => σ k.1) α rE) hHR hf b c
@@ -218,7 +250,7 @@ theorem relRadar_shift_mid :
 clock.** -/
 theorem relRadar_shift_ret :
     z * ∫ u in (0 : ℝ)..t, -2 * arenaObs
-        (relRadarDrive σ φf β α ρ r₁ r₂ r₃ r₄ r₅ r₆ r₇ Yf Yb Ya gA gC gW gF 1)
+        (relRadarDrive σ φf β α ρ r₁ r₂ r₃ r₄ r₅ r₆ r₇ r₈ r₉ Yf Yb Ya gA gC gW gF gV gP 1)
         (relRay (compositeH_isHermitian
             (compositeH_isHermitian hM (compositeH_isHermitian hF hB)) hA)
           (coincProj_isHermitian (fun k : ιm × (κf × κb) => σ k.1) α rE) hHR hf b c
@@ -242,7 +274,7 @@ theorem relRadar_shift_ret :
 /-- ★★ **Pointer `2` reads the messenger and the moving clock** (the emission's gate). -/
 theorem relRadar_shift_emit :
     z * ∫ u in (0 : ℝ)..t, -2 * arenaObs
-        (relRadarDrive σ φf β α ρ r₁ r₂ r₃ r₄ r₅ r₆ r₇ Yf Yb Ya gA gC gW gF 2)
+        (relRadarDrive σ φf β α ρ r₁ r₂ r₃ r₄ r₅ r₆ r₇ r₈ r₉ Yf Yb Ya gA gC gW gF gV gP 2)
         (relRay (compositeH_isHermitian
             (compositeH_isHermitian hM (compositeH_isHermitian hF hB)) hA)
           (coincProj_isHermitian (fun k : ιm × (κf × κb) => σ k.1) α rE) hHR hf b c
@@ -260,7 +292,7 @@ theorem relRadar_shift_emit :
 /-- ★★ **Pointer `3` reads the messenger and the moving clock** (the return's gate). -/
 theorem relRadar_shift_back :
     z * ∫ u in (0 : ℝ)..t, -2 * arenaObs
-        (relRadarDrive σ φf β α ρ r₁ r₂ r₃ r₄ r₅ r₆ r₇ Yf Yb Ya gA gC gW gF 3)
+        (relRadarDrive σ φf β α ρ r₁ r₂ r₃ r₄ r₅ r₆ r₇ r₈ r₉ Yf Yb Ya gA gC gW gF gV gP 3)
         (relRay (compositeH_isHermitian
             (compositeH_isHermitian hM (compositeH_isHermitian hF hB)) hA)
           (coincProj_isHermitian (fun k : ιm × (κf × κb) => σ k.1) α rE) hHR hf b c
@@ -280,7 +312,7 @@ omit [Fintype S] [DecidableEq S] in
 clock. -/
 theorem relRadar_shift_meetB :
     z * ∫ u in (0 : ℝ)..t, -2 * arenaObs
-        (relRadarDrive σ φf β α ρ r₁ r₂ r₃ r₄ r₅ r₆ r₇ Yf Yb Ya gA gC gW gF 4)
+        (relRadarDrive σ φf β α ρ r₁ r₂ r₃ r₄ r₅ r₆ r₇ r₈ r₉ Yf Yb Ya gA gC gW gF gV gP 4)
         (relRay (compositeH_isHermitian
             (compositeH_isHermitian hM (compositeH_isHermitian hF hB)) hA)
           (coincProj_isHermitian (fun k : ιm × (κf × κb) => σ k.1) α rE) hHR hf b c
@@ -298,7 +330,7 @@ theorem relRadar_shift_meetB :
 /-- ★★ **Pointer `5` reads the messenger and the far clock**, coupled to the far clock. -/
 theorem relRadar_shift_relay :
     z * ∫ u in (0 : ℝ)..t, -2 * arenaObs
-        (relRadarDrive σ φf β α ρ r₁ r₂ r₃ r₄ r₅ r₆ r₇ Yf Yb Ya gA gC gW gF 5)
+        (relRadarDrive σ φf β α ρ r₁ r₂ r₃ r₄ r₅ r₆ r₇ r₈ r₉ Yf Yb Ya gA gC gW gF gV gP 5)
         (relRay (compositeH_isHermitian
             (compositeH_isHermitian hM (compositeH_isHermitian hF hB)) hA)
           (coincProj_isHermitian (fun k : ιm × (κf × κb) => σ k.1) α rE) hHR hf b c
@@ -316,7 +348,7 @@ theorem relRadar_shift_relay :
 /-- ★★ **Pointer `6` reads the far clock and the moving clock**, coupled to the far clock. -/
 theorem relRadar_shift_meetF :
     z * ∫ u in (0 : ℝ)..t, -2 * arenaObs
-        (relRadarDrive σ φf β α ρ r₁ r₂ r₃ r₄ r₅ r₆ r₇ Yf Yb Ya gA gC gW gF 6)
+        (relRadarDrive σ φf β α ρ r₁ r₂ r₃ r₄ r₅ r₆ r₇ r₈ r₉ Yf Yb Ya gA gC gW gF gV gP 6)
         (relRay (compositeH_isHermitian
             (compositeH_isHermitian hM (compositeH_isHermitian hF hB)) hA)
           (coincProj_isHermitian (fun k : ιm × (κf × κb) => σ k.1) α rE) hHR hf b c
@@ -330,6 +362,43 @@ theorem relRadar_shift_meetF :
   rw [relRay_radar σ α rE hM hF hB hA hHR hf hφ, arenaObs_kronecker_one,
     arenaObs_kronecker_one, arenaObs_smul_real, arenaObs_one_kronecker,
     arenaObs_gateOpL_prodRay]
+  ring
+
+/-- ★★ **Pointer `7` reads the mid clock and the moving clock**, coupled to the moving
+clock. -/
+theorem relRadar_shift_passB :
+    z * ∫ u in (0 : ℝ)..t, -2 * arenaObs
+        (relRadarDrive σ φf β α ρ r₁ r₂ r₃ r₄ r₅ r₆ r₇ r₈ r₉ Yf Yb Ya gA gC gW gF gV gP 7)
+        (relRay (compositeH_isHermitian
+            (compositeH_isHermitian hM (compositeH_isHermitian hF hB)) hA)
+          (coincProj_isHermitian (fun k : ιm × (κf × κb) => σ k.1) α rE) hHR hf b c
+          (prodRay (prodRay m (prodRay qf qb)) qa) q a₀ φ u)
+      = coincShift hA hB (gateOp α β (fun s s' => r₈ s' s) Yb) (z * gV) qa qb t := by
+  unfold coincShift
+  rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul]
+  refine intervalIntegral.integral_congr fun u _ => ?_
+  show z * (-2 * arenaObs ((gV • gateOpL (fun w : ιm × (κf × κb) => β w.2.2) α r₈
+      ((1 : Matrix ιm ιm ℂ) ⊗ₖ ((1 : Matrix κf κf ℂ) ⊗ₖ Yb))) ⊗ₖ (1 : Matrix κr κr ℂ)) _) = _
+  rw [relRay_radar σ α rE hM hF hB hA hHR hf hφ, arenaObs_kronecker_one, arenaObs_smul_real,
+    arenaObs_gateOpL_tri_thd]
+  ring
+
+/-- ★★ **Pointer `8` reads the moving clock and the mid clock**, coupled to the mid clock. -/
+theorem relRadar_shift_passA :
+    z * ∫ u in (0 : ℝ)..t, -2 * arenaObs
+        (relRadarDrive σ φf β α ρ r₁ r₂ r₃ r₄ r₅ r₆ r₇ r₈ r₉ Yf Yb Ya gA gC gW gF gV gP 8)
+        (relRay (compositeH_isHermitian
+            (compositeH_isHermitian hM (compositeH_isHermitian hF hB)) hA)
+          (coincProj_isHermitian (fun k : ιm × (κf × κb) => σ k.1) α rE) hHR hf b c
+          (prodRay (prodRay m (prodRay qf qb)) qa) q a₀ φ u)
+      = coincShift hB hA (gateOp β α r₉ Ya) (z * gP) qb qa t := by
+  unfold coincShift
+  rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul]
+  refine intervalIntegral.integral_congr fun u _ => ?_
+  show z * (-2 * arenaObs ((gP • gateOp (fun w : ιm × (κf × κb) => β w.2.2) α r₉ Ya)
+      ⊗ₖ (1 : Matrix κr κr ℂ)) _) = _
+  rw [relRay_radar σ α rE hM hF hB hA hHR hf hφ, arenaObs_kronecker_one, arenaObs_smul_real,
+    arenaObs_gateOp_tri_thd]
   ring
 
 /-- **The event pointer reads the messenger and the mid clock**, on its fibre where its profile

@@ -802,6 +802,7 @@ public import CsdLean4.RecordLayer.PathGateHistory
 public import CsdLean4.RecordLayer.ReleasedWallRun
 public import CsdLean4.RecordLayer.ReleasedWallFamily
 public import CsdLean4.RecordLayer.RadarFamilyHistories
+public import CsdLean4.RecordLayer.MidMeetingHistories
 public import CsdLean4.RecordLayer.ReleasedRadarRun
 public import CsdLean4.RecordLayer.ReleasedRadarFamily
 public import CsdLean4.RecordLayer.CascadePointers
