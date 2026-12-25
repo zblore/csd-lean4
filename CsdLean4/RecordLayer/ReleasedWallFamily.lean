@@ -32,6 +32,10 @@ by a carrier that the event launched.
 * `relT0`, `relFamClock`, `zone_beyond_conditions` — the control's messenger, the released clock
   of the run, and the angle condition of a messenger beyond a zone;
 * `relEventP`, `relHa`, `relGm`, `relWallRunAt` — the arena's run;
+* ★★★ `released_wall_histories` (UD-409) — the two pointers' displacements are gated histories at
+  the family's gate times, with the control's, and any two counts within their errors satisfy
+  the comparisons below. The displacements do not mention an arena, so
+  `RecordLayer/ReleasedRadarFamily.lean` reads them on a larger one;
 * ★★★ `released_wall_family` — **for every `k ≥ 100` and every ring with `4Q` sites: the mid
   clock's count `N_b` and the moving clock's count `N_c` are counts of one run, and
   `|N_c · 2π/Δ − (2 √(1 − v²)/(1 + v)) · N_b · 2π/Δ| ≤ 75 K/k`.** Against the mid clock's
@@ -218,29 +222,25 @@ def relWallRunAt (k M : ℕ) (gB gC : ℝ) {D : ℕ}
       (fun _ => ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ)))))
 
 set_option maxHeartbeats 6400000 in
-/-- ★★★ **The mid encounter releases a return packet, and the moving clock reads its arrival.**
-For every `k ≥ 100` and every ring with `M + 1 = 4Q` sites, `M ≥ 210000 N³`, `N = 10¹⁶ k⁴`: on
-one arena under one energy, the wall family's light messenger, a clock at rest at the quarter
-turn, the family's moving clock, and a second light packet at rest at the quarter turn until
-the event pointer's window releases it. There are strengths such that, from the start `(1/12,
-0)` of the three pointers, at every choice of flow times in the two reading windows:
+/-- ★★★ **The histories of the released wall family's pointers, and the arithmetic of their
+counts.** For every `k ≥ 100` and every ring with `M + 1 = 4Q` sites, `M ≥ 210000 N³`: there are
+packets and strengths such that
 
-* the mid clock's pointer has a tick count `N_b`, stopped when the messenger enters the mid
-  clock's zone;
-* the moving clock's pointer has a tick count `N_c`, stopped when the released packet reaches
-  the moving clock;
-* `|N_c · 2π/Δ − (2 √(1 − v²)/(1 + v)) · N_b · 2π/Δ| ≤ 75 K/k`, `v` the band velocity of the
-  moving clock.
+* the mid clock's gated displacement (a two-carrier `coincShift`) is a gated history that
+  closes at `relTa`, with the reading window `[relTb, relTc]`;
+* the moving clock's gated displacement along the return packet read at the released clock
+  `relFamClock` (a `pathShift`) is a gated history that closes at `relTA`, with the reading
+  window `[relTB, relTC]`;
+* for the control's messenger, at every `T ≤ 3K` the released clock is `0` and the moving
+  clock's displacement is a gated history that has not closed by `T`;
+* any two counts within the gated errors of `R₀ · relTa` and `R_B · relTA` satisfy the comparison
+  of `released_wall_family`, fail the undilated one from `k = 1000`, and are within `25 K/k`
+  and `30 K/k` of the rest time `(π/2) K` of the mid event and of the moving clock's proper
+  time `√(1 − v²) · πK/(1 + v)` of the arrival.
 
-The factor `2 √(1 − v²)/(1 + v)` is `2 √((1 − v)/(1 + v))`: the round trip `2/(1 + v)` of a
-signal sent after a receding clock, times that clock's own rate `√(1 − v²)`. For `k ≥ 1000` the
-comparison with the factor `2/(1 + v)`, a clock with no dilation, fails by more than `75 K/k`.
-
-**The control**, with the same strengths, clocks and return packet: from the messenger
-prepared at the packet time `relT0`, `2000 δ` beyond the mid clock, at every flow time
-`t ≤ 3K` the released clock is `0`, so the return packet is where it was prepared, and the
-moving clock's pointer has a count `N` with `|2π N − R_B t| ≤ 7π`: it has not stopped. -/
-theorem released_wall_family {k : ℕ} (hk : 100 ≤ k) {M Q : ℕ}
+The displacements are functions of the flow time that do not mention an arena: any run whose
+pointers follow them has these counts (`IsGatedHistory.exists_count`). -/
+theorem released_wall_histories {k : ℕ} (hk : 100 ≤ k) {M Q : ℕ}
     (hM : 210000 * wallN k ^ 2 * wallN k ≤ M) (hQ : M + 1 = 4 * Q) :
     ∃ (hψ : oddWall (L := M + 1) 1 (wallMu k) (ringLen (1200 * wallN k * wallN k))
           (Finset.Ico (600 * (wallN k : ℤ) * wallN k) (600 * (wallN k : ℤ) * wallN k + wallN k))
@@ -261,40 +261,60 @@ theorem released_wall_family {k : ℕ} (hk : 100 ≤ k) {M Q : ℕ}
         (oddExt (flatWindow (wallN k) (wallN k)) (flatAmpN (wallN k)))
         (-(Real.pi / (2 * ringRate (1200 * wallN k * wallN k) M (1 / 2) (wallGap k)))) ≠ 0),
       0 < gB ∧ 0 < gC
-      ∧ (∀ (D : ℕ) (e : (WMi M × (WDi M × WDi M)) × WMi M ≃ Fin (D + 1)),
-        ∀ sb, relTb k M ≤ sb → sb ≤ relTc k M → ∀ sc, relTB k ≤ sc → sc ≤ relTC k →
-        ∃ Nb Nc : ℕ,
-          IsTickCount {x : Tower D 2 | towerPointers D 2 x 1 ∈ readyArc 2}
-              {x : Tower D 2 | towerPointers D 2 x 1 ∈ displayArc}
-              (relWallRunAt k M gB gC e (chainRay _ hψ) (chainRay _ hψR)
-                (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
-                  (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC)) sb Nb
-          ∧ IsTickCount {x : Tower D 2 | towerPointers D 2 x 2 ∈ readyArc 2}
-              {x : Tower D 2 | towerPointers D 2 x 2 ∈ displayArc}
-              (relWallRunAt k M gB gC e (chainRay _ hψ) (chainRay _ hψR)
-                (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
-                  (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC)) sc Nc
-          ∧ |(Nc : ℝ) * (2 * Real.pi) / wallGap k
+      ∧ IsGatedHistory
+          (coincShift (famDirac_isHermitian k M) (famDevice_isHermitian k M)
+            (gateOp (Prod.fst : WMi M → ZMod (M + 1)) (fun x : WDi M => x.1.1)
+              (fun k' k'' => ¬ wallNear (M + 1) (1000 * wallDelta k) k' k'') (levelSwap (WMi M)))
+                  (-gB)
+            (chainRay _ hψ) (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
+                (deviceShift_ne_zero _ hΨB)))
+          (ringRate (1200 * wallN k * wallN k) M 0 (wallGap k))
+          (1 / (24 * (k : ℝ)) + 2 * gB * (1 / (500 * (k : ℝ))) * relTa k M) (2 * gB)
+          (relTa k M) (relTb k M) (relTc k M)
+      ∧ IsGatedHistory
+          (pathShift (gateOp (Prod.fst : WMi M → ZMod (M + 1)) (fun x : WDi M => x.1.1)
+              (fun k' k'' => ¬ wallNear (M + 1) (3000 * wallDelta k) k' k'') (levelSwap (WMi M)))
+                  (-gC)
+            fun s => prodRay (arenaKick (idxFreeU (famDirac_isHermitian k M)
+                (relFamClock k M (chainRay _ hψ) (deviceRay (deviceShift (((Q : ℕ) : ZMod (M +
+                    1))) _) (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC) s)) (chainRay _ hψR))
+              (arenaKick (idxFreeU (famDevice_isHermitian k M) s) (deviceRay _ hΨC)))
+          (ringRate (1200 * wallN k * wallN k) M (1 / 2) (wallGap k))
+          (1 / (24 * (k : ℝ)) + 2 * gC * (1 / (500 * (k : ℝ))) * relTA k) (2 * gC)
+          (relTA k) (relTB k) (relTC k)
+      ∧ (∀ T, 0 ≤ T → T ≤ 3 * wallK k →
+          relFamClock k M (chainRay _ hψ0) (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
+              (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC) T = 0
+          ∧ IsGatedHistory
+            (pathShift (gateOp (Prod.fst : WMi M → ZMod (M + 1)) (fun x : WDi M => x.1.1)
+              (fun k' k'' => ¬ wallNear (M + 1) (3000 * wallDelta k) k' k'') (levelSwap (WMi M)))
+                  (-gC)
+            fun s => prodRay (arenaKick (idxFreeU (famDirac_isHermitian k M)
+                (relFamClock k M (chainRay _ hψ0) (deviceRay (deviceShift (((Q : ℕ) : ZMod (M +
+                    1))) _) (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC) s)) (chainRay _ hψR))
+              (arenaKick (idxFreeU (famDevice_isHermitian k M) s) (deviceRay _ hΨC)))
+            (ringRate (1200 * wallN k * wallN k) M (1 / 2) (wallGap k))
+            (1 / (24 * (k : ℝ)) + 2 * gC * (1 / (500 * (k : ℝ))) * T) (2 * gC) T T T)
+      ∧ ∀ Nb Nc : ℕ,
+          |(Nb : ℝ) * (2 * Real.pi) - ringRate (1200 * wallN k * wallN k) M 0 (wallGap k) * relTa
+              k M|
+              ≤ 2 * Real.pi * (3 * (2 * gB) * (relTb k M - relTa k M) + 7 / 2) →
+          |(Nc : ℝ) * (2 * Real.pi) - ringRate (1200 * wallN k * wallN k) M (1 / 2) (wallGap k) *
+              relTA k|
+              ≤ 2 * Real.pi * (3 * (2 * gC) * (relTB k - relTA k) + 7 / 2) →
+          |(Nc : ℝ) * (2 * Real.pi) / wallGap k
                 - 2 * Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) / (1 + vRel 1 1 (1 / 2))
                   * ((Nb : ℝ) * (2 * Real.pi) / wallGap k)|
               ≤ 75 * (wallK k / k)
-          ∧ (1000 ≤ k → 75 * (wallK k / k)
+            ∧ (1000 ≤ k → 75 * (wallK k / k)
               < |(Nc : ℝ) * (2 * Real.pi) / wallGap k
-                - 2 / (1 + vRel 1 1 (1 / 2)) * ((Nb : ℝ) * (2 * Real.pi) / wallGap k)|))
-      ∧ ∀ t, 0 ≤ t → t ≤ 3 * wallK k →
-        relFamClock k M (chainRay _ hψ0)
-            (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _) (deviceShift_ne_zero _ hΨB))
-            (deviceRay _ hΨC) t = 0
-          ∧ ∀ (D : ℕ) (e : (WMi M × (WDi M × WDi M)) × WMi M ≃ Fin (D + 1)),
-            ∃ N : ℕ,
-              IsTickCount {x : Tower D 2 | towerPointers D 2 x 2 ∈ readyArc 2}
-                  {x : Tower D 2 | towerPointers D 2 x 2 ∈ displayArc}
-                  (relWallRunAt k M gB gC e (chainRay _ hψ0) (chainRay _ hψR)
-                    (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
-                      (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC)) t N
-              ∧ |(N : ℝ) * (2 * Real.pi)
-                  - ringRate (1200 * wallN k * wallN k) M (1 / 2) (wallGap k) * t|
-                ≤ 7 * Real.pi := by
+                - 2 / (1 + vRel 1 1 (1 / 2)) * ((Nb : ℝ) * (2 * Real.pi) / wallGap k)|)
+            ∧ |(Nb : ℝ) * (2 * Real.pi) / wallGap k - Real.pi / 2 * wallK k|
+              ≤ 25 * (wallK k / k)
+            ∧ |(Nc : ℝ) * (2 * Real.pi) / wallGap k
+                - Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) * (Real.pi * wallK k / (1 + vRel 1 1 (1 /
+                    2)))|
+              ≤ 30 * (wallK k / k) := by
   have hk1 : 1 ≤ k := by omega
   have hX : (100 : ℝ) ≤ k := by exact_mod_cast hk
   have hX0 : (0 : ℝ) < k := by linarith only [hX]
@@ -1136,161 +1156,11 @@ theorem released_wall_family {k : ℕ} (hk : 100 ≤ k) {M Q : ℕ}
         linarith only [h1, h2, h24])
     rw [abs_neg, abs_of_pos hgC0] at h
     exact h
-  have hctl : ∀ T, 0 ≤ T → T ≤ 3 * wallK k →
-      ∀ (D : ℕ) (e : (WMi M × (WDi M × WDi M)) × WMi M ≃ Fin (D + 1)),
-        ∃ N : ℕ,
-          IsTickCount {x : Tower D 2 | towerPointers D 2 x 2 ∈ readyArc 2}
-              {x : Tower D 2 | towerPointers D 2 x 2 ∈ displayArc}
-              (relWallRunAt k M gB gC e (chainRay _ hψ0) (chainRay _ hψR)
-            (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _) (deviceShift_ne_zero _ hΨB))
-            (deviceRay _ hΨC)) T N
-          ∧ |(N : ℝ) * (2 * Real.pi) - ringRate (1200 * wallN k * wallN k) M (1 / 2) (wallGap k)
-              * T| ≤ 7 * Real.pi := by
-    intro T hT0 hT3 D e
-    have hslope : (scaledTrainF_periodic 1).deriv_periodic.lift (0 : AddCircle (1 : ℝ)) = -1 :=
-      scaledTrainF_deriv_lift_zero 1
-    have hflow0 := relCascade_flow e (compositeH_isHermitian (famDirac_isHermitian k M)
-          (compositeH_isHermitian (famDevice_isHermitian k M) (famDevice_isHermitian k M)))
-      (coincProj_isHermitian (Prod.fst : WMi M → ZMod (M + 1))
-          (fun k' : WDi M × WDi M => (fun x : WDi M => x.1.1) k'.1)
-          (wallNear (M + 1) (1000 * wallDelta k))) (famDirac_isHermitian k M)
-              (scaledTrainF_periodic (1 / (16 * wallK k)))
-      (arcWindow_periodic (1 / 12 + 3 / 8) (3 / 8 - 50 * wallDelta k) (3 / 8 - 100 * wallDelta k))
-      (scaledTrainF_periodic 1) (contDiff_scaledTrainF (1 / (16 * wallK k))) (contDiff_arcWindow _
-          _ _)
-      (contDiff_scaledTrainF 1) (relGm k M gB gC) 1
-      (prodRay (chainRay _ hψ0)
-          (prodRay (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
-            (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC))) (chainRay _ hψR) (1 / 12) (0 :
-                AddCircle (1 : ℝ))
-      (ψ := fun _ => ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ)))) rfl (fun _ =>
-          scaledTrainF_lift_zero 1) 2
-    have hrep : rep (((1 / 12 : ℝ) : CircleFibre)) = 1 / 12 :=
-      rep_coe_of_mem_Ioc ⟨by norm_num, by norm_num⟩
-    have hγC0 : ∀ t : ℝ, towerPointers D 2 ((relWallRunAt k M gB gC e (chainRay _ hψ0) (chainRay
-        _ hψR)
-        (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _) (deviceShift_ne_zero _ hΨB))
-        (deviceRay _ hΨC)) t) 2
-        = pshift (pathShift (gateOp (Prod.fst : WMi M → ZMod (M + 1)) (fun x : WDi M => x.1.1)
-            (fun k' k'' => ¬ wallNear (M + 1) (3000 * wallDelta k) k' k'') (levelSwap (WMi M)))
-                (-gC)
-            (fun s => prodRay (arenaKick (idxFreeU (famDirac_isHermitian k M)
-                (relClock (compositeH_isHermitian (famDirac_isHermitian k M)
-          (compositeH_isHermitian (famDevice_isHermitian k M) (famDevice_isHermitian k M)))
-                  (coincProj_isHermitian (Prod.fst : WMi M → ZMod (M + 1))
-          (fun k' : WDi M × WDi M => (fun x : WDi M => x.1.1) k'.1)
-          (wallNear (M + 1) (1000 * wallDelta k)))
-                  (scaledTrainF_periodic (1 / (16 * wallK k))) (arcWindow (1 / 12 + 3 / 8) (3 / 8 -
-                      50 * wallDelta k) (3 / 8 - 100 * wallDelta k)) 1
-                  (prodRay (chainRay _ hψ0)
-          (prodRay (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
-            (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC))) (1 / 12) (0 : AddCircle (1 : ℝ)) s))
-                (chainRay _ hψR))
-              (arenaKick (idxFreeU (famDevice_isHermitian k M) s) (deviceRay _ hΨC))) t)
-            ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ))) := fun t => by
-      refine (congrArg (fun z => towerPointers D 2 z 2) (hflow0 t)).trans ?_
-      rw [towerPointers_gatedStart]
-      show pshift ((scaledTrainF_periodic 1).deriv_periodic.lift (0 : AddCircle (1 : ℝ))
-        * ∫ u in (0 : ℝ)..t, -2 * arenaObs (relGm k M gB gC 1) _) _ = _
-      rw [relWall_second_shift (Prod.fst : WMi M → ZMod (M + 1)) (fun x : WDi M => x.1.1) (fun x :
-          WDi M => x.1.1) (Prod.fst : WMi M → ZMod (M + 1))
-        (wallNear (M + 1) (1000 * wallDelta k)) _ _ (famDirac_isHermitian k M)
-        (famDevice_isHermitian k M) (famDevice_isHermitian k M) (famDirac_isHermitian k M)
-        (scaledTrainF_periodic (1 / (16 * wallK k))) (scaledTrainF_lift_zero _), hslope,
-            neg_one_mul]
-    have H := HC0 T hT0 hT3
+  refine ⟨hψ, hψ0, hψR, gB, gC, hΨB, hΨC, hgB0, hgC0, HB, HC,
+    fun T hT0 hT3 => ⟨(hκcd T).symm.trans (hκc T hT0 hT3), ?_⟩, fun Nb Nc eb ec => ?_⟩
+  · have H := HC0 T hT0 hT3
     simp only [hκcd] at H
-    obtain ⟨N, cN, eN⟩ := H.exists_count (X := Tower D 2)
-      (π := fun x => towerPointers D 2 x 2) (γ := (relWallRunAt k M gB gC e (chainRay _ hψ0)
-          (chainRay _ hψR)
-            (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _) (deviceShift_ne_zero _ hΨB))
-            (deviceRay _ hΨC))) hrep (fun t _ _ => hγC0 t) T le_rfl le_rfl
-    refine ⟨N, cN, ?_⟩
-    rw [sub_self, mul_zero, zero_add] at eN
-    have e7 : 2 * Real.pi * (7 / 2) = 7 * Real.pi := by ring
-    rw [e7] at eN
-    exact eN
-  refine ⟨hψ, hψ0, hψR, gB, gC, hΨB, hΨC, hgB0, hgC0, fun D e sb hb1' hb2' sc hc1' hc2' => ?_,
-    fun t ht0 ht3 => ⟨(hκcd t).symm.trans (hκc t ht0 ht3), hctl t ht0 ht3⟩⟩
-  -- the run in closed form
-  have hslope : (scaledTrainF_periodic 1).deriv_periodic.lift (0 : AddCircle (1 : ℝ)) = -1 :=
-    scaledTrainF_deriv_lift_zero 1
-  have hflow := relCascade_flow e (compositeH_isHermitian (famDirac_isHermitian k M)
-        (compositeH_isHermitian (famDevice_isHermitian k M) (famDevice_isHermitian k M)))
-    (coincProj_isHermitian (Prod.fst : WMi M → ZMod (M + 1))
-        (fun k' : WDi M × WDi M => (fun x : WDi M => x.1.1) k'.1)
-        (wallNear (M + 1) (1000 * wallDelta k))) (famDirac_isHermitian k M)
-            (scaledTrainF_periodic (1 / (16 * wallK k)))
-    (arcWindow_periodic (1 / 12 + 3 / 8) (3 / 8 - 50 * wallDelta k) (3 / 8 - 100 * wallDelta k))
-    (scaledTrainF_periodic 1) (contDiff_scaledTrainF (1 / (16 * wallK k))) (contDiff_arcWindow _
-        _ _)
-    (contDiff_scaledTrainF 1) (relGm k M gB gC) 1
-    (prodRay (chainRay _ hψ)
-        (prodRay (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
-          (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC))) (chainRay _ hψR) (1 / 12) (0 :
-              AddCircle (1 : ℝ))
-    (ψ := fun _ => ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ)))) rfl (fun _ =>
-        scaledTrainF_lift_zero 1) 2
-  have hrep : rep (((1 / 12 : ℝ) : CircleFibre)) = 1 / 12 :=
-    rep_coe_of_mem_Ioc ⟨by norm_num, by norm_num⟩
-  have hγB : ∀ t : ℝ, towerPointers D 2 ((relWallRunAt k M gB gC e (chainRay _ hψ) (chainRay _ hψR)
-      (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _) (deviceShift_ne_zero _ hΨB))
-      (deviceRay _ hΨC)) t) 1
-      = pshift (coincShift (famDirac_isHermitian k M) (famDevice_isHermitian k M)
-          (gateOp (Prod.fst : WMi M → ZMod (M + 1)) (fun x : WDi M => x.1.1) (fun k' k'' => ¬
-              wallNear (M + 1) (1000 * wallDelta k) k' k'')
-            (levelSwap (WMi M))) (-gB) (chainRay _ hψ)
-          (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
-            (deviceShift_ne_zero _ hΨB)) t) ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 :
-                ℝ))) := fun t => by
-    refine (congrArg (fun z => towerPointers D 2 z 1) (hflow t)).trans ?_
-    rw [towerPointers_gatedStart]
-    show pshift ((scaledTrainF_periodic 1).deriv_periodic.lift (0 : AddCircle (1 : ℝ))
-      * ∫ u in (0 : ℝ)..t, -2 * arenaObs (relGm k M gB gC 0) _) _ = _
-    rw [relWall_first_shift (Prod.fst : WMi M → ZMod (M + 1)) (fun x : WDi M => x.1.1) (fun x :
-        WDi M => x.1.1) (Prod.fst : WMi M → ZMod (M + 1))
-      (wallNear (M + 1) (1000 * wallDelta k)) _ _ (famDirac_isHermitian k M)
-      (famDevice_isHermitian k M) (famDevice_isHermitian k M) (famDirac_isHermitian k M)
-      (scaledTrainF_periodic (1 / (16 * wallK k))) (scaledTrainF_lift_zero _), hslope, neg_one_mul]
-  have hγC : ∀ t : ℝ, towerPointers D 2 ((relWallRunAt k M gB gC e (chainRay _ hψ) (chainRay _ hψR)
-      (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _) (deviceShift_ne_zero _ hΨB))
-      (deviceRay _ hΨC)) t) 2
-      = pshift (pathShift (gateOp (Prod.fst : WMi M → ZMod (M + 1)) (fun x : WDi M => x.1.1)
-          (fun k' k'' => ¬ wallNear (M + 1) (3000 * wallDelta k) k' k'') (levelSwap (WMi M))) (-gC)
-          (fun s => prodRay (arenaKick (idxFreeU (famDirac_isHermitian k M)
-              (relClock (compositeH_isHermitian (famDirac_isHermitian k M)
-        (compositeH_isHermitian (famDevice_isHermitian k M) (famDevice_isHermitian k M)))
-                (coincProj_isHermitian (Prod.fst : WMi M → ZMod (M + 1))
-        (fun k' : WDi M × WDi M => (fun x : WDi M => x.1.1) k'.1)
-        (wallNear (M + 1) (1000 * wallDelta k)))
-                (scaledTrainF_periodic (1 / (16 * wallK k))) (arcWindow (1 / 12 + 3 / 8) (3 / 8 -
-                    50 * wallDelta k) (3 / 8 - 100 * wallDelta k)) 1
-                (prodRay (chainRay _ hψ)
-        (prodRay (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
-          (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC))) (1 / 12) (0 : AddCircle (1 : ℝ)) s))
-              (chainRay _ hψR))
-            (arenaKick (idxFreeU (famDevice_isHermitian k M) s) (deviceRay _ hΨC))) t)
-          ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ))) := fun t => by
-    refine (congrArg (fun z => towerPointers D 2 z 2) (hflow t)).trans ?_
-    rw [towerPointers_gatedStart]
-    show pshift ((scaledTrainF_periodic 1).deriv_periodic.lift (0 : AddCircle (1 : ℝ))
-      * ∫ u in (0 : ℝ)..t, -2 * arenaObs (relGm k M gB gC 1) _) _ = _
-    rw [relWall_second_shift (Prod.fst : WMi M → ZMod (M + 1)) (fun x : WDi M => x.1.1) (fun x :
-        WDi M => x.1.1) (Prod.fst : WMi M → ZMod (M + 1))
-      (wallNear (M + 1) (1000 * wallDelta k)) _ _ (famDirac_isHermitian k M)
-      (famDevice_isHermitian k M) (famDevice_isHermitian k M) (famDirac_isHermitian k M)
-      (scaledTrainF_periodic (1 / (16 * wallK k))) (scaledTrainF_lift_zero _), hslope, neg_one_mul]
-  obtain ⟨Nb, cb, eb⟩ := HB.exists_count (X := Tower D 2)
-    (π := fun x => towerPointers D 2 x 1) (γ := (relWallRunAt k M gB gC e (chainRay _ hψ)
-        (chainRay _ hψR)
-      (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _) (deviceShift_ne_zero _ hΨB))
-      (deviceRay _ hΨC))) hrep (fun t _ _ => hγB t) sb hb1' hb2'
-  obtain ⟨Nc, cc, ec⟩ := HC.exists_count (X := Tower D 2)
-    (π := fun x => towerPointers D 2 x 2) (γ := (relWallRunAt k M gB gC e (chainRay _ hψ)
-        (chainRay _ hψR)
-      (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _) (deviceShift_ne_zero _ hΨB))
-      (deviceRay _ hΨC))) hrep (fun t _ _ => hγC t) sc hc1' hc2'
-  refine ⟨Nb, Nc, cb, cc, ?_⟩
+    exact H
   rw [hRA] at eb hgB5
   -- the two counts against their gate times
   have hgapB : relTb k M - relTa k M ≤ 18 * (wallK k / (10 ^ 5 * (k : ℝ))) := by
@@ -1487,7 +1357,85 @@ theorem released_wall_family {k : ℕ} (hk : 100 ≤ k) {M Q : ℕ}
     have a4' := abs_le.1 a4
     rw [abs_le]
     constructor <;> linarith only [a1.1, a1.2, a2.1, a2.2, a3'.1, a3'.2, a4'.1, a4'.2, hkk]
-  refine ⟨hmainE, fun hk3 => ?_⟩
+  have hkq : (1 : ℝ) / (k : ℝ) ≤ 1 / 100 := by
+    rw [div_le_div_iff₀ hX0 (by norm_num)]
+    linarith only [hX]
+  have hkq0 : (0 : ℝ) ≤ 1 / (k : ℝ) := by positivity
+  have hnum0 : 0 ≤ Real.pi / 2 - 1003 * wallDelta k - radarRateB k * radarTau k M := by
+    linarith only [hφ10, hδs, hπ3, c_δ]
+  have erel : relTa k M
+      = (Real.pi / 2 - 1003 * wallDelta k - radarRateB k * radarTau k M) * (1 / radarRateA k) := by
+    unfold relTa
+    ring
+  have hqK : 1 / (k : ℝ) ^ 2 * wallK k ≤ 1 / 100 * (wallK k / k) := by
+    have e : 1 / (k : ℝ) ^ 2 * wallK k = 1 / (k : ℝ) * (wallK k / k) := by
+      field_simp
+    rw [e]
+    exact mul_le_mul_of_nonneg_right hkq hkk
+  have hrelB : |relTa k M - Real.pi / 2 * wallK k| ≤ 8 / 5 * (wallK k / k) := by
+    have l1 := mul_le_mul_of_nonneg_left hinvA1 hnum0
+    have l2 := mul_le_mul_of_nonneg_left hinvA2 hnum0
+    rw [← erel] at l1 l2
+    have hd : 1003 * wallDelta k = 1003 / 100000 * (1 / (k : ℝ)) := by
+      unfold wallDelta
+      field_simp
+      norm_num
+    have l3 : (1003 * wallDelta k + radarRateB k * radarTau k M) * wallK k
+        ≤ 152 / 100 * (1 / (k : ℝ)) * wallK k :=
+      mul_le_mul_of_nonneg_right (by rw [hd]; linarith only [hφs, hkq0]) hK0.le
+    have e1 : 152 / 100 * (1 / (k : ℝ)) * wallK k = 152 / 100 * (wallK k / k) := by ring
+    rw [e1] at l3
+    have l4 : (Real.pi / 2 - 1003 * wallDelta k - radarRateB k * radarTau k M)
+        * (wallK k * (1 + 3 * (1 / (k : ℝ) ^ 2)))
+        ≤ Real.pi / 2 * (wallK k * (1 + 3 * (1 / (k : ℝ) ^ 2))) :=
+      mul_le_mul_of_nonneg_right (by linarith only [hφ0, c_δ]) (by positivity)
+    have e2 : Real.pi / 2 * (wallK k * (1 + 3 * (1 / (k : ℝ) ^ 2)))
+        = Real.pi / 2 * wallK k + 3 * Real.pi / 2 * (1 / (k : ℝ) ^ 2 * wallK k) := by ring
+    rw [e2] at l4
+    have l5 : 3 * Real.pi / 2 * (1 / (k : ℝ) ^ 2 * wallK k)
+        ≤ 3 * Real.pi / 2 * (1 / 100 * (wallK k / k)) :=
+      mul_le_mul_of_nonneg_left hqK (by positivity)
+    have l6 : 3 * Real.pi / 2 * (1 / 100 * (wallK k / k)) ≤ 1 / 10 * (wallK k / k) := by
+      nlinarith only [hπ4, hkk]
+    rw [abs_le]
+    constructor
+    · linarith only [l1, l3, hkk]
+    · linarith only [l2, l4, l5, l6, hkk]
+  have hdb : |(Nb : ℝ) * (2 * Real.pi) / wallGap k - Real.pi / 2 * wallK k|
+      ≤ 25 * (wallK k / k) := by
+    have a6 := abs_le.1 eb'
+    have a7 := abs_le.1 hrelB
+    rw [abs_le]
+    constructor <;> linarith only [a6.1, a6.2, a7.1, a7.2, hkk]
+  have hdc : |(Nc : ℝ) * (2 * Real.pi) / wallGap k - sq * (Real.pi * wallK k / (1 + vRel 1 1 (1 /
+      2)))|
+      ≤ 30 * (wallK k / k) := by
+    have es : (Nc : ℝ) * (2 * Real.pi) / wallGap k - sq * (Real.pi * wallK k / (1 + vRel 1 1 (1 /
+        2)))
+        = ((Nc : ℝ) * (2 * Real.pi) / wallGap k - ringRate (1200 * wallN k * wallN k) M (1 / 2)
+            (wallGap k) / wallGap k * relTA k)
+          + (ringRate (1200 * wallN k * wallN k) M (1 / 2) (wallGap k) / wallGap k - sq) * relTA k
+          + sq * (relTA k - 2 * relTa k M / (1 + vRel 1 1 (1 / 2)))
+          + 2 * sq / (1 + vRel 1 1 (1 / 2)) * (relTa k M - Real.pi / 2 * wallK k) := by
+      field_simp
+      ring
+    rw [es]
+    have a8 : |2 * sq / (1 + vRel 1 1 (1 / 2)) * (relTa k M - Real.pi / 2 * wallK k)|
+        ≤ 10 / 7 * (8 / 5 * (wallK k / k)) := by
+      rw [abs_mul, abs_of_nonneg hDop0]
+      exact mul_le_mul hDop hrelB (abs_nonneg _) (by norm_num)
+    have a8' := abs_le.1 a8
+    have a1 := abs_le.1 ec'
+    have a2 := abs_le.1 hT2
+    have a3 : |sq * (relTA k - 2 * relTa k M / (1 + vRel 1 1 (1 / 2)))|
+        ≤ 31 / 10 * (wallK k / k) := by
+      rw [abs_mul, abs_of_nonneg hsq0]
+      have := abs_nonneg (relTA k - 2 * relTa k M / (1 + vRel 1 1 (1 / 2)))
+      nlinarith only [hT3, hsq1, hsq0, this]
+    have a3' := abs_le.1 a3
+    rw [abs_le]
+    constructor <;> linarith only [a1.1, a1.2, a2.1, a2.2, a3'.1, a3'.2, a8'.1, a8'.2, hkk]
+  refine ⟨hmainE, fun hk3 => ?_, hdb, hdc⟩
   -- a clock with no dilation
   have hX3 : (1000 : ℝ) ≤ k := by exact_mod_cast hk3
   have hkk3 : wallK k / (k : ℝ) ≤ wallK k / 1000 := by
@@ -1530,6 +1478,235 @@ theorem released_wall_family {k : ℕ} (hk : 100 ≤ k) {M Q : ℕ}
   have a5 := abs_le.1 hmainE
   refine lt_of_lt_of_le ?_ (neg_le_abs _)
   linarith only [a5.2, hWB, hkk3, hK0]
+
+set_option maxHeartbeats 1600000 in
+/-- ★★★ **The mid encounter releases a return packet, and the moving clock reads its arrival.**
+For every `k ≥ 100` and every ring with `M + 1 = 4Q` sites, `M ≥ 210000 N³`, `N = 10¹⁶ k⁴`: on
+one arena under one energy, the wall family's light messenger, a clock at rest at the quarter
+turn, the family's moving clock, and a second light packet at rest at the quarter turn until
+the event pointer's window releases it. There are strengths such that, from the start `(1/12,
+0)` of the three pointers, at every choice of flow times in the two reading windows:
+
+* the mid clock's pointer has a tick count `N_b`, stopped when the messenger enters the mid
+  clock's zone;
+* the moving clock's pointer has a tick count `N_c`, stopped when the released packet reaches
+  the moving clock;
+* `|N_c · 2π/Δ − (2 √(1 − v²)/(1 + v)) · N_b · 2π/Δ| ≤ 75 K/k`, `v` the band velocity of the
+  moving clock.
+
+The factor `2 √(1 − v²)/(1 + v)` is `2 √((1 − v)/(1 + v))`: the round trip `2/(1 + v)` of a
+signal sent after a receding clock, times that clock's own rate `√(1 − v²)`. For `k ≥ 1000` the
+comparison with the factor `2/(1 + v)`, a clock with no dilation, fails by more than `75 K/k`.
+
+**The control**, with the same strengths, clocks and return packet: from the messenger
+prepared at the packet time `relT0`, `2000 δ` beyond the mid clock, at every flow time
+`t ≤ 3K` the released clock is `0`, so the return packet is where it was prepared, and the
+moving clock's pointer has a count `N` with `|2π N − R_B t| ≤ 7π`: it has not stopped. -/
+theorem released_wall_family {k : ℕ} (hk : 100 ≤ k) {M Q : ℕ}
+    (hM : 210000 * wallN k ^ 2 * wallN k ≤ M) (hQ : M + 1 = 4 * Q) :
+    ∃ (hψ : oddWall (L := M + 1) 1 (wallMu k) (ringLen (1200 * wallN k * wallN k))
+          (Finset.Ico (600 * (wallN k : ℤ) * wallN k) (600 * (wallN k : ℤ) * wallN k + wallN k))
+          (flatAmpN (wallN k)) (radarRateB k * radarTau k M / radarRateA k) ≠ 0)
+      (hψ0 : oddWall (L := M + 1) 1 (wallMu k) (ringLen (1200 * wallN k * wallN k))
+          (Finset.Ico (600 * (wallN k : ℤ) * wallN k) (600 * (wallN k : ℤ) * wallN k + wallN k))
+          (flatAmpN (wallN k)) (relT0 k) ≠ 0)
+      (hψR : oddWall (L := M + 1) 1 (wallMu k) (ringLen (1200 * wallN k * wallN k))
+          (Finset.Ico (600 * (wallN k : ℤ) * wallN k) (600 * (wallN k : ℤ) * wallN k + wallN k))
+          (flatAmpN (wallN k)) (-(Real.pi / 2) / radarRateA k) ≠ 0)
+      (gB gC : ℝ)
+      (hΨB : devicePacket (L := M + 1) (ringHop (1200 * wallN k * wallN k) M) 1
+        (1 + wallGap k) (wallWindow (wallN k) ∪ negWin (wallWindow (wallN k)))
+        (oddExt (wallWindow (wallN k)) (flatAmpN (wallN k)))
+        (-(Real.pi / (2 * ringRate (1200 * wallN k * wallN k) M 0 (wallGap k)))) ≠ 0)
+      (hΨC : devicePacket (L := M + 1) (ringHop (1200 * wallN k * wallN k) M) 1
+        (1 + wallGap k) (flatWindow (wallN k) (wallN k) ∪ negWin (flatWindow (wallN k) (wallN k)))
+        (oddExt (flatWindow (wallN k) (wallN k)) (flatAmpN (wallN k)))
+        (-(Real.pi / (2 * ringRate (1200 * wallN k * wallN k) M (1 / 2) (wallGap k)))) ≠ 0),
+      0 < gB ∧ 0 < gC
+      ∧ (∀ (D : ℕ) (e : (WMi M × (WDi M × WDi M)) × WMi M ≃ Fin (D + 1)),
+        ∀ sb, relTb k M ≤ sb → sb ≤ relTc k M → ∀ sc, relTB k ≤ sc → sc ≤ relTC k →
+        ∃ Nb Nc : ℕ,
+          IsTickCount {x : Tower D 2 | towerPointers D 2 x 1 ∈ readyArc 2}
+              {x : Tower D 2 | towerPointers D 2 x 1 ∈ displayArc}
+              (relWallRunAt k M gB gC e (chainRay _ hψ) (chainRay _ hψR)
+                (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
+                  (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC)) sb Nb
+          ∧ IsTickCount {x : Tower D 2 | towerPointers D 2 x 2 ∈ readyArc 2}
+              {x : Tower D 2 | towerPointers D 2 x 2 ∈ displayArc}
+              (relWallRunAt k M gB gC e (chainRay _ hψ) (chainRay _ hψR)
+                (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
+                  (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC)) sc Nc
+          ∧ |(Nc : ℝ) * (2 * Real.pi) / wallGap k
+                - 2 * Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) / (1 + vRel 1 1 (1 / 2))
+                  * ((Nb : ℝ) * (2 * Real.pi) / wallGap k)|
+              ≤ 75 * (wallK k / k)
+          ∧ (1000 ≤ k → 75 * (wallK k / k)
+              < |(Nc : ℝ) * (2 * Real.pi) / wallGap k
+                - 2 / (1 + vRel 1 1 (1 / 2)) * ((Nb : ℝ) * (2 * Real.pi) / wallGap k)|))
+      ∧ ∀ t, 0 ≤ t → t ≤ 3 * wallK k →
+        relFamClock k M (chainRay _ hψ0)
+            (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _) (deviceShift_ne_zero _ hΨB))
+            (deviceRay _ hΨC) t = 0
+          ∧ ∀ (D : ℕ) (e : (WMi M × (WDi M × WDi M)) × WMi M ≃ Fin (D + 1)),
+            ∃ N : ℕ,
+              IsTickCount {x : Tower D 2 | towerPointers D 2 x 2 ∈ readyArc 2}
+                  {x : Tower D 2 | towerPointers D 2 x 2 ∈ displayArc}
+                  (relWallRunAt k M gB gC e (chainRay _ hψ0) (chainRay _ hψR)
+                    (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
+                      (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC)) t N
+              ∧ |(N : ℝ) * (2 * Real.pi)
+                  - ringRate (1200 * wallN k * wallN k) M (1 / 2) (wallGap k) * t|
+                ≤ 7 * Real.pi := by
+  obtain ⟨hψ, hψ0, hψR, gB, gC, hΨB, hΨC, hgB0, hgC0, HB, HC, Hctl, Har⟩ :=
+    released_wall_histories hk hM hQ
+  refine ⟨hψ, hψ0, hψR, gB, gC, hΨB, hΨC, hgB0, hgC0, fun D e sb hb1' hb2' sc hc1' hc2' => ?_,
+    fun t ht0 ht3 => ⟨(Hctl t ht0 ht3).1, fun D e => ?_⟩⟩
+  · have hslope : (scaledTrainF_periodic 1).deriv_periodic.lift (0 : AddCircle (1 : ℝ)) = -1 :=
+      scaledTrainF_deriv_lift_zero 1
+    have hflow := relCascade_flow e (compositeH_isHermitian (famDirac_isHermitian k M)
+          (compositeH_isHermitian (famDevice_isHermitian k M) (famDevice_isHermitian k M)))
+      (coincProj_isHermitian (Prod.fst : WMi M → ZMod (M + 1))
+          (fun k' : WDi M × WDi M => (fun x : WDi M => x.1.1) k'.1)
+          (wallNear (M + 1) (1000 * wallDelta k))) (famDirac_isHermitian k M)
+              (scaledTrainF_periodic (1 / (16 * wallK k)))
+      (arcWindow_periodic (1 / 12 + 3 / 8) (3 / 8 - 50 * wallDelta k) (3 / 8 - 100 * wallDelta k))
+      (scaledTrainF_periodic 1) (contDiff_scaledTrainF (1 / (16 * wallK k))) (contDiff_arcWindow _
+          _ _)
+      (contDiff_scaledTrainF 1) (relGm k M gB gC) 1
+      (prodRay (chainRay _ hψ)
+          (prodRay (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
+            (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC))) (chainRay _ hψR) (1 / 12) (0 :
+                AddCircle (1 : ℝ))
+      (ψ := fun _ => ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ)))) rfl (fun _ =>
+          scaledTrainF_lift_zero 1) 2
+    have hrep : rep (((1 / 12 : ℝ) : CircleFibre)) = 1 / 12 :=
+      rep_coe_of_mem_Ioc ⟨by norm_num, by norm_num⟩
+    have hγB : ∀ t : ℝ, towerPointers D 2 ((relWallRunAt k M gB gC e (chainRay _ hψ) (chainRay _
+        hψR)
+        (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _) (deviceShift_ne_zero _ hΨB))
+        (deviceRay _ hΨC)) t) 1
+        = pshift (coincShift (famDirac_isHermitian k M) (famDevice_isHermitian k M)
+            (gateOp (Prod.fst : WMi M → ZMod (M + 1)) (fun x : WDi M => x.1.1) (fun k' k'' => ¬
+                wallNear (M + 1) (1000 * wallDelta k) k' k'')
+              (levelSwap (WMi M))) (-gB) (chainRay _ hψ)
+            (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
+              (deviceShift_ne_zero _ hΨB)) t) ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 :
+                  ℝ))) := fun t => by
+      refine (congrArg (fun z => towerPointers D 2 z 1) (hflow t)).trans ?_
+      rw [towerPointers_gatedStart]
+      show pshift ((scaledTrainF_periodic 1).deriv_periodic.lift (0 : AddCircle (1 : ℝ))
+        * ∫ u in (0 : ℝ)..t, -2 * arenaObs (relGm k M gB gC 0) _) _ = _
+      rw [relWall_first_shift (Prod.fst : WMi M → ZMod (M + 1)) (fun x : WDi M => x.1.1) (fun x :
+          WDi M => x.1.1) (Prod.fst : WMi M → ZMod (M + 1))
+        (wallNear (M + 1) (1000 * wallDelta k)) _ _ (famDirac_isHermitian k M)
+        (famDevice_isHermitian k M) (famDevice_isHermitian k M) (famDirac_isHermitian k M)
+        (scaledTrainF_periodic (1 / (16 * wallK k))) (scaledTrainF_lift_zero _), hslope,
+            neg_one_mul]
+    have hγC : ∀ t : ℝ, towerPointers D 2 ((relWallRunAt k M gB gC e (chainRay _ hψ) (chainRay _
+        hψR)
+        (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _) (deviceShift_ne_zero _ hΨB))
+        (deviceRay _ hΨC)) t) 2
+        = pshift (pathShift (gateOp (Prod.fst : WMi M → ZMod (M + 1)) (fun x : WDi M => x.1.1)
+            (fun k' k'' => ¬ wallNear (M + 1) (3000 * wallDelta k) k' k'') (levelSwap (WMi M)))
+                (-gC)
+            (fun s => prodRay (arenaKick (idxFreeU (famDirac_isHermitian k M)
+                (relClock (compositeH_isHermitian (famDirac_isHermitian k M)
+          (compositeH_isHermitian (famDevice_isHermitian k M) (famDevice_isHermitian k M)))
+                  (coincProj_isHermitian (Prod.fst : WMi M → ZMod (M + 1))
+          (fun k' : WDi M × WDi M => (fun x : WDi M => x.1.1) k'.1)
+          (wallNear (M + 1) (1000 * wallDelta k)))
+                  (scaledTrainF_periodic (1 / (16 * wallK k))) (arcWindow (1 / 12 + 3 / 8) (3 / 8 -
+                      50 * wallDelta k) (3 / 8 - 100 * wallDelta k)) 1
+                  (prodRay (chainRay _ hψ)
+          (prodRay (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
+            (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC))) (1 / 12) (0 : AddCircle (1 : ℝ)) s))
+                (chainRay _ hψR))
+              (arenaKick (idxFreeU (famDevice_isHermitian k M) s) (deviceRay _ hΨC))) t)
+            ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ))) := fun t => by
+      refine (congrArg (fun z => towerPointers D 2 z 2) (hflow t)).trans ?_
+      rw [towerPointers_gatedStart]
+      show pshift ((scaledTrainF_periodic 1).deriv_periodic.lift (0 : AddCircle (1 : ℝ))
+        * ∫ u in (0 : ℝ)..t, -2 * arenaObs (relGm k M gB gC 1) _) _ = _
+      rw [relWall_second_shift (Prod.fst : WMi M → ZMod (M + 1)) (fun x : WDi M => x.1.1) (fun x :
+          WDi M => x.1.1) (Prod.fst : WMi M → ZMod (M + 1))
+        (wallNear (M + 1) (1000 * wallDelta k)) _ _ (famDirac_isHermitian k M)
+        (famDevice_isHermitian k M) (famDevice_isHermitian k M) (famDirac_isHermitian k M)
+        (scaledTrainF_periodic (1 / (16 * wallK k))) (scaledTrainF_lift_zero _), hslope,
+            neg_one_mul]
+    obtain ⟨Nb, cb, eb⟩ := HB.exists_count (X := Tower D 2)
+      (π := fun x => towerPointers D 2 x 1) (γ := (relWallRunAt k M gB gC e (chainRay _ hψ)
+          (chainRay _ hψR)
+        (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _) (deviceShift_ne_zero _ hΨB))
+        (deviceRay _ hΨC))) hrep (fun t _ _ => hγB t) sb hb1' hb2'
+    obtain ⟨Nc, cc, ec⟩ := HC.exists_count (X := Tower D 2)
+      (π := fun x => towerPointers D 2 x 2) (γ := (relWallRunAt k M gB gC e (chainRay _ hψ)
+          (chainRay _ hψR)
+        (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _) (deviceShift_ne_zero _ hΨB))
+        (deviceRay _ hΨC))) hrep (fun t _ _ => hγC t) sc hc1' hc2'
+    obtain ⟨m1, m2, -, -⟩ := Har Nb Nc eb ec
+    exact ⟨Nb, Nc, cb, cc, m1, m2⟩
+  · have hslope : (scaledTrainF_periodic 1).deriv_periodic.lift (0 : AddCircle (1 : ℝ)) = -1 :=
+      scaledTrainF_deriv_lift_zero 1
+    have hflow0 := relCascade_flow e (compositeH_isHermitian (famDirac_isHermitian k M)
+          (compositeH_isHermitian (famDevice_isHermitian k M) (famDevice_isHermitian k M)))
+      (coincProj_isHermitian (Prod.fst : WMi M → ZMod (M + 1))
+          (fun k' : WDi M × WDi M => (fun x : WDi M => x.1.1) k'.1)
+          (wallNear (M + 1) (1000 * wallDelta k))) (famDirac_isHermitian k M)
+              (scaledTrainF_periodic (1 / (16 * wallK k)))
+      (arcWindow_periodic (1 / 12 + 3 / 8) (3 / 8 - 50 * wallDelta k) (3 / 8 - 100 * wallDelta k))
+      (scaledTrainF_periodic 1) (contDiff_scaledTrainF (1 / (16 * wallK k))) (contDiff_arcWindow _
+          _ _)
+      (contDiff_scaledTrainF 1) (relGm k M gB gC) 1
+      (prodRay (chainRay _ hψ0)
+          (prodRay (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
+            (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC))) (chainRay _ hψR) (1 / 12) (0 :
+                AddCircle (1 : ℝ))
+      (ψ := fun _ => ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ)))) rfl (fun _ =>
+          scaledTrainF_lift_zero 1) 2
+    have hrep : rep (((1 / 12 : ℝ) : CircleFibre)) = 1 / 12 :=
+      rep_coe_of_mem_Ioc ⟨by norm_num, by norm_num⟩
+    have hγC0 : ∀ t : ℝ, towerPointers D 2 ((relWallRunAt k M gB gC e (chainRay _ hψ0) (chainRay
+        _ hψR)
+        (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _) (deviceShift_ne_zero _ hΨB))
+        (deviceRay _ hΨC)) t) 2
+        = pshift (pathShift (gateOp (Prod.fst : WMi M → ZMod (M + 1)) (fun x : WDi M => x.1.1)
+            (fun k' k'' => ¬ wallNear (M + 1) (3000 * wallDelta k) k' k'') (levelSwap (WMi M)))
+                (-gC)
+            (fun s => prodRay (arenaKick (idxFreeU (famDirac_isHermitian k M)
+                (relClock (compositeH_isHermitian (famDirac_isHermitian k M)
+          (compositeH_isHermitian (famDevice_isHermitian k M) (famDevice_isHermitian k M)))
+                  (coincProj_isHermitian (Prod.fst : WMi M → ZMod (M + 1))
+          (fun k' : WDi M × WDi M => (fun x : WDi M => x.1.1) k'.1)
+          (wallNear (M + 1) (1000 * wallDelta k)))
+                  (scaledTrainF_periodic (1 / (16 * wallK k))) (arcWindow (1 / 12 + 3 / 8) (3 / 8 -
+                      50 * wallDelta k) (3 / 8 - 100 * wallDelta k)) 1
+                  (prodRay (chainRay _ hψ0)
+          (prodRay (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _)
+            (deviceShift_ne_zero _ hΨB)) (deviceRay _ hΨC))) (1 / 12) (0 : AddCircle (1 : ℝ)) s))
+                (chainRay _ hψR))
+              (arenaKick (idxFreeU (famDevice_isHermitian k M) s) (deviceRay _ hΨC))) t)
+            ((((1 / 12 : ℝ) : CircleFibre)), (0 : AddCircle (1 : ℝ))) := fun t => by
+      refine (congrArg (fun z => towerPointers D 2 z 2) (hflow0 t)).trans ?_
+      rw [towerPointers_gatedStart]
+      show pshift ((scaledTrainF_periodic 1).deriv_periodic.lift (0 : AddCircle (1 : ℝ))
+        * ∫ u in (0 : ℝ)..t, -2 * arenaObs (relGm k M gB gC 1) _) _ = _
+      rw [relWall_second_shift (Prod.fst : WMi M → ZMod (M + 1)) (fun x : WDi M => x.1.1) (fun x :
+          WDi M => x.1.1) (Prod.fst : WMi M → ZMod (M + 1))
+        (wallNear (M + 1) (1000 * wallDelta k)) _ _ (famDirac_isHermitian k M)
+        (famDevice_isHermitian k M) (famDevice_isHermitian k M) (famDirac_isHermitian k M)
+        (scaledTrainF_periodic (1 / (16 * wallK k))) (scaledTrainF_lift_zero _), hslope,
+            neg_one_mul]
+    obtain ⟨N, cN, eN⟩ := (Hctl t ht0 ht3).2.exists_count (X := Tower D 2)
+      (π := fun x => towerPointers D 2 x 2) (γ := (relWallRunAt k M gB gC e (chainRay _ hψ0)
+          (chainRay _ hψR)
+        (deviceRay (deviceShift (((Q : ℕ) : ZMod (M + 1))) _) (deviceShift_ne_zero _ hΨB))
+            (deviceRay _ hΨC))) hrep
+      (fun t _ _ => hγC0 t) t le_rfl le_rfl
+    refine ⟨N, cN, ?_⟩
+    rw [sub_self, mul_zero, zero_add] at eN
+    have e7 : 2 * Real.pi * (7 / 2) = 7 * Real.pi := by ring
+    rw [e7] at eN
+    exact eN
 
 end CSD.RecordLayer
 

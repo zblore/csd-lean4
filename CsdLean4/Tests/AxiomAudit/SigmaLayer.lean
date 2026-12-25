@@ -37772,5 +37772,62 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.zone_beyond_conditions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.zone_beyond_conditions
+/-- info: 'CSD.RecordLayer.released_wall_histories' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_wall_histories
+/-- info: 'CSD.RecordLayer.radar_family_histories' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.radar_family_histories
+/-- info: 'CSD.RecordLayer.arenaObs_gateOp_tri_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_gateOp_tri_fst
+/-- info: 'CSD.RecordLayer.arenaObs_coincProj_tri_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_coincProj_tri_fst
+/-- info: 'CSD.RecordLayer.arenaObs_gateOpL_tri' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_gateOpL_tri
+/-- info: 'CSD.RecordLayer.relRay_radar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relRay_radar
+/-- info: 'CSD.RecordLayer.relRadar_shift_mid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relRadar_shift_mid
+/-- info: 'CSD.RecordLayer.relRadar_shift_ret' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relRadar_shift_ret
+/-- info: 'CSD.RecordLayer.relRadar_shift_emit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relRadar_shift_emit
+/-- info: 'CSD.RecordLayer.relRadar_shift_back' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relRadar_shift_back
+/-- info: 'CSD.RecordLayer.relRadar_shift_meetB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relRadar_shift_meetB
+/-- info: 'CSD.RecordLayer.relRadar_shift_relay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relRadar_shift_relay
+/-- info: 'CSD.RecordLayer.relRadar_shift_meetF' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relRadar_shift_meetF
+/-- info: 'CSD.RecordLayer.relRadar_event_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relRadar_event_obs
+/-- info: 'CSD.RecordLayer.relClock_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relClock_congr
+/-- info: 'CSD.RecordLayer.lorentzBoost_neg_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lorentzBoost_neg_apply
+/-- info: 'CSD.RecordLayer.radar_lorentz_error_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.radar_lorentz_error_at
+/-- info: 'CSD.RecordLayer.abs_boost_sub_boost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_boost_sub_boost_le
+/-- info: 'CSD.RecordLayer.released_radar_family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_radar_family
 
 end CSD.Tests.AxiomAudit
