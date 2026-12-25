@@ -37726,5 +37726,39 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.relWall_event_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.relWall_event_obs
+-- RS8 stage 2, the family's statement (BACKLOG #447, UD-407)
+/-- info: 'CSD.RecordLayer.relClock_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relClock_bounds
+/-- info: 'CSD.RecordLayer.continuous_gate_released' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_gate_released
+/-- info: 'CSD.RecordLayer.wall_released_gate_weight_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.wall_released_gate_weight_at
+/-- info: 'CSD.RecordLayer.zone_relay_conditions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.zone_relay_conditions
+/-- info: 'CSD.RecordLayer.released_apart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_apart
+/-- info: 'CSD.RecordLayer.released_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_near
+/-- info: 'CSD.RecordLayer.gatedErr_div_le_wide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gatedErr_div_le_wide
+/-- info: 'CSD.RecordLayer.arrival_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arrival_ratio_le
+/-- info: 'CSD.RecordLayer.famDirac_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famDirac_isHermitian
+/-- info: 'CSD.RecordLayer.famDevice_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famDevice_isHermitian
+/-- info: 'CSD.RecordLayer.released_wall_family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_wall_family
 
 end CSD.Tests.AxiomAudit

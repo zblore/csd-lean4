@@ -800,6 +800,7 @@ public import CsdLean4.RecordLayer.TwoSiteRelay
 public import CsdLean4.RecordLayer.ReleasedCascade
 public import CsdLean4.RecordLayer.PathGateHistory
 public import CsdLean4.RecordLayer.ReleasedWallRun
+public import CsdLean4.RecordLayer.ReleasedWallFamily
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival
