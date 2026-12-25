@@ -813,6 +813,8 @@ public import CsdLean4.RecordLayer.GeneralConeRigidity
 public import CsdLean4.RecordLayer.OperationalEventSeparation
 public import CsdLean4.RecordLayer.ApproximatePolarisation
 public import CsdLean4.RecordLayer.RecordLorentzianForm
+public import CsdLean4.RecordLayer.OperationalSeparationNear
+public import CsdLean4.RecordLayer.RecordFormDirections
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival

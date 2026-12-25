@@ -38193,4 +38193,84 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.boostInvariant_eq_interval
 
+/-- info: 'CSD.RecordLayer.HistoryReading.le_of_relative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.HistoryReading.le_of_relative
+
+/-- info: 'CSD.RecordLayer.readingsBounded_of_relative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.readingsBounded_of_relative
+
+/-- info: 'CSD.RecordLayer.abs_opSep_sub_le_of_relative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_opSep_sub_le_of_relative
+
+/-- info: 'CSD.RecordLayer.not_readingsBounded_offset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_readingsBounded_offset
+
+/-- info: 'CSD.RecordLayer.abs_opSep_sub_properTime_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_opSep_sub_properTime_le
+
+/-- info: 'CSD.RecordLayer.abs_dispSep_sq_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_dispSep_sq_sub_le
+
+/-- info: 'CSD.RecordLayer.abs_polDefect_opSep_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_polDefect_opSep_le
+
+/-- info: 'CSD.RecordLayer.abs_opSep_boundary_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_opSep_boundary_le
+
+/-- info: 'CSD.RecordLayer.slowCone_subset_futureCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.slowCone_subset_futureCone
+
+/-- info: 'CSD.RecordLayer.slowCone_boundary_not_null' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.slowCone_boundary_not_null
+
+/-- info: 'CSD.RecordLayer.sqrt_mul_sqrt_le_one_sub_inner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sqrt_mul_sqrt_le_one_sub_inner
+
+/-- info: 'CSD.RecordLayer.varyingReading_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.varyingReading_mul_le
+
+/-- info: 'CSD.RecordLayer.varyingReading_le_properTime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.varyingReading_le_properTime
+
+/-- info: 'CSD.RecordLayer.form_entries_of_leg_readings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.form_entries_of_leg_readings
+
+/-- info: 'CSD.RecordLayer.form_lorentzian_of_all_directions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.form_lorentzian_of_all_directions
+
+/-- info: 'CSD.RecordLayer.minkowskiForm_leg_readings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.minkowskiForm_leg_readings
+
+/-- info: 'CSD.RecordLayer.rule_eq_interval_of_dilation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rule_eq_interval_of_dilation
+
+/-- info: 'CSD.RecordLayer.lorentzBoost_mem_openPlaneCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lorentzBoost_mem_openPlaneCone
+
+/-- info: 'CSD.RecordLayer.rule_boost_invariant_of_dilation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rule_boost_invariant_of_dilation
+
+/-- info: 'CSD.RecordLayer.abs_interval_sub_le_of_near_boost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_interval_sub_le_of_near_boost
+
 end CSD.Tests.AxiomAudit
