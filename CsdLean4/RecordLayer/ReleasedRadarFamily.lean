@@ -18,7 +18,7 @@ public import CsdLean4.RecordLayer.UnifiedRadarVelocity
 `specs/TERMS.md` records what is backed and what is not.
 
 **Category:** 7-SigmaLayer (the record layer). BACKLOG #447, RS8: the far wall's clock in the
-released arena. Assumptions UA-18 and UA-22. Plan row UD-410 of
+released arena. Assumptions UA-18, UA-22 and UA-25. Plan row UD-410 of
 `specs/unified-record-spacetime-plan.md`; the route is `specs/future-work.md` §9.6, criteria 1,
 3, 5, 6 and 7.
 
@@ -55,9 +55,11 @@ observer's coordinates of each to the moving observer's.
   coordinates of size `1.6 K` to `6.4 K`: informative only for large `k`. The constant is the
   velocity's error `85/k` times those sizes.
 * **The mid event's place in the rest observer's coordinates is a difference of two rest clocks'
-  readings**: the far clock's reading of the messenger less the mid clock's. This uses that the
-  two rest clocks are set alike by their preparation and that the messenger's speed is the
-  limiting speed `1`. Neither is read from records here.
+  readings**: the far clock's reading of the messenger less the mid clock's. That the two rest
+  clocks are set alike is assumed (UA-25): they are one packet prepared at two sites of the
+  fabric, and no signal between them sets them. Given that, the messenger's speed between them
+  is read from the run: the difference of the two readings is the fabric's distance `(π/2) K`
+  within `50 K/k`. The distance itself is the fabric's, not a record.
 * **A boost in `1 + 1` dimensions with a fixed origin has one parameter.** The origin is the
   meeting of the moving clock and the far clock. One event fixes the velocity; the second event
   is one more than fixes it. There are two events, not a family of them.
@@ -341,6 +343,10 @@ windows there are seven counts of the one run with:
 * **the mid event** (the messenger at the mid clock): the boost by the same `v` of the rest
   observer's coordinates `restEventAt` is within `150 K/k` of the moving observer's radar
   coordinates `movingEventDirect`, in time and in place;
+* **the messenger's speed, read**: the far clock's reading of the messenger less the mid
+  clock's is within `50 K/k` of the fabric's distance `(π/2) K` between the two clocks, so the
+  speed between them is `1` within `100/(π k)`. This uses UA-25: the two rest clocks are set
+  alike;
 * **for `k ≥ 2000`, the velocity read from the run**: `radarVelocity` of the moving observer's
   coordinates of the far event is within `85/k` of `v`, and the boost by that read velocity
   takes the rest observer's coordinates of each of the two events within `1400 K/k` of the
@@ -436,6 +442,8 @@ theorem released_radar_family {k : ℕ} (hk : 100 ≤ k) {M Q : ℕ}
               - (movingEventDirect (wallGap k) Ne Nc Nμ).1| ≤ 150 * (wallK k / k)
           ∧ |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restEventAt (wallGap k) Nb Nρ Nm)).2
               - (movingEventDirect (wallGap k) Ne Nc Nμ).2| ≤ 150 * (wallK k / k)
+          ∧ |(restEventAt (wallGap k) Nb Nρ Nm).2 - Real.pi / 2 * wallK k|
+              ≤ 50 * (wallK k / k)
           ∧ (2000 ≤ k →
             |radarVelocity (movingEvent (wallGap k) Ne Nr Nμ) - vRel 1 1 (1 / 2)| ≤ 85 / (k : ℝ)
             ∧ |(lorentzBoost 1 (-radarVelocity (movingEvent (wallGap k) Ne Nr Nμ)) (restEvent
@@ -688,7 +696,16 @@ theorem released_radar_family {k : ℕ} (hk : 100 ≤ k) {M Q : ℕ}
       - (movingEvent (wallGap k) Ne Nr Nμ).1| ≤ 150 * (wallK k / k) := y1
   have y2 : |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restEvent (wallGap k) Nρ Nm)).2
       - (movingEvent (wallGap k) Ne Nr Nμ).2| ≤ 150 * (wallK k / k) := y2
-  refine ⟨Nb, Nc, Ne, Nr, Nμ, Nρ, Nm, cb, cc, ce, cr, cμ, cρ, cm, y1, y2, w1, w2, fun hk2 => ?_⟩
+  have sp1 : |(restEventAt (wallGap k) Nb Nρ Nm).2 - Real.pi / 2 * wallK k|
+      ≤ 50 * (wallK k / k) := by
+    have a := abs_le.1 db
+    have b := abs_le.1 dρ
+    show |(Nρ : ℝ) * (2 * Real.pi) / wallGap k - (Nb : ℝ) * (2 * Real.pi) / wallGap k
+      - Real.pi / 2 * wallK k| ≤ _
+    rw [abs_le]
+    constructor <;> linarith only [a.1, a.2, b.1, b.2]
+  refine ⟨Nb, Nc, Ne, Nr, Nμ, Nρ, Nm, cb, cc, ce, cr, cμ, cρ, cm, y1, y2, w1, w2, sp1,
+    fun hk2 => ?_⟩
   -- the velocity read from the far event's records
   have hX2 : (2000 : ℝ) ≤ k := by exact_mod_cast hk2
   have hq2 : wallK k / (k : ℝ) ≤ wallK k / 2000 := by
