@@ -815,6 +815,11 @@ public import CsdLean4.RecordLayer.ApproximatePolarisation
 public import CsdLean4.RecordLayer.RecordLorentzianForm
 public import CsdLean4.RecordLayer.OperationalSeparationNear
 public import CsdLean4.RecordLayer.RecordFormDirections
+public import CsdLean4.RecordLayer.SecondAxisClocks
+public import CsdLean4.RecordLayer.RecordFormAxes
+public import CsdLean4.RecordLayer.ApproximateNullBoundary
+public import CsdLean4.RecordLayer.ClockRelativeError
+public import CsdLean4.RecordLayer.ReleasedRadarIntervals
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival
