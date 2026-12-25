@@ -37760,5 +37760,17 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.released_wall_family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_wall_family
+/-- info: 'CSD.RecordLayer.abs_pathShift_swing_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_pathShift_swing_le
+/-- info: 'CSD.RecordLayer.isGatedHistory_pathShift_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isGatedHistory_pathShift_open
+/-- info: 'CSD.RecordLayer.relClock_eq_zero_of_obs_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relClock_eq_zero_of_obs_le
+/-- info: 'CSD.RecordLayer.zone_beyond_conditions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.zone_beyond_conditions
 
 end CSD.Tests.AxiomAudit

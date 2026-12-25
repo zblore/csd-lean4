@@ -23,6 +23,9 @@ carrier's orbit, only where it is. Here it is stated for a first carrier at any 
 * ★★★ `isGatedHistory_pathShift` — **a pointer coupled to `gateOp r Y`, the second carrier (the
   clock) on its free orbit and the first at any ray: the conditions of
   `isGatedHistory_coincShift` on the weights and on the clock's swing give a gated history.**
+* `abs_pathShift_swing_le`, ★★ `isGatedHistory_pathShift_open` (UD-408) — **while the gate
+  stays open the pointer follows the clock**: a gated history whose closing time is the single
+  time `T`, so that the count at `T` is the clock's own within `7/2` ticks.
 
 ## Exact scope
 
@@ -85,6 +88,51 @@ theorem abs_pathShift_sub_le (G : Matrix (ι × κ) (ι × κ) ℂ) (z : ℝ) {�
       ≤ 2 * |z| * (ε * (t - s)) := mul_le_mul_of_nonneg_left hI (by positivity)
     _ = 2 * |z| * ε * (t - s) := by ring
 
+/-- **While the gate is open the pointer follows the second carrier's own displacement.** With
+weight at most `ε` outside the relation up to `T`, and the second carrier's own displacement
+within `δ₀` of `(1/4)(1 − cos R t)` at `t ≤ T`, the gated displacement at `t` is within
+`δ₀ + 2|z| ε T` of `(1/4)(1 − cos R t)`. -/
+theorem abs_pathShift_swing_le (hC : C₀.IsHermitian)
+    (hY : ∀ s' (q : GenArena κ), |arenaObs (siteSel τ s' * Y) q| ≤ arenaObs (siteSel τ s') q)
+    (z : ℝ) (P : ℝ → GenArena ι) (q : GenArena κ)
+    (hc1 : Continuous fun s =>
+      arenaObs (gateOp σ τ r Y) (prodRay (P s) (arenaKick (idxFreeU hC s) q)))
+    (hc2 : Continuous fun s =>
+      arenaObs (gateOp σ τ (fun x y => ¬ r x y) Y) (prodRay (P s) (arenaKick (idxFreeU hC s) q)))
+    {R δ₀ ε t T : ℝ} (hε : 0 ≤ ε) (ht0 : 0 ≤ t) (htta : t ≤ T)
+    (hclock : ∀ u, 0 ≤ u → u ≤ t →
+      |-2 * z * (∫ s in (0 : ℝ)..u, arenaObs Y (arenaKick (idxFreeU hC s) q))
+          - 1 / 4 * (1 - Real.cos (R * u))| ≤ δ₀)
+    (hopen : ∀ s, 0 ≤ s → s ≤ T →
+      arenaObs (coincProj σ τ fun x y => ¬ r x y)
+        (prodRay (P s) (arenaKick (idxFreeU hC s) q)) ≤ ε) :
+    |pathShift (gateOp σ τ r Y) z (fun s => prodRay (P s) (arenaKick (idxFreeU hC s) q)) t
+        - 1 / 4 * (1 - Real.cos (R * t))| ≤ δ₀ + 2 * |z| * ε * T := by
+  have hz0 : 0 ≤ |z| := abs_nonneg z
+  have e : pathShift (gateOp σ τ r Y) z
+        (fun s => prodRay (P s) (arenaKick (idxFreeU hC s) q)) t
+      + pathShift (gateOp σ τ (fun x y => ¬ r x y) Y) z
+        (fun s => prodRay (P s) (arenaKick (idxFreeU hC s) q)) t
+      = -2 * z * ∫ s in (0 : ℝ)..t, arenaObs Y (arenaKick (idxFreeU hC s) q) := by
+    unfold pathShift
+    rw [← mul_add, ← intervalIntegral.integral_add (hc1.intervalIntegrable _ _)
+      (hc2.intervalIntegrable _ _)]
+    congr 1
+    refine intervalIntegral.integral_congr fun s _ => ?_
+    show arenaObs (gateOp σ τ r Y) _ + arenaObs (gateOp σ τ (fun x y => ¬ r x y) Y) _ = _
+    rw [← arenaObs_add, gateOp_add_gateOp_not, arenaObs_one_kronecker]
+  have hnot := abs_pathShift_sub_le (gateOp σ τ (fun x y => ¬ r x y) Y) z hc2 (ε := ε) ht0
+    (fun u hu0 hut =>
+      (abs_arenaObs_gateOp_prodRay_le σ τ (fun x y => ¬ r x y) hY _ _).trans
+        (hopen u hu0 (hut.trans htta)))
+  rw [pathShift_zero, sub_zero] at hnot
+  have hcl := hclock t ht0 le_rfl
+  have hmono : 2 * |z| * ε * t ≤ 2 * |z| * ε * T :=
+    mul_le_mul_of_nonneg_left htta (by positivity)
+  rw [sub_zero] at hnot
+  rw [abs_le] at hnot hcl ⊢
+  constructor <;> linarith [hnot.1, hnot.2, hcl.1, hcl.2]
+
 /-- ★★★ **A gated history when the first carrier follows any path.** A pointer coupled to
 `gateOp r Y` with profile derivative `z`, read along product rays whose second carrier is on
 its own free orbit and whose first carrier is at any ray `P s`. If up to `t_a` the two have
@@ -126,29 +174,8 @@ theorem isGatedHistory_pathShift (hC : C₀.IsHermitian)
       swing := fun t ht0 htta => ?_
       mid := fun s t _ hst _ => ?_
       closed := fun s t hbs hst htc => ?_ }
-  · have e : pathShift (gateOp σ τ r Y) z
-          (fun s => prodRay (P s) (arenaKick (idxFreeU hC s) q)) t
-        + pathShift (gateOp σ τ (fun x y => ¬ r x y) Y) z
-          (fun s => prodRay (P s) (arenaKick (idxFreeU hC s) q)) t
-        = -2 * z * ∫ s in (0 : ℝ)..t, arenaObs Y (arenaKick (idxFreeU hC s) q) := by
-      unfold pathShift
-      rw [← mul_add, ← intervalIntegral.integral_add (hc1.intervalIntegrable _ _)
-        (hc2.intervalIntegrable _ _)]
-      congr 1
-      refine intervalIntegral.integral_congr fun s _ => ?_
-      show arenaObs (gateOp σ τ r Y) _ + arenaObs (gateOp σ τ (fun x y => ¬ r x y) Y) _ = _
-      rw [← arenaObs_add, gateOp_add_gateOp_not, arenaObs_one_kronecker]
-    have hnot := abs_pathShift_sub_le (gateOp σ τ (fun x y => ¬ r x y) Y) z hc2 (ε := ε) ht0
-      (fun u hu0 hut =>
-        (abs_arenaObs_gateOp_prodRay_le σ τ (fun x y => ¬ r x y) hY _ _).trans
-          (hopen u hu0 (hut.trans htta)))
-    rw [pathShift_zero, sub_zero] at hnot
-    have hcl := hclock t ht0 htta
-    have hmono : 2 * |z| * ε * t ≤ 2 * |z| * ε * ta :=
-      mul_le_mul_of_nonneg_left htta (by positivity)
-    rw [sub_zero] at hnot
-    rw [abs_le] at hnot hcl ⊢
-    constructor <;> linarith [hnot.1, hnot.2, hcl.1, hcl.2]
+  · exact abs_pathShift_swing_le σ τ r hC hY z P q hc1 hc2 hε ht0 htta
+      (fun u hu0 hut => hclock u hu0 (hut.trans htta)) hopen
   · have h := abs_pathShift_sub_le (gateOp σ τ r Y) z hc1 (ε := 1) hst
       (fun u _ _ => (abs_arenaObs_gateOp_prodRay_le σ τ r hY _ _).trans
         (arenaObs_coincProj_prodRay_le_one σ τ r _ _))
@@ -159,6 +186,47 @@ theorem isGatedHistory_pathShift (hC : C₀.IsHermitian)
     have hmono : 2 * |z| * ε * (t - s) ≤ 2 * |z| * ε * (tc - tb) :=
       mul_le_mul_of_nonneg_left (by linarith) (by positivity)
     linarith
+
+/-- ★★ **An open gate: the pointer does not stop.** With weight at most `ε` outside the relation
+up to `T` and the second carrier's own displacement within `δ₀` of `(1/4)(1 − cos R t)` up to
+`T`, the gated displacement is a gated history whose closing time, and whose reading window,
+is the single time `T`: by `IsGatedHistory.exists_count` the pointer's count at `T` is within
+`7/2` ticks of `R T/2π`, the second carrier's own count. -/
+theorem isGatedHistory_pathShift_open (hC : C₀.IsHermitian)
+    (hY : ∀ s' (q : GenArena κ), |arenaObs (siteSel τ s' * Y) q| ≤ arenaObs (siteSel τ s') q)
+    (z : ℝ) (P : ℝ → GenArena ι) (q : GenArena κ)
+    (hc1 : Continuous fun s =>
+      arenaObs (gateOp σ τ r Y) (prodRay (P s) (arenaKick (idxFreeU hC s) q)))
+    (hc2 : Continuous fun s =>
+      arenaObs (gateOp σ τ (fun x y => ¬ r x y) Y) (prodRay (P s) (arenaKick (idxFreeU hC s) q)))
+    {R δ₀ ε T : ℝ} (hR : 0 < R) (hδ₀ : 0 ≤ δ₀) (hε : 0 ≤ ε) (hT : 0 ≤ T)
+    (hclock : ∀ t, 0 ≤ t → t ≤ T →
+      |-2 * z * (∫ s in (0 : ℝ)..t, arenaObs Y (arenaKick (idxFreeU hC s) q))
+          - 1 / 4 * (1 - Real.cos (R * t))| ≤ δ₀)
+    (hopen : ∀ s, 0 ≤ s → s ≤ T →
+      arenaObs (coincProj σ τ fun x y => ¬ r x y)
+        (prodRay (P s) (arenaKick (idxFreeU hC s) q)) ≤ ε)
+    (hδ : δ₀ + 2 * |z| * ε * T < 1 / 12) :
+    IsGatedHistory
+      (pathShift (gateOp σ τ r Y) z fun s => prodRay (P s) (arenaKick (idxFreeU hC s) q))
+      R (δ₀ + 2 * |z| * ε * T) (2 * |z|) T T T := by
+  have hz0 : 0 ≤ |z| := abs_nonneg z
+  refine
+    { rate_pos := hR
+      err_nonneg := add_nonneg hδ₀ (by positivity)
+      err_lt := hδ
+      ta_nonneg := hT
+      ta_le := le_rfl
+      tb_le := le_rfl
+      swing := fun t ht0 htT => abs_pathShift_swing_le σ τ r hC hY z P q hc1 hc2 hε ht0 htT
+        (fun u hu0 hut => hclock u hu0 (hut.trans htT)) hopen
+      mid := fun s t hs hst ht => ?_
+      closed := fun s t hs hst ht => ?_ }
+  · have e : t = s := le_antisymm (ht.trans hs) hst
+    rw [e, sub_self, sub_self, abs_zero, mul_zero]
+  · have e : t = s := le_antisymm (ht.trans hs) hst
+    rw [e, sub_self, abs_zero]
+    norm_num
 
 end PathHistory
 

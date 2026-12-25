@@ -35,7 +35,8 @@ pointer's displacement is reduced to the two carriers it concerns.
 * `relWall_event_obs` — the event pointer reads the messenger and the first clock;
 * ★★ `relClock_bounds` — **the released clock of an encounter**: zero until the event's
   occupancy has driven the pointer past the window's threshold, then the flow time less a delay
-  that lies inside the passage;
+  that lies inside the passage; `relClock_eq_zero_of_obs_le` (UD-408) — no encounter, no
+  release: the clock is `0` while the leak stays below the threshold;
 * `continuous_gate_released` — a gate's reading along the released carrier is continuous;
 * ★★ `wall_released_gate_weight_at` — the wall gate's two weights between a light packet and
   the moving clock, each at its own packet time;
@@ -265,6 +266,20 @@ theorem relClock_bounds (hA : A₀.IsHermitian) (hB : B₀.IsHermitian)
       (intervalIntegrable_const (μ := volume) (c := (1 : ℝ))) fun u _ => hb1 _
     simp only [intervalIntegral.integral_const, smul_eq_mul, mul_one] at hB'
     linarith
+
+/-- **No encounter, no release.** With the window shut for a displacement up to `η₀`, the
+event's occupancy between `0` and `ε` up to `t₁` and the leak `ρ ε t₁ ≤ η₀`, the released clock
+is `0` at `t₁`. -/
+theorem relClock_eq_zero_of_obs_le (hA : A₀.IsHermitian) (hB : B₀.IsHermitian)
+    (hf : Function.Periodic f 1) {φ : AddCircle (1 : ℝ)}
+    (hκ : 0 ≤ -2 * hf.deriv_periodic.lift φ) {a₀ η₀ : ℝ}
+    (hbz : ∀ x, a₀ ≤ x → x ≤ a₀ + η₀ → b x = 0) {p : GenArena ι} {t₁ ε : ℝ} (ht : 0 ≤ t₁)
+    (h0 : ∀ s, 0 ≤ s → s ≤ t₁ → 0 ≤ arenaObs B₀ (arenaKick (idxCarrierU hA hB hf φ s) p))
+    (hε : ∀ s, 0 ≤ s → s ≤ t₁ → arenaObs B₀ (arenaKick (idxCarrierU hA hB hf φ s) p) ≤ ε)
+    (hleak : -2 * hf.deriv_periodic.lift φ * (ε * t₁) ≤ η₀) :
+    relClock hA hB hf b 1 p a₀ φ t₁ = 0 := by
+  unfold relClock
+  exact releasedClock_eq_zero_of_obs_le hA hB hf hκ 1 hbz ht h0 hε hleak
 
 end Clock
 
