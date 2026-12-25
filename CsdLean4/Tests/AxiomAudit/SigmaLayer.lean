@@ -37707,5 +37707,24 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.isGatedHistory_pathShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.isGatedHistory_pathShift
+-- RS8 stage 2, the released wall arena (BACKLOG #447, UD-406)
+/-- info: 'CSD.RecordLayer.arenaObs_gateOpL_nested' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_gateOpL_nested
+/-- info: 'CSD.RecordLayer.arenaObs_coincProj_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_coincProj_fst
+/-- info: 'CSD.RecordLayer.relRay_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relRay_wall
+/-- info: 'CSD.RecordLayer.relWall_first_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relWall_first_shift
+/-- info: 'CSD.RecordLayer.relWall_second_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relWall_second_shift
+/-- info: 'CSD.RecordLayer.relWall_event_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relWall_event_obs
 
 end CSD.Tests.AxiomAudit
