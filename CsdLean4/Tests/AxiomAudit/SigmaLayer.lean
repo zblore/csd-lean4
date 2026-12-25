@@ -37688,5 +37688,24 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.two_site_relay_family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.two_site_relay_family
+-- RS8 stage 2, the released cascade and the path history (BACKLOG #447, UD-405)
+/-- info: 'CSD.RecordLayer.contMDiff_relBase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_relBase
+/-- info: 'CSD.RecordLayer.contMDiff_relDrive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.contMDiff_relDrive
+/-- info: 'CSD.RecordLayer.relCascade_flow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relCascade_flow
+/-- info: 'CSD.RecordLayer.pathShift_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pathShift_zero
+/-- info: 'CSD.RecordLayer.abs_pathShift_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_pathShift_sub_le
+/-- info: 'CSD.RecordLayer.isGatedHistory_pathShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isGatedHistory_pathShift
 
 end CSD.Tests.AxiomAudit
