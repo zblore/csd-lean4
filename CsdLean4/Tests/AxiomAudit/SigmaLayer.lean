@@ -37886,5 +37886,17 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.released_wall_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_wall_open
+/-- info: 'CSD.RecordLayer.two_site_relay_histories' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.two_site_relay_histories
+/-- info: 'CSD.RecordLayer.penta_two_gated_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.penta_two_gated_near
+/-- info: 'CSD.RecordLayer.tri_two_relay_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tri_two_relay_near
+/-- info: 'CSD.RecordLayer.two_site_relay_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.two_site_relay_open
 
 end CSD.Tests.AxiomAudit
