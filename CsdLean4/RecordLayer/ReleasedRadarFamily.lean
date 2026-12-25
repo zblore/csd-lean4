@@ -40,6 +40,8 @@ boost takes the rest observer's coordinates of each to the moving observer's.
   is linear in the six reading errors (real arithmetic);
 * ★★ `abs_boost_sub_boost_le` — two boosts of one pair differ by the difference of their
   velocities times the size of the pair;
+* ★★★ `radar_events_arith` — the comparisons below from nine counts within their errors and a
+  slack `σ ≤ 1` (real arithmetic), shared with `RecordLayer/ReleasedRadarOpen.lean`;
 * `radHa`, `radEventP`, `radGm`, `relRadarRunAt` — the arena's run;
 * ★★★ `released_radar_family` — **for every `k ≥ 100` and every ring with `4Q` sites: in one run,
   nine counts; the boost by `v` of the rest observer's coordinates of the far event, of the mid
@@ -379,6 +381,295 @@ theorem abs_boost_sub_boost_le {T X v w δ : ℝ} (hv : |v| ≤ 1 / 2) (hw : |w|
     nlinarith only [ha, hc, abs_nonneg T, abs_nonneg X, abs_nonneg (gw - gv),
       abs_nonneg (w * gw - v * gv)]
 
+/-! ### The arithmetic of nine counts -/
+
+set_option maxHeartbeats 1600000 in
+/-- ★★★ **Three events and one boost, from nine counts.** Real arithmetic on natural numbers.
+Let nine counts be within `(25 + σ) K/k` to `(30 + σ) K/k` of the lattice's times of the events
+on the clocks that read them, and let the far event's two Lorentz residuals be at most
+`(150 + 5σ) K/k`, with a slack `0 ≤ σ ≤ 1`. Then the boost by `v` takes the rest observer's
+coordinates of the far event, the mid event and the passing within `(150 + 5σ)`, `(150 + 6σ)`
+and `(175 + 7σ)` times `K/k` of the moving observer's; the two rest clocks' readings of the
+messenger differ by `(π/2) K` within `(50 + 2σ) K/k`; and for `k ≥ 2000` the velocity read
+from the far event is within `(85 + σ)/k` of `v` and the boost by it does the same for the
+three events within `1400 K/k`. -/
+theorem radar_events_arith {k : ℕ} (hk : 100 ≤ k) {σ : ℝ} (hσ0 : 0 ≤ σ) (hσ1 : σ ≤ 1)
+    (Nb Nc Ne Nr Nμ Nρ Nm Nq Np : ℕ)
+    (db : |(Nb : ℝ) * (2 * Real.pi) / wallGap k - Real.pi / 2 * wallK k| ≤ (25 + σ) * (wallK k / k))
+    (dc : |(Nc : ℝ) * (2 * Real.pi) / wallGap k
+        - Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) * (Real.pi * wallK k / (1 + vRel 1 1 (1 / 2)))| ≤
+            (30 + σ) * (wallK k / k))
+    (y1 : |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) ((Nρ : ℝ) * (2 * Real.pi) / wallGap k - (Nm : ℝ) *
+        (2 * Real.pi) / wallGap k, 0)).1
+        - (((Ne : ℝ) * (2 * Real.pi) / wallGap k
+              + ((Ne : ℝ) * (2 * Real.pi) + (Nr : ℝ) * (2 * Real.pi)) / wallGap k) / 2
+            - (Nμ : ℝ) * (2 * Real.pi) / wallGap k)| ≤ (150 + 5 * σ) * (wallK k / k))
+    (y2 : |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) ((Nρ : ℝ) * (2 * Real.pi) / wallGap k - (Nm : ℝ) *
+        (2 * Real.pi) / wallGap k, 0)).2
+        - (-((((Ne : ℝ) * (2 * Real.pi) + (Nr : ℝ) * (2 * Real.pi)) / wallGap k
+              - (Ne : ℝ) * (2 * Real.pi) / wallGap k) / 2))| ≤ (150 + 5 * σ) * (wallK k / k))
+    (de : |(Ne : ℝ) * (2 * Real.pi) / wallGap k| ≤ (25 + σ) * (wallK k / k))
+    (dμ : |(Nμ : ℝ) * (2 * Real.pi) / wallGap k
+        - Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) * (Real.pi * wallK k / vRel 1 1 (1 / 2))| ≤ (28 +
+            σ) * (wallK k / k))
+    (dρ : |(Nρ : ℝ) * (2 * Real.pi) / wallGap k - Real.pi * wallK k| ≤ (25 + σ) * (wallK k / k))
+    (dm : |(Nm : ℝ) * (2 * Real.pi) / wallGap k - Real.pi * wallK k / vRel 1 1 (1 / 2)| ≤ (27 +
+        σ) * (wallK k / k))
+    (dq : |(Nq : ℝ) * (2 * Real.pi) / wallGap k
+        - Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) * (Real.pi / 2 * wallK k / vRel 1 1 (1 / 2))| ≤
+            (28 + σ) * (wallK k / k))
+    (dp : |(Np : ℝ) * (2 * Real.pi) / wallGap k - Real.pi / 2 * wallK k / vRel 1 1 (1 / 2)| ≤ (27
+        + σ) * (wallK k / k)) :
+    |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restEvent (wallGap k) Nρ Nm)).1
+        - (movingEvent (wallGap k) Ne Nr Nμ).1| ≤ (150 + 5 * σ) * (wallK k / k)
+      ∧ |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restEvent (wallGap k) Nρ Nm)).2
+        - (movingEvent (wallGap k) Ne Nr Nμ).2| ≤ (150 + 5 * σ) * (wallK k / k)
+      ∧ |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restEventAt (wallGap k) Nb Nρ Nm)).1
+        - (movingEventDirect (wallGap k) Ne Nc Nμ).1| ≤ (150 + 6 * σ) * (wallK k / k)
+      ∧ |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restEventAt (wallGap k) Nb Nρ Nm)).2
+        - (movingEventDirect (wallGap k) Ne Nc Nμ).2| ≤ (150 + 6 * σ) * (wallK k / k)
+      ∧ |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restPassAt (wallGap k) Np Nb Nρ Nm)).1
+        - (movingPass (wallGap k) Nq Nμ).1| ≤ (175 + 7 * σ) * (wallK k / k)
+      ∧ |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restPassAt (wallGap k) Np Nb Nρ Nm)).2
+        - (movingPass (wallGap k) Nq Nμ).2| ≤ (175 + 7 * σ) * (wallK k / k)
+      ∧ |(restEventAt (wallGap k) Nb Nρ Nm).2 - Real.pi / 2 * wallK k| ≤ (50 + 2 * σ) * (wallK k
+          / k)
+      ∧ (2000 ≤ k →
+        |radarVelocity (movingEvent (wallGap k) Ne Nr Nμ) - vRel 1 1 (1 / 2)| ≤ (85 + σ) / (k : ℝ)
+        ∧ |(lorentzBoost 1 (-radarVelocity (movingEvent (wallGap k) Ne Nr Nμ)) (restEvent
+            (wallGap k) Nρ Nm)).1
+            - (movingEvent (wallGap k) Ne Nr Nμ).1| ≤ 1400 * (wallK k / k)
+        ∧ |(lorentzBoost 1 (-radarVelocity (movingEvent (wallGap k) Ne Nr Nμ)) (restEvent
+            (wallGap k) Nρ Nm)).2
+            - (movingEvent (wallGap k) Ne Nr Nμ).2| ≤ 1400 * (wallK k / k)
+        ∧ |(lorentzBoost 1 (-radarVelocity (movingEvent (wallGap k) Ne Nr Nμ)) (restEventAt
+            (wallGap k) Nb Nρ Nm)).1
+            - (movingEventDirect (wallGap k) Ne Nc Nμ).1| ≤ 1400 * (wallK k / k)
+        ∧ |(lorentzBoost 1 (-radarVelocity (movingEvent (wallGap k) Ne Nr Nμ)) (restEventAt
+            (wallGap k) Nb Nρ Nm)).2
+            - (movingEventDirect (wallGap k) Ne Nc Nμ).2| ≤ 1400 * (wallK k / k)
+        ∧ |(lorentzBoost 1 (-radarVelocity (movingEvent (wallGap k) Ne Nr Nμ)) (restPassAt
+            (wallGap k) Np Nb Nρ Nm)).1
+            - (movingPass (wallGap k) Nq Nμ).1| ≤ 1400 * (wallK k / k)
+        ∧ |(lorentzBoost 1 (-radarVelocity (movingEvent (wallGap k) Ne Nr Nμ)) (restPassAt
+            (wallGap k) Np Nb Nρ Nm)).2
+            - (movingPass (wallGap k) Nq Nμ).2| ≤ 1400 * (wallK k / k)) := by
+  have hX : (100 : ℝ) ≤ k := by exact_mod_cast hk
+  have hX0 : (0 : ℝ) < k := by linarith only [hX]
+  obtain ⟨hK0, -, -, -, -, -, -, -, -, -, -⟩ := radar_family_rates hk 0
+  have hv := vRel_half_one
+  have hv2 := two_fifths_le_vRel_half_one
+  have hπ3 := Real.pi_gt_d2
+  have hπ4 := Real.pi_lt_d2
+  have hq0 : 0 < wallK k / (k : ℝ) := div_pos hK0 hX0
+  have hσk : 0 ≤ σ * (wallK k / k) := mul_nonneg hσ0 hq0.le
+  have hσq1 : σ * (wallK k / k) ≤ (wallK k / k) := mul_le_of_le_one_left hq0.le hσ1
+  have hs : 89 / 100 ≤ Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) :=
+    Real.le_sqrt_of_sq_le (by nlinarith only [hv.1, hv.2])
+  have hs0 : 0 < Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) := by linarith only [hs]
+  have hsq : 0 ≤ (wallK k / k) * (Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) - 89 / 100) :=
+    mul_nonneg hq0.le (sub_nonneg.2 hs)
+  have hsσ : 0 ≤ σ * (wallK k / k) * (Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) - 89 / 100) :=
+    mul_nonneg hσk (sub_nonneg.2 hs)
+  -- the mid event
+  obtain ⟨z1, z2⟩ := radar_lorentz_error_at (v := vRel 1 1 (1 / 2)) (tM := Real.pi * wallK k /
+      vRel 1 1 (1 / 2))
+    (tb := Real.pi / 2 * wallK k) (tA := Real.pi * wallK k / (1 + vRel 1 1 (1 / 2)))
+    (d := Real.pi * wallK k) hv.1 (by linarith only [hv.2])
+    (by rw [mul_div_cancel₀ _ hv.1.ne'])
+    (by
+      have h1v : (1 : ℝ) + vRel 1 1 (1 / 2) ≠ 0 := by linarith only [hv.1]
+      field_simp)
+    de dc dμ db dρ dm
+  have h77 : ((25 + σ) * (wallK k / k) + (25 + σ) * (wallK k / k) + (27 + σ) * (wallK k / k))
+      / Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) ≤ (87 + 7 / 2 * σ) * (wallK k / k) := by
+    rw [div_le_iff₀ hs0]
+    nlinarith only [hsq, hsσ, hq0, hσk]
+  obtain ⟨A77, hA77⟩ : ∃ x : ℝ, x = ((25 + σ) * (wallK k / k) + (25 + σ) * (wallK k / k)
+      + (27 + σ) * (wallK k / k)) / Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) := ⟨_, rfl⟩
+  rw [← hA77] at h77 z1 z2
+  have w1 : |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restEventAt (wallGap k) Nb Nρ Nm)).1
+      - (movingEventDirect (wallGap k) Ne Nc Nμ).1| ≤ (150 + 6 * σ) * (wallK k / k) :=
+    z1.trans (by linarith only [h77, hq0, hσk])
+  have w2 : |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restEventAt (wallGap k) Nb Nρ Nm)).2
+      - (movingEventDirect (wallGap k) Ne Nc Nμ).2| ≤ (150 + 6 * σ) * (wallK k / k) :=
+    z2.trans (by linarith only [h77, hq0, hσk])
+  -- the passing
+  obtain ⟨u1, u2⟩ := pass_lorentz_error (v := vRel 1 1 (1 / 2)) (tM := Real.pi * wallK k / vRel 1
+      1 (1 / 2))
+    (tP := Real.pi / 2 * wallK k / vRel 1 1 (1 / 2)) (tb := Real.pi / 2 * wallK k)
+    (d := Real.pi * wallK k) hv.1 (by linarith only [hv.2])
+    (by
+      have hv' := hv.1.ne'
+      field_simp)
+    dq dμ dp dm dρ db
+  have h104 : ((27 + σ) * (wallK k / k) + (27 + σ) * (wallK k / k) + (25 + σ) * (wallK k / k) +
+      (25 + σ) * (wallK k / k))
+      / Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) ≤ (117 + 9 / 2 * σ) * (wallK k / k) := by
+    rw [div_le_iff₀ hs0]
+    nlinarith only [hsq, hsσ, hq0, hσk]
+  obtain ⟨A104, hA104⟩ : ∃ x : ℝ, x = ((27 + σ) * (wallK k / k) + (27 + σ) * (wallK k / k) + (25
+      + σ) * (wallK k / k)
+      + (25 + σ) * (wallK k / k)) / Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) := ⟨_, rfl⟩
+  rw [← hA104] at h104 u1 u2
+  have x1 : |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restPassAt (wallGap k) Np Nb Nρ Nm)).1
+      - (movingPass (wallGap k) Nq Nμ).1| ≤ (175 + 7 * σ) * (wallK k / k) :=
+    u1.trans (by linarith only [h104, hq0, hσk])
+  have x2 : |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restPassAt (wallGap k) Np Nb Nρ Nm)).2
+      - (movingPass (wallGap k) Nq Nμ).2| ≤ (175 + 7 * σ) * (wallK k / k) :=
+    u2.trans (by linarith only [h104, hq0, hσk])
+  have y1 : |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restEvent (wallGap k) Nρ Nm)).1
+      - (movingEvent (wallGap k) Ne Nr Nμ).1| ≤ (150 + 5 * σ) * (wallK k / k) := y1
+  have y2 : |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restEvent (wallGap k) Nρ Nm)).2
+      - (movingEvent (wallGap k) Ne Nr Nμ).2| ≤ (150 + 5 * σ) * (wallK k / k) := y2
+  have sp1 : |(restEventAt (wallGap k) Nb Nρ Nm).2 - Real.pi / 2 * wallK k|
+      ≤ (50 + 2 * σ) * (wallK k / k) := by
+    have a := abs_le.1 db
+    have b := abs_le.1 dρ
+    show |(Nρ : ℝ) * (2 * Real.pi) / wallGap k - (Nb : ℝ) * (2 * Real.pi) / wallGap k
+      - Real.pi / 2 * wallK k| ≤ _
+    rw [abs_le]
+    constructor <;> linarith only [a.1, a.2, b.1, b.2]
+  refine ⟨y1, y2, w1, w2, x1, x2, sp1, fun hk2 => ?_⟩
+  -- the velocity read from the far event's records
+  have hX2 : (2000 : ℝ) ≤ k := by exact_mod_cast hk2
+  have hq2 : wallK k / (k : ℝ) ≤ wallK k / 2000 := by
+    rw [div_le_div_iff₀ hX0 (by norm_num)]
+    nlinarith only [hX2, hK0]
+  have hσq2 : σ * (wallK k / k) ≤ wallK k / 2000 := hσq1.trans hq2
+  have hqk : wallK k / (k : ℝ) * k = wallK k := div_mul_cancel₀ _ hX0.ne'
+  have hπK : 0 < Real.pi * wallK k := mul_pos Real.pi_pos hK0
+  have hi1 : 20 / 9 * (Real.pi * wallK k) ≤ Real.pi * wallK k / vRel 1 1 (1 / 2) := by
+    rw [le_div_iff₀ hv.1]
+    nlinarith only [hv.2, hπK]
+  have hi2 : Real.pi * wallK k / vRel 1 1 (1 / 2) ≤ 5 / 2 * (Real.pi * wallK k) := by
+    rw [div_le_iff₀ hv.1]
+    nlinarith only [hv2, hπK]
+  have hπK1 : 314 / 100 * wallK k ≤ Real.pi * wallK k :=
+    mul_le_mul_of_nonneg_right (by linarith only [hπ3]) hK0.le
+  have hπK2 : Real.pi * wallK k ≤ 315 / 100 * wallK k :=
+    mul_le_mul_of_nonneg_right (by linarith only [hπ4]) hK0.le
+  obtain ⟨ρ', hρ'⟩ : ∃ x : ℝ, x = (Nρ : ℝ) * (2 * Real.pi) / wallGap k := ⟨_, rfl⟩
+  obtain ⟨m', hm'⟩ : ∃ x : ℝ, x = (Nm : ℝ) * (2 * Real.pi) / wallGap k := ⟨_, rfl⟩
+  obtain ⟨b', hb'⟩ : ∃ x : ℝ, x = (Nb : ℝ) * (2 * Real.pi) / wallGap k := ⟨_, rfl⟩
+  obtain ⟨p', hp'⟩ : ∃ x : ℝ, x = (Np : ℝ) * (2 * Real.pi) / wallGap k := ⟨_, rfl⟩
+  rw [← hρ'] at dρ
+  rw [← hm'] at dm
+  rw [← hb'] at db
+  rw [← hp'] at dp
+  have aρ := abs_le.1 dρ
+  have am := abs_le.1 dm
+  have ab := abs_le.1 db
+  have ap := abs_le.1 dp
+  have eR : restEvent (wallGap k) Nρ Nm = (ρ' - m', 0) := by
+    rw [hρ', hm']
+    rfl
+  have eA : restEventAt (wallGap k) Nb Nρ Nm = (b' - m', ρ' - b') := by
+    rw [hρ', hm', hb']
+    rfl
+  have eP : restPassAt (wallGap k) Np Nb Nρ Nm = (p' - m', ρ' - b') := by
+    rw [hρ', hm', hb', hp']
+    rfl
+  have hTn : ρ' - m' ≤ -(37 / 10 * wallK k) := by
+    linarith only [aρ.2, am.1, hi1, hπK1, hq2, hσq2, hK0]
+  have hTl : -(24 / 5 * wallK k) ≤ ρ' - m' := by
+    linarith only [aρ.1, am.2, hi2, hπK2, hq2, hσq2, hK0]
+  have hTabs : |ρ' - m'| ≤ 24 / 5 * wallK k := by
+    rw [abs_le]
+    constructor <;> linarith only [hTn, hTl, hK0]
+  have hL : 37 / 10 * wallK k ≤ |ρ' - m'| := by
+    rw [abs_of_nonpos (by linarith only [hTn, hK0])]
+    linarith only [hTn]
+  rw [eR] at y1 y2
+  have hEL : (150 + 5 * σ) * (wallK k / k) < 37 / 10 * wallK k := by
+    linarith only [hq2, hσq2, hK0]
+  have rv := radarVelocity_sub_le (L := 37 / 10 * wallK k)
+    (by rw [abs_of_pos hv.1]; linarith only [hv.2]) hL hEL y1 y2
+  have hwδ : |radarVelocity (movingEvent (wallGap k) Ne Nr Nμ) - vRel 1 1 (1 / 2)| ≤ (85 + σ) /
+      (k : ℝ) := by
+    refine rv.2.2.trans ?_
+    rw [div_le_div_iff₀ (by linarith only [hEL]) hX0]
+    have e : ((150 + 5 * σ) * (wallK k / k) + (150 + 5 * σ) * (wallK k / k)) * k
+        = (300 + 10 * σ) * (wallK k / k * k) := by ring
+    rw [e, hqk]
+    have hc1 : (85 + σ) * (150 + 5 * σ) ≤ 13330 := by nlinarith only [hσ0, hσ1]
+    have h1 : (85 + σ) * (150 + 5 * σ) * (wallK k / k) ≤ 13330 * (wallK k / 2000) :=
+      mul_le_mul hc1 hq2 hq0.le (by norm_num)
+    nlinarith only [h1, mul_nonneg hσ0 hK0.le, mul_le_mul_of_nonneg_right hσ1 hK0.le]
+  obtain ⟨dk, hdk⟩ : ∃ x : ℝ, x = (85 + σ) / (k : ℝ) := ⟨_, rfl⟩
+  have hwd : |radarVelocity (movingEvent (wallGap k) Ne Nr Nμ) - vRel 1 1 (1 / 2)| ≤ dk := by
+    rw [hdk]
+    exact hwδ
+  have hdk0 : 0 ≤ dk := by
+    rw [hdk]
+    positivity
+  have hdk2 : dk ≤ 86 / 2000 := by
+    rw [hdk, div_le_div_iff₀ hX0 (by norm_num)]
+    linarith only [hσ1, hX2]
+  have hv12 : |vRel 1 1 (1 / 2)| ≤ 1 / 2 := by
+    rw [abs_of_pos hv.1]
+    linarith only [hv.2]
+  have hw12 : |radarVelocity (movingEvent (wallGap k) Ne Nr Nμ)| ≤ 1 / 2 := by
+    have a := abs_le.1 hwd
+    rw [abs_le]
+    constructor <;> linarith only [a.1, a.2, hv.1, hv.2, hdk2]
+  have hδK : ∀ c : ℝ, c * wallK k * dk = c * (85 * (wallK k / k) + σ * (wallK k / k)) := fun c => by
+    rw [hdk]
+    ring
+  obtain ⟨f1, f2⟩ := abs_boost_sub_boost_le (T := ρ' - m') (X := 0) hv12 hw12 hwd
+  rw [abs_zero, mul_zero, add_zero] at f1
+  rw [abs_zero, zero_add] at f2
+  have f0 : |ρ' - m'| * dk ≤ 413 * (wallK k / k) := by
+    have := mul_le_mul_of_nonneg_right hTabs hdk0
+    rw [hδK] at this
+    linarith only [this, hσq1, hq0]
+  have hXb : |ρ' - b'| ≤ 8 / 5 * wallK k := by
+    rw [abs_le]
+    have hπK3 : Real.pi * wallK k ≤ 31416 / 10000 * wallK k :=
+      mul_le_mul_of_nonneg_right (by linarith only [Real.pi_lt_d4]) hK0.le
+    constructor <;> linarith only [aρ.1, aρ.2, ab.1, ab.2, hπK1, hπK3, hq2, hσq2, hK0]
+  have hTb : |b' - m'| ≤ 32 / 5 * wallK k := by
+    rw [abs_le]
+    constructor <;>
+      linarith only [ab.1, ab.2, am.1, am.2, hi1, hi2, hπK1, hπK2, hq2, hσq2, hK0]
+  have hTp : |p' - m'| ≤ 4 * wallK k := by
+    have hi3 : Real.pi / 2 * wallK k / vRel 1 1 (1 / 2) = (Real.pi * wallK k / vRel 1 1 (1 / 2))
+        / 2 := by ring
+    rw [hi3] at ap
+    rw [abs_le]
+    constructor <;>
+      linarith only [ap.1, ap.2, am.1, am.2, hi1, hi2, hπK1, hπK2, hq2, hσq2, hK0]
+  obtain ⟨g1, g2⟩ := abs_boost_sub_boost_le (T := b' - m') (X := ρ' - b') hv12 hw12 hwd
+  obtain ⟨j1, j2⟩ := abs_boost_sub_boost_le (T := p' - m') (X := ρ' - b') hv12 hw12 hwd
+  have g0 : |b' - m'| * dk ≤ 551 * (wallK k / k) := by
+    have := mul_le_mul_of_nonneg_right hTb hdk0
+    rw [hδK] at this
+    linarith only [this, hσq1, hq0]
+  have g0' : |ρ' - b'| * dk ≤ 138 * (wallK k / k) := by
+    have := mul_le_mul_of_nonneg_right hXb hdk0
+    rw [hδK] at this
+    linarith only [this, hσq1, hq0]
+  have j0 : |p' - m'| * dk ≤ 344 * (wallK k / k) := by
+    have := mul_le_mul_of_nonneg_right hTp hdk0
+    rw [hδK] at this
+    linarith only [this, hσq1, hq0]
+  rw [eA] at w1 w2
+  rw [eP] at x1 x2
+  rw [eR, eA, eP]
+  refine ⟨hwδ, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact (abs_sub_le _ _ _).trans ((add_le_add f1 y1).trans
+      (by linarith only [f0, hq0, hσq1]))
+  · exact (abs_sub_le _ _ _).trans ((add_le_add f2 y2).trans
+      (by linarith only [f0, hq0, hσq1]))
+  · exact (abs_sub_le _ _ _).trans ((add_le_add g1 w1).trans
+      (by linarith only [g0, g0', hq0, hσq1]))
+  · exact (abs_sub_le _ _ _).trans ((add_le_add g2 w2).trans
+      (by linarith only [g0, g0', hq0, hσq1]))
+  · exact (abs_sub_le _ _ _).trans ((add_le_add j1 x1).trans
+      (by linarith only [j0, g0', hq0, hσq1]))
+  · exact (abs_sub_le _ _ _).trans ((add_le_add j2 x2).trans
+      (by linarith only [j0, g0', hq0, hσq1]))
+
 /-! ### The family's run -/
 
 -- The index type of the five carriers is a product nested six deep; the default size limit of
@@ -604,7 +895,8 @@ theorem released_radar_family {k : ℕ} (hk : 100 ≤ k) {M Q : ℕ}
   obtain ⟨hK0, -, -, -, -, -, -, -, -, -, -⟩ := radar_family_rates hk M
   obtain ⟨hψ, hψ0, hψR, gA, gC, hΨR, hΨV, hgA0, hgC0, HB, HC, -, -, -, -, -, -, -, Har⟩ :=
     released_wall_histories hk hM hQ
-  obtain ⟨hψ', gF, gW, hΨA', hΨB', hgF0, hgW0, He, Hr, Hμ, Hρ, Hm, Har'⟩ :=
+  obtain ⟨hψ', gF, gW, hΨA', hΨB', hgF0, hgW0, He, Hr, Hμ, Hρ, Hm, -, -, -, -, -, -, -, -, -,
+    -, -, -, -, -, -, Har'⟩ :=
     radar_family_histories hk hM (H := 2 * Q) (by omega)
   obtain ⟨gP, gV, hΨA'', hΨB'', hgP0, hgV0, Hq, Hp, -, -, -, -, -, Har''⟩ :=
     mid_meeting_histories hk hM hQ
@@ -853,203 +1145,16 @@ theorem released_radar_family {k : ℕ} (hk : 100 ≤ k) {M Q : ℕ}
               neg_one_mul]) sp hp1 hp2
   obtain ⟨-, -, db, dc⟩ := Har 0 le_rfl zero_le_one Nb Nc (by rw [add_zero]; exact eb)
     (by rw [add_zero]; exact ec)
-  rw [add_zero] at db dc
-  obtain ⟨y1, y2, de, dμ, dρ, dm⟩ := Har' Ne Nr Nμ Nρ Nm be br bμ bρ bm
+  obtain ⟨y1, y2, de, dμ, dρ, dm⟩ := Har' 0 le_rfl zero_le_one Ne Nr Nμ Nρ Nm
+    (by rw [add_zero]; exact be) (by rw [add_zero]; exact br) (by rw [add_zero]; exact bμ)
+    (by rw [add_zero]; exact bρ) (by rw [add_zero]; exact bm)
   obtain ⟨dq, dp⟩ := Har'' 0 le_rfl zero_le_one Nq Np (by rw [add_zero]; exact bq)
     (by rw [add_zero]; exact bp)
-  rw [add_zero] at dq dp
-  have hv := vRel_half_one
-  have hv2 := two_fifths_le_vRel_half_one
-  have hπ3 := Real.pi_gt_d2
-  have hπ4 := Real.pi_lt_d2
-  have hq0 : 0 < wallK k / (k : ℝ) := div_pos hK0 hX0
-  have hs : 89 / 100 ≤ Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) :=
-    Real.le_sqrt_of_sq_le (by nlinarith only [hv.1, hv.2])
-  have hs0 : 0 < Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) := by linarith only [hs]
-  obtain ⟨z1, z2⟩ := radar_lorentz_error_at (v := vRel 1 1 (1 / 2)) (tM := Real.pi * wallK k /
-      vRel 1 1 (1 / 2))
-    (tb := Real.pi / 2 * wallK k) (tA := Real.pi * wallK k / (1 + vRel 1 1 (1 / 2)))
-    (d := Real.pi * wallK k) hv.1 (by linarith only [hv.2])
-    (by rw [mul_div_cancel₀ _ hv.1.ne'])
-    (by
-      have h1v : (1 : ℝ) + vRel 1 1 (1 / 2) ≠ 0 := by linarith only [hv.1]
-      field_simp)
-    de dc dμ db dρ dm
-  have h77 : (25 * (wallK k / k) + 25 * (wallK k / k) + 27 * (wallK k / k))
-      / Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) ≤ 87 * (wallK k / k) := by
-    rw [div_le_iff₀ hs0]
-    nlinarith only [hs, hq0]
-  obtain ⟨A77, hA77⟩ : ∃ x : ℝ, x = (25 * (wallK k / k) + 25 * (wallK k / k)
-      + 27 * (wallK k / k)) / Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) := ⟨_, rfl⟩
-  rw [← hA77] at h77 z1 z2
-  have w1 : |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restEventAt (wallGap k) Nb Nρ Nm)).1
-      - (movingEventDirect (wallGap k) Ne Nc Nμ).1| ≤ 150 * (wallK k / k) :=
-    z1.trans (by linarith only [h77, hq0])
-  have w2 : |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restEventAt (wallGap k) Nb Nρ Nm)).2
-      - (movingEventDirect (wallGap k) Ne Nc Nμ).2| ≤ 150 * (wallK k / k) :=
-    z2.trans (by linarith only [h77, hq0])
-  obtain ⟨u1, u2⟩ := pass_lorentz_error (v := vRel 1 1 (1 / 2)) (tM := Real.pi * wallK k / vRel 1
-      1 (1 / 2))
-    (tP := Real.pi / 2 * wallK k / vRel 1 1 (1 / 2)) (tb := Real.pi / 2 * wallK k)
-    (d := Real.pi * wallK k) hv.1 (by linarith only [hv.2])
-    (by
-      have hv' := hv.1.ne'
-      field_simp)
-    dq dμ dp dm dρ db
-  have h104 : (27 * (wallK k / k) + 27 * (wallK k / k) + 25 * (wallK k / k)
-      + 25 * (wallK k / k)) / Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) ≤ 117 * (wallK k / k) := by
-    rw [div_le_iff₀ hs0]
-    nlinarith only [hs, hq0]
-  obtain ⟨A104, hA104⟩ : ∃ x : ℝ, x = (27 * (wallK k / k) + 27 * (wallK k / k)
-      + 25 * (wallK k / k) + 25 * (wallK k / k)) / Real.sqrt (1 - vRel 1 1 (1 / 2) ^ 2) := ⟨_, rfl⟩
-  rw [← hA104] at h104 u1 u2
-  have x1 : |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restPassAt (wallGap k) Np Nb Nρ Nm)).1
-      - (movingPass (wallGap k) Nq Nμ).1| ≤ 175 * (wallK k / k) :=
-    u1.trans (by linarith only [h104, hq0])
-  have x2 : |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restPassAt (wallGap k) Np Nb Nρ Nm)).2
-      - (movingPass (wallGap k) Nq Nμ).2| ≤ 175 * (wallK k / k) :=
-    u2.trans (by linarith only [h104, hq0])
-  have y1 : |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restEvent (wallGap k) Nρ Nm)).1
-      - (movingEvent (wallGap k) Ne Nr Nμ).1| ≤ 150 * (wallK k / k) := y1
-  have y2 : |(lorentzBoost 1 (-vRel 1 1 (1 / 2)) (restEvent (wallGap k) Nρ Nm)).2
-      - (movingEvent (wallGap k) Ne Nr Nμ).2| ≤ 150 * (wallK k / k) := y2
-  have sp1 : |(restEventAt (wallGap k) Nb Nρ Nm).2 - Real.pi / 2 * wallK k|
-      ≤ 50 * (wallK k / k) := by
-    have a := abs_le.1 db
-    have b := abs_le.1 dρ
-    show |(Nρ : ℝ) * (2 * Real.pi) / wallGap k - (Nb : ℝ) * (2 * Real.pi) / wallGap k
-      - Real.pi / 2 * wallK k| ≤ _
-    rw [abs_le]
-    constructor <;> linarith only [a.1, a.2, b.1, b.2]
-  refine ⟨Nb, Nc, Ne, Nr, Nμ, Nρ, Nm, Nq, Np, cb, cc, ce, cr, cμ, cρ, cm, cq, cp, y1, y2, w1, w2,
-    x1, x2, sp1, fun hk2 => ?_⟩
-  -- the velocity read from the far event's records
-  have hX2 : (2000 : ℝ) ≤ k := by exact_mod_cast hk2
-  have hq2 : wallK k / (k : ℝ) ≤ wallK k / 2000 := by
-    rw [div_le_div_iff₀ hX0 (by norm_num)]
-    nlinarith only [hX2, hK0]
-  have hqk : wallK k / (k : ℝ) * k = wallK k := div_mul_cancel₀ _ hX0.ne'
-  have hπK : 0 < Real.pi * wallK k := mul_pos Real.pi_pos hK0
-  have hi1 : 20 / 9 * (Real.pi * wallK k) ≤ Real.pi * wallK k / vRel 1 1 (1 / 2) := by
-    rw [le_div_iff₀ hv.1]
-    nlinarith only [hv.2, hπK]
-  have hi2 : Real.pi * wallK k / vRel 1 1 (1 / 2) ≤ 5 / 2 * (Real.pi * wallK k) := by
-    rw [div_le_iff₀ hv.1]
-    nlinarith only [hv2, hπK]
-  have hπK1 : 314 / 100 * wallK k ≤ Real.pi * wallK k :=
-    mul_le_mul_of_nonneg_right (by linarith only [hπ3]) hK0.le
-  have hπK2 : Real.pi * wallK k ≤ 315 / 100 * wallK k :=
-    mul_le_mul_of_nonneg_right (by linarith only [hπ4]) hK0.le
-  obtain ⟨ρ', hρ'⟩ : ∃ x : ℝ, x = (Nρ : ℝ) * (2 * Real.pi) / wallGap k := ⟨_, rfl⟩
-  obtain ⟨m', hm'⟩ : ∃ x : ℝ, x = (Nm : ℝ) * (2 * Real.pi) / wallGap k := ⟨_, rfl⟩
-  obtain ⟨b', hb'⟩ : ∃ x : ℝ, x = (Nb : ℝ) * (2 * Real.pi) / wallGap k := ⟨_, rfl⟩
-  rw [← hρ'] at dρ
-  rw [← hm'] at dm
-  rw [← hb'] at db
-  have aρ := abs_le.1 dρ
-  have am := abs_le.1 dm
-  have ab := abs_le.1 db
-  have eR : restEvent (wallGap k) Nρ Nm = (ρ' - m', 0) := by
-    rw [hρ', hm']
-    rfl
-  have eA : restEventAt (wallGap k) Nb Nρ Nm = (b' - m', ρ' - b') := by
-    rw [hρ', hm', hb']
-    rfl
-  have hTn : ρ' - m' ≤ -(37 / 10 * wallK k) := by
-    linarith only [aρ.2, am.1, hi1, hπK1, hq2, hK0]
-  have hTl : -(24 / 5 * wallK k) ≤ ρ' - m' := by
-    linarith only [aρ.1, am.2, hi2, hπK2, hq2, hK0]
-  have hTabs : |ρ' - m'| ≤ 24 / 5 * wallK k := by
-    rw [abs_le]
-    constructor <;> linarith only [hTn, hTl, hK0]
-  have hL : 37 / 10 * wallK k ≤ |ρ' - m'| := by
-    rw [abs_of_nonpos (by linarith only [hTn, hK0])]
-    linarith only [hTn]
-  rw [eR] at y1 y2
-  have rv := radarVelocity_sub_le (L := 37 / 10 * wallK k)
-    (by rw [abs_of_pos hv.1]; linarith only [hv.2]) hL
-    (by linarith only [hq2, hK0]) y1 y2
-  have h85 : (85 : ℝ) / k ≤ 85 / 2000 := by
-    rw [div_le_div_iff₀ hX0 (by norm_num)]
-    linarith only [hX2]
-  have h850 : (0 : ℝ) ≤ 85 / k := by positivity
-  have hwδ : |radarVelocity (movingEvent (wallGap k) Ne Nr Nμ) - vRel 1 1 (1 / 2)| ≤ 85 / (k : ℝ)
-      := by
-    refine rv.2.2.trans ?_
-    rw [div_le_div_iff₀ (by linarith only [hq2, hK0]) hX0]
-    have e : (150 * (wallK k / k) + 150 * (wallK k / k)) * k = 300 * (wallK k / k * k) := by
-      ring
-    rw [e, hqk]
-    linarith only [hq2, hK0]
-  have hv12 : |vRel 1 1 (1 / 2)| ≤ 1 / 2 := by
-    rw [abs_of_pos hv.1]
-    linarith only [hv.2]
-  obtain ⟨dk, hdk⟩ : ∃ x : ℝ, x = 85 / (k : ℝ) := ⟨_, rfl⟩
-  have hwd : |radarVelocity (movingEvent (wallGap k) Ne Nr Nμ) - vRel 1 1 (1 / 2)| ≤ dk := by
-    rw [hdk]
-    exact hwδ
-  have hdk0 : 0 ≤ dk := by
-    rw [hdk]
-    exact h850
-  have hdk2 : dk ≤ 85 / 2000 := by
-    rw [hdk]
-    exact h85
-  have hw12 : |radarVelocity (movingEvent (wallGap k) Ne Nr Nμ)| ≤ 1 / 2 := by
-    have a := abs_le.1 hwd
-    rw [abs_le]
-    constructor <;> linarith only [a.1, a.2, hv.1, hv.2, hdk2]
-  have hδK : ∀ c : ℝ, c * wallK k * dk = 85 * c * (wallK k / k) := fun c => by
-    rw [hdk]
-    ring
-  obtain ⟨f1, f2⟩ := abs_boost_sub_boost_le (T := ρ' - m') (X := 0) hv12 hw12 hwd
-  rw [abs_zero, mul_zero, add_zero] at f1
-  rw [abs_zero, zero_add] at f2
-  have f0 : |ρ' - m'| * dk ≤ 408 * (wallK k / k) := by
-    have := mul_le_mul_of_nonneg_right hTabs hdk0
-    rw [hδK] at this
-    linarith only [this]
-  have hXb : |ρ' - b'| ≤ 8 / 5 * wallK k := by
-    rw [abs_le]
-    constructor <;> linarith only [aρ.1, aρ.2, ab.1, ab.2, hπK1, hπK2, hq2, hK0]
-  have hTb : |b' - m'| ≤ 32 / 5 * wallK k := by
-    rw [abs_le]
-    constructor <;> linarith only [ab.1, ab.2, am.1, am.2, hi1, hi2, hπK1, hπK2, hq2, hK0]
-  obtain ⟨g1, g2⟩ := abs_boost_sub_boost_le (T := b' - m') (X := ρ' - b') hv12 hw12 hwd
-  have g0 : |b' - m'| * dk ≤ 544 * (wallK k / k) := by
-    have := mul_le_mul_of_nonneg_right hTb hdk0
-    rw [hδK] at this
-    linarith only [this]
-  have g0' : |ρ' - b'| * dk ≤ 136 * (wallK k / k) := by
-    have := mul_le_mul_of_nonneg_right hXb hdk0
-    rw [hδK] at this
-    linarith only [this]
-  obtain ⟨p', hp'⟩ : ∃ x : ℝ, x = (Np : ℝ) * (2 * Real.pi) / wallGap k := ⟨_, rfl⟩
-  rw [← hp'] at dp
-  have ap := abs_le.1 dp
-  have eP : restPassAt (wallGap k) Np Nb Nρ Nm = (p' - m', ρ' - b') := by
-    rw [hρ', hm', hb', hp']
-    rfl
-  have hTp : |p' - m'| ≤ 4 * wallK k := by
-    have hi3 : Real.pi / 2 * wallK k / vRel 1 1 (1 / 2) = (Real.pi * wallK k / vRel 1 1 (1 / 2))
-        / 2 := by ring
-    rw [hi3] at ap
-    rw [abs_le]
-    constructor <;> linarith only [ap.1, ap.2, am.1, am.2, hi1, hi2, hπK1, hπK2, hq2, hK0]
-  obtain ⟨j1, j2⟩ := abs_boost_sub_boost_le (T := p' - m') (X := ρ' - b') hv12 hw12 hwd
-  have j0 : |p' - m'| * dk ≤ 340 * (wallK k / k) := by
-    have := mul_le_mul_of_nonneg_right hTp hdk0
-    rw [hδK] at this
-    linarith only [this]
-  rw [eA] at w1 w2
-  rw [eP] at x1 x2
-  rw [eR, eA, eP]
-  refine ⟨hwδ, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · exact (abs_sub_le _ _ _).trans ((add_le_add f1 y1).trans (by linarith only [f0, hq0]))
-  · exact (abs_sub_le _ _ _).trans ((add_le_add f2 y2).trans (by linarith only [f0, hq0]))
-  · exact (abs_sub_le _ _ _).trans ((add_le_add g1 w1).trans (by linarith only [g0, g0', hq0]))
-  · exact (abs_sub_le _ _ _).trans ((add_le_add g2 w2).trans (by linarith only [g0, g0', hq0]))
-  · exact (abs_sub_le _ _ _).trans ((add_le_add j1 x1).trans (by linarith only [j0, g0', hq0]))
-  · exact (abs_sub_le _ _ _).trans ((add_le_add j2 x2).trans (by linarith only [j0, g0', hq0]))
+  obtain ⟨r1, r2, r3, r4, r5, r6, r7, r8⟩ := radar_events_arith hk le_rfl zero_le_one
+    Nb Nc Ne Nr Nμ Nρ Nm Nq Np db dc y1 y2 de dμ dρ dm dq dp
+  simp only [mul_zero, add_zero] at r1 r2 r3 r4 r5 r6 r7 r8
+  exact ⟨Nb, Nc, Ne, Nr, Nμ, Nρ, Nm, Nq, Np, cb, cc, ce, cr, cμ, cρ, cm, cq, cp, r1, r2, r3, r4,
+    r5, r6, r7, r8⟩
 
 end CSD.RecordLayer
 

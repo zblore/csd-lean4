@@ -37919,5 +37919,26 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.pass_lorentz_error' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.pass_lorentz_error
+/-- info: 'CSD.RecordLayer.radar_events_arith' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.radar_events_arith
+/-- info: 'CSD.RecordLayer.rateTube_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rateTube_mono
+/-- info: 'CSD.RecordLayer.relRadarRunAt_eq_flow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relRadarRunAt_eq_flow
+/-- info: 'CSD.RecordLayer.isOpen_radPtrOpen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_radPtrOpen
+/-- info: 'CSD.RecordLayer.isOpen_relRadarOpen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_relRadarOpen
+/-- info: 'CSD.RecordLayer.start_mem_relRadarOpen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.start_mem_relRadarOpen
+/-- info: 'CSD.RecordLayer.released_radar_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_radar_open
 
 end CSD.Tests.AxiomAudit
