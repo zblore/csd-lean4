@@ -37829,5 +37829,62 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 /-- info: 'CSD.RecordLayer.released_radar_family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_radar_family
+/-- info: 'CSD.RecordLayer.carrierEnergy_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.carrierEnergy_succ
+/-- info: 'CSD.RecordLayer.cascadeEnergy_add_smul_carrier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cascadeEnergy_add_smul_carrier
+/-- info: 'CSD.RecordLayer.cascadeFlow_succ_fibre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cascadeFlow_succ_fibre
+/-- info: 'CSD.RecordLayer.cascade_pointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cascade_pointer
+/-- info: 'CSD.RecordLayer.isOpen_rateTube' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_rateTube
+/-- info: 'CSD.RecordLayer.mem_rateTube_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_rateTube_self
+/-- info: 'CSD.RecordLayer.rateTube_drift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rateTube_drift
+/-- info: 'CSD.RecordLayer.continuous_cascRate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_cascRate
+/-- info: 'CSD.RecordLayer.continuous_cascRate_time' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.continuous_cascRate_time
+/-- info: 'CSD.RecordLayer.cascade_pointer_rate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cascade_pointer_rate
+/-- info: 'CSD.RecordLayer.pshift_of_nearZero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pshift_of_nearZero
+/-- info: 'CSD.RecordLayer.cascade_gated_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cascade_gated_open
+/-- info: 'CSD.RecordLayer.cascade_away_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cascade_away_open
+/-- info: 'CSD.RecordLayer.relCascade_cascRate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relCascade_cascRate
+/-- info: 'CSD.RecordLayer.relWallRunAt_eq_flow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.relWallRunAt_eq_flow
+/-- info: 'CSD.RecordLayer.isOpen_nearStartAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_nearStartAngle
+/-- info: 'CSD.RecordLayer.isOpen_relWallOpen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isOpen_relWallOpen
+/-- info: 'CSD.RecordLayer.start_mem_relWallOpen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.start_mem_relWallOpen
+/-- info: 'CSD.RecordLayer.released_wall_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_wall_open
 
 end CSD.Tests.AxiomAudit

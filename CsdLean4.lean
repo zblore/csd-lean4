@@ -804,6 +804,8 @@ public import CsdLean4.RecordLayer.ReleasedWallFamily
 public import CsdLean4.RecordLayer.RadarFamilyHistories
 public import CsdLean4.RecordLayer.ReleasedRadarRun
 public import CsdLean4.RecordLayer.ReleasedRadarFamily
+public import CsdLean4.RecordLayer.CascadePointers
+public import CsdLean4.RecordLayer.ReleasedWallOpen
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival

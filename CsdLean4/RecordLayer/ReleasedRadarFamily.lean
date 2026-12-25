@@ -453,7 +453,7 @@ theorem released_radar_family {k : ℕ} (hk : 100 ≤ k) {M Q : ℕ}
   have hX : (100 : ℝ) ≤ k := by exact_mod_cast hk
   have hX0 : (0 : ℝ) < k := by linarith only [hX]
   obtain ⟨hK0, -, -, -, -, -, -, -, -, -, -⟩ := radar_family_rates hk M
-  obtain ⟨hψ, hψ0, hψR, gA, gC, hΨR, hΨV, hgA0, hgC0, HB, HC, -, Har⟩ :=
+  obtain ⟨hψ, hψ0, hψR, gA, gC, hΨR, hΨV, hgA0, hgC0, HB, HC, -, -, -, -, -, -, -, Har⟩ :=
     released_wall_histories hk hM hQ
   obtain ⟨hψ', gF, gW, hΨA', hΨB', hgF0, hgW0, He, Hr, Hμ, Hρ, Hm, Har'⟩ :=
     radar_family_histories hk hM (H := 2 * Q) (by omega)
@@ -650,7 +650,9 @@ theorem released_radar_family {k : ℕ} (hk : 100 ≤ k) {M Q : ℕ}
               (famDevice_isHermitian k M) (famDirac_isHermitian k M)
           (scaledTrainF_periodic (1 / (16 * wallK k))) (scaledTrainF_lift_zero _), hslope,
               neg_one_mul]) sm hm1 hm2
-  obtain ⟨-, -, db, dc⟩ := Har Nb Nc eb ec
+  obtain ⟨-, -, db, dc⟩ := Har 0 le_rfl zero_le_one Nb Nc (by rw [add_zero]; exact eb)
+    (by rw [add_zero]; exact ec)
+  rw [add_zero] at db dc
   obtain ⟨y1, y2, de, dμ, dρ, dm⟩ := Har' Ne Nr Nμ Nρ Nm be br bμ bρ bm
   have hv := vRel_half_one
   have hv2 := two_fifths_le_vRel_half_one
