@@ -809,6 +809,10 @@ public import CsdLean4.RecordLayer.CascadePointers
 public import CsdLean4.RecordLayer.ReleasedWallOpen
 public import CsdLean4.RecordLayer.TwoSiteRelayOpen
 public import CsdLean4.RecordLayer.ReleasedRadarOpen
+public import CsdLean4.RecordLayer.GeneralConeRigidity
+public import CsdLean4.RecordLayer.OperationalEventSeparation
+public import CsdLean4.RecordLayer.ApproximatePolarisation
+public import CsdLean4.RecordLayer.RecordLorentzianForm
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival

@@ -37941,4 +37941,256 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.released_radar_open
 
+/-- info: 'CSD.RecordLayer.subset_formCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.subset_formCone
+
+/-- info: 'CSD.RecordLayer.form_segment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.form_segment
+
+/-- info: 'CSD.RecordLayer.mem_of_form_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_of_form_pos
+
+/-- info: 'CSD.RecordLayer.cone_eq_formCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_eq_formCone
+
+/-- info: 'CSD.RecordLayer.mem_cone_iff_round' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_cone_iff_round
+
+/-- info: 'CSD.RecordLayer.lorentzian_null_boundary_round' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lorentzian_null_boundary_round
+
+/-- info: 'CSD.RecordLayer.no_null_boundary_of_not_formCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.no_null_boundary_of_not_formCone
+
+/-- info: 'CSD.RecordLayer.isHyperbolicNorm_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isHyperbolicNorm_linear
+
+/-- info: 'CSD.RecordLayer.posPolarizable_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.posPolarizable_linear
+
+/-- info: 'CSD.RecordLayer.lineClosed_futureCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lineClosed_futureCone
+
+/-- info: 'CSD.RecordLayer.mem_coneCore_futureCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_coneCore_futureCone
+
+/-- info: 'CSD.RecordLayer.nullBoundary_properTime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.nullBoundary_properTime
+
+/-- info: 'CSD.RecordLayer.futureCone_eq_formCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.futureCone_eq_formCone
+
+/-- info: 'CSD.RecordLayer.HistoryReading.trans' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.HistoryReading.trans
+
+/-- info: 'CSD.RecordLayer.HistoryReading.sub_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.HistoryReading.sub_mem
+
+/-- info: 'CSD.RecordLayer.HistoryReading.pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.HistoryReading.pos
+
+/-- info: 'CSD.RecordLayer.HistoryReading.le_of_dominated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.HistoryReading.le_of_dominated
+
+/-- info: 'CSD.RecordLayer.readingsBounded_of_dominated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.readingsBounded_of_dominated
+
+/-- info: 'CSD.RecordLayer.HistoryReading.le_opSep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.HistoryReading.le_opSep
+
+/-- info: 'CSD.RecordLayer.leg_le_opSep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.leg_le_opSep
+
+/-- info: 'CSD.RecordLayer.opSep_add_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.opSep_add_le
+
+/-- info: 'CSD.RecordLayer.opSep_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.opSep_nonneg
+
+/-- info: 'CSD.RecordLayer.HistoryReading.translate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.HistoryReading.translate
+
+/-- info: 'CSD.RecordLayer.opSep_translate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.opSep_translate
+
+/-- info: 'CSD.RecordLayer.opSep_eq_leg_of_superadditive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.opSep_eq_leg_of_superadditive
+
+/-- info: 'CSD.RecordLayer.HistoryReading.smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.HistoryReading.smul
+
+/-- info: 'CSD.RecordLayer.opSep_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.opSep_smul
+
+/-- info: 'CSD.RecordLayer.isEventSeparation_opSep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isEventSeparation_opSep
+
+/-- info: 'CSD.RecordLayer.HistoryReading.le_of_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.HistoryReading.le_of_near
+
+/-- info: 'CSD.RecordLayer.HistoryReading.le_straight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.HistoryReading.le_straight
+
+/-- info: 'CSD.RecordLayer.opSep_ge_of_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.opSep_ge_of_near
+
+/-- info: 'CSD.RecordLayer.deficit_ge_first_corner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.deficit_ge_first_corner
+
+/-- info: 'CSD.RecordLayer.properTime_smul_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.properTime_smul_of_nonneg
+
+/-- info: 'CSD.RecordLayer.opSep_properLeg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.opSep_properLeg
+
+/-- info: 'CSD.RecordLayer.bent_reading_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bent_reading_lt
+
+/-- info: 'CSD.RecordLayer.historyReading_elapsed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.historyReading_elapsed
+
+/-- info: 'CSD.RecordLayer.opSep_properLeg_lorentzian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.opSep_properLeg_lorentzian
+
+/-- info: 'CSD.RecordLayer.two_pow_nsmul_mem' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.two_pow_nsmul_mem
+
+/-- info: 'CSD.RecordLayer.huSeq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.huSeq_zero
+
+/-- info: 'CSD.RecordLayer.abs_huSeq_succ_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_huSeq_succ_sub_le
+
+/-- info: 'CSD.RecordLayer.abs_huSeq_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_huSeq_sub_le
+
+/-- info: 'CSD.RecordLayer.tendsto_huSeq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_huSeq
+
+/-- info: 'CSD.RecordLayer.huLim_near_and_additive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.huLim_near_and_additive
+
+/-- info: 'CSD.RecordLayer.exists_form_near_of_approx_additive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_form_near_of_approx_additive
+
+/-- info: 'CSD.RecordLayer.exists_form_near_of_polDefect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_form_near_of_polDefect
+
+/-- info: 'CSD.RecordLayer.polDefect_eq_zero_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.polDefect_eq_zero_of_bounded
+
+/-- info: 'CSD.RecordLayer.abs_smul_sub_le_of_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_smul_sub_le_of_near
+
+/-- info: 'CSD.RecordLayer.gramForm_symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gramForm_symm
+
+/-- info: 'CSD.RecordLayer.gramForm_add_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gramForm_add_left
+
+/-- info: 'CSD.RecordLayer.gramForm_smul_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gramForm_smul_left
+
+/-- info: 'CSD.RecordLayer.gramForm_readings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gramForm_readings
+
+/-- info: 'CSD.RecordLayer.mul_lt_readPairing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mul_lt_readPairing
+
+/-- info: 'CSD.RecordLayer.gramForm_lorentzian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gramForm_lorentzian
+
+/-- info: 'CSD.RecordLayer.abs_sq_sub_sq_le_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_sq_sub_sq_le_of_le
+
+/-- info: 'CSD.RecordLayer.abs_readPairing_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_readPairing_sub_le
+
+/-- info: 'CSD.RecordLayer.readPairing_properTime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.readPairing_properTime
+
+/-- info: 'CSD.RecordLayer.gramForm_properTime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gramForm_properTime
+
+/-- info: 'CSD.RecordLayer.properTime_le_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.properTime_le_fst
+
+/-- info: 'CSD.RecordLayer.properTime_three_fifths' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.properTime_three_fifths
+
+/-- info: 'CSD.RecordLayer.record_gram_lorentzian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.record_gram_lorentzian
+
+/-- info: 'CSD.RecordLayer.opSep_lorentzian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.opSep_lorentzian
+
+/-- info: 'CSD.RecordLayer.rule_invariant_of_observer_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rule_invariant_of_observer_equivalence
+
+/-- info: 'CSD.RecordLayer.boostInvariant_eq_interval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boostInvariant_eq_interval
+
 end CSD.Tests.AxiomAudit
