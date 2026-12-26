@@ -397,6 +397,99 @@ S1 to S3 do not depend on one another. S6 is the step whose truth is least certa
 at the rate `2J` holds with an error that tends to zero along this family, conjunct 3 is replaced
 by the bound that does hold and the gap is stated.
 
+---
+
+## 8. RS11: from the flat construction to a test for curvature
+
+Added 2026-12-26. This section is the dependency architecture of RS11 (effective curvature and
+gravitational preparation). Its node labels `C1`–`C14` follow RS11's fourteen tasks and are
+local to this note. Nothing here is a claim about gravity. The flat construction of §§2–7 is
+what exists; this section says what each further step needs and what the first two bricks give.
+
+### 8.1 What "curved" has to mean here
+
+The flat construction gives each observer group a chart of the events it reads, and relates
+two groups' charts by a boost within stated errors (`N7`, `N9`, `N10`). A test for curvature
+cannot be a property of one chart, and it cannot be a property of how one quantity varies from
+place to place. It has to be a comparison carried around a **closed chain of overlapping
+charts** that comes back changed, by more than the charts' errors, and in a way that no
+change of the groups' units, axes or origins removes. That is the holonomy of `C5`–`C6`.
+
+### 8.2 The nodes
+
+| Node | Task | What it is | Needs | State |
+|---|---|---|---|---|
+| `C1` | 1 | A member of the family whose couplings, rest energies or hopping strengths depend on the site | a definition of the family with site-dependent parameters; the packet and tail estimates redone without translation invariance (every `flatTailD` bound uses it) | **not built**; the corpus's family is homogeneous |
+| `C2` | 2 | Clock rate and signal speed as functions of the local configuration | `C1`; the rate is known as a function of the clock's momentum and rest energy (`famMovRate_mem`, `swiftRate_mem`, `levelClockRateD_mem`), the speed as a function of `J` (`torus_family_round_cone`), both for constant parameters | **not built** for varying parameters |
+| `C3` | 3 | What is physical and what is a convention | the algebra of `C5` | **built**: `chainProd_gauge_closed_eq_one_iff`, `recordHolonomy_rechart`, `rate_chain_closed` (a field of rates is a choice of units place by place) |
+| `C4` | 4 | Overlapping local charts | each group's chart (`N7`); overlaps with at least two separated events | **built as kinematics**: `OperationalAtlas`, `recordRatio`, `Separated`; the flat family's charts are not yet packaged as an atlas |
+| `C5` | 5 | The comparison carried around a closed chain | `C4` | **built**: `chainProd`, `chainEnd`, `ChainAdj`, `chainProd_coboundary`, `coboundary_of_triangles` |
+| `C6` | 6 | Holonomy read from records | `C4`, `C5` | **built in two dimensions, exact charts**: `recordHolonomy`, `recordRatio_of_transition`, `recordHolonomy_eq_one_of_flat`, `not_flat_of_recordHolonomy` |
+| `C7` | 7 | A holonomy other than `1` from local dynamics | `C1`, `C2`, `C6`, and a configuration of Σ that is not homogeneous | **an example of the geometry is built** (`cone_recordHolonomy`, `cone_not_flat`); **no dynamics produces it**. In the homogeneous family every closed chain has holonomy `1` because all charts are boosts of one chart (`three_groups_consistent`, `boostD_boostD`) |
+| `C8` | 8 | An effective metric field | `C4` with errors; an interval in every chart (`N9`); agreement on overlaps to second order | **not built**; `N9` gives one interval for the flat family |
+| `C9` | 9 | A connection and a curvature tensor | `C6` in space-time with the Lorentz group; holonomy of small closed chains proportional to the enclosed area; errors below that | **not built**; the group algebra is `RecordLayer/RecordHolonomy.lean` |
+| `C10` | 10 | One geometry for every carrier species | `C6` for two species; in the flat family the two architectures and the law classes agree on one interval (UD-441, UD-454) | **not built** beyond flatness |
+| `C11` | 11 | The equivalence principle | `C10`; in addition: local charts in which every species' free motion is straight to first order at one event | **not built** |
+| `C12` | 12 | The four notions kept apart | §8.3 | **stated**; `rate_chain_closed` is the formal part |
+| `C13` | 13 | Where energy and momentum enter | §8.4 | **stated**; nothing built |
+| `C14` | 14 | Reuse of the symplectic and geometric infrastructure | §8.5 | **stated** |
+
+### 8.3 Four notions that are not one (`C12`)
+
+1. **Effective curved propagation.** Signals and clocks whose speed and rate depend on the
+   place (`C1`, `C2`). By `rate_chain_closed` a rate that depends on the place only has no
+   holonomy: it cannot be told from units chosen place by place. This is not curvature.
+2. **A universal metric geometry.** One metric field and its connection that every clock and
+   every carrier species follows (`C8`, `C9`, `C10`). Its test is a holonomy other than `1`
+   that is the same for every species.
+3. **A dynamically generated geometry.** The metric of (2) determined by the configuration
+   of Σ through the dynamics (`C7`), not supplied.
+4. **Einstein's dynamics.** A specific law relating the curvature of (3) to energy and
+   momentum. It needs everything above and `C13`. Nothing in the corpus bears on it.
+
+Each is strictly more than the one before. The corpus has none of them; it has the flat case
+of (2) for a stated class of observers and the test that would distinguish (2) from (1).
+
+### 8.4 Where energy and momentum would enter (`C13`)
+
+A dynamical geometry theorem needs, in order: a local energy and momentum of the carriers as
+functions on the arena (the energy function exists globally, `N1`; a local density does not);
+their conservation as a local law (the flow conserves the total energy; no continuity
+equation is proved); a rule by which the local configuration changes the comparisons of
+`C2`; and only then a relation between the holonomy of small closed chains and the enclosed
+energy and momentum. The contracted Bianchi identity is what would make such a relation
+consistent with conservation; it is a property of `C9`, not an extra assumption.
+
+### 8.5 Two curvatures that must not be confused (`C14`)
+
+The arena is a product of complex projective spaces and tori with its symplectic form and the
+Fubini–Study geometry; that geometry is curved, and the corpus has its form, its volume and
+phases on it (`Mathlib/Geometry/Manifold/Instances`, `Mathlib/Analysis/InnerProductSpace/GeometricPhase.lean`).
+It is the geometry of the space of states. The curvature of §8.1 is a property of the
+comparisons between charts of events. They live on different spaces and neither implies the
+other: the flat construction of §§2–7 sits on the curved arena. What can be reused from the
+state-space side is the flow, the measure and the product structure; what cannot be reused is
+any curvature or holonomy computed there. The new modules use no manifold structure at all.
+
+### 8.6 The dependency list for a future gravitational derivation
+
+In order, each depending on those before: `C1` (inhomogeneous members) → `C2` (local rates
+and speeds) → `C4` with errors and in space-time (an atlas from the family's charts) → `C6`
+for the Lorentz group → `C7` (a configuration with holonomy, from the flow) → `C8`, `C9`
+(metric, connection, curvature from small chains) → `C10`, `C11` (every species) → `C13`
+(local energy and momentum and their conservation) → a field equation. The first step whose
+truth is not known is `C7`.
+
+### 8.7 The bricks
+
+* `RecordLayer/RecordHolonomy.lean` (UD-472): `C3`, `C5`, and the formal part of `C12`.
+* `RecordLayer/LocalOperationalChart.lean` (UD-473): `C4`, `C6` in two dimensions, and the
+  controlled example of `C7`'s geometry: `n` sheets joined around a point, each chart exact,
+  every overlap a rotation, holonomy `ωⁿ` once around; not flat when `ωⁿ ≠ 1`, flat when
+  `ω = 1`. With wedges of angle `α` this is the cone of total angle `n α`.
+
+The proposed modules EffectiveMetric and OperationalCurvature are `C8` and `C9`; they are not started.
+
 References: `specs/BACKLOG.md` #298, #444, #445, #446;
 [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md) (§1, §9, UO-18, UO-19,
 UO-26 to UO-32); [`unified-m7-feasibility.md`](unified-m7-feasibility.md);

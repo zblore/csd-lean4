@@ -39812,4 +39812,100 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_even_zeroMean_count
 
+/-- info: 'CSD.RecordLayer.chainProd_coboundary' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainProd_coboundary
+
+/-- info: 'CSD.RecordLayer.chainProd_coboundary_closed' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainProd_coboundary_closed
+
+/-- info: 'CSD.RecordLayer.chainProd_gauge' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainProd_gauge
+
+/-- info: 'CSD.RecordLayer.chainProd_gauge_closed' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainProd_gauge_closed
+
+/-- info: 'CSD.RecordLayer.chainProd_gauge_closed_eq_one_iff' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainProd_gauge_closed_eq_one_iff
+
+/-- info: 'CSD.RecordLayer.coboundary_of_triangles' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coboundary_of_triangles
+
+/-- info: 'CSD.RecordLayer.chainProd_div' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainProd_div
+
+/-- info: 'CSD.RecordLayer.chainProd_div_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainProd_div_closed
+
+/-- info: 'CSD.RecordLayer.chainProd_gauge_field' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainProd_gauge_field
+
+/-- info: 'CSD.RecordLayer.chainAdj_true' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainAdj_true
+
+/-- info: 'CSD.RecordLayer.rate_chain_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.rate_chain_closed
+
+/-- info: 'CSD.RecordLayer.OperationalAtlas.recordRatio_of_transition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.OperationalAtlas.recordRatio_of_transition
+
+/-- info: 'CSD.RecordLayer.OperationalAtlas.recordRatio_of_flat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.OperationalAtlas.recordRatio_of_flat
+
+/-- info: 'CSD.RecordLayer.OperationalAtlas.recordHolonomy_eq_one_of_flat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.OperationalAtlas.recordHolonomy_eq_one_of_flat
+
+/-- info: 'CSD.RecordLayer.OperationalAtlas.not_flat_of_recordHolonomy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.OperationalAtlas.not_flat_of_recordHolonomy
+
+/-- info: 'CSD.RecordLayer.OperationalAtlas.recordHolonomy_rechart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.OperationalAtlas.recordHolonomy_rechart
+
+/-- info: 'CSD.RecordLayer.chainEnd_stepList' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chainEnd_stepList
+
+/-- info: 'CSD.RecordLayer.cone_separated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_separated
+
+/-- info: 'CSD.RecordLayer.cone_recordRatio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_recordRatio
+
+/-- info: 'CSD.RecordLayer.cone_recordHolonomy_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_recordHolonomy_step
+
+/-- info: 'CSD.RecordLayer.cone_chainAdj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_chainAdj
+
+/-- info: 'CSD.RecordLayer.cone_recordHolonomy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_recordHolonomy
+
+/-- info: 'CSD.RecordLayer.cone_not_flat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_not_flat
+
+/-- info: 'CSD.RecordLayer.cone_flat_of_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_flat_of_one
+
 end CSD.Tests.AxiomAudit
