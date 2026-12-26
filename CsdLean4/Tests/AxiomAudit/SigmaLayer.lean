@@ -39748,4 +39748,68 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_swift_groups_family_tendsto
 
+/-- info: 'CSD.RecordLayer.abs_sin_mul_one_sub_cos_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_sin_mul_one_sub_cos_le
+
+/-- info: 'CSD.RecordLayer.sin_eq_floor_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sin_eq_floor_pi
+
+/-- info: 'CSD.RecordLayer.odd_floor_of_sin_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.odd_floor_of_sin_neg
+
+/-- info: 'CSD.RecordLayer.even_floor_of_sin_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.even_floor_of_sin_pos
+
+/-- info: 'CSD.RecordLayer.hasTicks_pi_le_of_sign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hasTicks_pi_le_of_sign
+
+/-- info: 'CSD.RecordLayer.isTickCount_even_zeroMean' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isTickCount_even_zeroMean
+
+/-- info: 'CSD.RecordLayer.coincLawFlow_even_zeroMean_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincLawFlow_even_zeroMean_count
+
+/-- info: 'CSD.RecordLayer.not_fitsFive_of_rate_readings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_fitsFive_of_rate_readings
+
+/-- info: 'CSD.RecordLayer.torus_swift_group_one_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_swift_group_one_run
+
+/-- info: 'CSD.RecordLayer.torus_movRadar_history' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_movRadar_history
+
+/-- info: 'CSD.RecordLayer.torus_movRadar_count_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_movRadar_count_open
+
+/-- info: 'CSD.RecordLayer.echoMuL_movRadarStartSet_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.echoMuL_movRadarStartSet_pos
+
+/-- info: 'CSD.RecordLayer.torus_moving_radar_reading_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moving_radar_reading_open
+
+/-- info: 'CSD.RecordLayer.torus_meeting_record_releases_return' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_meeting_record_releases_return
+
+/-- info: 'CSD.RecordLayer.torus_even_zeroMean_clock_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_even_zeroMean_clock_count
+
+/-- info: 'CSD.RecordLayer.torus_family_even_zeroMean_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_even_zeroMean_count
+
 end CSD.Tests.AxiomAudit
