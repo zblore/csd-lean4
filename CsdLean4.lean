@@ -880,6 +880,10 @@ public import CsdLean4.RecordLayer.UniformStrengthScaling
 public import CsdLean4.RecordLayer.OperationalCurvature
 public import CsdLean4.RecordLayer.ConeLattice
 public import CsdLean4.RecordLayer.LocalEnergyBalance
+public import CsdLean4.RecordLayer.SiteDependentMass
+public import CsdLean4.RecordLayer.DisclinationLattice
+public import CsdLean4.RecordLayer.MetricConditions
+public import CsdLean4.RecordLayer.LatticeMomentum
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival

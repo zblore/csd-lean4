@@ -510,6 +510,23 @@ the first bricks of `C8` and `C9` (§8.8).
 * `C13`: the local balance of energy (`RecordLayer/LocalEnergyBalance.lean`, UD-478). No
   local momentum.
 
+### 8.9 State after the third pass (2026-12-26)
+
+* `C1`, `C2`: a member with a site-dependent rest energy; inside a region of constant rest
+  energy the carrier's readings are the homogeneous member's until the cone from the
+  boundary arrives (`RecordLayer/SiteDependentMass.lean`, UD-479).
+* `C4`, `C6`: **a finding.** Two events do not fix the map between two charts
+  (`twoEvent_transitions`, UD-481). The family's groups share two events, so its fitted
+  charts carry no readable holonomy; five events in general position are needed.
+* `C7`: a scalar carrier is run on a finite lattice with a disclination; its flow has the
+  cone in the radial direction with the seams in place
+  (`RecordLayer/DisclinationLattice.lean`, UD-480). No clock or chart on it yet.
+* `C8`, `C9`, `C10`: a metric field when transitions scale the form by the charts' units;
+  the area law for equal triangles; species need one limiting speed
+  (`RecordLayer/MetricConditions.lean`, UD-481).
+* `C13`: the shift of the homogeneous lattice is conserved
+  (`RecordLayer/LatticeMomentum.lean`, UD-482). No momentum density.
+
 References: `specs/BACKLOG.md` #298, #444, #445, #446;
 [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md) (§1, §9, UO-18, UO-19,
 UO-26 to UO-32); [`unified-m7-feasibility.md`](unified-m7-feasibility.md);
