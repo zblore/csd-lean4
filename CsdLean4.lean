@@ -847,6 +847,15 @@ public import CsdLean4.RecordLayer.FamilyLawLimit
 public import CsdLean4.RecordLayer.ThirdGroupFamily
 public import CsdLean4.RecordLayer.ThreeGroupsFamily
 public import CsdLean4.RecordLayer.RadarReceptionOneRun
+public import CsdLean4.RecordLayer.ThirdGroupLabels
+public import CsdLean4.RecordLayer.PositiveMeanNotRejected
+public import CsdLean4.RecordLayer.PointerRateBand
+public import CsdLean4.RecordLayer.EvenZeroMeanTicks
+public import CsdLean4.RecordLayer.FamilyDeviceClassCount
+public import CsdLean4.RecordLayer.FamilyTwoGroupsClass
+public import CsdLean4.RecordLayer.FamilyClassLimit
+public import CsdLean4.RecordLayer.BoostRotation
+public import CsdLean4.RecordLayer.MovingRadarOneRun
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival

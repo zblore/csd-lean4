@@ -382,7 +382,7 @@ theorem torus_cubic_clock_instance {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 40 
     (c₁ := 1 / 4) (d₁ := -1 / 2) (η := 1 / 10 ^ 9) (ε := 2 / 10 ^ 6)
     (ta := 5120 * Q - 5120 * Q / 1500)
     (tb := 5120 * Q - 5120 * Q / 20000) (tc := 5120 * Q + 5120 * Q / 20000)
-    (by norm_num) (by norm_num) (by norm_num) (Mb := 0) le_rfl (fun t => by simp)
+    (by norm_num) (by norm_num) (by norm_num) (Mb := 0) le_rfl (fun t _ _ => by simp)
     (by norm_num)
     (by
       have a1 := flatTailD_fast_le hL hQ htc7

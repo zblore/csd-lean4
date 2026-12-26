@@ -45,7 +45,9 @@ and with no velocity, agree.
   differences against the interval `3072² Q² k²` as `1/k`. The constants are large
   (`274 · 52`, `524000 · 52`). No limit is stated here.
 * **The composite of the two boosts is not a boost.** Along two lines the composition carries a
-  rotation; the theorem states the composite as it is and does not identify the rotation.
+  rotation; the theorem states the composite as it is. It is identified in
+  `RecordLayer/BoostRotation.lean` (UD-455): the boost at `3√41/25` along `(−5, 4, 0)/√41`
+  followed by the rotation with cosine `40/41`.
 * **Thirty flows, not one arena.** The third group's ten runs are those of UD-447, with their
   scope: the second event is read by five further clocks of the group, and each of those runs
   is the configuration's translated so that its messenger starts at the origin.

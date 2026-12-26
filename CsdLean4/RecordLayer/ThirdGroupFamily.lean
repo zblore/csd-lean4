@@ -45,9 +45,9 @@ group, in the same arrangement about that place, read it.
 
 * **Ten flows, not one arena.** Each run has one messenger of the family, started at the origin
   of the lattice, and one clock, started at the relative place of the configuration: for the
-  second event the pair is the configuration's translated so that the messenger starts at the
-  origin. A lattice translation of a run is not proved here to leave its count unchanged; the
-  statement is about the translated run.
+  second event the pair is read from the origin here; with the family's second-event messengers
+  at their places it is `cross_second_event_labelled` (`RecordLayer/ThirdGroupLabels.lean`,
+  UD-450), the same flow by the gate's dependence on the difference of the sites.
 * **The second event is read by five further clocks of the group**, not by the five that read
   the first: the arrangement about the event's place is the same.
 * **The velocity `3/5` along the second axis, the places and the offsets are supplied** (the

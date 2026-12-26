@@ -82,7 +82,7 @@ variable {ι κ S : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [Decidable
 clock's.** For `coincLawFlow` with its last pointer coupled to `gateOp r Y` through a `C^∞` law
 `Φ` with `Φ 0 = 0`, Lipschitz with constant `K` on `[−2, 2]`, where `Φ = Φ_o + Ψ`, `Φ_o` odd and
 nonnegative on `[0, α]`, `α ≤ 2`, and the accumulation of `Ψ` along `−α sin(R u)` is at most
-`M_b` in size for all time; from a product ray on a fibre where both profiles vanish, `z ≤ 0`
+`M_b` in size up to `t_a`; from a product ray on a fibre where both profiles vanish, `z ≤ 0`
 the derivative of the last pointer's profile. Suppose that up to `t_a` the two carriers have
 weight at most `ε` outside the relation and the clock's own reading `−2⟨Y⟩` is within `η` of
 `−α sin(R u)`, and that on `[t_b, t_c]` they have weight at most `ε` inside the relation with
@@ -103,7 +103,7 @@ theorem coincLawFlow_gated_oddPlus (hA : A₀.IsHermitian) (hC : C₀.IsHermitia
     (hθ : hf.lift θ.2 = 0) (hψ : hh.lift ψ.2 = 0) (hz : hh.deriv_periodic.lift ψ.2 ≤ 0)
     {R c d η ε ta tb tc Mb : ℝ} (hR : 0 < R) (hd : -1 < d) (hdc : d ≤ c) (hc1 : c ≤ 1)
     (hMb : 0 ≤ Mb)
-    (hacc : ∀ t, |∫ u in (0 : ℝ)..t, Ψ (-(α * Real.sin (R * u)))| ≤ Mb)
+    (hacc : ∀ t, 0 ≤ t → t ≤ ta → |∫ u in (0 : ℝ)..t, Ψ (-(α * Real.sin (R * u)))| ≤ Mb)
     (hη : 0 ≤ η) (hε : 0 ≤ ε) (hta : 0 ≤ ta) (hab : ta ≤ tb) (hbc : tb ≤ tc)
     (hclock : ∀ u, 0 ≤ u → u ≤ ta →
       |-2 * arenaObs Y (arenaKick (idxFreeU hC u) q) - -(α * Real.sin (R * u))| ≤ η)
@@ -207,7 +207,7 @@ theorem coincLawFlow_gated_oddPlus (hA : A₀.IsHermitian) (hC : C₀.IsHermitia
         = -∫ u in (0 : ℝ)..t, Φo (α * Real.sin (R * u)) := by
       rw [← intervalIntegral.integral_neg]
       exact intervalIntegral.integral_congr fun u _ => hodd _
-    have hS := hacc t
+    have hS := hacc t ht0 htta
     have hε2 : 0 ≤ 2 * ε + η := by linarith
     have hmono : K * (2 * ε + η) * t ≤ K * (2 * ε + η) * ta :=
       mul_le_mul_of_nonneg_left htta (mul_nonneg hK0 hε2)
@@ -284,7 +284,7 @@ variable {ι S : Type*} [Fintype ι] [DecidableEq ι] [Fintype S] [DecidableEq S
 carriers, the gate and the boxes of `torus_moving_clock_law_reading`, with the last pointer
 coupled through a `C^∞` law `Φ = Φ_o + Ψ` with `Φ 0 = 0`, Lipschitz with constant `K` on
 `[−2, 2]`, `Φ_o` odd and nonnegative on `[0, ∞)`, the accumulation of `Ψ` along the clock's
-swing `−2A₀ sin(R u)` at most `M_b` for all time. Under the six conditions of the thresholds
+swing `−2A₀ sin(R u)` at most `M_b` up to `t_a`. Under the six conditions of the thresholds
 on the profile `(−z/R) P` of `Φ_o` at the amplitude `2 A₀`, with the error
 `|z| (K (2ε + η) t_a + M_b)`, at every flow time of `[t_b, t_c]` the pointer has a tick count
 `N` with `|2π N − R t_a| ≤ 2π (6 K |z| (t_b − t_a) + 7/2)`. -/
@@ -319,7 +319,7 @@ theorem torus_oddPlus_clock_reading (h : IsCliffordFamily α β) {e₀ : S → �
     (hwπ : ∀ i, w i + 2 * δ' i ≤ Real.pi)
     {c₁ d₁ η ε ta tb tc Mb : ℝ} (hd : -1 < d₁) (hdc : d₁ ≤ c₁) (hc1 : c₁ ≤ 1)
     (hMb : 0 ≤ Mb)
-    (hacc : ∀ t, |∫ u in (0 : ℝ)..t, Ψ (-(2 * flatAlignD α β L Jd μ₀ μ₁ e₀ lod Nd
+    (hacc : ∀ t, 0 ≤ t → t ≤ ta → |∫ u in (0 : ℝ)..t, Ψ (-(2 * flatAlignD α β L Jd μ₀ μ₁ e₀ lod Nd
       * Real.sin ((latticeED Jd μ₁ kd - latticeED Jd μ₀ kd) * u)))| ≤ Mb)
     (hε0 : 0 ≤ ε)
     (hε : flatTailD L J μ Nw wk (fun i => Real.cos (δ' i)) tc
@@ -868,7 +868,8 @@ theorem torus_zeroMean_clock_instance {Q : ℕ} (hL : L = 65536 * Q) (hQ : 10 ^ 
     (c₁ := 1 / 3) (d₁ := -1 / 2) (η := 1 / 10 ^ 9) (ε := 2 / 10 ^ 6)
     (ta := 5120 * Q - 5120 * Q / 1500)
     (tb := 5120 * Q - 5120 * Q / 20000) (tc := 5120 * Q + 5120 * Q / 20000)
-    (by norm_num) (by norm_num) (by norm_num) hMb0 hacc (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) hMb0 (fun t _ _ => hacc t)
+    (by norm_num)
     (by
       have a1 := flatTailD_fast_le hL hQ htc7
       have a2 := flatTailD_mov_le hL hQ (μ := movMu) hμlo htc7
