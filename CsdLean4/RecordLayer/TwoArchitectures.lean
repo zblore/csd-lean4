@@ -27,10 +27,10 @@ to one event, give the same time and the same distance within their errors.
 ## Exact scope
 
 * **Kinematics, and not one run.** The five reception readings and the two radar readings are
-  hypotheses. From flows the library has reception charts on the torus family (three
-  dimensions, `L = 65536 Q k`) and radar runs on the wall family (a ring, `K = 1200 N²`): they
-  are different lattices with no event in common. A run in which one event is read both ways is
-  not built.
+  hypotheses here. A run on the torus family in which one event is read both ways, by the
+  resting group and with the emission at the start of the flow, is
+  `torus_reception_and_radar_one_run` (`RecordLayer/RadarReceptionOneRun.lean`, UD-449); it
+  is for the resting group's places, not for the moving group's of this file.
 * **The moving group's five places of UD-334**, the event at its origin, the radar observer at
   rest in the group.
 
