@@ -488,7 +488,27 @@ truth is not known is `C7`.
   every overlap a rotation, holonomy `ωⁿ` once around; not flat when `ωⁿ ≠ 1`, flat when
   `ω = 1`. With wedges of angle `α` this is the cone of total angle `n α`.
 
-The proposed modules EffectiveMetric and OperationalCurvature are `C8` and `C9`; they are not started.
+The modules `RecordLayer/EffectiveMetric.lean` and `RecordLayer/OperationalCurvature.lean` are
+the first bricks of `C8` and `C9` (§8.8).
+
+### 8.8 State after the second pass (2026-12-26)
+
+* `C1`, `C2`: a common factor on every strength is a change of the unit of time
+  (`RecordLayer/UniformStrengthScaling.lean`, UD-475); a change on a set of sites acts
+  outside it only within its cone (`abs_arenaObs_flow_sub_flow_graph_le`, #439). A member
+  with site-dependent parameters and proved clock rates is still not built.
+* `C4`, `C6`, `C8`: space-time charts, transitions fixed by records, the flatness test for
+  linear maps and with errors, the flat family as a flat atlas with one interval
+  (`RecordLayer/EffectiveMetric.lean`, UD-474). A metric that varies from chart to chart is
+  not built.
+* `C7`: a square lattice with a disclination is locally the flat lattice in every chart and
+  has the holonomy `iⁿ` (`RecordLayer/ConeLattice.lean`, UD-477). No flow is run on it.
+* `C9`, `C10`, `C11`: the holonomy of a closed chain is the ordered product of its fan's
+  triangles; species that agree chart by chart have equal holonomies, and two that do not
+  are exhibited (`RecordLayer/OperationalCurvature.lean`, UD-476). No area law, no
+  equivalence principle.
+* `C13`: the local balance of energy (`RecordLayer/LocalEnergyBalance.lean`, UD-478). No
+  local momentum.
 
 References: `specs/BACKLOG.md` #298, #444, #445, #446;
 [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md) (§1, §9, UO-18, UO-19,

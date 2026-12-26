@@ -875,6 +875,11 @@ public import CsdLean4.RecordLayer.TorusReleasedReturn
 public import CsdLean4.RecordLayer.EvenZeroMeanLattice
 public import CsdLean4.RecordLayer.RecordHolonomy
 public import CsdLean4.RecordLayer.LocalOperationalChart
+public import CsdLean4.RecordLayer.EffectiveMetric
+public import CsdLean4.RecordLayer.UniformStrengthScaling
+public import CsdLean4.RecordLayer.OperationalCurvature
+public import CsdLean4.RecordLayer.ConeLattice
+public import CsdLean4.RecordLayer.LocalEnergyBalance
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival
