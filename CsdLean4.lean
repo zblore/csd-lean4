@@ -856,6 +856,10 @@ public import CsdLean4.RecordLayer.FamilyTwoGroupsClass
 public import CsdLean4.RecordLayer.FamilyClassLimit
 public import CsdLean4.RecordLayer.BoostRotation
 public import CsdLean4.RecordLayer.MovingRadarOneRun
+public import CsdLean4.RecordLayer.ThreeGroupsLimit
+public import CsdLean4.RecordLayer.ThirdGroupOpenStarts
+public import CsdLean4.RecordLayer.OppositeGroupFamily
+public import CsdLean4.RecordLayer.TwoSpeedsFamily
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival
