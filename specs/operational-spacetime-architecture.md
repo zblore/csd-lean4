@@ -569,6 +569,52 @@ built from supplied chart readings, for three quadrants
 on the disclinated lattice; whether the propagation bound leaves the family's runs room has
 not been checked.
 
+## 9. Locality: the notions, and where the corpus stands (2026-12-27)
+
+The author's programme "Completion of emergent spacetime and resolution of locality"
+(BACKLOG #448), part SP0.1. Twelve notions that the word "local" covers. They are not
+one, and the answer to "is CSD local" is a row of this table, not a word. Registers:
+[A] assumed, [C] constructed, [D] derived, [E] empirical identification.
+
+| # | Notion | Statement | In the corpus | Status |
+|---|---|---|---|---|
+| L1 | Ontological locality | every element of reality belongs to a place | `Σ` for a pair is one projective space; no place structure on it | **not held**, by the starting point |
+| L2 | Ontological separability | the state of a pair is a pair of states | no product structure on the pair's `Σ`; `singletContextualModel_not_product` | **violated** [D] |
+| L3 | Interaction locality | each term of the energy acts on one place or on neighbours | the wings' operations are a product of two (`localMeasurementChain_factorises`); the two-wing graph has no edge between the wings (`CV/TwoWingCone.lean`) | held by the constructions [C] |
+| L4 | Graph locality | a disturbance spreads along the graph of the energy at a bounded rate | the propagation bounds of #439 (`RecordLayer/GraphCone.lean`), `RecordLayer/UniversalRecordSpeed.lean` | **proved** [D], for the lattices |
+| L5 | Operational locality | a distinguishable record cannot be made far away sooner than the bound allows | `RecordLayer/OperationalInfluence.lean`, `RecordLayer/RecordSpeedResources.lean` | proved [D], for the source-to-detector runs; not for the Bell apparatus |
+| L6 | Measurement independence | the measure on the states does not depend on the settings | one preparation volume for every pair of settings | **assumed** [A] |
+| L7 | Parameter independence | a wing's outcome does not depend on the remote setting | at the level of the statistics: holds (L10). At the level of the single state: fails (`singletContextualModel_locality`) | **statistics: proved; single state: violated** [D], for the constructed model |
+| L8 | Outcome independence | given the state, the wings' outcomes are independent | `outcome_independent`: true of every deterministic model | **proved** [D], trivially |
+| L9 | Bell local causality | `P(s,t ∣ a,b,λ) = P(s ∣ a,λ) P(t ∣ b,λ)` | `bellFactorisable_iff_responseLocal`; `ResponseLocal.not_reproducesSingletAtCHSH` | **violated** [D], for the constructed model |
+| L10 | Operational no-signalling | a wing's statistics do not depend on the remote setting | `singletContextualModel_no_signalling`; `localDeisolation_no_signalling_A`, `_B`; `partyFlow_noSignal_of_partyPoint` | **proved** [D], under L6; one measurement on each wing only |
+| L11 | Relativistic microcausality | observables at spacelike separation commute | nothing beyond L4; no limit taken | **undecided** |
+| L12 | Locality in the reconstructed metric | L5 and L10 stated with the distances and cones read from records | the Bell experiment is not in the spacetime arena | **undecided** |
+
+**Implications proved** (`RecordLayer/LocalityClassification.lean`, UD-493), for a
+deterministic model: L8 always; local responses ⟺ L7 for the single state ⟺ L9; local
+responses with L6 ⟹ L10; local responses with L6 ⟹ Bell's bound.
+
+**Implications that are false**, each with its counterexample: L10 ⟹ L7 for the single
+state (`exists_noSignalling_not_onticParamIndep`); Bell's bound without L6
+(`exists_responseLocal_settingDependent_singlet`); L8 and L6 ⟹ L10
+(`exists_deterministic_signalling`).
+
+**The position so far.** For the constructed singlet model the classification is the
+programme's **A**: Bell-nonlocal (L7 fails for the single state, L9 fails) and
+operationally causal (L10 holds). Three things keep this from being the answer for CSD.
+
+1. **The model's outcome maps are constructed, not produced.** They are cut out of `Σ` by
+   volume, pair of settings by pair. The measurement flow with local interactions gives,
+   for each pair of settings, the right volumes from a different prepared state; it does
+   not yet give one outcome map on one shared state for every pair of settings. Until it
+   does, where the dependence on the remote setting enters the dynamics is not known
+   (SP0.3, SP0.4).
+2. **L5, L11 and L12 are not established for the Bell apparatus.** The propagation bounds
+   are proved for the lattice carriers; the Bell construction lives on a different arena.
+3. **L10 is proved for one measurement on each wing.** Sequential and adaptive
+   measurements, ancillas and conditioning are owed (SP0.5).
+
 References: `specs/BACKLOG.md` #298, #444, #445, #446;
 [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md) (§1, §9, UO-18, UO-19,
 UO-26 to UO-32); [`unified-m7-feasibility.md`](unified-m7-feasibility.md);

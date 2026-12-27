@@ -40544,4 +40544,40 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.one_le_pow_div_factorial
 
+/-- info: 'CSD.RecordLayer.outcome_independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.outcome_independent
+
+/-- info: 'CSD.RecordLayer.responseLocal_iff_onticParamIndep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.responseLocal_iff_onticParamIndep
+
+/-- info: 'CSD.RecordLayer.bellFactorisable_iff_responseLocal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bellFactorisable_iff_responseLocal
+
+/-- info: 'CSD.RecordLayer.ResponseLocal.operationalNoSignalling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ResponseLocal.operationalNoSignalling
+
+/-- info: 'CSD.RecordLayer.ResponseLocal.not_reproducesSingletAtCHSH' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ResponseLocal.not_reproducesSingletAtCHSH
+
+/-- info: 'CSD.RecordLayer.singletContextualModel_locality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.singletContextualModel_locality
+
+/-- info: 'CSD.RecordLayer.exists_noSignalling_not_onticParamIndep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_noSignalling_not_onticParamIndep
+
+/-- info: 'CSD.RecordLayer.exists_responseLocal_settingDependent_singlet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_responseLocal_settingDependent_singlet
+
+/-- info: 'CSD.RecordLayer.exists_deterministic_signalling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_deterministic_signalling
+
 end CSD.Tests.AxiomAudit
