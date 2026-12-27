@@ -40424,4 +40424,124 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.cone_chart_transfer
 
+/-- info: 'CSD.RecordLayer.compressMat_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.compressMat_isHermitian
+
+/-- info: 'CSD.RecordLayer.hopsG_embed_compress' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hopsG_embed_compress
+
+/-- info: 'CSD.RecordLayer.siteSuppG_sub_embed_compress' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteSuppG_sub_embed_compress
+
+/-- info: 'CSD.RecordLayer.norm_compress_flow_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_compress_flow_sub_le
+
+/-- info: 'CSD.RecordLayer.norm_compress_flow_sub_le_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_compress_flow_sub_le_of_le
+
+/-- info: 'CSD.RecordLayer.latticeTurn_sub' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeTurn_sub
+
+/-- info: 'CSD.RecordLayer.flatCoord_eq' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flatCoord_eq
+
+/-- info: 'CSD.RecordLayer.coneChartIdx_injective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneChartIdx_injective
+
+/-- info: 'CSD.RecordLayer.coneKernelMat_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneKernelMat_chart
+
+/-- info: 'CSD.RecordLayer.coneKernelMat_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneKernelMat_isHermitian
+
+/-- info: 'CSD.RecordLayer.coneKernel_chart_transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneKernel_chart_transfer
+
+/-- info: 'CSD.RecordLayer.pauliTurn_X' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pauliTurn_X
+
+/-- info: 'CSD.RecordLayer.pauliTurn_Y' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pauliTurn_Y
+
+/-- info: 'CSD.RecordLayer.pauliTurn_Z' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pauliTurn_Z
+
+/-- info: 'CSD.RecordLayer.coneSigmaX_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneSigmaX_conjTranspose
+
+/-- info: 'CSD.RecordLayer.coneSigmaY_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneSigmaY_conjTranspose
+
+/-- info: 'CSD.RecordLayer.coneSigmaZ_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneSigmaZ_conjTranspose
+
+/-- info: 'CSD.RecordLayer.pauliStep_covariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pauliStep_covariant
+
+/-- info: 'CSD.RecordLayer.pauliStep_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pauliStep_adjoint
+
+/-- info: 'CSD.RecordLayer.pauliKernel_covariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pauliKernel_covariant
+
+/-- info: 'CSD.RecordLayer.pauliKernel_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pauliKernel_adjoint
+
+/-- info: 'CSD.RecordLayer.coneChartSite_overlap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneChartSite_overlap
+
+/-- info: 'CSD.RecordLayer.flatCoord_overlap' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flatCoord_overlap
+
+/-- info: 'CSD.RecordLayer.latticeTurn_four' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeTurn_four
+
+/-- info: 'CSD.RecordLayer.latticeTurn_three_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeTurn_three_ne
+
+/-- info: 'CSD.RecordLayer.quarterTurnCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.quarterTurnCLM_apply
+
+/-- info: 'CSD.RecordLayer.norm_quarterTurnCLM_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_quarterTurnCLM_le
+
+/-- info: 'CSD.RecordLayer.cone_three_holonomy_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_three_holonomy_ne_one
+
+/-- info: 'CSD.RecordLayer.cone_three_recorded_holonomy_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_three_recorded_holonomy_ne_one
+
+/-- info: 'CSD.RecordLayer.one_le_pow_div_factorial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_le_pow_div_factorial
+
 end CSD.Tests.AxiomAudit

@@ -559,6 +559,16 @@ the first bricks of `C8` and `C9` (§8.8).
    family's readings inside each chart.
 4. The transitions between the charts read from records, and the holonomy `iⁿ` from them.
 
+**State after UD-491, UD-492 (2026-12-27).** Step 2 is built for a kernel covariant under
+the quarter turn, with a two-component instance (`RecordLayer/ConeSpinorLattice.lean`);
+the family's four-component kernel is not shown covariant. Step 3's transfer is built for
+any system against its compression to a region, product indices included, at every time up
+to the latest; arena points and pointer displacements on two index sets are not. Step 4 is
+built from supplied chart readings, for three quadrants
+(`RecordLayer/ConeRecordedHolonomy.lean`). The open link is the chart readings from a flow
+on the disclinated lattice; whether the propagation bound leaves the family's runs room has
+not been checked.
+
 References: `specs/BACKLOG.md` #298, #444, #445, #446;
 [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md) (§1, §9, UO-18, UO-19,
 UO-26 to UO-32); [`unified-m7-feasibility.md`](unified-m7-feasibility.md);

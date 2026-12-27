@@ -891,6 +891,8 @@ public import CsdLean4.RecordLayer.DisclinationClock
 public import CsdLean4.RecordLayer.RunTranslation
 public import CsdLean4.RecordLayer.RegionTransfer
 public import CsdLean4.RecordLayer.DisclinationTransfer
+public import CsdLean4.RecordLayer.ConeSpinorLattice
+public import CsdLean4.RecordLayer.ConeRecordedHolonomy
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival
