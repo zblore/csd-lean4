@@ -1005,11 +1005,19 @@ what would discharge or constrain it.
   in two stages with wing A's measurement first (`cdfReadout_singlet_eq_seqReadout`,
   UD-496). The wing whose reading changes with the other wing's setting is the wing
   measured second (UD-495).
-* **Not covered.** What "first" means when the two measurements are separated so that
-  observers disagree on their order; no record distinguishes the two orders (UD-495), and
-  no theorem places the two apparatuses in the spacetime arena. *The reading "the order of
-  the arcs is the order of formation" is the assistant's, drawn from the author's sentence;
-  the author has not read this clause.*
+* **The author's second sentence (2026-12-27).** "The order is irrelevant, as soon as 1 is
+  measured the other is known so when it is measured it is reading the outcome from the
+  record." It withdraws the assistant's reading that the order of the arcs is an order of
+  formation in time.
+* **What the theorems support.** Along one axis the second reading is fixed by the first
+  (`P_st_same_axis`). For every pair of settings the one record, the fibre point, fixes
+  both readings. No weight depends on the order of the arcs (UD-495).
+* **What they qualify.** Along different axes the second reading is fixed by the record and
+  the second setting together, not by the first reading alone (its weight given the first
+  is `(1 − s t a·b)/2`). The two orders of the arcs assign different single outcomes at
+  some states (`cdfReadout_ne_cdfReadoutSwap`, UD-497), so one rule has to be taken for the
+  single state; it need not refer to an order in time, and no record tells the rules apart.
+* **Not covered.** Which rule; no theorem places the two apparatuses in the spacetime arena.
 
 ## 4. Register 2 — derived properties
 
@@ -1974,6 +1982,7 @@ fibres where the profiles vanish (`RecordLayer/UnifiedRadarRun.lean`, BACKLOG ~~
 | UD-494 | **The assumption of Bell's that fails, for outcomes read after the local measurement chain (BACKLOG #448, SP0.4; architecture §9).** The state of one run is the prepared ray, the same in every run, and the fibre point, unknown, with Haar volume. For each pair of settings the chain (a product of two wing-local maps on the singlet) carries the ray and leaves the fibre point; the record is the basin of `Σ` that holds the result, and the basins mention neither preparation nor setting. **The outcome maps so read, on the shared space of fibre points with the one Haar measure, have the singlet's table at every pair of settings and do not signal, and parameter independence for the single state fails: not both wings' records are functions of their own setting and the state.** In general: any deterministic model with one probability measure and the singlet's table has these properties. | derived | `RecordLayer/BellLocalityBoundary.lean` (★★ `locality_of_table`, `basinSlice`, `basinReadout`, `basinReadout_eq_of_mem`, `setOf_basinReadout_eq`, `measurable_basinReadout`, ★★ `volume_basinReadout`, `basinModel`, ★★★ `localChain_bell_locality`) | **the rays after the chain enter as the vectors of `localDeisolation_pointer_volume_local`; one flow on `Σ` with the settings as part of the state is not constructed, and the wings are not in the spacetime arena; which wing's record changes, at which states and on what volume, is not computed; the record rule (context-fixed basin) is used, not derived; one measurement on each wing** |
 | UD-495 | **Which wing's record changes with the remote setting, and where (BACKLOG #448, SP0.4, SP0.5; architecture §9).** The record rule cuts the fibre circle into arcs in a fixed order with the outcomes' weights as lengths. For the singlet's four joint outcomes: **in the order that keeps wing A's outcomes together, wing A's record at a state does not change with wing B's setting, and wing B's record changes with wing A's setting at every fibre coordinate in `(P₊₊(a,b), P₊₊(a',b)]`, an arc of length `(a·b − a'·b)/4`; in the order that keeps wing B's outcomes together the roles are exchanged.** Both orders give the same table. | derived | `RecordLayer/OnticInfluence.lean` (`cdfReadout`, `cdfReadout_eq_pp`, `_pm`, `_mp`, `_mm`, ★★ `cdfReadout_fst_eq`, `cdfSingletModel`, ★★★ `cdfSingletModel_onticParamIndepA`, ★★★ `cdfSingletModel_wingB_changes`, `P_st_pp_sub`, `cdfReadoutSwap`, `cdfSingletModelSwap`, ★★★ `cdfSingletModelSwap_onticParamIndepB`) | **computed on the real coordinate with the arcs of `circleCell`; that the model of UD-494 with a given reindexing is this one is not proved; two orders out of 24 (an interleaved order is not worked out); which order holds is a structure of the record rule that nothing in the corpus fixes** |
 | UD-496 | **The order of the arcs is the order in which the one record is formed (UA-26; BACKLOG #448, SP0.4, SP0.5).** The record formed in two stages, wing A's measurement first: the first stage cuts the fibre coordinate by wing A's weights `1/2, 1/2`, with no setting of wing B in it; the second cuts the arc so chosen by wing B's weights given wing A's outcome. **For the singlet this is the arc rule in the order that keeps wing A's outcomes together.** | derived | `RecordLayer/OnticInfluence.lean` (`seqReadout`, `seqReadout_fst`, ★★★ `cdfReadout_singlet_eq_seqReadout`) | **on the real fibre coordinate; the two stages are a way of writing one cut, not two flows; what fixes which measurement is first when the two are separated is not addressed** |
+| UD-497 | **Order of the arcs: irrelevant to every weight, not to the single outcome; and one axis (UA-26; BACKLOG #448, SP0.5).** At a fibre coordinate above the first arc and inside both second arcs, the order that keeps wing A's outcomes together reads `(+, −)` and the other reads `(−, +)`, with the same weights. Along one axis the weights of equal outcomes vanish, so the second reading is fixed by the first. | derived | `RecordLayer/OnticInfluence.lean` (★★ `cdfReadout_ne_cdfReadoutSwap`, ★★ `P_st_same_axis`) | **two orders; which rule holds for the single state is not fixed by any record** |
 
 Exact scope of UD-89 to UD-91. What they give. The records of UD-85 and UD-88 are written by fast
 detectors on a carrier that is at the detector from the start. Here the carrier starts away from

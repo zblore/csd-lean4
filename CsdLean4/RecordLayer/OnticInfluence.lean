@@ -60,6 +60,18 @@ first (`seqReadout`). The first stage reads the fibre coordinate alone; the seco
 the arc so chosen by wing B's weights given wing A's outcome. Statement 3 above is then:
 the wing whose reading depends on the other's setting is the wing measured second.
 
+The author's second statement (2026-12-27): the order is irrelevant; as soon as one is
+measured the other is known, so when it is measured it reads the outcome from the record.
+What the theorems support: (i) along one axis the second reading is fixed by the first
+(`P_st_same_axis`); (ii) for every pair of settings the one record, the fibre point, fixes
+both readings (the model is deterministic); (iii) no weight and no statistic depends on the
+order. What they qualify: along different axes the second reading is fixed by the record
+and the second setting together, not by the first reading alone; and the two orders of the
+arcs, though equal in every weight, assign different single outcomes at some states
+(`cdfReadout_ne_cdfReadoutSwap`). So "the order is irrelevant" holds for everything a
+record can show; one rule has to be taken for the single state, and it need not refer to
+an order in time.
+
 ## Exact scope
 
 * **The rule is computed on the real line coordinate `u`**, with the arcs `(lo, lo + w]` of
@@ -259,6 +271,24 @@ theorem cdfReadout_singlet_eq_seqReadout (a b : DetectorSetting) (u : ℝ) :
   unfold cdfReadout seqReadout
   rw [← e0, ← e2]
   split_ifs <;> first | rfl | (exfalso; linarith)
+
+/-- ★★ **The two orders give the same weights and different single outcomes.** At a fibre
+coordinate above the first arc and inside both second arcs, the order that keeps wing A's
+outcomes together reads `(+, −)` and the other order reads `(−, +)`. -/
+theorem cdfReadout_ne_cdfReadoutSwap {w : Fin 4 → ℝ} {u : ℝ} (h0 : w 0 < u)
+    (h1 : u ≤ w 0 + w 1) (h2 : u ≤ w 0 + w 2) :
+    cdfReadout w u = (Sign.plus, Sign.minus) ∧ cdfReadoutSwap w u = (Sign.minus, Sign.plus) := by
+  constructor
+  · simp [cdfReadout, not_le.2 h0, h1]
+  · simp [cdfReadoutSwap, not_le.2 h0, h2]
+
+/-- ★★ **Measured along one axis the second reading is fixed by the first**: the weights of
+equal outcomes vanish, so the record is `(+, −)` or `(−, +)`. -/
+theorem P_st_same_axis (a : DetectorSetting) (s : Sign) : P_st a a s s = 0 := by
+  have h : dotR a a = 1 := by
+    have := a.sum_sq_components_eq_one
+    simpa [dotR, pow_two, Fin.sum_univ_three] using this
+  cases s <;> simp [P_st, Sign.val_plus, Sign.val_minus, h]
 
 end CSD.RecordLayer
 
