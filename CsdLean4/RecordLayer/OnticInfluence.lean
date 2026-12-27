@@ -68,9 +68,12 @@ both readings (the model is deterministic); (iii) no weight and no statistic dep
 order. What they qualify: along different axes the second reading is fixed by the record
 and the second setting together, not by the first reading alone; and the two orders of the
 arcs, though equal in every weight, assign different single outcomes at some states
-(`cdfReadout_ne_cdfReadoutSwap`). So "the order is irrelevant" holds for everything a
-record can show; one rule has to be taken for the single state, and it need not refer to
-an order in time.
+(`cdfReadout_ne_cdfReadoutSwap`). That is no choice left open: the author's rule is one
+rule, "whichever is measured first forms the record and the other reads it", and the two
+orders of the arcs are its two cases. Their difference at one fibre point compares the
+same state under the other order of measurement, which no single trajectory realises.
+For separated measurements "first" is first along the trajectory on `Σ`, not in any
+observer's time; nothing a record shows depends on it.
 
 ## Exact scope
 

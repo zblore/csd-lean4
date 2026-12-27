@@ -1007,17 +1007,22 @@ what would discharge or constrain it.
   measured second (UD-495).
 * **The author's second sentence (2026-12-27).** "The order is irrelevant, as soon as 1 is
   measured the other is known so when it is measured it is reading the outcome from the
-  record." It withdraws the assistant's reading that the order of the arcs is an order of
-  formation in time.
+  record." The author confirmed (2026-12-27, "Haven't I answered that?") that this is the
+  rule: whichever is measured first forms the one record and the other reads it; which one
+  is first does not matter. The two orders of the arcs are the two cases of that one rule
+  (`cdfReadout_singlet_eq_seqReadout`, UD-496).
 * **What the theorems support.** Along one axis the second reading is fixed by the first
   (`P_st_same_axis`). For every pair of settings the one record, the fibre point, fixes
   both readings. No weight depends on the order of the arcs (UD-495).
 * **What they qualify.** Along different axes the second reading is fixed by the record and
   the second setting together, not by the first reading alone (its weight given the first
   is `(1 − s t a·b)/2`). The two orders of the arcs assign different single outcomes at
-  some states (`cdfReadout_ne_cdfReadoutSwap`, UD-497), so one rule has to be taken for the
-  single state; it need not refer to an order in time, and no record tells the rules apart.
-* **Not covered.** Which rule; no theorem places the two apparatuses in the spacetime arena.
+  some states (`cdfReadout_ne_cdfReadoutSwap`, UD-497). That compares one state under the
+  other order of measurement, which no single trajectory realises; it is not a choice left
+  open.
+* **Consequence, not a gap.** For separated measurements "first" is first along the
+  trajectory on `Σ`, not in any observer's time. Nothing a record shows depends on it.
+* **Not covered.** No theorem places the two apparatuses in the spacetime arena.
 
 ## 4. Register 2 — derived properties
 

@@ -630,8 +630,10 @@ operationally causal (L10 holds). Three things keep this from being the answer f
    the statistics never change. The author's second sentence (2026-12-27): the order is
    irrelevant; the second measurement reads its outcome from the record. That holds for
    everything a record can show. The two orders of the arcs still assign different single
-   outcomes at some states (`cdfReadout_ne_cdfReadoutSwap`, UD-497), so one rule is taken
-   for the single state, with no reference to an order in time.
+   outcomes at some states (`cdfReadout_ne_cdfReadoutSwap`, UD-497); that compares one
+   state under the other order of measurement, which no single trajectory realises. The
+   rule is one rule: whichever is measured first forms the record and the other reads it
+   (UD-496). "First" is first along the trajectory on `Σ`, not in any observer's time.
 2. **L5, L11 and L12 are not established for the Bell apparatus.** The propagation bounds
    are proved for the lattice carriers; the Bell construction lives on a different arena.
 3. **L10 is proved for one measurement on each wing.** Sequential and adaptive
