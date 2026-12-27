@@ -40616,4 +40616,60 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.localChain_bell_locality
 
+/-- info: 'CSD.RecordLayer.cdfReadout_eq_pp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cdfReadout_eq_pp
+
+/-- info: 'CSD.RecordLayer.cdfReadout_eq_pm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cdfReadout_eq_pm
+
+/-- info: 'CSD.RecordLayer.cdfReadout_eq_mp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cdfReadout_eq_mp
+
+/-- info: 'CSD.RecordLayer.cdfReadout_eq_mm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cdfReadout_eq_mm
+
+/-- info: 'CSD.RecordLayer.cdfReadout_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cdfReadout_fst
+
+/-- info: 'CSD.RecordLayer.cdfReadout_fst_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cdfReadout_fst_eq
+
+/-- info: 'CSD.RecordLayer.cdfReadout_snd_changes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cdfReadout_snd_changes
+
+/-- info: 'CSD.RecordLayer.singletWeights_marginalA' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.singletWeights_marginalA
+
+/-- info: 'CSD.RecordLayer.cdfSingletModel_onticParamIndepA' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cdfSingletModel_onticParamIndepA
+
+/-- info: 'CSD.RecordLayer.cdfSingletModel_wingB_changes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cdfSingletModel_wingB_changes
+
+/-- info: 'CSD.RecordLayer.P_st_pp_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.P_st_pp_sub
+
+/-- info: 'CSD.RecordLayer.cdfReadoutSwap_snd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cdfReadoutSwap_snd
+
+/-- info: 'CSD.RecordLayer.singletWeights_marginalB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.singletWeights_marginalB
+
+/-- info: 'CSD.RecordLayer.cdfSingletModelSwap_onticParamIndepB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cdfSingletModelSwap_onticParamIndepB
+
 end CSD.Tests.AxiomAudit

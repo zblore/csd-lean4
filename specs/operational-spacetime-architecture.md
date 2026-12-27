@@ -619,6 +619,13 @@ operationally causal (L10 holds). Three things keep this from being the answer f
    record, through L2: the basins' arcs are set by the weights of a joint ray that has no
    part belonging to one wing. Still open: one flow on `Σ` with the setting mechanisms in
    the state, and which wing's record changes, where, and on what volume.
+   *Which wing* (UD-495, `RecordLayer/OnticInfluence.lean`): with the arcs in the order
+   that keeps wing A's outcomes together, A's record does not change with B's setting and
+   B's record changes with A's setting on an arc of length `(a·b − a'·b)/4`; in the other
+   order the roles are exchanged. Both orders give the same table, so no record tells them
+   apart. **The order of the arcs is a preferred order between the two wings in the
+   description of the single state, and nothing in the corpus fixes it.** A changed
+   setting changes the remote single record (for one wing) and never the remote statistics.
 2. **L5, L11 and L12 are not established for the Bell apparatus.** The propagation bounds
    are proved for the lattice carriers; the Bell construction lives on a different arena.
 3. **L10 is proved for one measurement on each wing.** Sequential and adaptive
