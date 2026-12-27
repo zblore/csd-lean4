@@ -40336,4 +40336,92 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.recorded_holonomy_three_overlaps
 
+/-- info: 'CSD.RecordLayer.mul_isometry_cancel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mul_isometry_cancel
+
+/-- info: 'CSD.RecordLayer.conjIsometryCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.conjIsometryCLM_apply
+
+/-- info: 'CSD.RecordLayer.exp_conj_isometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exp_conj_isometry
+
+/-- info: 'CSD.RecordLayer.heisenbergFlow_conj_isometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.heisenbergFlow_conj_isometry
+
+/-- info: 'CSD.RecordLayer.norm_heisenbergFlow_region_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_heisenbergFlow_region_sub_le
+
+/-- info: 'CSD.RecordLayer.norm_isometry_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_isometry_le_one
+
+/-- info: 'CSD.RecordLayer.norm_compress_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_compress_sub_le
+
+/-- info: 'CSD.RecordLayer.norm_compress_two_systems_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_compress_two_systems_le
+
+/-- info: 'CSD.RecordLayer.embedMat_isometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.embedMat_isometry
+
+/-- info: 'CSD.RecordLayer.embedMat_mul_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.embedMat_mul_apply
+
+/-- info: 'CSD.RecordLayer.embedMat_conj_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.embedMat_conj_apply
+
+/-- info: 'CSD.RecordLayer.embedMat_conj_apply_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.embedMat_conj_apply_left
+
+/-- info: 'CSD.RecordLayer.embedMat_conj_apply_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.embedMat_conj_apply_right
+
+/-- info: 'CSD.RecordLayer.siteSuppG_embed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteSuppG_embed
+
+/-- info: 'CSD.RecordLayer.zmod_one_ne_zero_of_two_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.zmod_one_ne_zero_of_two_lt
+
+/-- info: 'CSD.RecordLayer.zmod_two_ne_zero_of_two_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.zmod_two_ne_zero_of_two_lt
+
+/-- info: 'CSD.RecordLayer.coneChartSite_injective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneChartSite_injective
+
+/-- info: 'CSD.RecordLayer.coneAdj_iff_flatAdj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneAdj_iff_flatAdj
+
+/-- info: 'CSD.RecordLayer.hopsG_embed_flatHop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hopsG_embed_flatHop
+
+/-- info: 'CSD.RecordLayer.siteSuppG_coneHop_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteSuppG_coneHop_sub
+
+/-- info: 'CSD.RecordLayer.flatHop_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flatHop_isHermitian
+
+/-- info: 'CSD.RecordLayer.cone_chart_transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_chart_transfer
+
 end CSD.Tests.AxiomAudit

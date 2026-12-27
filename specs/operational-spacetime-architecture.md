@@ -545,6 +545,20 @@ the first bricks of `C8` and `C9` (§8.8).
 * **What is still missing** is the same chain on a configuration that is not flat: `C7` from
   the flow.
 
+### 8.11 The transfer (2026-12-27)
+
+`C7` by transfer, in four steps. The first is built.
+
+1. **Built.** Two systems that share a region's model evolve the region's observables alike
+   up to the propagation bounds (`RecordLayer/RegionTransfer.lean`, UD-489); a chart of the
+   disclinated lattice is a piece of the flat lattice, and a scalar carrier observed inside
+   a chart evolves as on the flat piece (`RecordLayer/DisclinationTransfer.lean`, UD-490).
+2. The spinor carrier's matrix on a disclinated lattice, with the quarter turn of the
+   spinor across the seam, agreeing with the family's on each chart.
+3. The transfer for two carriers and for a pointer's displacement, and with it the
+   family's readings inside each chart.
+4. The transitions between the charts read from records, and the holonomy `iⁿ` from them.
+
 References: `specs/BACKLOG.md` #298, #444, #445, #446;
 [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md) (§1, §9, UO-18, UO-19,
 UO-26 to UO-32); [`unified-m7-feasibility.md`](unified-m7-feasibility.md);
