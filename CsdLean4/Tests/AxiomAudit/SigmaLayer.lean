@@ -40672,4 +40672,12 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.cdfSingletModelSwap_onticParamIndepB
 
+/-- info: 'CSD.RecordLayer.seqReadout_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.seqReadout_fst
+
+/-- info: 'CSD.RecordLayer.cdfReadout_singlet_eq_seqReadout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cdfReadout_singlet_eq_seqReadout
+
 end CSD.Tests.AxiomAudit

@@ -33,7 +33,10 @@ that rule is computed here, for the two orders that keep each wing's outcomes to
   that is `(a·b − a'·b)/4`;
 * `cdfReadoutSwap`, `cdfSingletModelSwap`, ★★★ `cdfSingletModelSwap_onticParamIndepB` —
   **in the other order the roles are exchanged**: wing B's record does not change with
-  wing A's setting.
+  wing A's setting;
+* `seqReadout`, `seqReadout_fst`, ★★★ `cdfReadout_singlet_eq_seqReadout` — **the order that
+  keeps wing A's outcomes together is the record formed in two stages, wing A's
+  measurement first** (UA-26).
 
 ## What this establishes
 
@@ -45,6 +48,17 @@ that rule is computed here, for the two orders that keep each wing's outcomes to
    structure of the record rule that nothing in the corpus fixes. It is the place where a
    preferred order between the two wings' measurements enters the description of the
    single state.
+
+## One record against both (UA-26)
+
+The author's statement (2026-12-27): the underlying record formed on `Σ` when one of two
+entangled, physically separate entities is measured is one record against both, not two.
+So the two components above are two readings of one record, and the order of the arcs is
+not a free convention: `cdfReadout_singlet_eq_seqReadout` shows that the order which keeps
+wing A's outcomes together is the record formed in two stages with wing A's measurement
+first (`seqReadout`). The first stage reads the fibre coordinate alone; the second cuts
+the arc so chosen by wing B's weights given wing A's outcome. Statement 3 above is then:
+the wing whose reading depends on the other's setting is the wing measured second.
 
 ## Exact scope
 
@@ -58,7 +72,7 @@ that rule is computed here, for the two orders that keep each wing's outcomes to
 
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #448;
 `specs/operational-spacetime-architecture.md` (§9);
-`specs/unified-record-spacetime-plan.md` (UD-493, UD-494, UD-495);
+`specs/unified-record-spacetime-plan.md` (UA-26, UD-493, UD-494, UD-495, UD-496);
 `RecordLayer/BellLocalityBoundary.lean` (`localChain_bell_locality`);
 `RecordLayer/LocalityClassification.lean` (`OnticParamIndepA`, `OnticParamIndepB`);
 `RecordLayer/CircleFibre.lean` (`circleCell`); `LF3/Singlet/Kernel.lean` (`P_st`,
@@ -213,6 +227,38 @@ theorem cdfSingletModelSwap_onticParamIndepB : OnticParamIndepB cdfSingletModelS
   cases h3 : (cdfReadoutSwap (singletWeights ⟨a, b⟩) u).2 <;>
     cases h4 : (cdfReadoutSwap (singletWeights ⟨a', b⟩) u).2 <;>
     first | rfl | (rw [h3, h4] at key; simp at key)
+
+/-! ### One record against both: the order of the arcs is the order of formation (UA-26) -/
+
+/-- **The record formed in two stages, wing A's measurement first.** The first stage cuts the
+fibre coordinate by wing A's weights `1/2, 1/2`, which involve no setting of wing B. The
+second stage cuts the arc so chosen by wing B's weights given wing A's outcome,
+`2 P(s, +)` and `2 P(s, −)`. -/
+def seqReadout (a b : DetectorSetting) (u : ℝ) : Sign × Sign :=
+  if u ≤ 1 / 2 then
+    (Sign.plus, if 2 * u ≤ 2 * P_st a b Sign.plus Sign.plus then Sign.plus else Sign.minus)
+  else
+    (Sign.minus,
+      if 2 * (u - 1 / 2) ≤ 2 * P_st a b Sign.minus Sign.plus then Sign.plus else Sign.minus)
+
+/-- The first stage reads the fibre coordinate alone. -/
+theorem seqReadout_fst (a b : DetectorSetting) (u : ℝ) :
+    (seqReadout a b u).1 = if u ≤ 1 / 2 then Sign.plus else Sign.minus := by
+  unfold seqReadout
+  split_ifs <;> rfl
+
+/-- ★★★ **The arcs in the order that keeps wing A's outcomes together are the record formed
+in two stages with wing A's measurement first.** -/
+theorem cdfReadout_singlet_eq_seqReadout (a b : DetectorSetting) (u : ℝ) :
+    cdfReadout (singletWeights ⟨a, b⟩) u = seqReadout a b u := by
+  have hm := singletWeights_marginalA ⟨a, b⟩
+  have h1 : 0 ≤ singletWeights ⟨a, b⟩ 1 := by
+    simpa [singletWeights] using P_st_nonneg a b Sign.plus Sign.minus
+  have e0 : singletWeights ⟨a, b⟩ 0 = P_st a b Sign.plus Sign.plus := rfl
+  have e2 : singletWeights ⟨a, b⟩ 2 = P_st a b Sign.minus Sign.plus := rfl
+  unfold cdfReadout seqReadout
+  rw [← e0, ← e2]
+  split_ifs <;> first | rfl | (exfalso; linarith)
 
 end CSD.RecordLayer
 
