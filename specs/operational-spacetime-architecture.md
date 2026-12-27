@@ -610,6 +610,15 @@ operationally causal (L10 holds). Three things keep this from being the answer f
    not yet give one outcome map on one shared state for every pair of settings. Until it
    does, where the dependence on the remote setting enters the dynamics is not known
    (SP0.3, SP0.4).
+   *Partly closed by UD-494* (`RecordLayer/BellLocalityBoundary.lean`,
+   `localChain_bell_locality`): with the outcomes read from the context-fixed basins after
+   the local chain, on the shared space of fibre points with the one Haar measure, the
+   table holds, there is no signalling, and L7 fails for the single state. The interaction
+   is a product of wing-local maps (L3 holds) and the measure does not depend on the
+   settings (L6 holds); the dependence on the remote setting enters at the reading of the
+   record, through L2: the basins' arcs are set by the weights of a joint ray that has no
+   part belonging to one wing. Still open: one flow on `Σ` with the setting mechanisms in
+   the state, and which wing's record changes, where, and on what volume.
 2. **L5, L11 and L12 are not established for the Bell apparatus.** The propagation bounds
    are proved for the lattice carriers; the Bell construction lives on a different arena.
 3. **L10 is proved for one measurement on each wing.** Sequential and adaptive
