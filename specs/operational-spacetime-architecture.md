@@ -527,6 +527,24 @@ the first bricks of `C8` and `C9` (§8.8).
 * `C13`: the shift of the homogeneous lattice is conserved
   (`RecordLayer/LatticeMomentum.lean`, UD-482). No momentum density.
 
+### 8.10 State after the fourth pass (2026-12-27): the chain is connected for the flat family
+
+* `C4`, `C6`: transitions are determined by records within their errors, and a product of
+  fitted transitions is close to the product of any ideal ones
+  (`RecordLayer/RecordedHolonomy.lean`, UD-483). **For the family, with five events read by
+  three groups, every triple of linear maps fitted to the recorded separations has a product
+  within `2715/k` of the identity** (`torus_recorded_holonomy`, UD-484). So the chain
+  flow → counts → readings → chart points → fitted transitions → holonomy holds end to end
+  for the flat family. The further events' chart coordinates are supplied.
+* `C1`, `C2`, `C13`: any local change of the matrix, a pointer's displacement under it, and
+  the rate at which a site-dependent rest energy changes the shift
+  (`RecordLayer/InhomogeneousMember.lean`, UD-485).
+* `C7`, `C9`: a clock carried on the disclinated lattice keeps its own rate; the curvature
+  is the rate of the holonomy with respect to the area (`RecordLayer/DisclinationClock.lean`,
+  UD-486).
+* **What is still missing** is the same chain on a configuration that is not flat: `C7` from
+  the flow.
+
 References: `specs/BACKLOG.md` #298, #444, #445, #446;
 [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md) (§1, §9, UO-18, UO-19,
 UO-26 to UO-32); [`unified-m7-feasibility.md`](unified-m7-feasibility.md);
