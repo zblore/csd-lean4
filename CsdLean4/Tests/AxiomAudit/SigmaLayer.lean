@@ -40688,4 +40688,28 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.P_st_same_axis
 
+/-- info: 'CSD.RecordLayer.kronecker_one_mul_one_kronecker_comm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kronecker_one_mul_one_kronecker_comm
+
+/-- info: 'CSD.RecordLayer.arenaObs_remote_operation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_remote_operation
+
+/-- info: 'CSD.RecordLayer.arenaObs_remote_sequence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_remote_sequence
+
+/-- info: 'CSD.RecordLayer.heisenbergFlow_remote_generator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.heisenbergFlow_remote_generator
+
+/-- info: 'CSD.RecordLayer.heisenbergFlow_local_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.heisenbergFlow_local_sum
+
+/-- info: 'CSD.RecordLayer.exists_coupling_changes_local_observable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_coupling_changes_local_observable
+
 end CSD.Tests.AxiomAudit

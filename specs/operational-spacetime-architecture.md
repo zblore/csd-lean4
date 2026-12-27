@@ -636,8 +636,13 @@ operationally causal (L10 holds). Three things keep this from being the answer f
    (UD-496). "First" is first along the trajectory on `Σ`, not in any observer's time.
 2. **L5, L11 and L12 are not established for the Bell apparatus.** The propagation bounds
    are proved for the lattice carriers; the Bell construction lives on a different arena.
-3. **L10 is proved for one measurement on each wing.** Sequential and adaptive
-   measurements, ancillas and conditioning are owed (SP0.5).
+3. **L10 beyond one measurement on each wing** (UD-498,
+   `RecordLayer/AdaptiveNoSignalling.lean`): for every state of a composite, no operation
+   on the other factor, no sequence of them (adaptive ones and ancillas included) and no
+   energy there changes any expectation on this factor; an exchange coupling between the
+   factors does. Conditioning on an outcome is selection among runs and is not excluded.
+   Owed: the same for the basins' weights after a sequence, and for two regions of one
+   lattice, where a coupling exists and only the propagation bound holds (SP0.6).
 
 References: `specs/BACKLOG.md` #298, #444, #445, #446;
 [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md) (§1, §9, UO-18, UO-19,
