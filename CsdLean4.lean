@@ -888,6 +888,7 @@ public import CsdLean4.RecordLayer.RecordedHolonomy
 public import CsdLean4.RecordLayer.FamilyRecordedHolonomy
 public import CsdLean4.RecordLayer.InhomogeneousMember
 public import CsdLean4.RecordLayer.DisclinationClock
+public import CsdLean4.RecordLayer.RunTranslation
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival

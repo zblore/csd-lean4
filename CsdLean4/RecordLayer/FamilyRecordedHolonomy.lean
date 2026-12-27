@@ -33,6 +33,8 @@ separations, and the product of those maps around the triangle of groups is boun
   events, each within the groups' chart errors (`22 e`, `18 e`, `18 e`) of the events'
   coordinates, `e ≤ U/10000`. **Any three linear maps that fit the recorded separations
   within `e` have a product around the triangle within `53456 e / U` of the identity**;
+* ★★★ `recorded_holonomy_three_overlaps` — the same with **different events on each
+  overlap**, at three scales: within `28080 e/U₁ + 17376 e/U₂ + 8000 e/U₃`;
 * ★★★ `torus_recorded_holonomy` — **dynamical: from the flow to the holonomy.** For
   `k ≥ 508`, `Q ≥ 10⁴⁰ k⁸`, `L = 65536 Q k` and reading times in the windows there are tick
   counts, each of its own flow, such that for any points fitting the three groups' readings
@@ -52,9 +54,9 @@ separations, and the product of those maps around the triangle of groups is boun
   symmetry (`siteShiftOp_conserved`, UD-482) and is not proved for these flows. So the
   boosts between the groups enter through the supplied places and offsets (the author's
   decision under UO-28), and the dynamics contributes the bound on the errors.
-* **The three overlaps use the same five events.** A holonomy built from different events on
-  each overlap is covered by `transition_determined` and `norm_comp₃_sub_le` (UD-483) and
-  is not instantiated.
+* **The dynamical theorem uses the same five events on the three overlaps.** The kinematic
+  theorem for different events on each overlap is `recorded_holonomy_three_overlaps`; its
+  dynamical form (more runs, as the first event's, moved) is not written out.
 * **Any fitted maps**: nothing is assumed about them, not even that they are boosts. The
   bound is in the operator norm for the norm `max(|t|, ‖x‖)` of space-time.
 * Fifteen of the thirty flows are used (each group's five clocks of the first event);
@@ -296,6 +298,140 @@ theorem recorded_holonomy_three_groups {U e : ℝ} (hU : 0 < U) (he0 : 0 ≤ e)
   have t3 : ‖famBx'‖ * ‖famBx.comp famBy'‖ * (1000 * (e / U)) ≤ 2 * 4 * (1000 * (e / U)) :=
     mul_le_mul_of_nonneg_right (mul_le_mul n1 nBC (norm_nonneg _) (by norm_num)) q3
   rw [show 53456 * e / U = 53456 * (e / U) by ring]
+  linarith
+
+/-! ### Different events on the three overlaps -/
+
+/-- The frame of a group's chart at the scale `U`, from the resting frame's. -/
+theorem isFrame_famBx_stdEvent {U : ℝ} (hU : 0 < U) :
+    IsFrame (fun k => famBx (stdEvent U k)) (8 / U) :=
+  ((isFrame_stdEvent hU).map (by positivity) (Λ := famBx) (Λ' := famBx') famBx_famBx').mono (by
+    rw [show (8 : ℝ) / U = 4 / U * 2 by ring]
+    exact mul_le_mul_of_nonneg_left norm_famBx'_le (by positivity))
+
+theorem isFrame_famBy_stdEvent {U : ℝ} (hU : 0 < U) :
+    IsFrame (fun k => famBy (stdEvent U k)) (8 / U) :=
+  ((isFrame_stdEvent hU).map (by positivity) (Λ := famBy) (Λ' := famBy') famBy_famBy').mono (by
+    rw [show (8 : ℝ) / U = 4 / U * 2 by ring]
+    exact mul_le_mul_of_nonneg_left norm_famBy'_le (by positivity))
+
+/-- A recorded separation against the ideal one, from the two chart points' errors. -/
+theorem norm_sep_sub_le {p : Fin 5 → FamST} {f : Fin 4 → FamST} {ε : ℝ} (h0 : ‖p 0‖ ≤ ε)
+    (h : ∀ k : Fin 4, ‖p k.succ - f k‖ ≤ ε) (k : Fin 4) :
+    ‖p k.succ - p 0 - f k‖ ≤ 2 * ε := by
+  rw [show p k.succ - p 0 - f k = (p k.succ - f k) - p 0 by abel]
+  exact (norm_sub_le _ _).trans (by linarith [h k])
+
+set_option maxHeartbeats 1600000 in
+/-- ★★★ **A holonomy read from different events on each overlap.** The resting group and the
+group at `3/5` along the first axis share five events at the scale `U₁`; that group and the
+group at `3/5` along the second axis share five at the scale `U₂`; the third and the resting
+group share five at the scale `U₃`. With chart points within the groups' errors and
+`e ≤ Uᵢ/10000`, any three linear maps fitted to the recorded separations within `e` have a
+product within `28080 e/U₁ + 17376 e/U₂ + 8000 e/U₃` of the identity. -/
+theorem recorded_holonomy_three_overlaps {U₁ U₂ U₃ e : ℝ} (hU₁ : 0 < U₁) (hU₂ : 0 < U₂)
+    (hU₃ : 0 < U₃) (he0 : 0 ≤ e) (he₁ : e ≤ U₁ / 10000) (he₂ : e ≤ U₂ / 10000)
+    (he₃ : e ≤ U₃ / 10000) {a b b' c c' a' : Fin 5 → FamST}
+    (ha0 : ‖a 0‖ ≤ 22 * e) (ha : ∀ k : Fin 4, ‖a k.succ - stdEvent U₁ k‖ ≤ 22 * e)
+    (hb0 : ‖b 0‖ ≤ 18 * e) (hb : ∀ k : Fin 4, ‖b k.succ - famBx (stdEvent U₁ k)‖ ≤ 18 * e)
+    (hb'0 : ‖b' 0‖ ≤ 18 * e)
+    (hb' : ∀ k : Fin 4, ‖b' k.succ - famBx (stdEvent U₂ k)‖ ≤ 18 * e)
+    (hc0 : ‖c 0‖ ≤ 18 * e) (hc : ∀ k : Fin 4, ‖c k.succ - famBy (stdEvent U₂ k)‖ ≤ 18 * e)
+    (hc'0 : ‖c' 0‖ ≤ 18 * e)
+    (hc' : ∀ k : Fin 4, ‖c' k.succ - famBy (stdEvent U₃ k)‖ ≤ 18 * e)
+    (ha'0 : ‖a' 0‖ ≤ 22 * e) (ha' : ∀ k : Fin 4, ‖a' k.succ - stdEvent U₃ k‖ ≤ 22 * e)
+    {TAB TBC TCA : FamST →L[ℝ] FamST}
+    (fAB : ∀ k : Fin 4, ‖(a k.succ - a 0) - TAB (b k.succ - b 0)‖ ≤ e)
+    (fBC : ∀ k : Fin 4, ‖(b' k.succ - b' 0) - TBC (c k.succ - c 0)‖ ≤ e)
+    (fCA : ∀ k : Fin 4, ‖(c' k.succ - c' 0) - TCA (a' k.succ - a' 0)‖ ≤ e) :
+    ‖TAB.comp (TBC.comp TCA) - ContinuousLinearMap.id ℝ FamST‖
+      ≤ 28080 * (e / U₁) + 17376 * (e / U₂) + 8000 * (e / U₃) := by
+  have hx₁ : e / U₁ ≤ 1 / 10000 := by rw [div_le_iff₀ hU₁]; linarith
+  have hx₂ : e / U₂ ≤ 1 / 10000 := by rw [div_le_iff₀ hU₂]; linarith
+  have hx₃ : e / U₃ ≤ 1 / 10000 := by rw [div_le_iff₀ hU₃]; linarith
+  have h0₁ : 0 ≤ e / U₁ := div_nonneg he0 hU₁.le
+  have h0₂ : 0 ≤ e / U₂ := div_nonneg he0 hU₂.le
+  have h0₃ : 0 ≤ e / U₃ := div_nonneg he0 hU₃.le
+  have sa := norm_sep_sub_le ha0 ha
+  have sb := norm_sep_sub_le hb0 hb
+  have sb' := norm_sep_sub_le hb'0 hb'
+  have sc := norm_sep_sub_le hc0 hc
+  have sc' := norm_sep_sub_le hc'0 hc'
+  have sa' := norm_sep_sub_le ha'0 ha'
+  have dAB : ‖TAB - famBx'‖ ≤ 1872 * (e / U₁) := by
+    have h := transition_determined (isFrame_famBx_stdEvent hU₁) (by positivity) (T := TAB)
+      (Λ := famBx') (u := fun k => b k.succ - b 0) (w := fun k => a k.succ - a 0) sb
+      (fun k => by rw [famBx'_famBx]; exact sa k) fAB (by
+        rw [show 8 / U₁ * (2 * (18 * e)) = 288 * (e / U₁) by ring]
+        linarith)
+    refine h.trans ?_
+    have : 2 * (18 * e) * ‖famBx'‖ ≤ 2 * (18 * e) * 2 :=
+      mul_le_mul_of_nonneg_left norm_famBx'_le (by positivity)
+    have h2 : 2 * (8 / U₁) * (e + 2 * (22 * e) + 2 * (18 * e) * ‖famBx'‖)
+        ≤ 2 * (8 / U₁) * (e + 2 * (22 * e) + 2 * (18 * e) * 2) :=
+      mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+    rw [show 2 * (8 / U₁) * (e + 2 * (22 * e) + 2 * (18 * e) * 2) = 1872 * (e / U₁) by
+      ring] at h2
+    exact h2
+  have nBC : ‖famBx.comp famBy'‖ ≤ 4 := by
+    refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
+    have := mul_le_mul norm_famBx_le norm_famBy'_le (norm_nonneg _) (by norm_num)
+    linarith
+  have dBC : ‖TBC - famBx.comp famBy'‖ ≤ 2896 * (e / U₂) := by
+    have h := transition_determined (isFrame_famBy_stdEvent hU₂) (by positivity) (T := TBC)
+      (Λ := famBx.comp famBy') (u := fun k => c k.succ - c 0)
+      (w := fun k => b' k.succ - b' 0) sc
+      (fun k => by
+        rw [ContinuousLinearMap.comp_apply, famBy'_famBy]
+        exact sb' k) fBC (by
+        rw [show 8 / U₂ * (2 * (18 * e)) = 288 * (e / U₂) by ring]
+        linarith)
+    refine h.trans ?_
+    have : 2 * (18 * e) * ‖famBx.comp famBy'‖ ≤ 2 * (18 * e) * 4 :=
+      mul_le_mul_of_nonneg_left nBC (by positivity)
+    have h2 : 2 * (8 / U₂) * (e + 2 * (18 * e) + 2 * (18 * e) * ‖famBx.comp famBy'‖)
+        ≤ 2 * (8 / U₂) * (e + 2 * (18 * e) + 2 * (18 * e) * 4) :=
+      mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+    rw [show 2 * (8 / U₂) * (e + 2 * (18 * e) + 2 * (18 * e) * 4) = 2896 * (e / U₂) by
+      ring] at h2
+    exact h2
+  have dCA : ‖TCA - famBy‖ ≤ 1000 * (e / U₃) := by
+    have h := transition_determined (isFrame_stdEvent hU₃) (by positivity) (T := TCA)
+      (Λ := famBy) (u := fun k => a' k.succ - a' 0) (w := fun k => c' k.succ - c' 0) sa' sc'
+      fCA (by
+        rw [show 4 / U₃ * (2 * (22 * e)) = 176 * (e / U₃) by ring]
+        linarith)
+    refine h.trans ?_
+    have : 2 * (22 * e) * ‖famBy‖ ≤ 2 * (22 * e) * 2 :=
+      mul_le_mul_of_nonneg_left norm_famBy_le (by positivity)
+    have h2 : 2 * (4 / U₃) * (e + 2 * (18 * e) + 2 * (22 * e) * ‖famBy‖)
+        ≤ 2 * (4 / U₃) * (e + 2 * (18 * e) + 2 * (22 * e) * 2) :=
+      mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+    rw [show 2 * (4 / U₃) * (e + 2 * (18 * e) + 2 * (22 * e) * 2) = 1000 * (e / U₃) by
+      ring] at h2
+    exact h2
+  have hid : famBx'.comp ((famBx.comp famBy').comp famBy) = ContinuousLinearMap.id ℝ FamST := by
+    refine ContinuousLinearMap.ext fun v => ?_
+    show famBx' (famBx (famBy' (famBy v))) = v
+    rw [famBy'_famBy, famBx'_famBx]
+  have hprod := norm_comp₃_sub_le dAB dBC dCA
+  rw [hid] at hprod
+  refine hprod.trans ?_
+  have n1 := norm_famBx'_le
+  have n3 := norm_famBy_le
+  have p1 : ‖famBx.comp famBy'‖ + 2896 * (e / U₂) ≤ 5 := by linarith
+  have p3 : ‖famBy‖ + 1000 * (e / U₃) ≤ 3 := by linarith
+  have q1 : (0 : ℝ) ≤ 1872 * (e / U₁) := by positivity
+  have q2 : (0 : ℝ) ≤ 2896 * (e / U₂) := by positivity
+  have q3 : (0 : ℝ) ≤ 1000 * (e / U₃) := by positivity
+  have t1 : 1872 * (e / U₁) * (‖famBx.comp famBy'‖ + 2896 * (e / U₂))
+        * (‖famBy‖ + 1000 * (e / U₃)) ≤ 1872 * (e / U₁) * 5 * 3 :=
+    mul_le_mul (mul_le_mul_of_nonneg_left p1 q1) p3 (by positivity) (by positivity)
+  have t2 : ‖famBx'‖ * (2896 * (e / U₂)) * (‖famBy‖ + 1000 * (e / U₃))
+      ≤ 2 * (2896 * (e / U₂)) * 3 :=
+    mul_le_mul (mul_le_mul_of_nonneg_right n1 q2) p3 (by positivity) (by positivity)
+  have t3 : ‖famBx'‖ * ‖famBx.comp famBy'‖ * (1000 * (e / U₃)) ≤ 2 * 4 * (1000 * (e / U₃)) :=
+    mul_le_mul_of_nonneg_right (mul_le_mul n1 nBC (norm_nonneg _) (by norm_num)) q3
   linarith
 
 /-! ### The dynamical half -/

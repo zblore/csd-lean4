@@ -40292,4 +40292,48 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.hasDerivAt_holonomy_area
 
+/-- info: 'CSD.RecordLayer.idxFreeU_mul_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idxFreeU_mul_of_commute
+
+/-- info: 'CSD.RecordLayer.arenaObs_run_moved' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_run_moved
+
+/-- info: 'CSD.RecordLayer.freeShift_moved' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_moved
+
+/-- info: 'CSD.RecordLayer.siteShiftOp_conjTranspose_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteShiftOp_conjTranspose_mul_self
+
+/-- info: 'CSD.RecordLayer.cone_kick_response_general' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_kick_response_general
+
+/-- info: 'CSD.RecordLayer.coneHop_real_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneHop_real_smul
+
+/-- info: 'CSD.RecordLayer.cone_species_time_unit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_species_time_unit
+
+/-- info: 'CSD.RecordLayer.isFrame_famBx_stdEvent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isFrame_famBx_stdEvent
+
+/-- info: 'CSD.RecordLayer.isFrame_famBy_stdEvent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isFrame_famBy_stdEvent
+
+/-- info: 'CSD.RecordLayer.norm_sep_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_sep_sub_le
+
+/-- info: 'CSD.RecordLayer.recorded_holonomy_three_overlaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.recorded_holonomy_three_overlaps
+
 end CSD.Tests.AxiomAudit
