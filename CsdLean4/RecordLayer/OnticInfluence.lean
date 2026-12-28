@@ -36,7 +36,9 @@ that rule is computed here, for the two orders that keep each wing's outcomes to
   wing A's setting;
 * `seqReadout`, `seqReadout_fst`, ★★★ `cdfReadout_singlet_eq_seqReadout` — **the order that
   keeps wing A's outcomes together is the record formed in two stages, wing A's
-  measurement first** (UA-26).
+  measurement first** (UA-26);
+* ★★★ `cdfSingletModel_signals_of_dirac` — **with the fibre coordinate known, the same rule
+  signals**: no-signalling belongs to the law of the fibre point.
 
 ## What this establishes
 
@@ -74,6 +76,17 @@ orders of the arcs are its two cases. Their difference at one fibre point compar
 same state under the other order of measurement, which no single trajectory realises.
 For separated measurements "first" is first along the trajectory on `Σ`, not in any
 observer's time; nothing a record shows depends on it.
+
+## Is the failure of parameter independence for the single state a problem?
+
+Not for any record: the statistics never change (UD-494, UD-498). It is forced on every
+deterministic model with one measure that has the singlet's table (`locality_of_table`).
+The one way it would show is through knowledge of the fibre point:
+`cdfSingletModel_signals_of_dirac` proves that with the fibre coordinate known the same
+rule signals. So no-signalling is a property of the law of the fibre point (Haar, the
+volume of compatible preparations, `epistemicMeasure`), not of the rule alone. The same
+volume that gives the weights is what keeps the dependence on the other setting from being
+a signal.
 
 ## Exact scope
 
@@ -292,6 +305,26 @@ theorem P_st_same_axis (a : DetectorSetting) (s : Sign) : P_st a a s s = 0 := by
     have := a.sum_sq_components_eq_one
     simpa [dotR, pow_two, Fin.sum_univ_three] using this
   cases s <;> simp [P_st, Sign.val_plus, Sign.val_minus, h]
+
+/-- ★★★ **No-signalling belongs to the law of the fibre point, not to the rule alone.** If
+the fibre coordinate were known to be `u`, in the arc where wing B's reading changes with
+wing A's setting, wing B's statistics would change with wing A's setting: the model would
+signal. -/
+theorem cdfSingletModel_signals_of_dirac {a a' b : DetectorSetting} {u : ℝ}
+    (hu : P_st a b Sign.plus Sign.plus < u) (hu' : u ≤ P_st a' b Sign.plus Sign.plus) :
+    ¬ OperationalNoSignalling (MeasureTheory.Measure.dirac u) cdfSingletModel := by
+  intro h
+  obtain ⟨h1, h2⟩ := cdfSingletModel_wingB_changes hu hu'
+  have h3 := h.2 a a' b Sign.plus
+  have m1 : u ∉ {l : ℝ | cdfSingletModel.wingB ⟨a, b⟩ l = Sign.plus} := by
+    intro hm
+    have hm' : (cdfSingletModel.F ⟨a, b⟩ u).2 = Sign.plus := hm
+    rw [h1] at hm'
+    exact absurd hm' (by decide)
+  have m2 : u ∈ {l : ℝ | cdfSingletModel.wingB ⟨a', b⟩ l = Sign.plus} := h2
+  rw [MeasureTheory.Measure.dirac_apply, MeasureTheory.Measure.dirac_apply,
+    Set.indicator_of_notMem m1, Set.indicator_of_mem m2] at h3
+  simp at h3
 
 end CSD.RecordLayer
 

@@ -627,6 +627,12 @@ the energy between the wings. Not in the theorem: the apparatuses in the spaceti
 (SP0.3), L11, L12, and an attainable limiting speed. The paragraphs below are the steps
 that led here.
 
+**Is the failure of L7 for the single state a problem?** (UD-502.) Not for any record, and
+it is forced. It would become a signal only through knowledge of the fibre point
+(`cdfSingletModel_signals_of_dirac`): L10 rests on the Haar law of the fibre point. Whether
+any admissible operation can prepare or learn the fibre point is open; the isolated flow
+does not touch it.
+
 **The position so far.** For the constructed singlet model the classification is the
 programme's **A**: Bell-nonlocal (L7 fails for the single state, L9 fails) and
 operationally causal (L10 holds). Three things keep this from being the answer for CSD.
