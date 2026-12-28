@@ -40772,4 +40772,12 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.shortcut_detectable
 
+/-- info: 'CSD.RecordLayer.localChainVec_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.localChainVec_ne_zero
+
+/-- info: 'CSD.RecordLayer.csd_locality_classification' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.csd_locality_classification
+
 end CSD.Tests.AxiomAudit

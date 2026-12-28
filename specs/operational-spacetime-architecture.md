@@ -615,6 +615,18 @@ state (`exists_noSignalling_not_onticParamIndep`); Bell's bound without L6
 (`exists_responseLocal_settingDependent_singlet`); L8 and L6 ⟹ L10
 (`exists_deterministic_signalling`).
 
+**The classification (UD-501, `csd_locality_classification`,
+`RecordLayer/LocalityCapstone.lean`).** Of the programme's four possibilities: **A,
+Bell-nonlocal and operationally causal**, with **C**'s qualification for two regions of
+one lattice (no signalling there is up to an influence exponentially small in the
+distance, not exact). Kept: one deterministic trajectory, nonseparable states, the Bell
+correlations, local measurement interactions, measurement independence (assumed),
+operational no-signalling. Failing: parameter independence at the level of the single
+state, at the reading of the one record against both entities (UA-26), with no edge of
+the energy between the wings. Not in the theorem: the apparatuses in the spacetime arena
+(SP0.3), L11, L12, and an attainable limiting speed. The paragraphs below are the steps
+that led here.
+
 **The position so far.** For the constructed singlet model the classification is the
 programme's **A**: Bell-nonlocal (L7 fails for the single state, L9 fails) and
 operationally causal (L10 holds). Three things keep this from being the answer for CSD.
