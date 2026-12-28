@@ -598,6 +598,14 @@ time the bound tends to `0` with the distance. This is finite-resolution causal 
 It is not L11: the influence is bounded, not shown to vanish; the cone is the bound's,
 wider than the records' cone; and the lattice has a rest frame. L11 and L12 stay undecided.
 
+**Three distances** (UD-500, `RecordLayer/OnticInteractionDistance.lean`). `dΣ` is the
+number of steps in the graph of the energy's nonzero entries. It bounds influence (L4)
+and it shows a hidden connection at first order in time (`shortcut_detectable`), so
+operational locality is inherited from it. It does not see strengths
+(`interactionAdj_smul`), and the strengths set the speeds; so `dΣ` does not fix `dR`, the
+distance read from records, nor `dM`. An entangled pair is not an edge of this graph: its
+one record against both (UA-26) is a property of the state, not a connection of the energy.
+
 **Implications proved** (`RecordLayer/LocalityClassification.lean`, UD-493), for a
 deterministic model: L8 always; local responses ⟺ L7 for the single state ⟺ L9; local
 responses with L6 ⟹ L10; local responses with L6 ⟹ Bell's bound.

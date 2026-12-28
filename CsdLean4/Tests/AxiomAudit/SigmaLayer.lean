@@ -40732,4 +40732,44 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.tendsto_propagation_factor
 
+/-- info: 'CSD.RecordLayer.hopsG_interactionAdj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hopsG_interactionAdj
+
+/-- info: 'CSD.RecordLayer.hopsG_smul_interactionAdj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hopsG_smul_interactionAdj
+
+/-- info: 'CSD.RecordLayer.interactionAdj_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.interactionAdj_smul
+
+/-- info: 'CSD.RecordLayer.growIterG_mono_adj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.growIterG_mono_adj
+
+/-- info: 'CSD.RecordLayer.occupationAt_mul_occupationAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.occupationAt_mul_occupationAt
+
+/-- info: 'CSD.RecordLayer.firstOrder_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.firstOrder_eq
+
+/-- info: 'CSD.RecordLayer.firstOrder_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.firstOrder_apply
+
+/-- info: 'CSD.RecordLayer.firstOrder_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.firstOrder_eq_zero_iff
+
+/-- info: 'CSD.RecordLayer.hasDerivAt_commutator_occupationAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hasDerivAt_commutator_occupationAt
+
+/-- info: 'CSD.RecordLayer.shortcut_detectable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.shortcut_detectable
+
 end CSD.Tests.AxiomAudit
