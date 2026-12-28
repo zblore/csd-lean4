@@ -900,6 +900,7 @@ public import CsdLean4.RecordLayer.AdaptiveNoSignalling
 public import CsdLean4.RecordLayer.EmergentMicrocausality
 public import CsdLean4.RecordLayer.OnticInteractionDistance
 public import CsdLean4.RecordLayer.LocalityCapstone
+public import CsdLean4.RecordLayer.WeightedTransfer
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival

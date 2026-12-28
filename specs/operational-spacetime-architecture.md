@@ -566,8 +566,16 @@ any system against its compression to a region, product indices included, at eve
 to the latest; arena points and pointer displacements on two index sets are not. Step 4 is
 built from supplied chart readings, for three quadrants
 (`RecordLayer/ConeRecordedHolonomy.lean`). The open link is the chart readings from a flow
-on the disclinated lattice; whether the propagation bound leaves the family's runs room has
-not been checked.
+on the disclinated lattice.
+
+**The check, and the remedy (UD-503, 2026-12-28).** The family's carrier has `J = 2`, its
+runs last up to `6144 Qk` and its torus has side `65536 Qk`: a run crosses `24576 Qk`
+sites, half the torus is `32768 Qk`. The factor `x^d/d!` of UD-489 needs a distance
+several times the run's and is of no use. `RecordLayer/WeightedTransfer.lean` rebuilds the
+transfer on the weighted propagator of UD-408, whose speed is the records' own up to a
+factor `sinh λ/λ`: the gap need only exceed the distance records travel. Steps 2 to 4 are
+to be redone on this estimate: the box in the torus (six faces), the disclinated lattice's
+weighted bound, the composite energy, then the readings.
 
 ## 9. Locality: the notions, and where the corpus stands (2026-12-27)
 
