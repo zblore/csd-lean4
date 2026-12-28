@@ -577,6 +577,11 @@ factor `sinh λ/λ`: the gap need only exceed the distance records travel. Steps
 to be redone on this estimate: the box in the torus (six faces), the disclinated lattice's
 weighted bound, the composite energy, then the readings.
 
+**The box (UD-504).** `torus_box_transfer` (`RecordLayer/TorusBoxTransfer.lean`): the
+carrier cut down to a box of half-side `ρ` evolves an observable within `r_X` of the centre
+as the carrier on the torus does, up to `12‖D‖‖H‖ e^{−λ(ρ−1−r_X) + 2|J| sinh(λ) t} t`. Next:
+the same box as a piece of a chart of the disclinated lattice.
+
 ## 9. Locality: the notions, and where the corpus stands (2026-12-27)
 
 The author's programme "Completion of emergent spacetime and resolution of locality"

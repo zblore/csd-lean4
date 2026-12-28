@@ -40808,4 +40808,52 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.norm_commutator_torus_axis_le
 
+/-- info: 'CSD.RecordLayer.cutP_mul_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cutP_mul_apply
+
+/-- info: 'CSD.RecordLayer.mul_cutP_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mul_cutP_apply
+
+/-- info: 'CSD.RecordLayer.norm_diagonal_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_diagonal_le_one
+
+/-- info: 'CSD.RecordLayer.norm_cutP_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_cutP_le_one
+
+/-- info: 'CSD.RecordLayer.siteSuppG_sub_cut' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteSuppG_sub_cut
+
+/-- info: 'CSD.RecordLayer.siteSuppG_diagonal_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteSuppG_diagonal_conj
+
+/-- info: 'CSD.RecordLayer.norm_diagonal_conj_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_diagonal_conj_le
+
+/-- info: 'CSD.RecordLayer.telescope_three' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.telescope_three
+
+/-- info: 'CSD.RecordLayer.latticeDiracHam_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeDiracHam_step
+
+/-- info: 'CSD.RecordLayer.norm_weighted_torus_axis_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_weighted_torus_axis_le
+
+/-- info: 'CSD.RecordLayer.box_pieces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.box_pieces
+
+/-- info: 'CSD.RecordLayer.torus_box_transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_box_transfer
+
 end CSD.Tests.AxiomAudit
