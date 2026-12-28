@@ -591,6 +591,13 @@ one, and the answer to "is CSD local" is a row of this table, not a word. Regist
 | L11 | Relativistic microcausality | observables at spacelike separation commute | nothing beyond L4; no limit taken | **undecided** |
 | L12 | Locality in the reconstructed metric | L5 and L10 stated with the distances and cones read from records | the Bell experiment is not in the spacetime arena | **undecided** |
 
+**L4, L5 and L11 after UD-499** (`RecordLayer/EmergentMicrocausality.lean`). Outside the
+cone `d ≥ 2e²‖S‖t` the commutator of an evolved observable with a far one, and the response
+of any expectation to any far operation, are at most `2e^{−d}` times the norms; at a fixed
+time the bound tends to `0` with the distance. This is finite-resolution causal locality.
+It is not L11: the influence is bounded, not shown to vanish; the cone is the bound's,
+wider than the records' cone; and the lattice has a rest frame. L11 and L12 stay undecided.
+
 **Implications proved** (`RecordLayer/LocalityClassification.lean`, UD-493), for a
 deterministic model: L8 always; local responses ⟺ L7 for the single state ⟺ L9; local
 responses with L6 ⟹ L10; local responses with L6 ⟹ Bell's bound.

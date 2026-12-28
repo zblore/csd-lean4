@@ -40712,4 +40712,24 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.exists_coupling_changes_local_observable
 
+/-- info: 'CSD.RecordLayer.pow_div_factorial_le_exp_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pow_div_factorial_le_exp_neg
+
+/-- info: 'CSD.RecordLayer.norm_commutator_le_exp_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_commutator_le_exp_neg
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_remote_kick_le_exp_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_remote_kick_le_exp_neg
+
+/-- info: 'CSD.RecordLayer.not_resolved_of_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_resolved_of_far
+
+/-- info: 'CSD.RecordLayer.tendsto_propagation_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tendsto_propagation_factor
+
 end CSD.Tests.AxiomAudit
