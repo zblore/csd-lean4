@@ -597,6 +597,12 @@ Hermitian and flat in every chart with the spinor turned on the second quadrant.
 to 3 of SP1 (the carrier, its turn across the seam, Hermiticity and chart compatibility)
 are done. Next: a box inside a chart, and the agreement with the torus's energy on it.
 
+**The entries agree (UD-507).** `latticeDiracHam_torusOf`
+(`RecordLayer/FlatKernelTorus.lean`): between two plane points that do not wrap around the
+torus, the torus's carrier is the flat kernel of their difference. What is left for one
+carrier is assembly: the box with its two embeddings, the pieces by hop axis, and the two
+transfers (UD-504, UD-505) composed.
+
 ## 9. Locality: the notions, and where the corpus stands (2026-12-27)
 
 The author's programme "Completion of emergent spacetime and resolution of locality"

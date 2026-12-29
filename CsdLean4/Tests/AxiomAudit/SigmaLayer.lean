@@ -40952,4 +40952,48 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.coneDiracMat_chart
 
+/-- info: 'CSD.RecordLayer.intCast_zmod_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.intCast_zmod_eq_iff
+
+/-- info: 'CSD.RecordLayer.torusOf_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torusOf_add
+
+/-- info: 'CSD.RecordLayer.torusOf_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torusOf_eq_iff
+
+/-- info: 'CSD.RecordLayer.single_zero_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.single_zero_eq
+
+/-- info: 'CSD.RecordLayer.single_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.single_one_eq
+
+/-- info: 'CSD.RecordLayer.single_two_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.single_two_eq
+
+/-- info: 'CSD.RecordLayer.sub_single_zero_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sub_single_zero_eq
+
+/-- info: 'CSD.RecordLayer.sub_single_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sub_single_one_eq
+
+/-- info: 'CSD.RecordLayer.sub_single_two_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sub_single_two_eq
+
+/-- info: 'CSD.RecordLayer.torusOf_eq_add_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torusOf_eq_add_iff
+
+/-- info: 'CSD.RecordLayer.latticeDiracHam_torusOf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeDiracHam_torusOf
+
 end CSD.Tests.AxiomAudit
