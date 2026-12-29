@@ -41236,4 +41236,56 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.chart_box_transfer
 
+/-- info: 'CSD.RecordLayer.arenaObs_proj_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_proj_le_one
+
+/-- info: 'CSD.RecordLayer.coincProj_translate_sites' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincProj_translate_sites
+
+/-- info: 'CSD.RecordLayer.torus_moving_gate_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moving_gate_obs
+
+/-- info: 'CSD.RecordLayer.record_stops_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.record_stops_reading
+
+/-- info: 'CSD.RecordLayer.restStopFacts_translate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.restStopFacts_translate
+
+/-- info: 'CSD.RecordLayer.torus_family_rest_stopped_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_rest_stopped_reading
+
+/-- info: 'CSD.RecordLayer.family_stop_reading_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.family_stop_reading_le
+
+/-- info: 'CSD.RecordLayer.famMovClock_swing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famMovClock_swing
+
+/-- info: 'CSD.RecordLayer.torus_family_moving_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_moving_obs
+
+/-- info: 'CSD.RecordLayer.movStopFacts_translate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.movStopFacts_translate
+
+/-- info: 'CSD.RecordLayer.torus_family_moving_stopped_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_moving_stopped_reading
+
+/-- info: 'CSD.RecordLayer.famStopB_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famStopB_le
+
+/-- info: 'CSD.RecordLayer.torus_family_stopped_readings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_stopped_readings
+
 end CSD.Tests.AxiomAudit

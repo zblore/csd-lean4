@@ -744,7 +744,7 @@ re-read in full.** Each line names where a task is already met, and what is left
 |---|---|---|
 | 1 audit of what is supplied | the register N12 in the capstone's header | restate it quantity by quantity |
 | 2 what an internal observer holds | `RecordLayer/InternalObserver.lean` | nothing for radar records |
-| 3 record-triggered readings | conjuncts 7 and 13 of the capstone; the released return (UO-26) | the family's reading windows are still located in the flow time (UA-7) |
+| 3 record-triggered readings | conjuncts 7 and 13 of the capstone; the released return (UO-26); **for the family's twenty readings: `torus_family_stopped_readings` (UD-520 to UD-522)** | the stopped count is stated on a short stretch after each arrival; the messenger's departure is not estimated |
 | 4 event identity | UD-310 to UD-312 (UO-27) | on the torus family |
 | 5 clock calibration by comparison | `RecordLayer/ClockCalibration.lean` | on the torus family |
 | 6 positions from exchanged information | `RecordLayer/EchoRadar.lean`, `latentRecord_chart` | **a decision**: on the family the places are the fabric's (UA-25, the author 2026-12-09 and 2026-12-25), not radar between members |
@@ -815,6 +815,20 @@ compose to a boost; for the family's pair the rotation was already computed (UD-
 `RecordLayer/BoostRotation.lean`). `heisenbergFlow_scaled_species` (`RecordLayer/SpeciesCone.lean`, UD-512): a
 carrier with strengths scaled by `c` is the other at the time `c t`, so a shared cone is an
 assumption on the hops.
+
+**SP2's last owed item (UD-520 to UD-522, 2026-12-29).** `record_stops_reading`
+(`RecordLayer/RecordStoppedReading.lean`) is UD-390's proof with the clock taken out: a
+detector pointer whose observable has small expectation up to `t_a` and large on a window,
+and a reading pointer through a window of the detector pointer's angle. The detector pointer
+starts at `4/25` in place of `1/12`, which lets the lead before an arrival be about seven
+times the arrival's window; the family's resting clocks need `7.8`. The moving clocks of
+UD-344 have a lead over window of about twenty, because one lead and one window serve all
+four; each is given its own, on the axis where it starts farthest, and the ratio falls to
+about six. `torus_family_stopped_readings` (`RecordLayer/FamilyStoppedReadings.lean`): the
+twenty stopped counts give `FamilyReadingsNear` within the same `52 Q`, so the family's
+charts, fitting points, velocity, interval and limits hold for readings that records have
+stopped. Not done: an estimate after the messenger has left, which would let the stopped
+count be read at any later time.
 
 ### SP1: what the survey adds
 
