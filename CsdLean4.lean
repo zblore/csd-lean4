@@ -912,6 +912,16 @@ public import CsdLean4.RecordLayer.RecordStoppedReading
 public import CsdLean4.RecordLayer.FamilyRestStoppedReading
 public import CsdLean4.RecordLayer.FamilyMovingStoppedReading
 public import CsdLean4.RecordLayer.FamilyStoppedReadings
+public import CsdLean4.RecordLayer.ConeStateTransfer
+public import CsdLean4.RecordLayer.ConeDiracNorm
+public import CsdLean4.RecordLayer.ShortAxisObs
+public import CsdLean4.RecordLayer.ChartBoxGeometry
+public import CsdLean4.RecordLayer.ChartPreparation
+public import CsdLean4.RecordLayer.ConeRunObs
+public import CsdLean4.RecordLayer.ConeStoppedReading
+public import CsdLean4.RecordLayer.ConeCoordinateReading
+public import CsdLean4.RecordLayer.NonzeroHolonomyFromRecords
+public import CsdLean4.RecordLayer.HolonomyControls
 public import CsdLean4.RecordLayer.FlatKernelTorus
 public import CsdLean4.RecordLayer.FamilyFittingPoints
 public import CsdLean4.RecordLayer.FamilyEventIdentity

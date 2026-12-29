@@ -41288,4 +41288,136 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_stopped_readings
 
+/-- info: 'CSD.RecordLayer.arenaObs_idxFreeU_heisenberg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_idxFreeU_heisenberg
+
+/-- info: 'CSD.RecordLayer.arenaObs_mk_isometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_mk_isometry
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_two_systems_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_two_systems_sub_le
+
+/-- info: 'CSD.RecordLayer.arenaObs_proj_kick_le_of_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_proj_kick_le_of_near
+
+/-- info: 'CSD.RecordLayer.l2_opNorm_le_card_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.l2_opNorm_le_card_sq
+
+/-- info: 'CSD.RecordLayer.norm_coneDiracMat_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_coneDiracMat_le
+
+/-- info: 'CSD.RecordLayer.norm_latticeDiracHam_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_latticeDiracHam_le
+
+/-- info: 'CSD.RecordLayer.torus_family_short_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_short_obs
+
+/-- info: 'CSD.RecordLayer.mem_range_boxTorusSite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_range_boxTorusSite
+
+/-- info: 'CSD.RecordLayer.abs_flatCoord_sub_le_of_ringDist0' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_flatCoord_sub_le_of_ringDist0
+
+/-- info: 'CSD.RecordLayer.norm_shift_sub_cutP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_shift_sub_cutP
+
+/-- info: 'CSD.RecordLayer.cone_obs_of_torus_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_obs_of_torus_obs
+
+/-- info: 'CSD.RecordLayer.famTransferErr_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famTransferErr_le
+
+/-- info: 'CSD.RecordLayer.coneNear_geometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneNear_geometry
+
+/-- info: 'CSD.RecordLayer.torus_moved_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_moved_obs
+
+/-- info: 'CSD.RecordLayer.norm_movedVec_sub_cut_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_movedVec_sub_cut_le
+
+/-- info: 'CSD.RecordLayer.cone_run_obs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_run_obs
+
+/-- info: 'CSD.RecordLayer.cone_stopped_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_stopped_reading
+
+/-- info: 'CSD.RecordLayer.cone_coordinate_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_coordinate_reading
+
+/-- info: 'CSD.RecordLayer.holoFrame_isFrame' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.holoFrame_isFrame
+
+/-- info: 'CSD.RecordLayer.cone_three_holonomy_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_three_holonomy_far
+
+/-- info: 'CSD.RecordLayer.flat_four_holonomy_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flat_four_holonomy_near
+
+/-- info: 'CSD.RecordLayer.cone_chart_positions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_chart_positions
+
+/-- info: 'CSD.RecordLayer.nonzero_holonomy_from_records' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.nonzero_holonomy_from_records
+
+/-- info: 'CSD.RecordLayer.flat_control_from_records' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flat_control_from_records
+
+/-- info: 'CSD.RecordLayer.holonomy_change_of_frames' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.holonomy_change_of_frames
+
+/-- info: 'CSD.RecordLayer.holonomy_ne_id_iff_of_frames' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.holonomy_ne_id_iff_of_frames
+
+/-- info: 'CSD.RecordLayer.cliffordTurn_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cliffordTurn_mul_self
+
+/-- info: 'CSD.RecordLayer.cliffordTurn_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cliffordTurn_pow_four
+
+/-- info: 'CSD.RecordLayer.one_le_norm_quarterTurn_sub_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_le_norm_quarterTurn_sub_id
+
+/-- info: 'CSD.RecordLayer.one_le_norm_quarterTurn_sq_sub_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_le_norm_quarterTurn_sq_sub_id
+
+/-- info: 'CSD.RecordLayer.one_le_norm_quarterTurn_cube_sub_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.one_le_norm_quarterTurn_cube_sub_id
+
+/-- info: 'CSD.RecordLayer.cone_dirac_radial_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_dirac_radial_cone
+
 end CSD.Tests.AxiomAudit

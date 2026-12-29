@@ -624,6 +624,31 @@ embedding. This closes the comparison for one carrier. It gives no clock reading
 disclinated lattice: a reading is a tick count of a pointer gated on two carriers and a
 device, and the comparison for that composite energy, on arena points, is the next step.
 
+**SP1 closed for resting clocks (UD-523 to UD-530, 2026-12-29).** A resting clock is a
+two-level system with no place of its own on the lattice; its gate with a messenger is the
+messenger's detector on the clock's sites. So the composite comparison reduces to one
+carrier's, and `cone_obs_of_torus_obs` (`RecordLayer/ChartPreparation.lean`) carries a
+torus estimate of that detector to the disclinated lattice for a preparation cut to a
+chart's box. Three things had to be found on the way. (1) The family's runs cross
+`16384 Q k` sites or more, and a box of a chart must be narrower than half the torus
+(`32768 Q k`): in the later of two charts that share a quadrant the messenger moves away
+from the seam, and no box holds the run. Runs a third as long are estimated afresh
+(`torus_family_short_obs`). (2) The torus's packet starts at the origin; a chart's point is
+elsewhere, so the run is moved by the lattice's shift (`arenaObs_run_moved`, UD-487). (3)
+The transfer's factor `‖H_cone‖ + ‖H_torus‖` needed a bound in the lattice's size; a crude
+one is enough against the exponential. `nonzero_holonomy_from_records`
+(`RecordLayer/NonzeroHolonomyFromRecords.lean`): twenty-four stopped readings on the lattice
+with three quadrants give positions of two events in each shared quadrant, in both charts,
+within `22 Q`; every three linear maps fitting them have a composite more than `1/2` from the
+identity. `flat_control_from_records`: with four quadrants, within `1/2` of it.
+`RecordLayer/HolonomyControls.lean`: change of frames (conjugation), the spinor's turn
+(`W⁴ = −1`, invisible on rays) against the plane's, the composites as powers of the quarter
+turn (curvature at the apex only; no small holonomies), the radial cone for the family's
+carrier. **Register:** the readings, their records and the conclusion are derived; the
+lattice with its defect, its size, the chart coordinates of clocks and events, the
+messengers' directions and the emission time are supplied. It is a holonomy read from
+records on a constructed geometry.
+
 ## 9. Locality: the notions, and where the corpus stands (2026-12-27)
 
 The author's programme "Completion of emergent spacetime and resolution of locality"
