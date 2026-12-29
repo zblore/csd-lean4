@@ -711,6 +711,81 @@ operationally causal (L10 holds). Three things keep this from being the answer f
    Owed: the same for the basins' weights after a sequence, and for two regions of one
    lattice, where a coupling exists and only the propagation bound holds (SP0.6).
 
+## 10. The programme of BACKLOG #448 against what the corpus already has (2026-12-29)
+
+Made at the author's prompt ("a lot of this is already proved"). **Basis: the modules' own
+summaries and the header of `operationalSpacetime_from_sigma`; the statements were not
+re-read in full.** Each line names where a task is already met, and what is left.
+
+### SP2, internally reconstructed spacetime: mostly present, not assembled
+
+| Tasks | Already in the corpus | Left |
+|---|---|---|
+| 1 audit of what is supplied | the register N12 in the capstone's header | restate it quantity by quantity |
+| 2 what an internal observer holds | `RecordLayer/InternalObserver.lean` | nothing for radar records |
+| 3 record-triggered readings | conjuncts 7 and 13 of the capstone; the released return (UO-26) | the family's reading windows are still located in the flow time (UA-7) |
+| 4 event identity | UD-310 to UD-312 (UO-27) | on the torus family |
+| 5 clock calibration by comparison | `RecordLayer/ClockCalibration.lean` | on the torus family |
+| 6 positions from exchanged information | `RecordLayer/EchoRadar.lean`, `latentRecord_chart` | **a decision**: on the family the places are the fabric's (UA-25, the author 2026-12-09 and 2026-12-25), not radar between members |
+| 7 velocities | `csd_operational_lorentz_velocity_read` (UO-28), conjunct 18 | velocity read, not supplied, on the torus family's charts |
+| 8 synchronisation and its freedom | `chartEps_eq_iff_chart`, `eps_out_add_back` | nothing |
+| 9, 10 directions, dimension | `torus_resting_chart_instance`, the six triangles (signature `(1, 3)`) | the dimension `3 + 1` is the form's, supplied; the signature is derived |
+| 11 charts made dynamically | `moving_chart_linear`, the groups of five clocks | "points that fit are supposed" (conjunct 18) |
+| 12, 13 fit on some events, predict others | `LogsRelated.fit_and_predict`, `wall_family_joined` | on the torus family |
+| 14 three groups | `torus_three_groups_family`, the swift group | nothing |
+| 15 explicit uncertainty | `abs_predictCount_sub_le` and every reading's error | nothing |
+| 16 latent coordinates only in comparisons | `latent_velocity_and_ticks` | check for the family |
+| 17 what cannot be recovered | the `ε` of synchronisation, one uniform scale (UD-475), `transition_not_unique` | one statement collecting them |
+
+Left for SP2: the capstone `internal_spacetime_reconstruction` on the torus family
+consuming these; existence of fitting points; the velocity read on the family; task 6's
+decision.
+
+### SP3, one interacting arena: the join exists, three gaps are named in the capstone
+
+Present: conjuncts 12 and 14 (`torus_record_and_two_groups_open_starts`,
+`torus_metric_and_speed_one_arena`: thirteen clocks, the messenger, nine more clocks,
+forty-six pointers, one energy); conjunct 17 on why the sets of starts shrink; the capstone's
+paragraph "One arena", which is the dependency map of tasks 1 to 3. Left, as that paragraph
+says: no clock is read by both halves (task 5); conjunct 14 is on the fibre, a null set
+(task 8); the arenas with a term between pointers (records that control: conjuncts 7, 11,
+13) are not joined (task 7). New: task 11 (another architecture), task 12 (SP0's
+classification for this energy; clause 7 of `csd_locality_classification` applies to its
+carrier), task 13 (SP1).
+
+### SP4, universality: most single statements exist
+
+| Tasks | Already in the corpus | Left |
+|---|---|---|
+| 1, 2 admissible species, several carriers | `RecordLayer/ObserverUniversality.lean` (`two_clocks_one_displacement`, `clock_rate_tendsto_lorentz`) | messengers of several species |
+| 3 independent speeds | `cone_species_not_similar`, `phase_and_flowTime_readings_differ` | nothing as a counterexample |
+| 4 does the common structure synchronise speeds | — | open; the counterexamples suggest not without an assumption |
+| 5 fastest rate over all modes | conjuncts 11, 15, 16 (every preparation in the source box; the round cone) | collective modes of several carriers |
+| 6 clocks and messengers, one metric | conjunct 14 | a common record (SP3) |
+| 7 other detector laws | `RecordLayer/GainDetector.lean`, `RecordLayer/PointerCalibration.lean` | for the family |
+| 8 arbitrary directions | `torus_family_round_cone`, `torus_family_triangle_dir`, `clock_reading_interval` | messengers off the axes have one clock a group |
+| 9 general relative velocities | `RecordLayer/FamilyDeviceCount.lean`, the groups at `±3/5` and `4/5` | a family in the velocity |
+| 10 non-collinear boosts, composition | `boostD_boostD` (one line), `three_groups_transverse` (two lines) | the rotation that two non-collinear boosts leave |
+| 11 to 13 preferred frame, anisotropy | `RecordLayer/LatticeDirectionDetect.lean` (detectable at finite momentum, not in the limit), `dirac_lattice_corrections` | nothing |
+| 14 minimum assumptions for one cone | — | to state |
+| 15 the electromagnetic sector | — | a dependency list only |
+
+### SP5, curvature from the energy distribution: mostly new
+
+Present: `RecordLayer/LocalEnergyBalance.lean` (tasks 1, 2 for one carrier),
+`RecordLayer/LatticeMomentum.lean` and `hasDerivAt_shift_varMass` (task 4),
+`RecordLayer/SiteDependentMass.lean` (clock rates under a site-dependent rest energy: a
+changed coefficient, which the programme rules out as insufficient). Absent: a mechanism by
+which matter changes the rates of its neighbours under one fixed law (tasks 6 to 18). The
+corpus has no such coupling; adding one is a new physical assumption and is the author's
+decision.
+
+### SP1: what the survey adds
+
+`abs_freeShift_localChange_sub_le` (UD-485) already carries a pointer's reading through a
+local change of the energy, with the factor of UD-489. The weighted form of that one lemma
+is what task 4 needs for pointers; the composite's weighted propagator is the open estimate.
+
 References: `specs/BACKLOG.md` #298, #444, #445, #446;
 [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md) (§1, §9, UO-18, UO-19,
 UO-26 to UO-32); [`unified-m7-feasibility.md`](unified-m7-feasibility.md);
