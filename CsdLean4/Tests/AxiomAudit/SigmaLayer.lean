@@ -40856,4 +40856,20 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_box_transfer
 
+/-- info: 'CSD.RecordLayer.expW_mul_embedMat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expW_mul_embedMat
+
+/-- info: 'CSD.RecordLayer.norm_commutator_weighted_embed_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_commutator_weighted_embed_le
+
+/-- info: 'CSD.RecordLayer.norm_compress_sub_weighted_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_compress_sub_weighted_le
+
+/-- info: 'CSD.RecordLayer.norm_weighted_cut_exp_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_weighted_cut_exp_le
+
 end CSD.Tests.AxiomAudit

@@ -582,6 +582,14 @@ carrier cut down to a box of half-side `ρ` evolves an observable within `r_X` o
 as the carrier on the torus does, up to `12‖D‖‖H‖ e^{−λ(ρ−1−r_X) + 2|J| sinh(λ) t} t`. Next:
 the same box as a piece of a chart of the disclinated lattice.
 
+**Any system that contains the box (UD-505).** `norm_compress_sub_weighted_le`
+(`RecordLayer/WeightedRegionTransfer.lean`): a system whose energy differs from the box's
+model only beyond the box's faces evolves the box's observables as the model does, and the
+only propagation estimate used is the model's; the box cut out of the torus inherits the
+torus's (`norm_weighted_cut_exp_le`). So no estimate on the disclinated lattice itself is
+needed. What remains is construction: that lattice in three dimensions, a box inside one
+of its charts, and the entry-by-entry agreement of its energy with the torus's there.
+
 ## 9. Locality: the notions, and where the corpus stands (2026-12-27)
 
 The author's programme "Completion of emergent spacetime and resolution of locality"
