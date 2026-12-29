@@ -903,6 +903,7 @@ public import CsdLean4.RecordLayer.LocalityCapstone
 public import CsdLean4.RecordLayer.WeightedTransfer
 public import CsdLean4.RecordLayer.TorusBoxTransfer
 public import CsdLean4.RecordLayer.WeightedRegionTransfer
+public import CsdLean4.RecordLayer.WeightedTwoSystems
 public import CsdLean4.RecordLayer.CliffordTurn
 public import CsdLean4.RecordLayer.FlatKernelTorus
 public import CsdLean4.RecordLayer.FamilyFittingPoints

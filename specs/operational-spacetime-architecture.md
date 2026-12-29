@@ -603,6 +603,12 @@ torus, the torus's carrier is the flat kernel of their difference. What is left 
 carrier is assembly: the box with its two embeddings, the pieces by hop axis, and the two
 transfers (UD-504, UD-505) composed.
 
+**The comparison (UD-516).** `RecordLayer/WeightedTwoSystems.lean`: the block of a system on
+a region inherits the system's weighted bound, so the box cut out of the torus has the
+torus's; and two systems that contain one region's model are compared through it
+(`norm_compress_two_systems_weighted_le`). What is left for one carrier is the disclinated
+lattice's side of that theorem's hypotheses: its far pieces and their supports.
+
 ## 9. Locality: the notions, and where the corpus stands (2026-12-27)
 
 The author's programme "Completion of emergent spacetime and resolution of locality"
