@@ -17,6 +17,7 @@ public import CsdLean4.RecordLayer.UnifiedTorusFamilyLimit
 public import CsdLean4.RecordLayer.MetricConditions
 public import CsdLean4.RecordLayer.UniformStrengthScaling
 public import CsdLean4.RecordLayer.FamilyFittingPoints
+public import CsdLean4.RecordLayer.FamilyEventIdentity
 
 /-!
 # Internally reconstructed spacetime: what observers recover from their own records
@@ -71,14 +72,14 @@ conjunct 3 only.
    `RecordLayer/UniformStrengthScaling.lean`).
 18. Task 11: points that fit the family's readings exist, for each of the four charts
     (`torus_family_fitting_points`, `RecordLayer/FamilyFittingPoints.lean`).
+19. Task 4: which chart point is of which event, for the family's two groups, from the flow
+    (`torus_family_event_identity`, `RecordLayer/FamilyEventIdentity.lean`).
 
 ## What is not in the theorem
 
 * **Reading windows are located in the flow time** (UA-7) on the torus family; a reading
   triggered by a record is proved on other arenas (task 3).
-* **Which reading is of which event** (task 4) is proved on the walled chain (UD-310 to
-  UD-312), not on the torus family.
-* Conjuncts 1 to 10 are on the radar arenas and the wall runs; 11 to 15 and 18 on the torus
+* Conjuncts 1 to 10 are on the radar arenas and the wall runs; 11 to 15, 18 and 19 on the torus
   family. They are not one arena.
 * The dimension `3 + 1` is the lattice's; it is not reconstructed (task 10).
 
@@ -115,7 +116,8 @@ theorem internal_spacetime_reconstruction :
     ∧ (type_of% @torus_two_groups_family_tendsto)
     ∧ (type_of% @SpacetimeAtlas.transition_not_unique)
     ∧ (type_of% @hasTicks_time_scale)
-    ∧ (type_of% @torus_family_fitting_points) :=
+    ∧ (type_of% @torus_family_fitting_points)
+    ∧ (type_of% @torus_family_event_identity) :=
   ⟨@RadarRecord.chartEps_eq_iff_chart,
     @RadarRecord.eps_out_add_back,
     @latentRecord_chart,
@@ -133,7 +135,8 @@ theorem internal_spacetime_reconstruction :
     @torus_two_groups_family_tendsto,
     @SpacetimeAtlas.transition_not_unique,
     @hasTicks_time_scale,
-    @torus_family_fitting_points⟩
+    @torus_family_fitting_points,
+    @torus_family_event_identity⟩
 
 end CSD.RecordLayer
 

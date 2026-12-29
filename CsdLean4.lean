@@ -906,6 +906,7 @@ public import CsdLean4.RecordLayer.WeightedRegionTransfer
 public import CsdLean4.RecordLayer.CliffordTurn
 public import CsdLean4.RecordLayer.FlatKernelTorus
 public import CsdLean4.RecordLayer.FamilyFittingPoints
+public import CsdLean4.RecordLayer.FamilyEventIdentity
 public import CsdLean4.RecordLayer.InternalSpacetimeReconstruction
 public import CsdLean4.RecordLayer.InteractingOperationalSpacetime
 public import CsdLean4.RecordLayer.UniversalCausalCone
