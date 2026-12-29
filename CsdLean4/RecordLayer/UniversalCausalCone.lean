@@ -1,0 +1,127 @@
+/-
+Copyright (c) 2026 Zayn Blore. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Zayn Blore
+-/
+module
+
+public import CsdLean4.RecordLayer.TwoGroupsLimitingSpeed
+public import CsdLean4.RecordLayer.UniversalRecordSpeed
+public import CsdLean4.RecordLayer.ObserverUniversality
+public import CsdLean4.RecordLayer.OperationalCurvature
+public import CsdLean4.RecordLayer.TriangleVelocityFamily
+public import CsdLean4.RecordLayer.ClockReadingAnySpeed
+public import CsdLean4.RecordLayer.BoostComposition
+public import CsdLean4.RecordLayer.ThreeGroupsFamily
+public import CsdLean4.RecordLayer.LatticeDirectionDetect
+public import CsdLean4.RecordLayer.DiracLatticeCorrections
+public import CsdLean4.RecordLayer.GeneralConeRigidity
+
+/-!
+# A common causal cone: what is shared by clocks, messengers and directions, and what is not
+
+**Category:** 7-SigmaLayer (the record layer). The author's programme "Completion of emergent
+spacetime and resolution of locality" (2026-12-27), SP4; the survey is
+`specs/operational-spacetime-architecture.md` §10. No new assumption.
+
+An assembly. Every conjunct is the statement of a theorem already in the corpus, taken as it
+stands (`type_of%`) and closed by that theorem; nothing is a hypothesis and nothing new is
+proved here. The list says which task of the programme each one answers.
+
+1. Tasks 5, 8: the cone is round, of radius `2J t`, in every direction, for every preparation
+   (`torus_family_round_cone`, `RecordLayer/TwoGroupsLimitingSpeed.lean`).
+2. Tasks 1, 14: for every Clifford family, whatever its internal space and rest energy, the rate
+   is fixed by the hop `J` alone (`norm_weighted_torus_propagator_le`,
+   `RecordLayer/UniversalRecordSpeed.lean`).
+3. Tasks 2, 6: two clocks with different hops, rest energies and momenta read one displacement
+   (`two_clocks_one_displacement`, `RecordLayer/ObserverUniversality.lean`).
+4. Task 6: every clock of the class reads the Lorentz rate within an explicit error
+   (`clock_rate_sub_lorentz_le`, `RecordLayer/ObserverUniversality.lean`).
+5. Task 6: and tends to it (`clock_rate_tendsto_lorentz`,
+   `RecordLayer/ObserverUniversality.lean`).
+6. Task 3: a clock that counts the flow time reads another geometry
+   (`phase_and_flowTime_readings_differ`, `RecordLayer/ObserverUniversality.lean`).
+7. Task 3: two species need not share a geometry (`cone_species_not_similar`,
+   `RecordLayer/OperationalCurvature.lean`).
+8. Task 8: the triangle with clocks moving along any lattice direction
+   (`torus_family_triangle_dir`, `RecordLayer/TriangleVelocityFamily.lean`).
+9. Tasks 8, 9: a clock at any momentum, in any direction, reads the interval of its displacement
+   (`clock_reading_interval`, `RecordLayer/ClockReadingAnySpeed.lean`).
+10. Tasks 6, 9: both groups read the messengers' speed as the same
+   (`torus_two_groups_read_limiting_speed`, `RecordLayer/TwoGroupsLimitingSpeed.lean`).
+11. Task 8: and across the motion (`torus_two_groups_read_transverse_pair`,
+   `RecordLayer/TwoGroupsLimitingSpeed.lean`).
+12. Task 10: boosts along one line compose (`boostD_boostD`,
+   `RecordLayer/BoostComposition.lean`).
+13. Task 10: three groups on two lines are consistent (`three_groups_transverse`,
+   `RecordLayer/ThreeGroupsFamily.lean`).
+14. Tasks 11, 12: the lattice's axes show in the clocks' rates at a finite momentum
+   (`axis_face_same_rate_different_speed`, `RecordLayer/LatticeDirectionDetect.lean`).
+15. Tasks 12, 13: the lattice's corrections against the records' resolution
+   (`dirac_lattice_corrections`, `RecordLayer/DiracLatticeCorrections.lean`).
+16. Task 14: a Lorentzian separation that vanishes on the boundary has the round cone
+   (`lorentzian_null_boundary_round`, `RecordLayer/GeneralConeRigidity.lean`).
+
+## What is not in the theorem
+
+* **Messengers of several species** in one arena (task 2), and **collective modes** of
+  several carriers (task 5).
+* **Whether the common interaction structure makes the speeds equal** (task 4): conjunct 2
+  says the rate is the hop's; two species with different hops have different cones
+  (conjunct 7), so a shared cone is an assumption on the hops, not a consequence.
+* **The rotation that two non-collinear boosts leave** (task 10).
+* **The electromagnetic sector** (task 15): nothing.
+* The conjuncts are on several arenas.
+
+References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #448, #447;
+`specs/operational-spacetime-architecture.md` (§10);
+`specs/unified-record-spacetime-plan.md` (UA-25, UD-508, UD-509, UD-510);
+`RecordLayer/OperationalSpacetimeFromSigma.lean` (`operationalSpacetime_from_sigma`).
+-/
+
+@[expose] public section
+
+noncomputable section
+
+namespace CSD.RecordLayer
+
+/-- ★★★ A common causal cone: what is shared by clocks, messengers and directions, and what is
+not. Each conjunct is the statement of the theorem named in the header,
+taken as it stands. -/
+theorem universal_operational_causal_cone :
+    (type_of% @torus_family_round_cone)
+    ∧ (type_of% @norm_weighted_torus_propagator_le)
+    ∧ (type_of% @two_clocks_one_displacement)
+    ∧ (type_of% @clock_rate_sub_lorentz_le)
+    ∧ (type_of% @clock_rate_tendsto_lorentz)
+    ∧ (type_of% @phase_and_flowTime_readings_differ)
+    ∧ (type_of% @cone_species_not_similar)
+    ∧ (type_of% @torus_family_triangle_dir)
+    ∧ (type_of% @clock_reading_interval)
+    ∧ (type_of% @torus_two_groups_read_limiting_speed)
+    ∧ (type_of% @torus_two_groups_read_transverse_pair)
+    ∧ (type_of% @boostD_boostD)
+    ∧ (type_of% @three_groups_transverse)
+    ∧ (type_of% @axis_face_same_rate_different_speed)
+    ∧ (type_of% @dirac_lattice_corrections)
+    ∧ (type_of% @lorentzian_null_boundary_round) :=
+  ⟨@torus_family_round_cone,
+    @norm_weighted_torus_propagator_le,
+    @two_clocks_one_displacement,
+    @clock_rate_sub_lorentz_le,
+    @clock_rate_tendsto_lorentz,
+    @phase_and_flowTime_readings_differ,
+    @cone_species_not_similar,
+    @torus_family_triangle_dir,
+    @clock_reading_interval,
+    @torus_two_groups_read_limiting_speed,
+    @torus_two_groups_read_transverse_pair,
+    @boostD_boostD,
+    @three_groups_transverse,
+    @axis_face_same_rate_different_speed,
+    @dirac_lattice_corrections,
+    @lorentzian_null_boundary_round⟩
+
+end CSD.RecordLayer
+
+end

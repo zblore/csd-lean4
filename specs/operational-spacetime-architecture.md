@@ -780,6 +780,14 @@ which matter changes the rates of its neighbours under one fixed law (tasks 6 to
 corpus has no such coupling; adding one is a new physical assumption and is the author's
 decision.
 
+### The three assemblies (UD-508 to UD-510, 2026-12-29)
+
+`internal_spacetime_reconstruction`, `interacting_operationalSpacetime_from_sigma` and
+`universal_operational_causal_cone` each state the theorems named above as one conjunction.
+They prove nothing new and do not meet the three acceptance criteria by themselves: the
+"Left" entries of the tables stand, and BACKLOG #448 block (6) lists them as (a) to (i).
+The places of a group are the fabric's (the author, 2026-12-29).
+
 ### SP1: what the survey adds
 
 `abs_freeShift_localChange_sub_le` (UD-485) already carries a pointer's reading through a

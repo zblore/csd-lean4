@@ -40996,4 +40996,16 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.latticeDiracHam_torusOf
 
+/-- info: 'CSD.RecordLayer.internal_spacetime_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.internal_spacetime_reconstruction
+
+/-- info: 'CSD.RecordLayer.interacting_operationalSpacetime_from_sigma' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.interacting_operationalSpacetime_from_sigma
+
+/-- info: 'CSD.RecordLayer.universal_operational_causal_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.universal_operational_causal_cone
+
 end CSD.Tests.AxiomAudit
