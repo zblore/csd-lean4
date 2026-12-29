@@ -13,6 +13,7 @@ public import CsdLean4.RecordLayer.TorusRecordControlledTimer
 public import CsdLean4.RecordLayer.PerturbedClockErrorGrows
 public import CsdLean4.RecordLayer.TorusOneArenaLimit
 public import CsdLean4.RecordLayer.WeightedTransfer
+public import CsdLean4.RecordLayer.SameRecordsMetricAndSpeed
 
 /-!
 # One interacting arena: the metric, the limiting speed and the records under one energy
@@ -45,11 +46,16 @@ proved here. The list says which task of the programme each one answers.
 8. Task 12: for this carrier the commutator with a far observable is bounded at the records' own
    speed (SP0.6 for the same energy) (`norm_commutator_torus_axis_le`,
    `RecordLayer/WeightedTransfer.lean`).
+9. Task 5: one set of twenty tick counts gives both groups' reading of the limiting speed, the
+   four charts, and the interval on which the two groups agree
+   (`torus_family_same_records_interval_and_speed`,
+   `RecordLayer/SameRecordsMetricAndSpeed.lean`).
 
 ## What is not in the theorem
 
 * **No clock is read by both halves** of conjunct 1 (task 5): the triangles' clocks and the
-  clocks on the messenger's path are different clocks of the one flow.
+  clocks on the messenger's path are different clocks of the one flow. Conjunct 9 has the
+  same records serving the interval and the speed, in twenty flows, not in one arena.
 * **Conjunct 1 is from prepared starts on the fibre**, a null set; conjunct 2 has starts of
   non-zero volume for the speed half only (task 8).
 * **Conjuncts 4 and 5 are on their own arenas**: the joined energy of conjunct 1 has no term
@@ -80,7 +86,8 @@ theorem interacting_operationalSpacetime_from_sigma :
     ∧ (type_of% @torus_meeting_record_stops_timer)
     ∧ (type_of% @tickClock_six_pointers_error_grows)
     ∧ (type_of% @torus_one_arena_rates_tendsto)
-    ∧ (type_of% @norm_commutator_torus_axis_le) :=
+    ∧ (type_of% @norm_commutator_torus_axis_le)
+    ∧ (type_of% @torus_family_same_records_interval_and_speed) :=
   ⟨@torus_metric_and_speed_one_arena,
     @torus_record_and_two_groups_open_starts,
     @hexaMuL_placedStartSet_pos,
@@ -88,7 +95,8 @@ theorem interacting_operationalSpacetime_from_sigma :
     @torus_meeting_record_stops_timer,
     @tickClock_six_pointers_error_grows,
     @torus_one_arena_rates_tendsto,
-    @norm_commutator_torus_axis_le⟩
+    @norm_commutator_torus_axis_le,
+    @torus_family_same_records_interval_and_speed⟩
 
 end CSD.RecordLayer
 
