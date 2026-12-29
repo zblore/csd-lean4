@@ -609,6 +609,12 @@ torus's; and two systems that contain one region's model are compared through it
 (`norm_compress_two_systems_weighted_le`). What is left for one carrier is the disclinated
 lattice's side of that theorem's hypotheses: its far pieces and their supports.
 
+**Locality of the curved carrier (UD-517).** `hopsG_coneDiracMat`
+(`RecordLayer/ConeDiracHops.lean`): a nonzero entry of the family's carrier on the
+disclinated lattice joins one plane site or two neighbours, the seams included. So the
+propagation bounds (#439, UD-499) hold there, which is task 15 of SP1 for the carrier, and
+the support of what a cut removes can be located.
+
 ## 9. Locality: the notions, and where the corpus stands (2026-12-27)
 
 The author's programme "Completion of emergent spacetime and resolution of locality"

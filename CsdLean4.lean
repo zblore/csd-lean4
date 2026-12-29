@@ -905,6 +905,7 @@ public import CsdLean4.RecordLayer.TorusBoxTransfer
 public import CsdLean4.RecordLayer.WeightedRegionTransfer
 public import CsdLean4.RecordLayer.WeightedTwoSystems
 public import CsdLean4.RecordLayer.CliffordTurn
+public import CsdLean4.RecordLayer.ConeDiracHops
 public import CsdLean4.RecordLayer.FlatKernelTorus
 public import CsdLean4.RecordLayer.FamilyFittingPoints
 public import CsdLean4.RecordLayer.FamilyEventIdentity

@@ -41084,4 +41084,28 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.norm_compress_two_systems_weighted_le
 
+/-- info: 'CSD.RecordLayer.flatCoord_injective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flatCoord_injective
+
+/-- info: 'CSD.RecordLayer.flatAdj_of_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.flatAdj_of_step
+
+/-- info: 'CSD.RecordLayer.chartKernelMat_hops' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chartKernelMat_hops
+
+/-- info: 'CSD.RecordLayer.coneKernelMat_hops' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneKernelMat_hops
+
+/-- info: 'CSD.RecordLayer.diracKernel_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diracKernel_step
+
+/-- info: 'CSD.RecordLayer.hopsG_coneDiracMat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hopsG_coneDiracMat
+
 end CSD.Tests.AxiomAudit
