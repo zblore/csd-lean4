@@ -788,6 +788,13 @@ They prove nothing new and do not meet the three acceptance criteria by themselv
 "Left" entries of the tables stand, and BACKLOG #448 block (6) lists them as (a) to (i).
 The places of a group are the fabric's (the author, 2026-12-29).
 
+Two of SP4's gaps closed the same day. `boostD_perp_comp_ne_boost`
+(`RecordLayer/PerpendicularBoosts.lean`, UD-511): boosts along perpendicular lines never
+compose to a boost; for the family's pair the rotation was already computed (UD-455,
+`RecordLayer/BoostRotation.lean`). `heisenbergFlow_scaled_species` (`RecordLayer/SpeciesCone.lean`, UD-512): a
+carrier with strengths scaled by `c` is the other at the time `c t`, so a shared cone is an
+assumption on the hops.
+
 ### SP1: what the survey adds
 
 `abs_freeShift_localChange_sub_le` (UD-485) already carries a pointer's reading through a

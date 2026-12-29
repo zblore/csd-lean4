@@ -41008,4 +41008,40 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.universal_operational_causal_cone
 
+/-- info: 'CSD.RecordLayer.latticeDiracHam_real_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticeDiracHam_real_smul
+
+/-- info: 'CSD.RecordLayer.smul_scaled_species' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.smul_scaled_species
+
+/-- info: 'CSD.RecordLayer.exp_scaled_species' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exp_scaled_species
+
+/-- info: 'CSD.RecordLayer.heisenbergFlow_scaled_species' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.heisenbergFlow_scaled_species
+
+/-- info: 'CSD.RecordLayer.boostD_time_axis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boostD_time_axis
+
+/-- info: 'CSD.RecordLayer.boostD_boostD_time_axis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boostD_boostD_time_axis
+
+/-- info: 'CSD.RecordLayer.boostD_boostD_perp_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boostD_boostD_perp_fst
+
+/-- info: 'CSD.RecordLayer.boostGamma_eq_one_iff_of_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boostGamma_eq_one_iff_of_mul
+
+/-- info: 'CSD.RecordLayer.boostD_perp_comp_ne_boost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boostD_perp_comp_ne_boost
+
 end CSD.Tests.AxiomAudit

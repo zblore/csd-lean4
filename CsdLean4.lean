@@ -908,6 +908,8 @@ public import CsdLean4.RecordLayer.FlatKernelTorus
 public import CsdLean4.RecordLayer.InternalSpacetimeReconstruction
 public import CsdLean4.RecordLayer.InteractingOperationalSpacetime
 public import CsdLean4.RecordLayer.UniversalCausalCone
+public import CsdLean4.RecordLayer.PerpendicularBoosts
+public import CsdLean4.RecordLayer.SpeciesCone
 public import CsdLean4.RecordLayer.ReadyLawFromMixing
 public import CsdLean4.RecordLayer.OperationalInfluence
 public import CsdLean4.RecordLayer.DistinguishableArrival
