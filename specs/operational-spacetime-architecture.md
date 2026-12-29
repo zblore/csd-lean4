@@ -590,6 +590,13 @@ torus's (`norm_weighted_cut_exp_le`). So no estimate on the disclinated lattice 
 needed. What remains is construction: that lattice in three dimensions, a box inside one
 of its charts, and the entry-by-entry agreement of its energy with the torus's there.
 
+**The lattice (UD-506).** `RecordLayer/CliffordTurn.lean`: for any Clifford family the turn
+`W = (1 + α₀α₁)/√2` carries `α₀ ↦ −α₁`, `α₁ ↦ α₀` and fixes `α₂`, `β`; the carrier's kernel is
+covariant; `coneDiracMat` is the family's carrier on the disclinated lattice times a ring,
+Hermitian and flat in every chart with the spinor turned on the second quadrant. Steps 1
+to 3 of SP1 (the carrier, its turn across the seam, Hermiticity and chart compatibility)
+are done. Next: a box inside a chart, and the agreement with the torus's energy on it.
+
 ## 9. Locality: the notions, and where the corpus stands (2026-12-27)
 
 The author's programme "Completion of emergent spacetime and resolution of locality"

@@ -40872,4 +40872,84 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.norm_weighted_cut_exp_le
 
+/-- info: 'CSD.RecordLayer.turn_core_fst' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.turn_core_fst
+
+/-- info: 'CSD.RecordLayer.turn_core_snd' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.turn_core_snd
+
+/-- info: 'CSD.RecordLayer.turn_core_one' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.turn_core_one
+
+/-- info: 'CSD.RecordLayer.turn_core_comm' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.turn_core_comm
+
+/-- info: 'CSD.RecordLayer.cliffordTurn_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cliffordTurn_conjTranspose
+
+/-- info: 'CSD.RecordLayer.cliffordTurn_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cliffordTurn_conj
+
+/-- info: 'CSD.RecordLayer.clifford_anticomm_10' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.clifford_anticomm_10
+
+/-- info: 'CSD.RecordLayer.cliffordTurn_mul_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cliffordTurn_mul_conjTranspose
+
+/-- info: 'CSD.RecordLayer.cliffordTurn_conj_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cliffordTurn_conj_zero
+
+/-- info: 'CSD.RecordLayer.cliffordTurn_conj_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cliffordTurn_conj_one
+
+/-- info: 'CSD.RecordLayer.cliffordTurn_conj_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cliffordTurn_conj_two
+
+/-- info: 'CSD.RecordLayer.cliffordTurn_conj_β' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cliffordTurn_conj_β
+
+/-- info: 'CSD.RecordLayer.diracPlaneStep_covariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diracPlaneStep_covariant
+
+/-- info: 'CSD.RecordLayer.diracPlaneStep_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diracPlaneStep_adjoint
+
+/-- info: 'CSD.RecordLayer.diracAxisPart_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diracAxisPart_conj
+
+/-- info: 'CSD.RecordLayer.diracKernel_covariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diracKernel_covariant
+
+/-- info: 'CSD.RecordLayer.diracAxisPart_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diracAxisPart_adjoint
+
+/-- info: 'CSD.RecordLayer.diracKernel_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diracKernel_adjoint
+
+/-- info: 'CSD.RecordLayer.coneDiracMat_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneDiracMat_isHermitian
+
+/-- info: 'CSD.RecordLayer.coneDiracMat_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneDiracMat_chart
+
 end CSD.Tests.AxiomAudit
