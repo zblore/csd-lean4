@@ -615,6 +615,15 @@ disclinated lattice joins one plane site or two neighbours, the seams included. 
 propagation bounds (#439, UD-499) hold there, which is task 15 of SP1 for the carrier, and
 the support of what a cut removes can be located.
 
+**One carrier compared (UD-518, UD-519).** `chart_box_transfer`
+(`RecordLayer/ChartBoxTransfer.lean`): the family's carrier on the disclinated lattice,
+observed in a box that lies in one chart across a seam, evolves every observable of the
+box as the family's carrier on the torus does, up to
+`8‖D‖(‖H_cone‖ + ‖H_torus‖) e^{−λ(ρ−1−r_X) + 2|J| sinh(λ) t} t`; the spinor's turn is in the
+embedding. This closes the comparison for one carrier. It gives no clock reading on the
+disclinated lattice: a reading is a tick count of a pointer gated on two carriers and a
+device, and the comparison for that composite energy, on arena points, is the next step.
+
 ## 9. Locality: the notions, and where the corpus stands (2026-12-27)
 
 The author's programme "Completion of emergent spacetime and resolution of locality"

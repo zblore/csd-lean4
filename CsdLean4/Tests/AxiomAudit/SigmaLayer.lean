@@ -41108,4 +41108,132 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.hopsG_coneDiracMat
 
+/-- info: 'CSD.RecordLayer.twEmbed_conj_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twEmbed_conj_apply
+
+/-- info: 'CSD.RecordLayer.twEmbed_isometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twEmbed_isometry
+
+/-- info: 'CSD.RecordLayer.expW_mul_twEmbed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.expW_mul_twEmbed
+
+/-- info: 'CSD.RecordLayer.twEmbed_mul_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.twEmbed_mul_conjTranspose
+
+/-- info: 'CSD.RecordLayer.cutP_mul_cutP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cutP_mul_cutP
+
+/-- info: 'CSD.RecordLayer.cutP_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cutP_congr
+
+/-- info: 'CSD.RecordLayer.two_cut_pieces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.two_cut_pieces
+
+/-- info: 'CSD.RecordLayer.ringDist0_intCast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringDist0_intCast
+
+/-- info: 'CSD.RecordLayer.exists_int_ringDist0' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exists_int_ringDist0
+
+/-- info: 'CSD.RecordLayer.chartTwist_unitary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chartTwist_unitary
+
+/-- info: 'CSD.RecordLayer.cone_block' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_block
+
+/-- info: 'CSD.RecordLayer.torus_block' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_block
+
+/-- info: 'CSD.RecordLayer.chart_point_exists' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chart_point_exists
+
+/-- info: 'CSD.RecordLayer.coneAdj_chart_of_high' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneAdj_chart_of_high
+
+/-- info: 'CSD.RecordLayer.boxConeSite_injective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boxConeSite_injective
+
+/-- info: 'CSD.RecordLayer.cone_proj_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cone_proj_eq
+
+/-- info: 'CSD.RecordLayer.coneFarY_of_adj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneFarY_of_adj
+
+/-- info: 'CSD.RecordLayer.coneFarX_of_adj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneFarX_of_adj
+
+/-- info: 'CSD.RecordLayer.boxWeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boxWeight_zero
+
+/-- info: 'CSD.RecordLayer.boxWeight_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boxWeight_one
+
+/-- info: 'CSD.RecordLayer.coneWeightY_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneWeightY_chart
+
+/-- info: 'CSD.RecordLayer.coneWeightX_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneWeightX_chart
+
+/-- info: 'CSD.RecordLayer.coneWeightY_le_of_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneWeightY_le_of_far
+
+/-- info: 'CSD.RecordLayer.coneWeightX_le_of_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneWeightX_le_of_far
+
+/-- info: 'CSD.RecordLayer.boxTorusSite_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boxTorusSite_injective
+
+/-- info: 'CSD.RecordLayer.torus_proj_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_proj_eq
+
+/-- info: 'CSD.RecordLayer.siteSuppG_cut_sub_cut' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteSuppG_cut_sub_cut
+
+/-- info: 'CSD.RecordLayer.norm_sub_cut_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_sub_cut_le
+
+/-- info: 'CSD.RecordLayer.norm_cut_conj_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_cut_conj_le
+
+/-- info: 'CSD.RecordLayer.boxSite_nonempty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boxSite_nonempty
+
+/-- info: 'CSD.RecordLayer.box_weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.box_weighted_bound
+
+/-- info: 'CSD.RecordLayer.chart_box_transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chart_box_transfer
+
 end CSD.Tests.AxiomAudit
