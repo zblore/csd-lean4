@@ -41044,4 +41044,12 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.boostD_perp_comp_ne_boost
 
+/-- info: 'CSD.RecordLayer.fitsFive_zero_of_readingsNear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fitsFive_zero_of_readingsNear
+
+/-- info: 'CSD.RecordLayer.torus_family_fitting_points' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_fitting_points
+
 end CSD.Tests.AxiomAudit
