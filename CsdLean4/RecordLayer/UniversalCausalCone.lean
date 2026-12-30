@@ -16,6 +16,8 @@ public import CsdLean4.RecordLayer.ThreeGroupsFamily
 public import CsdLean4.RecordLayer.LatticeDirectionDetect
 public import CsdLean4.RecordLayer.DiracLatticeCorrections
 public import CsdLean4.RecordLayer.GeneralConeRigidity
+public import CsdLean4.RecordLayer.TwoSpeciesOneArena
+public import CsdLean4.RecordLayer.PerpendicularBoosts
 
 /-!
 # A common causal cone: what is shared by clocks, messengers and directions, and what is not
@@ -62,20 +64,30 @@ proved here. The list says which task of the programme each one answers.
 16. Task 14: a Lorentzian separation that vanishes on the boundary has the round cone
    (`lorentzian_null_boundary_round`, `RecordLayer/GeneralConeRigidity.lean`).
 
+17. Tasks 2, 3, 4: messengers of three species in one arena, each with a detector pointer:
+   two of one hop and different rest energies are not recorded before one cone's time, and
+   one with the hop multiplied by `c` is recorded `c` times sooner, before that time
+   (`torus_three_species_one_arena`, `RecordLayer/TwoSpeciesOneArena.lean`).
+18. Task 4: the species with hop and rest energy multiplied by `c` has, at `t`, the evolved
+   observables of the other at `c t` (`heisenbergFlow_scaled_species`,
+   `RecordLayer/SpeciesCone.lean`).
+19. Task 10: two perpendicular boosts do not compose to a boost
+   (`boostD_perp_comp_ne_boost`, `RecordLayer/PerpendicularBoosts.lean`).
+
 ## What is not in the theorem
 
-* **Messengers of several species** in one arena (task 2), and **collective modes** of
-  several carriers (task 5).
-* **Whether the common interaction structure makes the speeds equal** (task 4): conjunct 2
-  says the rate is the hop's; two species with different hops have different cones
-  (conjunct 7), so a shared cone is an assumption on the hops, not a consequence.
-* **The rotation that two non-collinear boosts leave** (task 10).
+* **Collective modes** of several carriers (task 5): the three messengers of conjunct 17
+  have no term between them.
+* **A common cone is an assumption on the hops** (task 4), not a consequence of the common
+  lattice: conjunct 2 says the rate is the hop's, and conjuncts 17 and 18 show a species with
+  another hop recorded outside the first cone. For the species of hop `2` and another rest
+  energy, conjunct 17 is the cone's upper bound only; no packet of it is shown to arrive.
 * **The electromagnetic sector** (task 15): nothing.
 * The conjuncts are on several arenas.
 
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #448, #447;
 `specs/operational-spacetime-architecture.md` (§10);
-`specs/unified-record-spacetime-plan.md` (UA-25, UD-508, UD-509, UD-510);
+`specs/unified-record-spacetime-plan.md` (UA-25, UD-508 to UD-512, UD-536);
 `RecordLayer/OperationalSpacetimeFromSigma.lean` (`operationalSpacetime_from_sigma`).
 -/
 
@@ -104,7 +116,10 @@ theorem universal_operational_causal_cone :
     ∧ (type_of% @three_groups_transverse)
     ∧ (type_of% @axis_face_same_rate_different_speed)
     ∧ (type_of% @dirac_lattice_corrections)
-    ∧ (type_of% @lorentzian_null_boundary_round) :=
+    ∧ (type_of% @lorentzian_null_boundary_round)
+    ∧ (type_of% @torus_three_species_one_arena)
+    ∧ (type_of% @heisenbergFlow_scaled_species)
+    ∧ (type_of% @boostD_perp_comp_ne_boost) :=
   ⟨@torus_family_round_cone,
     @norm_weighted_torus_propagator_le,
     @two_clocks_one_displacement,
@@ -120,7 +135,10 @@ theorem universal_operational_causal_cone :
     @three_groups_transverse,
     @axis_face_same_rate_different_speed,
     @dirac_lattice_corrections,
-    @lorentzian_null_boundary_round⟩
+    @lorentzian_null_boundary_round,
+    @torus_three_species_one_arena,
+    @heisenbergFlow_scaled_species,
+    @boostD_perp_comp_ne_boost⟩
 
 end CSD.RecordLayer
 

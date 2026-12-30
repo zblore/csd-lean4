@@ -881,6 +881,17 @@ resting clock is a fact of the run with all forty-seven pointers
 done: that last arena off the fibre, where the detector pointer's conserved angle moves; the
 meeting of two clocks with its control; more than one shared clock.
 
+**SP4's owed item (g) (UD-536, 2026-12-30).** The pieces were in the corpus, each on its own
+arena: the rate is the hop's for every rest energy (`norm_weighted_torus_propagator_le`), and
+the species with hop and rest energy multiplied by `c` runs `c` times faster
+(`exp_scaled_species`). `torus_three_species_one_arena`
+(`RecordLayer/TwoSpeciesOneArena.lean`) puts three messengers with three detector pointers in
+one flow, from starts of non-zero volume, by `tower_det_count_open`: the family's messenger
+and one of any other rest energy are not recorded at the detector before one time, and the
+messenger with the hop `2c`, `c ≥ 2`, is recorded before it. A common cone for all species is
+the assumption that their hops are equal. Not done: a term between the carriers (collective
+modes).
+
 ### SP1: what the survey adds
 
 `abs_freeShift_localChange_sub_le` (UD-485) already carries a pointer's reading through a

@@ -41516,4 +41516,28 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_shared_clock_stopped_reading
 
+/-- info: 'CSD.RecordLayer.famCone_arenaObs_le_any' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.famCone_arenaObs_le_any
+
+/-- info: 'CSD.RecordLayer.anyDet_shift_confined' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.anyDet_shift_confined
+
+/-- info: 'CSD.RecordLayer.sp_shift_A' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sp_shift_A
+
+/-- info: 'CSD.RecordLayer.sp_shift_B' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sp_shift_B
+
+/-- info: 'CSD.RecordLayer.sp_shift_C' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sp_shift_C
+
+/-- info: 'CSD.RecordLayer.torus_three_species_one_arena' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_three_species_one_arena
+
 end CSD.Tests.AxiomAudit
