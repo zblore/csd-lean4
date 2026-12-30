@@ -932,6 +932,7 @@ public import CsdLean4.RecordLayer.SharedClockOpenStarts
 public import CsdLean4.RecordLayer.TowerStoppedReading
 public import CsdLean4.RecordLayer.SharedClockStoppedReading
 public import CsdLean4.RecordLayer.TwoSpeciesOneArena
+public import CsdLean4.RecordLayer.BellApparatusInArena
 public import CsdLean4.RecordLayer.InternalSpacetimeReconstruction
 public import CsdLean4.RecordLayer.InteractingOperationalSpacetime
 public import CsdLean4.RecordLayer.UniversalCausalCone

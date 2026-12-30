@@ -41540,4 +41540,28 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_three_species_one_arena
 
+/-- info: 'CSD.RecordLayer.heisenbergFlow_setting' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.heisenbergFlow_setting
+
+/-- info: 'CSD.RecordLayer.heisenbergFlow_setting_single' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.heisenbergFlow_setting_single
+
+/-- info: 'CSD.RecordLayer.heisenbergFlow_setting_register' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.heisenbergFlow_setting_register
+
+/-- info: 'CSD.RecordLayer.heisenbergFlow_two_wings_settings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.heisenbergFlow_two_wings_settings
+
+/-- info: 'CSD.RecordLayer.abs_freeShift_two_settings_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_freeShift_two_settings_sub_le
+
+/-- info: 'CSD.RecordLayer.bell_experiment_in_one_model' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bell_experiment_in_one_model
+
 end CSD.Tests.AxiomAudit

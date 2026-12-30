@@ -57,9 +57,12 @@ causal**, with the qualification of **C** for regions of one lattice:
 
 ## What is not in the theorem (the open obligations of SP0)
 
-* **SP0.3 proper.** The two apparatuses and their setting mechanisms are not placed in the
-  spacetime arena, and no single flow on `Σ` carries the settings in its state. Clause 3 is
-  about rays supplied as the vectors of `LF6.localDeisolation_pointer_volume_local`.
+* **SP0.3 proper** is `bell_experiment_in_one_model`
+  (`RecordLayer/BellApparatusInArena.lean`): one energy with the settings in the state, two
+  wings each with its register, and two regions of a carrier that hops along a graph. Clause
+  3 here stays about rays supplied as the vectors of
+  `LF6.localDeisolation_pointer_volume_local`; the chain is not re-derived there as the
+  time-`1` map of a block-diagonal energy.
 * **Relativistic microcausality and locality in the reconstructed metric** (L11, L12) are
   undecided: clause 7's cone is the bound's, not the records' (UO-32).
 * **An attainable limiting speed and independent setting choices** are not clauses here;

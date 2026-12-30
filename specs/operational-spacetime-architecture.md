@@ -757,6 +757,21 @@ operationally causal (L10 holds). Three things keep this from being the answer f
    Owed: the same for the basins' weights after a sequence, and for two regions of one
    lattice, where a coupling exists and only the propagation bound holds (SP0.6).
 
+**SP0.3 after UD-537** (`RecordLayer/BellApparatusInArena.lean`,
+`bell_experiment_in_one_model`). The two-wing strand (BACKLOG #131) already had the Bell
+experiment on one dynamical model: the chain a product of wing maps, the records as events
+of `Σ` with CHSH `−2√2`, the marginals independent of the other setting, the record's
+persistence, the modes spacelike in the interaction's graph. Missing were the settings as
+part of the state and a distance between the wings. A setting is a register and the energy
+is block diagonal in it: one fixed energy, whose flow is block by block the flow of that
+setting's interaction and leaves the register alone (`heisenbergFlow_setting`,
+`heisenbergFlow_setting_register`). With two wings and two registers, wing A's observables
+do not see wing B's interactions or register (`heisenbergFlow_two_wings_settings`): L3 and
+L10 with the settings inside the dynamics. For two regions of one carrier the same is a
+bound (`abs_freeShift_two_settings_sub_le`): L5 for an apparatus with a setting. Not
+closed: L11 and L12 (the bound's cone, the graph's distance, no limit); the singlet chain
+as the time-`1` map of such an energy; a Bell record formed on the lattice.
+
 ## 10. The programme of BACKLOG #448 against what the corpus already has (2026-12-29)
 
 Made at the author's prompt ("a lot of this is already proved"). **Basis: the modules' own
