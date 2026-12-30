@@ -936,6 +936,7 @@ public import CsdLean4.RecordLayer.BellApparatusInArena
 public import CsdLean4.RecordLayer.PlaceReadsLocalLaw
 public import CsdLean4.RecordLayer.FabricProfileRecords
 public import CsdLean4.RecordLayer.FabricProfileGeometry
+public import CsdLean4.RecordLayer.EmergentPhysicalSpacetime
 public import CsdLean4.RecordLayer.InternalSpacetimeReconstruction
 public import CsdLean4.RecordLayer.InteractingOperationalSpacetime
 public import CsdLean4.RecordLayer.UniversalCausalCone

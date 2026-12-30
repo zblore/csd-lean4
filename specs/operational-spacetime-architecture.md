@@ -934,6 +934,280 @@ modes).
 local change of the energy, with the factor of UD-489. The weighted form of that one lemma
 is what task 4 needs for pointers; the composite's weighted propagator is the open estimate.
 
+## 11. SP6: the integrated theorem and its audit (2026-12-30)
+
+[`RecordLayer/EmergentPhysicalSpacetime.lean`](../CsdLean4/RecordLayer/EmergentPhysicalSpacetime.lean),
+`emergent_physical_spacetime_from_sigma` (UD-541): the conjunction of eight theorems, each
+taken as it stands. Nothing new is proved in it. It is not a statement about one model, nor
+about one family (§11.10). The entries below were corrected after the independent review
+(§11.9).
+
+The programme asks, for each principal result, for seven things. They are given below in a
+fixed order: **statement**, **reading**, **assumptions consumed**, **supplied target**,
+**witness**, **strongest counterexample**, **obligation**. "Supplied target" answers: is the
+quantity the result reads already put in by a definition or a hypothesis? The assumptions
+listed are the principal ones named in the modules' headers and in the register; they are
+not a mechanical trace of every definition used.
+
+### 11.1 `operationalSpacetime_from_sigma` (before the programme; headings 1, 2, 4, 7)
+
+* **Statement.** For every `k ≥ 1`, `Q ≥ 10⁴⁰ k⁸`, `L = 65536 Q k`: nineteen clauses on the
+  torus `(ZMod L)³` with the lattice Dirac carrier of hop `2`. Tick counts of gated pointers
+  exist at the reading times and are within `12 Q` to `16 Q` of the proper times of the sides
+  of a triangle of events; those starts have non-zero measure; the form fixed by six
+  triangles' readings is within `47/(100 k)` of the Minkowski form in every entry and has
+  signature `(1, 3)` for `k ≥ 2`; a detector at `24576 Q k` sites has counted `0` at
+  `t₀ = (6144 Q k − Q)(1 − 1/(1000 k))` for every vector inside the source box (at its
+  prepared start), and has a record by `t₁` for the cut messenger.
+* **Reading.** Clocks and detectors that are part of one flow form records whose values obey
+  the Minkowski relations within stated errors, given the supplied synchronisation, and a
+  confined preparation is not recorded at a time about `7 Q` before the cone's time.
+* **Assumptions consumed.** UA-1, UA-2 (arena and measure), UA-7 (the flow parameter), UA-8
+  (the lattice Dirac law), UA-12, UA-16, UA-17 (clocks on the carrier), UA-25 (places).
+* **Supplied target.** Yes, in several places. The events' coordinates are hypotheses, and
+  the proper times the readings are compared with are computed from them. The form `gram6`
+  is built from the readings with the supplied leg duration `2560 Q k` and the supplied
+  speed `3/5`, in the basis of the flow time and the lattice axes, and its signature
+  follows from its nearness to the Minkowski form. `restReading` and `movReading` have the
+  factor `4` (the hop's speed) in their definitions, and `movReading` subtracts the offsets
+  of the Lorentz synchronisation at `3/5`: without them the same counts give `2.5`, not
+  `4`. The clauses "the boost carries one group's times and places to the other's" are
+  identities between real expressions; no record is in them. Behind all of it: the lattice
+  Dirac law (UA-8), whose dispersion is the relativistic one, is supplied.
+* **Witness.** The family itself, every `(Q, k)` in the stated range; starts of non-zero
+  `μ_FS ⊗ vol` measure.
+* **Strongest counterexample.** `axis_face_same_rate_different_speed` and
+  `dirac_lattice_corrections`: off the long-wave window the lattice's directions differ, so
+  the cone is round only within the family's errors. `tickClock_six_pointers_error_grows`:
+  the reading error grows with the pointers' perturbation. The interval between `t₀` and
+  the cone's time `6144 Q k` is not covered. No relation of causal order between records is
+  a clause.
+* **Obligation.** UO-32: the records' cone as the bound's cone in a limit. A form in
+  internally reconstructed coordinates. A synchronisation obtained from records. The errors
+  are per `(Q, k)`, `Q ≥ 10⁴⁰ k⁸`; the sets of starts shrink with `k`.
+
+### 11.2 `bell_experiment_in_one_model` with `csd_locality_classification` (SP0; heading 3)
+
+* **Statement.** Thirteen clauses. No response-local measurable model on any probability
+  space has the singlet's table at the CHSH settings. The model read after the local chain
+  has the singlet's table for every context, does not signal, and is not parameter
+  independent for the single state. No list of unitaries on one factor changes any
+  expectation on the other, for every state (unitaries of the form `1 ⊗ V` and observables
+  `A ⊗ 1` only). On a lattice, outside the cone
+  `d ≥ 2e²‖S‖t`, the commutator is at most `2e^{−d}` times the norms. The energy is block
+  diagonal in a setting register, which is a constant of the motion. CHSH on the record
+  events is `−2√2`.
+* **Reading.** Classification A: the records are Bell-nonlocal and operationally causal. The
+  record at a fixed state depends on the far setting; the volumes and the expectations a
+  unitary on the other factor can change do not. A measurement on the other wing is not
+  among the operations covered.
+* **Assumptions consumed.** UA-1, UA-2, UA-26.
+* **Supplied target.** Yes, for the weights: the basins' arcs are set by the weights of the
+  joint ray, which depends on both settings, so `−2√2` is the quantum value carried by the
+  volumes; the basin rule is used, not derived. No-signalling for unitaries is the tensor
+  product, supplied. What is not supplied is the classification (which notions hold and
+  fail).
+* **Witness.** `localChainModel` on `KTorus` with Haar measure; `cdfSingletModel`. The
+  clauses are on four models (a register energy, a carrier on a graph, the
+  sixteen-dimensional two-wing arena, the torus): the theorem's name says "one model" and
+  that is not met.
+* **Strongest counterexample.** `cdfSingletModel_signals_of_dirac`: with the fibre point
+  known the same rule signals. No-signalling rests on the Haar law of the fibre point.
+  `cdfReadout_ne_cdfReadoutSwap`: the two orders of forming the record give different single
+  outcomes at some states.
+* **Obligation.** L11 and L12 (a limit; undecided). A theorem that no admissible operation
+  prepares or learns the fibre point. The singlet chain as the time-`1` map of a
+  block-diagonal energy; a Bell record formed on the lattice.
+
+### 11.3 `nonzero_holonomy_from_records` and `flat_control_from_records` (SP1; heading 8)
+
+* **Statement.** `k ≥ 5`, `Q ≥ 10⁴⁰ k⁸`. On the lattice with a disclination of three
+  quadrants times a ring, there are twenty-four open sets of starts around the prepared
+  ones such that the runs' facts are recorded, and every three linear maps fitting the
+  positions read in the earlier charts to those read in the later charts within `η ≤ Q k`
+  have a composite more than `1/2` from the identity. With four quadrants and four maps:
+  within `1/2` of it.
+* **Reading.** Each run, inside one chart, reads one distance of `8192 Q k` within `22 Q`.
+  The positions fitted are the supplied chart coordinates corrected by those readings.
+* **Assumptions consumed.** UA-1, UA-2, UA-8, UA-18, UA-20, UA-22, UA-25, and the
+  disclinated lattice with its atlas.
+* **Supplied target.** Yes, decisively. `coordReading` is the supplied chart coordinate plus
+  `8192 Q k` less the reading; the earlier chart's coordinate is the quarter turn of the
+  later's by definition (`holoEventIn`), and `flatCoord_overlap` is `rfl`. The turn is the
+  atlas's; the records confirm one distance in each run.
+* **Witness.** The three-quadrant lattice, each `(Q, k)`; the four-quadrant lattice.
+* **Strongest counterexample.** `cone_three_holonomy_far` needs only three maps near the
+  quarter turn, so three of the flat lattice's four transitions also compose to a map more
+  than `1/2` from the identity: the two theorems differ in how many transitions close the
+  loop, which is the lattice's construction. No run crosses a chart boundary or goes round
+  the apex. The fit is through two events for a map of the plane, so it cannot fail.
+  `rate_chain_closed`: a field of rates has no holonomy, so this is not §11.7's geometry.
+* **Obligation.** A holonomy read by carrying a carrier, a frame or a clock round the
+  defect. More events than the fit needs. A curvature that comes from the dynamics. Moving
+  clocks on the defect lattice; a density of defects; the twenty-four arenas joined.
+
+### 11.4 `internal_spacetime_reconstruction` (SP2; heading 6)
+
+* **Statement.** Twenty clauses: a radar record's chart is the Lorentz boost's; two logs
+  that are related have a fit, which predicts counts within a bound, and its parameters are
+  unique; points fitting the family's twenty readings exist; each reading is of a named
+  event; each of the twenty clocks is read by a pointer that a detector pointer switches
+  off, the stopped counts within `52 Q`.
+* **Reading.** From their own counts, observers of the family recover coordinates that are
+  related by a boost, and the readings are stopped by records, not by the flow parameter.
+* **Assumptions consumed.** UA-1, UA-2, UA-8, UA-11 (the radar idealisations), UA-18,
+  UA-25.
+* **Supplied target.** Yes. The clocks' places in each group's own frame are the fabric's
+  (UA-25, the author's decision), the readings hold the speed `4` and the synchronisation
+  offsets, and the boost's speed `3/5` is supplied. `chart_eq_lorentzBoost` assumes that the
+  two null coordinates are scaled independently, which is the statement that both observers
+  share the null lines.
+* **Witness.** The torus family's two groups of five clocks; the radar arenas. The fitting
+  point is the event itself. Uniqueness of the fit is in the conjunction only in the limit
+  `k → ∞` and for exact radar logs in `1 + 1` dimensions.
+* **Strongest counterexample.** `SpacetimeAtlas.transition_not_unique`: the transition
+  between charts is not fixed by the records alone. `hasTicks_time_scale`: the unit of time
+  is not fixed.
+* **Obligation.** The twenty arenas are not one. The dimension is the lattice's. The stopped
+  count is stated on a short stretch after each arrival.
+
+### 11.5 `interacting_operationalSpacetime_from_sigma` (SP3; headings 1, 7)
+
+* **Statement.** Thirteen clauses on arenas with one energy: the metric and the speed in
+  one arena; the record and both groups' rates from open starts of non-zero volume; a record
+  that stops a clock; forty-seven pointers with one clock read by three of them; one
+  stopped reading with forty-nine pointers.
+* **Reading.** The metric, the limiting speed and the records are facts of the same runs of
+  one energy, for one shared clock.
+* **Assumptions consumed.** As §11.1, with UA-20 (a pointer that reads a pointer).
+* **Supplied target.** The shared clock's displacement of `10592 Q k` sites is supplied.
+* **Witness.** The joined arena, each `(Q, k)`; non-zero volume at each `k`.
+* **Strongest counterexample.** `torus_metric_and_speed_one_arena` is at the one prepared
+  start. "Joined" is a sum of energies with no term between the halves. The stopped reading
+  holds on the fibre only: off it the
+  detector pointer's conserved angle moves, and no open set of starts is proved.
+* **Obligation.** The stopped reading from starts of non-zero volume; the meeting of two
+  clocks joined; more than one shared clock.
+
+### 11.6 `universal_operational_causal_cone` (SP4; headings 4, 5)
+
+* **Statement.** Nineteen clauses: the family's cone is round within its errors; the
+  weighted propagator bound; clock rates within a bound of the Lorentz rate, with the limit;
+  both groups read the limiting speed along and across the motion; boosts compose; three
+  messengers in one flow, where the same hop with any rest energy is not recorded before
+  the one cone's time and the hop multiplied by `c` is recorded `c` times sooner.
+* **Reading.** Clocks, messengers and directions on the one carrier share one cone. Species
+  share it exactly when their hops are equal.
+* **Assumptions consumed.** UA-8, UA-12, UA-17, UA-25.
+* **Supplied target.** Yes: the limiting speed is the hop. A common cone for all species is
+  the assumption that their hops are equal.
+* **Witness.** The family; the three-species arena. The clock-rate clauses are conditional
+  on the count following the level phase; no flow is attached to them in those statements.
+* **Strongest counterexample.** In the theorem: `cone_species_not_similar`,
+  `torus_three_species_one_arena` (a different hop gives a different cone),
+  `phase_and_flowTime_readings_differ`, `boostD_perp_comp_ne_boost`.
+* **Obligation.** Why hops would be equal. Collective modes of several carriers (needs a
+  term between carriers). The electromagnetic dependency list. For the other rest energy
+  only the upper bound is shown: no packet of it is shown to arrive.
+
+### 11.7 `fabric_profile_read_by_records` (SP5; heading 9, not met)
+
+* **Statement.** Eleven clauses. For `1 ≤ c ≤ 12`: one lattice whose matrix is the family's
+  near the origin and `c` times it in a far region; two messengers; from starts of non-zero
+  volume the near detector has counted `0` at `T₀` and `1` at `T₁`, the far detector `0` at
+  `T₀/c` and `1` at `T₁/c`, and `T₁/c < T₀` for `c ≥ 2`.
+* **Reading.** The same experiment at two places of one fabric gives records at times in
+  the ratio of the fabric's local factor.
+* **Assumptions consumed.** UA-27, with UA-1, UA-2, UA-8.
+* **Supplied target.** Yes, wholly. The factor `c` is in the matrix and in the far
+  detector's strength, and comes back as `T/c` in the flow parameter.
+* **Witness.** `fabricH L Q k c`, each `(Q, k)` and `c`.
+* **Strongest counterexample.** No clock is in the arena: the two times are flow times, and
+  a far clock scaled with the fabric would count the same ticks to the arrival as the near
+  one. No record compares the two places. The programme's own criterion: a changed
+  coefficient alone is insufficient. `rate_chain_closed`: the two places differ by a rate, which has no
+  holonomy. `isTickCount_time_scale`: one factor everywhere is a change of unit.
+* **Obligation.** The link from matter to the profile (deferred with the field equations).
+  Relative acceleration, tides, bending. Several species in one profile. A moving source.
+
+### 11.8 The eleven headings
+
+1. Record formation: established on the family (§11.1, §11.5); non-zero volume for some
+   clauses, open sets or single starts for others.
+2. Causal relations between records: an event with its control, a remote record at the
+   cone's rate, a time before which there is no record (§11.1). No relation of causal order
+   between records is proved.
+3. Nonlocality and intervention locality: classified (§11.2); L11, L12 undecided; not one
+   model.
+4. An attainable limiting speed: a bound and an arrival (§11.1, §11.6); the speed is the
+   hop, supplied, and the moving group's reading uses a supplied synchronisation.
+5. A shared cone: for one carrier; for species, only with equal hops (§11.6).
+6. Internal coordinates: fitting points exist, with places and synchronisation supplied
+   (§11.4).
+7. A Lorentzian form from records: within `47/(100 k)`, in the latent basis, with supplied
+   duration and speed (§11.1, §11.5).
+8. Identifiable curvature: the atlas of a constructed defect, with one distance per chart
+   confirmed by records (§11.3). Not a derived curvature, and not a transport round the
+   defect.
+9. Curvature depending on the energy distribution: **not established** (§11.7).
+10. Approximations and limits: errors explicit in `Q` and `k`; limits in `k`; no continuum
+    limit; `Q ≥ 10⁴⁰ k⁸`.
+11. Remaining assumptions: UA-1 to UA-27, the principal ones under each result above.
+
+### 11.9 The independent review
+
+Carried out 2026-12-30 by a separate reviewer with read access only, briefed to find where
+a statement proves less than its header or name says, and given the files, not the audit
+above. Its citations were checked against the source before being used here: the
+definitions `coordReading`, `holoEventIn`, `flatCoord_overlap`, `gram6`, `restReading`,
+`movReading`, the hypotheses of `clock_rate_tendsto_lorentz`, and the bounds on `k` were read
+and are as it reports. It found no hypothesis in the integrated theorem and no vacuous
+conjunct. Its findings, in its order of severity, with what was done:
+
+1. **The holonomy is the atlas's, not the records'.** Accepted; §11.3 and the module's
+   heading 8 reworded.
+2. **The Lorentzian form is in latent coordinates with supplied duration and speed.**
+   Accepted; §11.1 and heading 7 reworded.
+3. **"No operation on one wing changes any expectation on the other" was too strong.**
+   Accepted: unitaries `1 ⊗ V` only, and the same theorem proves the record at a fixed
+   state depends on the far setting.
+4. **The moving group's reading of the limiting speed uses a supplied synchronisation.**
+   Accepted; heading 4 reworded.
+5. **"The fit is unique up to the transition" had no conjunct behind it.** Accepted; the
+   sentence is removed.
+6. **The fabric's profile is "read" only in the flow parameter.** Accepted; §11.7 and
+   heading 9 reworded.
+7. **"The same family of carriers" and the bounds on `k` were wrong.** Accepted; the
+   module's scope section rewritten.
+8. **`bell_experiment_in_one_model` is not one model.** Accepted and recorded in §11.2. The
+   theorem's name is unchanged; its own header already lists the separate models.
+9. **"Nothing confined is recorded before the cone's time" was too strong.** Accepted: one
+   detector, the time `t₀`, about `7 Q` early.
+10. **`clock_rate_tendsto_lorentz` is a conditional limit, not a limit in `k`.** Accepted.
+11. **No causal order on records is proved.** Accepted; stated under heading 2.
+
+What the reviewer says a hostile reader would call put in by hand, beyond the above: the
+Lorentz form is in the energy (the lattice Dirac law with its Clifford matrices); every
+reading window is placed in the flow parameter (UA-7); the Bell value is the Born weights
+through the basins; the scale `Q ≥ 10⁴⁰ k⁸` and the shrinking sets of starts say nothing
+about robustness at a fixed tolerance; two of the fits cannot fail. Each is now in the
+module's list of what is supplied or in the entries above. The reviewer did not read in full
+the statements of `torus_shared_clock_one_arena`, `torus_shared_clock_speed_open_starts`,
+`torus_shared_clock_stopped_reading`, `place_shift_window`, `two_clocks_one_displacement`,
+`clock_reading_interval`, `lorentzian_null_boundary_round` and `torus_family_triangle_dir`;
+those are not reviewed.
+
+### 11.10 What the integrated theorem does not say
+
+* That one flow has all the properties. The Bell experiment, the disclinated lattice and
+  the fabric with a profile are separate arenas from the joined arena of §11.5, and the
+  radar records and wall runs are separate from the torus.
+* That spacetime is derived without relativistic input. The energy is the lattice Dirac
+  law; what is shown is that records formed under it are consistent with the Minkowski
+  relations within stated errors, with the places and the synchronisation supplied.
+* Anything about Einstein's field equations. The programme forbids that work until the
+  author has reviewed this section.
+
 References: `specs/BACKLOG.md` #298, #444, #445, #446;
 [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md) (§1, §9, UO-18, UO-19,
 UO-26 to UO-32); [`unified-m7-feasibility.md`](unified-m7-feasibility.md);
