@@ -41564,4 +41564,52 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.bell_experiment_in_one_model
 
+/-- info: 'CSD.RecordLayer.norm_exp_sub_exp_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_exp_sub_exp_mul_le
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_proj_kick_sub_le_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_proj_kick_sub_le_of_fixed
+
+/-- info: 'CSD.RecordLayer.shift_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.shift_window
+
+/-- info: 'CSD.RecordLayer.place_shift_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.place_shift_window
+
+/-- info: 'CSD.RecordLayer.tower_det_count_slack' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tower_det_count_slack
+
+/-- info: 'CSD.RecordLayer.ringDist0_add_antipode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.ringDist0_add_antipode
+
+/-- info: 'CSD.RecordLayer.sub_cut_mul_siteSetProj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sub_cut_mul_siteSetProj
+
+/-- info: 'CSD.RecordLayer.fab_cone_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fab_cone_le
+
+/-- info: 'CSD.RecordLayer.fab_near_eps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fab_near_eps
+
+/-- info: 'CSD.RecordLayer.fab_far_eps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fab_far_eps
+
+/-- info: 'CSD.RecordLayer.fabric_two_places_records' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fabric_two_places_records
+
+/-- info: 'CSD.RecordLayer.fabric_profile_read_by_records' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fabric_profile_read_by_records
+
 end CSD.Tests.AxiomAudit

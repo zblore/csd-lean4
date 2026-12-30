@@ -841,6 +841,27 @@ which matter changes the rates of its neighbours under one fixed law (tasks 6 to
 corpus has no such coupling; adding one is a new physical assumption and is the author's
 decision.
 
+**Decided 2026-12-30 (UA-27), and built in that form (UD-538 to UD-540).** The author: the
+fabric has properties which set the curve, as it has a speed of information transfer, and
+these are assumptions. So no term between carriers is added; the fabric's local properties
+are supplied. `fabricH` (`RecordLayer/FabricProfileRecords.lean`) is the family's messenger
+matrix with its part inside a far region multiplied by `c`. The comparison of
+`RecordLayer/InhomogeneousMember.lean` uses `‖H‖` for the speed and is not small on the
+family's torus at the times of its records, so the comparison is made through the state
+(`norm_exp_sub_exp_mul_le`, `RecordLayer/PlaceReadsLocalLaw.lean`): a preparation inside the
+source box does not reach the far region before `6200 Q k`, by the weighted cone with the
+hop's own speed (`fab_cone_le`). `fabric_two_places_records`: two messengers that both obey
+`fabricH`, one at the origin and one at the antipode, each with the family's detector; from
+starts of non-zero volume the near detector has counted `0` at `T₀` and `1` at `T₁`, the far
+one `0` at `T₀/c` and `1` at `T₁/c`. `fabric_profile_read_by_records`
+(`RecordLayer/FabricProfileGeometry.lean`) states this with the cone for a change elsewhere,
+the force, the energy balance, the unit of time and the two statements on holonomy as one
+conjunction. **The acceptance criterion of SP5 is not met**: the profile is supplied, and the
+programme's name `energy_configuration_induces_curvature` is not used. Not done: the link
+from matter to the profile; anything beyond a rate (the two places differ by a rate, which has
+no holonomy); the transition between the plateaus; several species in one profile; a moving
+source.
+
 ### The three assemblies (UD-508 to UD-510, 2026-12-29)
 
 `internal_spacetime_reconstruction`, `interacting_operationalSpacetime_from_sigma` and
