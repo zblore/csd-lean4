@@ -855,6 +855,32 @@ charts, fitting points, velocity, interval and limits hold for readings that rec
 stopped. Not done: an estimate after the messenger has left, which would let the stopped
 count be read at any later time.
 
+**SP3's three owed items (UD-531 to UD-535, 2026-12-30).** (d) *A clock read by both
+halves.* On the fibre a pointer's angle depends on its own observable along the carrier's
+uncoupled orbit, and that orbit is a product: so a gate between the messenger and one of the
+triangles' clocks costs no estimate, only the relabelling that brings those two systems to
+the front (`freeShift_cross_copy`, `RecordLayer/SharedClockArena.lean`). Which clock: the
+messenger from the origin overtakes no outgoing clock of `sixClockRays`, so the thirteen
+clocks are placed `10592 Q k` sites along the first axis; the triangles' gates compare two
+clocks' sites and do not see that. The first triangle's outgoing clock then starts at
+`8192 Q k`, where the limiting-speed half had a moving clock of its own, and the messenger's
+gate with it, with no offset, has the displacement of `torus_family_moving_count`
+(`torus_shared_clock_one_arena`). (e) *Starts of non-zero volume.* The two bounds of the
+back-action in the corpus (ten pointers, thirty-six pointers) use the carrier only through
+its matrix, its observables' norms and its pointers' strengths; stated once for fifty
+pointers (`tower_drift`, `RecordLayer/TowerOpenStarts.lean`) they give the forty-seven
+(`torus_shared_clock_speed_open_starts`, `torus_shared_clock_open_starts`,
+`RecordLayer/SharedClockOpenStarts.lean`). The turning unitary is any unitary of the whole
+carrier: product rays alone would be a null set. (f) *A term between pointers.* The tower of
+gated pointers with one more torus is again a tower, with the energy
+`stopTowerEnergy` = all-coupled + `w(χ₁) (−2⟨M⟩) h₃(ψ₂)`; on the fibre the reading pointer's
+displacement is the formula of `record_stops_reading`, read along the whole carrier's
+uncoupled orbit (`RecordLayer/TowerStoppedReading.lean`), so the stopped reading of the first
+resting clock is a fact of the run with all forty-seven pointers
+(`torus_shared_clock_stopped_reading`, `RecordLayer/SharedClockStoppedReading.lean`). Not
+done: that last arena off the fibre, where the detector pointer's conserved angle moves; the
+meeting of two clocks with its control; more than one shared clock.
+
 ### SP1: what the survey adds
 
 `abs_freeShift_localChange_sub_le` (UD-485) already carries a pointer's reading through a

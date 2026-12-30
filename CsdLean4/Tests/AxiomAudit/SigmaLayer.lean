@@ -41420,4 +41420,100 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.cone_dirac_radial_cone
 
+/-- info: 'CSD.RecordLayer.freeShift_cross_copy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_cross_copy
+
+/-- info: 'CSD.RecordLayer.freeShift_gateOp_fst_placed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_gateOp_fst_placed
+
+/-- info: 'CSD.RecordLayer.freeShift_sixGates_shifted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.freeShift_sixGates_shifted
+
+/-- info: 'CSD.RecordLayer.sh_shift_cross' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sh_shift_cross
+
+/-- info: 'CSD.RecordLayer.shared_fact_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.shared_fact_left
+
+/-- info: 'CSD.RecordLayer.shared_fact_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.shared_fact_right
+
+/-- info: 'CSD.RecordLayer.shared_fact_cross' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.shared_fact_cross
+
+/-- info: 'CSD.RecordLayer.torus_shared_clock_one_arena' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_shared_clock_one_arena
+
+/-- info: 'CSD.RecordLayer.tower_drift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tower_drift
+
+/-- info: 'CSD.RecordLayer.abs_tower_shift_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_tower_shift_sub_le
+
+/-- info: 'CSD.RecordLayer.tower_det_count_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tower_det_count_open
+
+/-- info: 'CSD.RecordLayer.tower_rest_reading_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tower_rest_reading_open
+
+/-- info: 'CSD.RecordLayer.tower_mov_reading_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tower_mov_reading_open
+
+/-- info: 'CSD.RecordLayer.tower_pair_reading_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.tower_pair_reading_open
+
+/-- info: 'CSD.RecordLayer.norm_kronecker_one_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_kronecker_one_le
+
+/-- info: 'CSD.RecordLayer.sh_six_triangles_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sh_six_triangles_open
+
+/-- info: 'CSD.RecordLayer.sh_cross_reading_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sh_cross_reading_open
+
+/-- info: 'CSD.RecordLayer.torus_shared_clock_speed_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_shared_clock_speed_open_starts
+
+/-- info: 'CSD.RecordLayer.torus_shared_clock_open_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_shared_clock_open_starts
+
+/-- info: 'CSD.RecordLayer.stopTowerRun_pointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stopTowerRun_pointer
+
+/-- info: 'CSD.RecordLayer.stopTowerRun_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stopTowerRun_reading
+
+/-- info: 'CSD.RecordLayer.stopTower_facts_of_stopFacts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stopTower_facts_of_stopFacts
+
+/-- info: 'CSD.RecordLayer.stRun_pointer_shared' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.stRun_pointer_shared
+
+/-- info: 'CSD.RecordLayer.torus_shared_clock_stopped_reading' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_shared_clock_stopped_reading
+
 end CSD.Tests.AxiomAudit

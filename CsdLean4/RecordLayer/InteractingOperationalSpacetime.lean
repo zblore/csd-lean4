@@ -14,6 +14,8 @@ public import CsdLean4.RecordLayer.PerturbedClockErrorGrows
 public import CsdLean4.RecordLayer.TorusOneArenaLimit
 public import CsdLean4.RecordLayer.WeightedTransfer
 public import CsdLean4.RecordLayer.SameRecordsMetricAndSpeed
+public import CsdLean4.RecordLayer.SharedClockOpenStarts
+public import CsdLean4.RecordLayer.SharedClockStoppedReading
 
 /-!
 # One interacting arena: the metric, the limiting speed and the records under one energy
@@ -51,21 +53,40 @@ proved here. The list says which task of the programme each one answers.
    (`torus_family_same_records_interval_and_speed`,
    `RecordLayer/SameRecordsMetricAndSpeed.lean`).
 
+10. Task 5: one arena of forty-seven pointers in which one clock, the first triangle's
+    outgoing clock, is read by two of the triangle's pointers and by the messenger's; from
+    prepared starts (`torus_shared_clock_one_arena`, `RecordLayer/SharedClockArena.lean`).
+11. Tasks 5, 8: the record at the detector and both groups' readings of the rate in that
+    arena, from starts of non-zero volume (`torus_shared_clock_speed_open_starts`,
+    `RecordLayer/SharedClockOpenStarts.lean`).
+12. Tasks 5, 8: the form of the six triangles and the shared clock's reading at the
+    messenger's passage in that arena, from starts of non-zero volume
+    (`torus_shared_clock_open_starts`, `RecordLayer/SharedClockOpenStarts.lean`).
+13. Task 7: that arena with a detector pointer and a reading pointer stopped by the
+    detector's record, one energy with a term between the two pointers; from the prepared
+    start (`torus_shared_clock_stopped_reading`,
+    `RecordLayer/SharedClockStoppedReading.lean`).
+
 ## What is not in the theorem
 
-* **No clock is read by both halves** of conjunct 1 (task 5): the triangles' clocks and the
-  clocks on the messenger's path are different clocks of the one flow. Conjunct 9 has the
-  same records serving the interval and the speed, in twenty flows, not in one arena.
-* **Conjunct 1 is from prepared starts on the fibre**, a null set; conjunct 2 has starts of
-  non-zero volume for the speed half only (task 8).
-* **Conjuncts 4 and 5 are on their own arenas**: the joined energy of conjunct 1 has no term
-  between pointers (task 7).
-* Task 11 (another apparatus architecture) and task 13 (the non-flat configuration) are not
-  addressed.
+* **One clock is shared, not all** (task 5, conjuncts 10 to 12): the second reading that
+  gives the rate is of a clock of the limiting-speed half. The thirteen clocks of the
+  triangles are placed `10592 Q k` sites along the first axis, a supplied displacement that
+  puts the outgoing clock on the messenger's path. Conjunct 1, kept, is the arena in which no
+  clock is shared.
+* **The starts of conjuncts 11 and 12 shrink with `k`** (`1/(10⁹ k)` in the ray,
+  `1/(10¹⁵ k²)` in the pointers): non-zero volume at each `k`, not robustness uniform in
+  `k` (task 8).
+* **Conjunct 13 is from the prepared start on the fibre**, a null set, and joins one
+  record-stopped reading. The meeting of two clocks with its control (conjunct 5) stays on
+  its own arena (task 7).
+* Task 11 (another apparatus architecture) is not addressed. Task 13 (the non-flat
+  configuration) is `nonzero_holonomy_from_records`
+  (`RecordLayer/NonzeroHolonomyFromRecords.lean`), on its own arenas.
 
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #448, #447;
 `specs/operational-spacetime-architecture.md` (§10);
-`specs/unified-record-spacetime-plan.md` (UA-25, UD-508, UD-509, UD-510);
+`specs/unified-record-spacetime-plan.md` (UA-25, UD-508, UD-509, UD-510, UD-531 to UD-535);
 `RecordLayer/OperationalSpacetimeFromSigma.lean` (`operationalSpacetime_from_sigma`).
 -/
 
@@ -87,7 +108,11 @@ theorem interacting_operationalSpacetime_from_sigma :
     ∧ (type_of% @tickClock_six_pointers_error_grows)
     ∧ (type_of% @torus_one_arena_rates_tendsto)
     ∧ (type_of% @norm_commutator_torus_axis_le)
-    ∧ (type_of% @torus_family_same_records_interval_and_speed) :=
+    ∧ (type_of% @torus_family_same_records_interval_and_speed)
+    ∧ (type_of% @torus_shared_clock_one_arena)
+    ∧ (type_of% @torus_shared_clock_speed_open_starts)
+    ∧ (type_of% @torus_shared_clock_open_starts)
+    ∧ (type_of% @torus_shared_clock_stopped_reading) :=
   ⟨@torus_metric_and_speed_one_arena,
     @torus_record_and_two_groups_open_starts,
     @hexaMuL_placedStartSet_pos,
@@ -96,7 +121,11 @@ theorem interacting_operationalSpacetime_from_sigma :
     @tickClock_six_pointers_error_grows,
     @torus_one_arena_rates_tendsto,
     @norm_commutator_torus_axis_le,
-    @torus_family_same_records_interval_and_speed⟩
+    @torus_family_same_records_interval_and_speed,
+    @torus_shared_clock_one_arena,
+    @torus_shared_clock_speed_open_starts,
+    @torus_shared_clock_open_starts,
+    @torus_shared_clock_stopped_reading⟩
 
 end CSD.RecordLayer
 
