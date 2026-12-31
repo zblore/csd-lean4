@@ -41616,4 +41616,20 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.emergent_physical_spacetime_from_sigma
 
+/-- info: 'CSD.RecordLayer.cdfSingletModel_wingB_plus_inter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cdfSingletModel_wingB_plus_inter
+
+/-- info: 'CSD.RecordLayer.cdfSingletModel_signals_of_prior_record' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cdfSingletModel_signals_of_prior_record
+
+/-- info: 'CSD.RecordLayer.no_signalling_of_new_fibre_point' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.no_signalling_of_new_fibre_point
+
+/-- info: 'CSD.RecordLayer.record_knowledge_of_fibre_point' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.record_knowledge_of_fibre_point
+
 end CSD.Tests.AxiomAudit
