@@ -18,6 +18,7 @@ public import CsdLean4.RecordLayer.DiracLatticeCorrections
 public import CsdLean4.RecordLayer.GeneralConeRigidity
 public import CsdLean4.RecordLayer.TwoSpeciesOneArena
 public import CsdLean4.RecordLayer.PerpendicularBoosts
+public import CsdLean4.RecordLayer.RecordConeOrder
 
 /-!
 # A common causal cone: what is shared by clocks, messengers and directions, and what is not
@@ -73,6 +74,15 @@ proved here. The list says which task of the programme each one answers.
    `RecordLayer/SpeciesCone.lean`).
 19. Task 10: two perpendicular boosts do not compose to a boost
    (`boostD_perp_comp_ne_boost`, `RecordLayer/PerpendicularBoosts.lean`).
+20. Task 7: the cone's order on events is a partial order (`isPartialOrder_coneBefore`,
+   `RecordLayer/RecordConeOrder.lean`).
+21. Task 7: along that order the proper times add to at most the proper time of the whole
+   (`properTime_add_le_of_coneBefore`, `RecordLayer/RecordConeOrder.lean`).
+22. Task 7: a reading on the torus that moves by more than the tail `4 ‖D‖ e^{−λ m}` under a
+   kick is after the kick in the cone's order, with the cone opened by the margin
+   (`mem_futureCone_of_response`, `RecordLayer/RecordConeOrder.lean`).
+23. Task 7: a pointer's displacement does not tell the kick, at a resolution, before the cone
+   reaches it (`le_detectTime_torus_kick`, `RecordLayer/RecordConeOrder.lean`).
 
 ## What is not in the theorem
 
@@ -87,7 +97,7 @@ proved here. The list says which task of the programme each one answers.
 
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #448, #447;
 `specs/operational-spacetime-architecture.md` (§10);
-`specs/unified-record-spacetime-plan.md` (UA-25, UD-508 to UD-512, UD-536);
+`specs/unified-record-spacetime-plan.md` (UA-25, UD-508 to UD-512, UD-536, UD-544);
 `RecordLayer/OperationalSpacetimeFromSigma.lean` (`operationalSpacetime_from_sigma`).
 -/
 
@@ -119,7 +129,11 @@ theorem universal_operational_causal_cone :
     ∧ (type_of% @lorentzian_null_boundary_round)
     ∧ (type_of% @torus_three_species_one_arena)
     ∧ (type_of% @heisenbergFlow_scaled_species)
-    ∧ (type_of% @boostD_perp_comp_ne_boost) :=
+    ∧ (type_of% @boostD_perp_comp_ne_boost)
+    ∧ (type_of% @isPartialOrder_coneBefore)
+    ∧ (type_of% @properTime_add_le_of_coneBefore)
+    ∧ (type_of% @mem_futureCone_of_response)
+    ∧ (type_of% @le_detectTime_torus_kick) :=
   ⟨@torus_family_round_cone,
     @norm_weighted_torus_propagator_le,
     @two_clocks_one_displacement,
@@ -138,7 +152,11 @@ theorem universal_operational_causal_cone :
     @lorentzian_null_boundary_round,
     @torus_three_species_one_arena,
     @heisenbergFlow_scaled_species,
-    @boostD_perp_comp_ne_boost⟩
+    @boostD_perp_comp_ne_boost,
+    @isPartialOrder_coneBefore,
+    @properTime_add_le_of_coneBefore,
+    @mem_futureCone_of_response,
+    @le_detectTime_torus_kick⟩
 
 end CSD.RecordLayer
 

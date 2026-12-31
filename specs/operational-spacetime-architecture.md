@@ -1093,13 +1093,20 @@ not a mechanical trace of every definition used.
 
 ### 11.6 `universal_operational_causal_cone` (SP4; headings 4, 5)
 
-* **Statement.** Nineteen clauses: the family's cone is round within its errors; the
+* **Statement.** Twenty-three clauses: the family's cone is round within its errors; the
   weighted propagator bound; clock rates within a bound of the Lorentz rate, with the limit;
   both groups read the limiting speed along and across the motion; boosts compose; three
   messengers in one flow, where the same hop with any rest energy is not recorded before
-  the one cone's time and the hop multiplied by `c` is recorded `c` times sooner.
+  the one cone's time and the hop multiplied by `c` is recorded `c` times sooner. Clauses
+  20 to 23 (UD-544, 2026-12-31, `RecordLayer/RecordConeOrder.lean`): the cone's order on
+  events is a partial order with the reverse triangle inequality for proper time; on the
+  torus a reading that moves by more than `4 ‖D‖ e^{−λ m}` under a kick has its
+  displacement in the future cone opened by the margin `m`, at the speed
+  `2|J| sinh λ / λ`; a pointer's displacement does not tell the kick at a resolution
+  before the cone reaches it.
 * **Reading.** Clocks, messengers and directions on the one carrier share one cone. Species
-  share it exactly when their hops are equal.
+  share it exactly when their hops are equal. A reading's dependence on a kick, above an
+  explicit tail, implies the cone's order: one half of an order.
 * **Assumptions consumed.** UA-8, UA-12, UA-17, UA-25.
 * **Supplied target.** Yes: the limiting speed is the hop. A common cone for all species is
   the assumption that their hops are equal.
@@ -1110,7 +1117,10 @@ not a mechanical trace of every definition used.
   `phase_and_flowTime_readings_differ`, `boostD_perp_comp_ne_boost`.
 * **Obligation.** Why hops would be equal. Collective modes of several carriers (needs a
   term between carriers). The electromagnetic dependency list. For the other rest energy
-  only the upper bound is shown: no packet of it is shown to arrive.
+  only the upper bound is shown: no packet of it is shown to arrive. For the order: the
+  relation `HeldBy` between two apparatuses' records placed on the torus; the converse
+  (arrival inside the cone) beyond particular preparations; a count in place of a
+  displacement at a resolution; the tail removed in a limit (UO-32).
 
 ### 11.7 `fabric_profile_read_by_records` (SP5; heading 9, not met)
 
@@ -1137,8 +1147,10 @@ not a mechanical trace of every definition used.
 1. Record formation: established on the family (§11.1, §11.5); non-zero volume for some
    clauses, open sets or single starts for others.
 2. Causal relations between records: an event with its control, a remote record at the
-   cone's rate, a time before which there is no record (§11.1). No relation of causal order
-   between records is proved.
+   cone's rate, a time before which there is no record (§11.1). The cone's order on events
+   is a partial order, and a reading that depends on a kick above an explicit tail is
+   after it in that order (§11.6, UD-544). The relation between two apparatuses' records
+   is not placed on the torus.
 3. Nonlocality and intervention locality: classified (§11.2); L11, L12 undecided; not one
    model.
 4. An attainable limiting speed: a bound and an arrival (§11.1, §11.6); the speed is the
@@ -1186,7 +1198,9 @@ conjunct. Its findings, in its order of severity, with what was done:
 9. **"Nothing confined is recorded before the cone's time" was too strong.** Accepted: one
    detector, the time `t₀`, about `7 Q` early.
 10. **`clock_rate_tendsto_lorentz` is a conditional limit, not a limit in `k`.** Accepted.
-11. **No causal order on records is proved.** Accepted; stated under heading 2.
+11. **No causal order on records is proved.** Accepted; stated under heading 2. Answered in
+    part on 2026-12-31 (UD-544): dependence of a reading on a kick implies the cone's
+    order, with a tail and a margin.
 
 What the reviewer says a hostile reader would call put in by hand, beyond the above: the
 Lorentz form is in the energy (the lattice Dirac law with its Clifford matrices); every

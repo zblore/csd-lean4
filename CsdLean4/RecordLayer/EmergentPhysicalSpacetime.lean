@@ -47,8 +47,11 @@ The wording below was corrected after the independent review of 2026-12-30 (arch
    sets around the prepared starts, with no volume stated. Conjunct 6: the joined arena.
 2. **Operational causal relations between records.** Conjunct 1 (clauses 3, 9, 11): the
    meeting as an event with its control; a remote record at the cone's rate; a time `t₀`
-   before which a confined preparation is not recorded. **No relation of causal order
-   between records is a clause of any conjunct.**
+   before which a confined preparation is not recorded. Conjunct 7 (clauses 20 to 23,
+   `RecordLayer/RecordConeOrder.lean`): the cone's order on events is a partial order, and a
+   reading that depends on a kick above an explicit tail is after it in that order. **One
+   half of an order, for a kick on the carrier: the relation between two apparatuses'
+   records is not placed on the torus, and arrival inside the cone is not general.**
 3. **Nonlocality and intervention locality.** Conjunct 2: the CHSH value of the record
    events is `−2√2` (the weights of the basins are the Born weights of the prepared ray, so
    this value is the quantum one, carried by the volumes); no unitary of the form `1 ⊗ V`

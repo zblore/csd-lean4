@@ -41636,4 +41636,28 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.no_signalling_of_pairs_fibre_point
 
+/-- info: 'CSD.RecordLayer.isPartialOrder_coneBefore' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isPartialOrder_coneBefore
+
+/-- info: 'CSD.RecordLayer.properTime_add_le_of_coneBefore' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.properTime_add_le_of_coneBefore
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_kick_sub_torus_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_kick_sub_torus_le
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_kick_sub_outside_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_kick_sub_outside_cone
+
+/-- info: 'CSD.RecordLayer.mem_futureCone_of_response' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mem_futureCone_of_response
+
+/-- info: 'CSD.RecordLayer.le_detectTime_torus_kick' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.le_detectTime_torus_kick
+
 end CSD.Tests.AxiomAudit
