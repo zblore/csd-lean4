@@ -1051,6 +1051,28 @@ what would discharge or constrain it.
   were always supplied. It adds no term between carriers, so the no-signalling theorems and
   the closed composite Born-law programme are untouched.
 
+### UA-28 — the unknown microstate comes with the pair (the author's decision, 2026-12-31)
+
+* **Assumed.** BACKLOG #448, item (3). Asked whether, when a new entangled pair is read with
+  a used apparatus, the unknown microstate that fixes the outcome comes with the pair or sits
+  in the apparatus, the author answered "the pair". The same day, on a second reading with
+  the same apparatus: "the earlier microstate is know by the earlier measurement. Thus when
+  re-reading it a second time, the apparatus would have changed marginally, but the result
+  would probably be the same as the underlying microstate (or record after the first
+  measurement), wouldn't be changing."
+* **Lean form.** A product law `ν ⊗ μ`: `ν` for the apparatus's state, `μ` for the pair's
+  fibre point, with the record's rule `S ω` and both settings allowed to depend on the
+  apparatus's state `ω` (`no_signalling_of_pairs_fibre_point`,
+  `RecordLayer/FibrePointKnowledge.lean`, UD-543). No axiom.
+* **What it gives.** What the earlier records tell about the apparatus is no signal for a new
+  pair. Repeat readings of one system are not asked to be independent.
+* **What it does not give.** The independence is assumed, not derived from a flow. No flow of
+  the corpus has a Bell record read by a used apparatus.
+* **Standing.** It excludes the case of `cdfSingletModel_signals_of_prior_record` (UD-542):
+  a pair's outcome fixed by a coordinate the earlier records have read. It adds no term
+  between carriers and no randomness in `Σ`: the pair's microstate is unknown, with the
+  law the isolated flow preserves.
+
 ## 4. Register 2 — derived properties
 
 
@@ -2060,6 +2082,7 @@ fibres where the profiles vanish (`RecordLayer/UnifiedRadarRun.lean`, BACKLOG ~~
 | UD-540 | **SP5 assembled: the fabric's profile, read by records (BACKLOG #448, SP5; under UA-27).** One conjunction of eleven existing statements: the two places (UD-539), the control `c = 1`, the general place statement (UD-538), the cone for a change of the fabric elsewhere (UD-482, expectations and a pointer), the force where the rest energy varies (UD-482), the local energy balance, one factor everywhere as a unit of time (UD-475), no holonomy of a field of rates (UD-472), the holonomy from a defect (SP1), and the three species (UD-536). | derived | `RecordLayer/FabricProfileGeometry.lean` (★★★ `fabric_profile_read_by_records`) | **nothing new is proved; the programme's name `energy_configuration_induces_curvature` is not used because that statement is not proved; not done: the energy of devices and pointers in the balance (task 3), stress (5), a mechanism from matter (8 to 10), relative acceleration and tides (12), several species in one profile (14), a moving source (15), tasks 17 and 18** |
 | UD-541 | **SP6: the programme's results in one statement (BACKLOG #448, SP6).** The conjunction of eight existing theorems: `operationalSpacetime_from_sigma` (#447), `bell_experiment_in_one_model` with `csd_locality_classification` (SP0), `nonzero_holonomy_from_records` and `flat_control_from_records` (SP1), `internal_spacetime_reconstruction` (SP2), `interacting_operationalSpacetime_from_sigma` (SP3), `universal_operational_causal_cone` (SP4), `fabric_profile_read_by_records` (SP5, UA-27). The audit of each, and the independent review, are §11 of the architecture. | derived | `RecordLayer/EmergentPhysicalSpacetime.lean` (★★★ `emergent_physical_spacetime_from_sigma`) | **nothing new is proved; not one model and not one family; heading 9 (curvature depending on the energy distribution) is not established; heading 8 is the atlas of a constructed defect with one distance per chart confirmed by records; the Lorentzian form is in the latent basis with supplied duration, speed and synchronisation; no causal order between records; L11 and L12 undecided; no field equations; the eleven findings of the independent review are §11.9 of the architecture** |
 | UD-542 | **What a record tells about the fibre point, and when that is a signal (BACKLOG #448, item (3)).** The owed statement "no admissible operation learns the fibre point" is false as worded: a record is a function of the fibre point and tells the arc of its outcome. Proved in its place: with the fibre coordinate's law the volume on `(0, 1/2]` (the law after an earlier `+` at wing A on the same coordinate) the singlet's rule signals whenever `a·b ≠ a'·b`; with a fibre point independent of the earlier records (a product law) no event of the earlier records lets either wing's statistics change with the other's setting. Assembled with the corpus's statements for the two cases: new pointers give a product law (`ChainHistories.lean`), the reset pointer's runs are fixed by its first angle (`ResetChain.lean`). | derived | `RecordLayer/FibrePointKnowledge.lean` (★★★ `cdfSingletModel_signals_of_prior_record`, ★★★ `no_signalling_of_new_fibre_point`, ★★★ `record_knowledge_of_fibre_point`) | **the first is on the real coordinate of `cdfSingletModel`, for one earlier record and the same coordinate read again, not for a turned angle; the second assumes the product law and does not say when the dynamics gives one; no flow of the corpus has a Bell record read by a reused pointer; open and the author's: whether each record's fibre point is new, and what in `Σ` makes it so** |
+| UD-543 | **The unknown microstate comes with the pair: a used apparatus gives no signal (BACKLOG #448, item (3); UA-28).** The apparatus's state, whatever its earlier records left, has any law; the record's rule and both wings' settings may depend on it. If the pair's fibre point is independent of the apparatus and each rule does not signal under its law, then on every event of the apparatus's state neither wing's statistics change with the other's choice of setting. | derived (under UA-28) | `RecordLayer/FibrePointKnowledge.lean` (★★★ `no_signalling_of_pairs_fibre_point`; conjunct of `record_knowledge_of_fibre_point`) | **the independence is UA-28, assumed and not derived from a flow; the two events compared are assumed measurable; no flow of the corpus has a Bell record read by a used apparatus** |
 
 Exact scope of UD-89 to UD-91. What they give. The records of UD-85 and UD-88 are written by fast
 detectors on a carrier that is at the detector from the start. Here the carrier starts away from

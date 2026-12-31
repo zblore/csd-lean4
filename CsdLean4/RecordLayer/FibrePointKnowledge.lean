@@ -15,7 +15,8 @@ public import CsdLean4.SigmaLayer.Equivariance
 
 **Category:** 7-SigmaLayer (the record layer). The author's programme "Completion of emergent
 spacetime and resolution of locality" (2026-12-27), SP0; BACKLOG #448, item (3);
-`specs/operational-spacetime-architecture.md` §9, §11.2. No new assumption.
+`specs/operational-spacetime-architecture.md` §9, §11.2. Assumption used by the last
+theorem's reading: UA-28 (the author's decision, 2026-12-31).
 
 `RecordLayer/OnticInfluence.lean` (UD-502) shows that with the fibre coordinate known the
 singlet's record rule signals, so no-signalling rests on the law of the fibre point. The row
@@ -39,7 +40,13 @@ record.
   the fibre point of this record is independent of everything earlier (the product law
   `ν ⊗ μ`), then for every event `E` of the earlier records, on which the wings may choose
   their settings, each wing's statistics do not change with the other's setting.
-* ★★★ `record_knowledge_of_fibre_point` — the two above with the corpus's own statements on
+* ★★★ `no_signalling_of_pairs_fibre_point` — **the unknown microstate comes with the pair
+  (UA-28).** The apparatus's state `ω` is whatever its earlier records left, with any law;
+  the rule of this record `S ω` and both wings' settings may depend on it. If the pair's
+  fibre point is independent of `ω` and each rule `S ω` does not signal under its law,
+  then on every event of the apparatus's state neither wing's statistics change with the
+  other's choice of setting.
+* ★★★ `record_knowledge_of_fibre_point` — these with the corpus's own statements on
   the two cases: the isolated flow leaves the fibre point's law alone
   (`epistemicMeasure_equivariant`); runs with a new pointer each have a product law
   (`volume_chainHistory`); runs with the one pointer reset are fixed by its first angle, two
@@ -72,14 +79,25 @@ record.
 * **Not shown: that a Bell record read by a reused pointer signals in a flow of the
   corpus.** The two-wing arena of `LF6` has one measurement on each wing and no second run.
   The first theorem says what the record rule gives if the coordinate is read again.
-* **Open, and the author's to decide:** whether the fibre point of each record is new (and
-  what in `Σ` makes it so), or the apparatus's own pointer is read again. In the second
-  case the corpus's rule gives outcomes that are not independent from run to run
-  (`ResetChain.lean`), and, by the first theorem, a signal for a pair of entangled entities.
+* **The third theorem asks that the two events compared are measurable**, and it assumes
+  the independence of the pair's fibre point from the apparatus (UA-28). It does not
+  derive that from a flow.
+
+## The author's decisions (2026-12-31)
+
+1. **A second reading with the same apparatus reads the same record again.** The earlier
+   microstate is known from the earlier measurement; the apparatus has changed a little;
+   the result is probably the same, because the underlying microstate is not changing. So
+   the fibre points of repeat readings of one system are related, and independence is not
+   asked of them. This is the reused pointer of 2026-12-17.
+2. **For a new entangled pair read with a used apparatus, the unknown microstate that
+   fixes the outcome comes with the pair (UA-28).** Then the third theorem applies: what
+   the earlier records tell about the apparatus is no signal. The first theorem is the
+   case UA-28 excludes: the pair's outcome fixed by a coordinate already read.
 
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #448, #445;
 `specs/operational-spacetime-architecture.md` (§9, §11.2);
-`specs/unified-record-spacetime-plan.md` (UA-24, UA-26, UD-502, UD-542);
+`specs/unified-record-spacetime-plan.md` (UA-24, UA-26, UA-28, UD-502, UD-542, UD-543);
 `RecordLayer/OnticInfluence.lean` (`cdfSingletModel`, `cdfSingletModel_signals_of_dirac`);
 `RecordLayer/ChainHistories.lean` (`volume_chainHistory`); `RecordLayer/ResetChain.lean`
 (`volume_resetHistory_yes_yes`, `resetHistory_yesCount`); `RecordLayer/ReusedPointer.lean`;
@@ -171,6 +189,57 @@ theorem no_signalling_of_new_fibre_point {Ω Λ : Type*} [MeasurableSpace Ω]
   · rw [Measure.prod_prod, Measure.prod_prod, h.1 a b b' s]
   · rw [Measure.prod_prod, Measure.prod_prod, h.2 a a' b t]
 
+/-! ### The unknown microstate comes with the pair -/
+
+/-- ★★★ **The unknown microstate comes with the pair (UA-28): a used apparatus gives no
+signal.** `Ω` holds the apparatus's state, whatever its earlier records left, with any law
+`ν`. The rule of this record `S ω` and the settings of both wings may depend on that state.
+The pair's fibre point has the law `μ` and is independent of the apparatus. If each rule
+`S ω` does not signal under `μ`, then on every event `E` of the apparatus's state each
+wing's statistics are the same for both ways the other wing may choose its setting. The two
+events compared are assumed measurable. -/
+theorem no_signalling_of_pairs_fibre_point {Ω Λ : Type*} [MeasurableSpace Ω]
+    [MeasurableSpace Λ] (ν : Measure Ω) (μ : Measure Λ) [SFinite μ]
+    (S : Ω → SharedContextOutcomeMaps Λ) (h : ∀ ω, OperationalNoSignalling μ (S ω))
+    (E : Set Ω) :
+    (∀ (a b b' : Ω → DetectorSetting) (s : Sign),
+        MeasurableSet {p : Ω × Λ | p.1 ∈ E ∧ (S p.1).wingA ⟨a p.1, b p.1⟩ p.2 = s} →
+        MeasurableSet {p : Ω × Λ | p.1 ∈ E ∧ (S p.1).wingA ⟨a p.1, b' p.1⟩ p.2 = s} →
+        (ν.prod μ) {p : Ω × Λ | p.1 ∈ E ∧ (S p.1).wingA ⟨a p.1, b p.1⟩ p.2 = s}
+          = (ν.prod μ) {p : Ω × Λ | p.1 ∈ E ∧ (S p.1).wingA ⟨a p.1, b' p.1⟩ p.2 = s})
+      ∧ ∀ (a a' b : Ω → DetectorSetting) (t : Sign),
+        MeasurableSet {p : Ω × Λ | p.1 ∈ E ∧ (S p.1).wingB ⟨a p.1, b p.1⟩ p.2 = t} →
+        MeasurableSet {p : Ω × Λ | p.1 ∈ E ∧ (S p.1).wingB ⟨a' p.1, b p.1⟩ p.2 = t} →
+        (ν.prod μ) {p : Ω × Λ | p.1 ∈ E ∧ (S p.1).wingB ⟨a p.1, b p.1⟩ p.2 = t}
+          = (ν.prod μ) {p : Ω × Λ | p.1 ∈ E ∧ (S p.1).wingB ⟨a' p.1, b p.1⟩ p.2 = t} := by
+  have key : ∀ (P : Ω → Λ → Prop) (ω : Ω), ω ∈ E →
+      Prod.mk ω ⁻¹' {p : Ω × Λ | p.1 ∈ E ∧ P p.1 p.2} = {l | P ω l} := by
+    intro P ω hω
+    ext l
+    exact ⟨fun hl => hl.2, fun hl => ⟨hω, hl⟩⟩
+  have key0 : ∀ (P : Ω → Λ → Prop) (ω : Ω), ω ∉ E →
+      Prod.mk ω ⁻¹' {p : Ω × Λ | p.1 ∈ E ∧ P p.1 p.2} = ∅ := by
+    intro P ω hω
+    ext l
+    exact ⟨fun hl => absurd hl.1 hω, fun hl => absurd hl (notMem_empty l)⟩
+  refine ⟨fun a b b' s hm hm' => ?_, fun a a' b t hm hm' => ?_⟩
+  · rw [Measure.prod_apply hm, Measure.prod_apply hm']
+    refine lintegral_congr fun ω => ?_
+    by_cases hω : ω ∈ E
+    · rw [key (fun ω l => (S ω).wingA ⟨a ω, b ω⟩ l = s) ω hω,
+        key (fun ω l => (S ω).wingA ⟨a ω, b' ω⟩ l = s) ω hω]
+      exact (h ω).1 (a ω) (b ω) (b' ω) s
+    · rw [key0 (fun ω l => (S ω).wingA ⟨a ω, b ω⟩ l = s) ω hω,
+        key0 (fun ω l => (S ω).wingA ⟨a ω, b' ω⟩ l = s) ω hω]
+  · rw [Measure.prod_apply hm, Measure.prod_apply hm']
+    refine lintegral_congr fun ω => ?_
+    by_cases hω : ω ∈ E
+    · rw [key (fun ω l => (S ω).wingB ⟨a ω, b ω⟩ l = t) ω hω,
+        key (fun ω l => (S ω).wingB ⟨a' ω, b ω⟩ l = t) ω hω]
+      exact (h ω).2 (a ω) (a' ω) (b ω) t
+    · rw [key0 (fun ω l => (S ω).wingB ⟨a ω, b ω⟩ l = t) ω hω,
+        key0 (fun ω l => (S ω).wingB ⟨a' ω, b ω⟩ l = t) ω hω]
+
 /-! ### The assembly -/
 
 /-- ★★★ **What a record tells about the fibre point, and when that is a signal.** Each
@@ -180,6 +249,7 @@ theorem record_knowledge_of_fibre_point :
     ∧ (type_of% @cdfSingletModel_signals_of_prior_record)
     ∧ (type_of% @cdfSingletModel_signals_of_dirac)
     ∧ (type_of% @no_signalling_of_new_fibre_point)
+    ∧ (type_of% @no_signalling_of_pairs_fibre_point)
     ∧ (type_of% @CSD.SigmaLayer.epistemicMeasure_equivariant)
     ∧ (type_of% @volume_chainHistory)
     ∧ (type_of% @volume_resetHistory_yes_yes)
@@ -188,6 +258,7 @@ theorem record_knowledge_of_fibre_point :
     @cdfSingletModel_signals_of_prior_record,
     @cdfSingletModel_signals_of_dirac,
     @no_signalling_of_new_fibre_point,
+    @no_signalling_of_pairs_fibre_point,
     @CSD.SigmaLayer.epistemicMeasure_equivariant,
     @volume_chainHistory,
     @volume_resetHistory_yes_yes,
