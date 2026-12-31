@@ -59,14 +59,19 @@ record.
 1. **A record does give knowledge of the fibre point**: the arc of its outcome. Nothing
    forbids that, and the corpus's reset and reused pointers show it in the dynamics: the
    later outcomes are fixed by the first angle.
-2. **No-signalling for a later record is equivalent, in these models, to the fibre point of
-   that record being new**: independent of the earlier records (second theorem), and not
-   the one already read (first theorem).
-3. So the statement that protects causality is not about operations. It is a condition on
-   record formation: **each record is formed on a fibre point that no earlier record has
-   read.** The corpus has both kinds of run. With new pointers the condition holds
-   (`ChainHistories.lean`). With the reset pointer, and with the reused pointer of the
-   author's direction of 2026-12-17 (`ReusedPointer.lean`, the same joint law), it does not.
+2. **Independence is sufficient for no-signalling with earlier records** (second and third
+   theorems), **and one dependent law signals** (first theorem: the same coordinate read
+   again). **No equivalence is proved, and none holds as stated**: what no-signalling on
+   every event of the earlier records needs is that the conditional law of the fibre
+   point, given those records, does not signal; independence is one way to have that.
+   That characterisation is not in Lean (`specs/lorentzian-causality-programme.md` §6,
+   M7). An earlier version of this header said "equivalent"; that was stronger than the
+   theorems.
+3. So what protects causality here is a condition on the law of the fibre point of the
+   record being formed, not a limit on operations. The corpus has both kinds of run: new
+   pointers, with a product law (`ChainHistories.lean`), and the reset or reused pointer
+   of the author's direction of 2026-12-17 (`ReusedPointer.lean`), whose runs on one
+   system are related. The author's decisions below say which applies where.
 
 ## Exact scope
 
@@ -97,6 +102,7 @@ record.
 
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #448, #445;
 `specs/operational-spacetime-architecture.md` (§9, §11.2);
+`specs/lorentzian-causality-programme.md` (§6);
 `specs/unified-record-spacetime-plan.md` (UA-24, UA-26, UA-28, UD-502, UD-542, UD-543);
 `RecordLayer/OnticInfluence.lean` (`cdfSingletModel`, `cdfSingletModel_signals_of_dirac`);
 `RecordLayer/ChainHistories.lean` (`volume_chainHistory`); `RecordLayer/ResetChain.lean`

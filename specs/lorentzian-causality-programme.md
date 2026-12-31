@@ -1,0 +1,282 @@
+# The Lorentzian Causality programme (LC): specification and the LC0 audit
+
+**Status:** the author's programme "Emergence of Lorentzian Spacetime and Relativistic
+Causality from Sigma" (given 2026-12-31). BACKLOG #449. It follows the programme of
+BACKLOG #448 (SP0 to SP6), whose integrated theorem is
+`emergent_physical_spacetime_from_sigma`
+([`RecordLayer/EmergentPhysicalSpacetime.lean`](../CsdLean4/RecordLayer/EmergentPhysicalSpacetime.lean))
+and whose audit is [`operational-spacetime-architecture.md`](operational-spacetime-architecture.md)
+§11. This file holds the programme's terms (§1), the LC0 audit (§2 to §7) and the
+cross-reference to the backlog (§8). LC0 adds no Lean and no physical model.
+
+## 1. The programme
+
+### 1.1 Objective
+
+Determine whether the fundamental dynamics of `Σ` can support a regime in which:
+
+1. physical reality consists of definite evolving configurations;
+2. composite systems have nonseparable physical structure able to reproduce Bell
+   correlations;
+3. physical records emerge from the underlying dynamics;
+4. operational observers cannot use that nonseparability to communicate outside the
+   emergent causal cone;
+5. a universal limiting speed of controllable information transfer emerges from the
+   properties of `Σ`;
+6. physical observers reconstruct compatible Lorentzian spacetime geometry from their own
+   records;
+7. these properties coexist in a common dynamical model.
+
+### 1.2 Rules (the author's, condensed)
+
+* Keep apart: fundamental physical assumptions, mathematical definitions, derived results,
+  conditional theorems, explicit constructions, counterexamples, physical interpretations,
+  outstanding empirical requirements.
+* No hypothesis that contains the desired conclusion without naming it. In particular, not
+  silently assumed: Lorentz invariance; a universal limiting speed; a common propagation
+  coefficient; Minkowski geometry; statistical independence of successive preparations;
+  operational no-signalling; a preferred synchronisation convention; the continuum limit.
+  Existing assumptions may be used for conditional results and stay visible.
+* `Σ` may be nonseparable. Bell locality is not imposed. Ontological dependence,
+  statistical correlation, controllable causal influence and information transfer are kept
+  apart.
+* A negative theorem, an obstruction or a counterexample is a successful result.
+* The author's decisions stand (UA-23, UA-25, UA-26, UA-27, UA-28) unless a mathematical
+  contradiction requires otherwise. Posit 1 and UO-20 keep their status. The closed
+  composite Born-law programme is not reopened.
+* Lean 4, the repository's Mathlib; no `sorry`, no `admit`, no new axioms; reuse existing
+  declarations; concrete nonempty witnesses; regression tests for failed stronger claims;
+  extend the existing arena in preference to disconnected models; existing results intact;
+  builds and guards run; backlog, architecture and assumption records updated.
+* For every proposed theorem, attempt a counterexample first.
+* Every task reports: (1) question, (2) existing results, (3) proposed statements, (4) proof
+  or counterexample, (5) Lean declarations, (6) assumptions consumed, (7) what it
+  establishes physically, (8) what remains, (9) recommended next action.
+* An objective is not complete because a theorem of that name exists.
+* Not during this programme: Einstein's field equations, gravitational dynamics,
+  cosmology, quantum gravity.
+
+### 1.3 Tasks
+
+Only LC0 has been given. §7 proposes an order for what follows; the author sets the tasks.
+
+## 2. LC0: the question and the method
+
+**Question.** Starting from `emergent_physical_spacetime_from_sigma`, what does each
+supporting statement rest on, and what is the least further mathematics a credible claim of
+emergence needs?
+
+**Method.** The eight conjuncts were followed to their own statements and to the
+definitions the earlier review found decisive (`gram6`, `restReading`, `movReading`,
+`coordReading`, `holoEventIn`, `clockVel`, `cdfSingletModel`, `fabricH`). The eight
+declarations the independent review did not read in full were read in full for this audit
+(§5). Architecture §11 and its eleven accepted findings are taken as read and are not
+repeated; this file adds to them. Nothing in Lean changes except the wording of one
+header (§6); no declaration is added or altered.
+
+**Classes.** A: derived from the established fundamental assumptions. B: derived
+conditionally on further physical assumptions. C: shown by a particular constructed
+example. D: supplied through definitions or preparation choices. E: open. F: disproved in
+the proposed generality.
+
+## 3. The dependency map
+
+For each component: the strongest existing result, its class, what it consumes, and what is
+supplied. Module names are under `CsdLean4/RecordLayer/` unless a folder is given.
+
+| # | Component | Strongest existing result | Class | Rests on / supplied |
+|---|---|---|---|---|
+| 1 | Ontic dynamics | One time-independent energy on `ℂℙᴺ × tori` generates a flow that preserves the symplectic volume; a run is one trajectory (`RecordNet.dynamics`, the tower arenas, `ClockedProtocol.lean`). | D, with A for its consequences | UA-1 (arena), UA-5, UA-8 (the energies are chosen). Definiteness and determinism hold by construction. |
+| 2 | Composite nonseparability | No response-local measurable model has the singlet's table (`bell_experiment_in_one_model`, clause 1): A, a theorem of mathematics. A model that has it: `localChainModel`, `cdfSingletModel`: C. | A and C | UA-26 (one record against both). The basins' arcs are set by the joint ray's weights, which depend on both settings: this is where the nonseparability is put (D). |
+| 3 | Preparation measures | `μ_FS` is the only `U(N)`-invariant probability measure on the base; the product `δ ⊗ Haar` is the disintegration of the ontic measure; the isolated flow leaves the fibre's law alone (`epistemicMeasure_equivariant`). | A given UA-2 | UA-2, UA-3. Independence of a new pair's fibre point from the apparatus: UA-28, assumed (B for what follows from it). |
+| 4 | Measurement settings | A setting register that is a constant of the motion of a block-diagonal energy (`heisenbergFlow_setting`, `BellApparatusInArena.lean`): C. Elsewhere settings are parameters of the rule: D. Settings chosen from the apparatus's earlier state: allowed in `no_signalling_of_pairs_fibre_point`, B. | C, D, B | The setting is not produced by a mechanism in the same flow as the Bell record. |
+| 5 | Outcome selection | The record is the basin of (ray, fibre point); basin volumes are the Born weights. | D | Posit 1, UO-20 (status kept). UA-24 for the smooth detector's calibration. The CHSH value `−2√2` is the Born weights carried by the volumes. |
+| 6 | Persistent records | Tick counts of gated pointers exist as facts of a run at stated reading times; a record stops a clock's reading; forty-seven pointers on one energy. | C | Non-zero volume of starts for the rates and the arrival (`torus_shared_clock_speed_open_starts`); the prepared start alone for the metric clauses; the fibre alone for the stopped reading. |
+| 7 | No-signalling | (a) Unitaries `1 ⊗ V` change no expectation of `A ⊗ 1`: A given the tensor structure (UA-9). (b) The record rule does not signal under the Haar law: A for `cdfSingletModel`. (c) With a used apparatus: B, under UA-28 (`no_signalling_of_pairs_fibre_point`). (d) "No operation learns the fibre point": **F** (`cdfSingletModel_signals_of_prior_record`, `cdfSingletModel_signals_of_dirac`). | A, B, F | Not covered: a measurement on the other wing as the operation, in a flow (E). |
+| 8 | Spatial propagation | `‖e^{λw} e^{−itH} e^{−λw}‖ ≤ e^{2|J| sinh(λ) t}` for the lattice Dirac energy of any Clifford family, any rest energy, every direction (`norm_weighted_torus_propagator_le_sqrt`). | B (on UA-8) | A bound. Arrival is C: the family's cut packet is recorded by `t₁`; for another rest energy only the bound is shown. |
+| 9 | Causal ordering | The cone's order is a partial order: A (mathematics). A reading's dependence on a kick above a tail implies that order (`mem_futureCone_of_response`): B (on UA-8). An order between recorded events from the energy (`RecordNet.network_order`): C, with no places. | A, B, C; E for the rest | The order of flow times is supplied (UA-7): D. Open: `HeldBy` placed on the torus; the converse; the sharp cone (UO-32, L11, L12). |
+| 10 | Clock construction | A two-level clock on the carrier whose count follows the level phase within stated errors (`torus_family_triangle_dir`, the family's clocks): C. Its rate is the Lorentz rate within a bound, given that the count follows the phase (`clock_rate_sub_lorentz_le`, `clock_reading_interval`): B. | C, B | The Lorentz rate is the lattice Dirac dispersion `√(μ² + …)`, supplied with UA-8 (D). Clock velocities (`3/5`) are prepared. |
+| 11 | Synchronisation | None derived. The resting group's clocks start at flow time `0`; the moving group's readings subtract the Lorentz offsets at `3/5` (`movReading`). | D | UA-25. A synchronisation from records: E. |
+| 12 | Coordinate reconstruction | Points fitting the family's twenty readings exist (`torus_family_fitting_points`): C, the fitting point being the event. A radar record's chart is the boost's (`chart_eq_lorentzBoost`): B, in `1 + 1`, on UA-11. | C, B | Places are the fabric's (UA-25): D. The fit is unique only in a limit and for exact logs. Transition not fixed by records (`transition_not_unique`, `MetricConditions.lean`). |
+| 13 | Lorentzian metric reconstruction | The cone theorem (`hyperbolicNorm_lorentzian`, `lorentzian_null_boundary_round`): A as mathematics; its hypotheses are the content. The form from six triangles' counts is within `47/(100k)` of the Minkowski form: C. | A (mathematics), C | In the latent basis, with the supplied leg duration and speed: D. A form in reconstructed coordinates: E. |
+| 14 | Lorentz transformations | Boosts along a line compose, perpendicular boosts do not compose to a boost: A (identities, no record). Two groups' readings related by the boost at `3/5`: C. | A, C | The boost's speed is supplied; the moving group's readings hold the offsets: D. A boost obtained from two groups' records with no supplied speed: E. |
+| 15 | Universal propagation speed | For one hop `J`, every rest energy and Clifford family has the rate `2|J|`: B (on UA-8). Across species with different hops: **F** (`cone_species_not_similar`; `torus_three_species_one_arena`: the hop times `c` is recorded `c` times sooner). | B, F | The speed is the hop, supplied. Why hops would be equal: E. |
+| 16 | Continuum limits | None. Errors are explicit at each `(Q, k)` with `Q ≥ 10⁴⁰ k⁸`; `clock_rate_tendsto_lorentz` is a conditional limit; the sets of starts shrink with `k`. | E | UO-32. |
+
+**Coexistence (objective 7): E.** The Bell record is on a register arena and the two-wing
+arena of `LF6`; the metric, the speed and the shared clock are on the joined torus arena;
+the defect and the fabric profile are on their own lattices; the radar charts are on the
+radar arenas. No flow has a Bell record, a clock and a messenger together.
+
+## 4. The points the programme asks to be examined
+
+* **The lattice Dirac energy and its Clifford structure.** Supplied (UA-8). It carries the
+  relativistic dispersion, so the clocks' Lorentz rates (10), the round cone at long waves
+  (8) and the Minkowski relations of the counts (13) are consequences of a law chosen with
+  that shape. Not established: which features of the law are needed. No classification of
+  the lattice energies that give these consequences exists in the corpus.
+* **The common hopping coefficient.** One `J` serves all axes (isotropy is put in) and all
+  the family's carriers. With unequal hops the cones differ (15, F); with equal hops the
+  bound's cone is one. Equal hops are an assumption.
+* **Prepared clock velocities.** `3/5` of the lattice speed, along an axis or along
+  `(±2, ±2, ±1)/3` and its permutations (`torus_family_triangle_dir`). No other speed
+  enters a metric clause.
+* **Supplied chart positions and event coordinates.** The triangle's events are hypotheses
+  (`hpq`, `hqs`), with a free unit vector `n` that is not tied to the lattice direction
+  `d` (§5, item 8). The proper times the counts are compared with are computed from those
+  hypotheses.
+* **Reading windows in flow time.** Every reading time is a window of the flow parameter
+  (UA-7), except the readings stopped by a detector's record (SP2 (b), SP3 (f)), which hold
+  on the fibre.
+* **Lorentz synchronisation offsets.** In `movReading`'s definition, with the speed `4`.
+* **The Born-weighted basin construction.** Component 5: supplied.
+* **Independence of incoming fibre coordinates.** UA-28: assumed. Sufficient for
+  no-signalling with a used apparatus; not shown necessary (§6).
+* **Separate arenas.** The paragraph on coexistence above; architecture §11.10.
+* **Bounds against arrivals.** 8 and 9: the cone is a bound for every preparation and an
+  arrival for one. `t₀` is about `7 Q` before the cone's time; the interval between is not
+  covered.
+* **UO-32, L11, L12.** Open. What exists is a bound with an exponential tail
+  (`norm_commutator_le_exp_neg`, `abs_arenaObs_kick_sub_outside_cone`); no statement
+  removes the tail in a limit, and none identifies the records' cone with the bound's.
+
+## 5. The eight declarations not read by the independent review
+
+Each statement was read in full. None has a hidden hypothesis that makes it vacuous. What
+each proves, against its name:
+
+1. `torus_shared_clock_one_arena` (`SharedClockArena.lean`). Five clauses, all **at the two
+   prepared starts** (`shStart … (famVec L Q k 0)` and `… 1`), not on a set of starts. The
+   reading times are windows of the flow parameter. The form is `gram6` with the supplied
+   `2560 Q k`. The speed clauses compare supplied distances (`2560`, `24576`, `1280`,
+   `3200` times `Q k`) over counted times with `2 · 2`, and the moving group's use
+   `movReading` with supplied offsets (`9`, `8`, `−27/2`, `−12`). The shared clock's clause
+   is one more pointer's count used in the same formula with the offset `8`. Class C, with
+   the supplied parts of class D. "Shared" means read by three pointers; it is one clock.
+2. `torus_shared_clock_speed_open_starts` (`SharedClockOpenStarts.lean`). The start sets
+   have non-zero tower volume, with tolerances `1/(10⁹ k)` and `1/(10¹⁵ k²)` that shrink
+   with `k`: positivity, no lower bound on the fraction. The count `0` at `t₀` holds for
+   every vector in the range of the source projector. The rates as in item 1. The metric
+   clauses are not in it. Class C.
+3. `torus_shared_clock_stopped_reading` (`SharedClockStoppedReading.lean`). Clause 1 is an
+   `iff` between two ways of writing a tick count and carries no physics. Clause 2 is at
+   the one prepared start, on the fibre: the reading is within `30 Q` of `4 T`, the `4`
+   being in `restReading`. Class C.
+4. `place_shift_window` (`PlaceReadsLocalLaw.lean`). A conditional transfer statement: its
+   hypothesis `hε` is that `K`'s propagator at `s/c` is close to `H`'s at `s` on the moved
+   subspace. The conclusion, a pointer displaced at `u/c`, restates that scaling for a
+   pointer of strength scaled by `c`. Its title, "a place reads its local law", is stronger
+   than this: the factor `c` enters as a hypothesis and leaves as `u/c`. Class B, with the
+   target supplied.
+5. `two_clocks_one_displacement` (`ObserverUniversality.lean`). Conditional on each count
+   being within `B` of its level phase (no flow in the statement) and on **both**
+   `q − p = (t, t · clockVel J μ₀ k)` and `q − p = (t, t · clockVel J′ μ₀′ k′)`.
+   `clockVel` is the group velocity divided by the clock's own lattice speed `2J`. So for
+   `J ≠ J′` the common displacement is common only after each clock's lengths are divided
+   by its own speed: the two clocks do not then share a cone in one set of units. The
+   statement is about the dispersion relation's form; it is not evidence of a universal
+   speed. Class B; the earlier audit's "two clocks with different hops read one
+   displacement" needs this qualification.
+6. `clock_reading_interval` (`ClockReadingAnySpeed.lean`). Conditional on the count
+   following the level phase. The conclusion is the identity
+   `(level splitting) · t = (μ₁ − μ₀) · proper time` of the lattice Dirac dispersion, with
+   errors. Class B; the Lorentzian content is the dispersion's (D).
+7. `lorentzian_null_boundary_round` (`GeneralConeRigidity.lean`). Mathematics, in every
+   dimension, no record in it. Its hypotheses (positive polarizability, strict
+   hyperbolicity, vanishing on the boundary) are the content: positive polarizability is
+   the parallelogram-type identity that makes a form exist. Class A as mathematics; as
+   physics it is conditional on a separation with those properties, which no record
+   statement supplies exactly.
+8. `torus_family_triangle_dir` (`TriangleVelocityFamily.lean`). Existence of six tick
+   counts (`IsMeetCount`) at reading times in windows of the flow parameter, with readings
+   within `15 Q`, `16 Q`, `19 Q` of the proper times of displacements **given as
+   hypotheses** with a free unit vector `n`; `n` is not related to `d` in the statement.
+   The directions are the integer vectors of squared length `9` with some entry of size at
+   least `2`. Class C, the events' coordinates of class D.
+
+**Consequence for the audit.** Architecture §11.6 says clocks, messengers and directions
+"share one cone". Item 5 shows that for clocks of different hops the sharing is in units
+scaled by each hop. §11.6 is otherwise unchanged by these readings.
+
+## 6. The equivalence language in `FibrePointKnowledge.lean`
+
+The header said: "No-signalling for a later record is equivalent, in these models, to the
+fibre point of that record being new." The formal results are:
+
+* **Sufficiency, general.** If the fibre point is independent of the earlier records (a
+  product law) and the rule does not signal under its law, no event of the earlier records
+  gives a signal (`no_signalling_of_new_fibre_point`; with the rule and settings depending
+  on the apparatus, `no_signalling_of_pairs_fibre_point`).
+* **One failure, particular.** For `cdfSingletModel`, the law after one earlier record on
+  the same coordinate signals (`cdfSingletModel_signals_of_prior_record`).
+
+No necessity is proved, and necessity is false as stated. What no-signalling on every
+event of the earlier records needs is that the conditional law of the fibre point, given
+the earlier records, does not signal for almost every value of those records. Independence
+is one way to have that; a conditional law that varies with the earlier records and does
+not signal for any of them is another. So "equivalent" claimed more than was proved. The
+header is corrected with this audit (sufficiency, one counterexample, no equivalence), and
+its sentence "each record is formed on a fibre point that no earlier record has read" is
+replaced, since the author's decision of 2026-12-31 is that repeat readings of one system
+are related. The characterisation by conditional laws is not in Lean; it is item M7 below.
+
+## 7. The minimum remaining mathematics for a credible claim of emergence
+
+In order of how much the claim depends on each. "Credible" here means: a hostile reader
+cannot point to the conclusion among the hypotheses without that hypothesis being named as
+an assumption about `Σ`.
+
+* **M1. One flow (objective 7).** A Bell pair, two apparatuses with their setting
+  mechanisms, clocks and a messenger on the torus, one energy. At least: a Bell record
+  formed at two separated sites of the lattice, with the no-signalling and cone statements
+  for that flow. Without it the seven objectives are shown on different arenas.
+* **M2. No-signalling for records, in the flow.** (a) The other wing's operation taken as
+  a measurement with a record, not only a unitary. (b) The relation between two
+  apparatuses' records (`HeldBy`) placed on the torus, with "dependence implies the cone's
+  order" for it. Component 7 (E part) and component 9.
+* **M3. The assumption behind the cone, named and made minimal (objectives 5, 6).** A
+  classification: which lattice energies on the torus have a round cone and Lorentz clock
+  rates at long waves. Expected shape: isotropy of the hop, one hop for all carriers, and a
+  first-order (Clifford) law are each needed, with a counterexample when each is dropped.
+  The outcome is either a mechanism or, more likely, the explicit fundamental assumption
+  that replaces "Lorentz invariance is supplied by UA-8". Component 15's F stands as the
+  obstruction for unequal hops.
+* **M4. Synchronisation from records (objective 6).** A procedure inside the flow (a
+  slowly carried clock, or messengers out and back with recorded times), the offsets it
+  gives, and the moving group's reading of the speed with those offsets. With it, the test
+  that only convention-free quantities (round-trip times) are claimed.
+* **M5. The form in reconstructed coordinates, from a fit that can fail.** More events
+  than the fit has parameters; the form in the coordinates the observers fit; signature
+  from the records.
+* **M6. The sharp cone and a limit (UO-32, L11, L12; component 16).** A statement at a
+  fixed tolerance in which the tail and the margin go to zero against the scale, and the
+  records' cone is the bound's.
+* **M7. Independence of the incoming fibre point (UA-28).** (a) The characterisation of
+  §6 in Lean, with a regression test: a dependent law that does not signal, and the
+  existing one that does. (b) Whether the dynamics gives the independence (a new pair
+  prepared by a flow that does not read the apparatus), or it stays an assumption.
+* **Not on this list, by the author's rules:** outcome selection (component 5; Posit 1 and
+  UO-20 keep their status); the fabric's profile and matter (UA-27; no field equations).
+
+**A proposed order of LC tasks** (the author sets them): M7 (a) first, since it is small
+and makes §6 a theorem; then M2 (b) and M2 (a); then M1, which the two before it prepare;
+then M3; then M4 and M5 together; M6 last.
+
+## 8. Cross-reference
+
+* BACKLOG #449: this programme. #448: SP0 to SP6, its residues, and the author's review of
+  architecture §11 (2026-12-31). #447: the integration row and the holonomy's history.
+  #446: the cone route. #445: the measurement programme (the reused pointer, UA-24).
+* [`operational-spacetime-architecture.md`](operational-spacetime-architecture.md): §9
+  (locality, the twelve notions), §10 (the survey of SP2 to SP5), §11 (the audit and the
+  independent review).
+* [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md): UA-1 to UA-28;
+  UD-493 to UD-544 for the SP programme; UO-20, UO-32.
+* Lean: `RecordLayer/EmergentPhysicalSpacetime.lean`, `LocalityCapstone.lean`,
+  `BellApparatusInArena.lean`, `FibrePointKnowledge.lean`, `RecordConeOrder.lean`,
+  `UniversalCausalCone.lean`, `InternalSpacetimeReconstruction.lean`,
+  `InteractingOperationalSpacetime.lean`, `NonzeroHolonomyFromRecords.lean`,
+  `FabricProfileGeometry.lean`, `OperationalSpacetimeFromSigma.lean`.
+
+References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
+[`CSD-CHARTER.md`](CSD-CHARTER.md).

@@ -1105,7 +1105,8 @@ not a mechanical trace of every definition used.
   `2|J| sinh λ / λ`; a pointer's displacement does not tell the kick at a resolution
   before the cone reaches it.
 * **Reading.** Clocks, messengers and directions on the one carrier share one cone. Species
-  share it exactly when their hops are equal. A reading's dependence on a kick, above an
+  with different hops do not (`cone_species_not_similar`); for clocks of different hops,
+  `two_clocks_one_displacement` holds with each clock's lengths in units of its own hop. A reading's dependence on a kick, above an
   explicit tail, implies the cone's order: one half of an order.
 * **Assumptions consumed.** UA-8, UA-12, UA-17, UA-25.
 * **Supplied target.** Yes: the limiting speed is the hop. A common cone for all species is
@@ -1211,7 +1212,14 @@ module's list of what is supplied or in the entries above. The reviewer did not 
 the statements of `torus_shared_clock_one_arena`, `torus_shared_clock_speed_open_starts`,
 `torus_shared_clock_stopped_reading`, `place_shift_window`, `two_clocks_one_displacement`,
 `clock_reading_interval`, `lorentzian_null_boundary_round` and `torus_family_triangle_dir`;
-those are not reviewed.
+those are not reviewed. **Read in full on 2026-12-31 for the LC0 audit**
+([`lorentzian-causality-programme.md`](lorentzian-causality-programme.md) §5): none is
+vacuous; the metric clauses of `torus_shared_clock_one_arena` are at the two prepared
+starts only; `place_shift_window` has the fabric's factor as a hypothesis;
+`two_clocks_one_displacement` measures each clock's displacement in units of its own
+hop, so clocks of different hops do not share a cone in one set of units;
+`torus_family_triangle_dir` takes the events' displacements as hypotheses with a free
+direction.
 
 ### 11.10 What the integrated theorem does not say
 
