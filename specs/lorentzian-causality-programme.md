@@ -59,7 +59,7 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
 ### 1.3 Tasks
 
 LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) have been given
-and done. §7 proposes an order for what follows; the author sets the tasks.
+and done. Item M2 of §7 was then taken on the author's word "continue" (§10). §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -231,7 +231,7 @@ an assumption about `Σ`.
   mechanisms, clocks and a messenger on the torus, one energy. At least: a Bell record
   formed at two separated sites of the lattice, with the no-signalling and cone statements
   for that flow. Without it the seven objectives are shown on different arenas.
-* **M2. No-signalling for records, in the flow.** (a) The other wing's operation taken as
+* **M2. No-signalling for records, in the flow (done in part, §10).** (a) The other wing's operation taken as
   a measurement with a record, not only a unitary. (b) The relation between two
   apparatuses' records (`HeldBy`) placed on the torus, with "dependence implies the cone's
   order" for it. Component 7 (E part) and component 9.
@@ -377,6 +377,58 @@ approximate independence from a mixing rate. One exceptional null set for all se
 a measurement, and the relation between two apparatuses' records placed on the torus. No
 change to the later tasks is required by LC1; it removes M7 (a) from the list and reduces
 M7 (b) to the construction of one flow.
+
+## 10. Item M2: a remote apparatus's setting, and one record after another (2026-12-31)
+
+Lean: [`RecordLayer/RecordToRecordCone.lean`](../CsdLean4/RecordLayer/RecordToRecordCone.lean)
+(UD-546); clauses 24 to 26 of `universal_operational_causal_cone`. No new assumption.
+
+**1. Question.** (a) Is the cone respected when the remote operation is an apparatus with a
+setting, and not a kick? (b) Is one apparatus's record inside the cone of the record of the
+apparatus it depends on?
+
+**2. Existing results.** `abs_arenaObs_kick_sub_torus_le` (UD-544: a kick, round, at the
+records' speed); `abs_freeShift_two_settings_sub_le` (two settings, with the factorial bound,
+of no use at the family's sizes); `arenaObs_remote_operation` (exact, for two factors with
+no coupling); `RecordNet.heldBy_A_B`, `RecordNet.network_order` (an order of records from
+the energy, with no places).
+
+**3 to 5. Statements, proofs, declarations.**
+
+* (a) `norm_heisenbergFlow_remote_term_torus_le`, `abs_arenaObs_two_settings_torus_le`,
+  `abs_arenaObs_two_settings_outside_cone`, `abs_integral_two_settings_outside_cone`: an
+  apparatus near `c` is a Hermitian term `W` of the energy on the sites within `ρ` of `c`;
+  a reading at `x` after the time `t` is the same for two settings `W`, `W'` within
+  `2 ‖D‖ (‖W‖ + ‖W'‖) e^{−λ m} t` outside the cone by `m`.
+* (b) `RecordNet.clock_mem_Icc`, `RecordNet.abs_shift_le_of_not_reached`,
+  `RecordNet.not_display_B_before_cone`, `RecordNet.record_B_inside_cone_of_A`: in the
+  record network, `A`'s display opens a window through which the carrier is released at the
+  rate `c b`; if the released carrier has not reached `B`'s detector up to the clock `τ₀`,
+  then `B` displays at `t` only if `τ₀ < c b_max (t − s)` for every `s` before which `A` had
+  not displayed.
+
+**Counterexample attempted first.** For (a): a term `W` of unbounded norm defeats any bound
+of this kind, which is why `‖W‖` is in it. For (b): without the hypothesis on the released
+carrier `B` can display at once (a start with the carrier already at the detector); the
+corpus has that remark for `HeldBy` (`RecordEventDependence.lean`, scope). The hypothesis
+is therefore needed and is stated.
+
+**6. Assumptions consumed.** UA-8 for (a). UA-20, UA-22 (a pointer read by a pointer; the
+release) for (b). UA-7 throughout.
+
+**7. What it establishes.** The other wing's operation can be the coupling of an apparatus
+at any setting: outside the cone, up to the tail, a reading here does not tell the settings
+apart. And a record that depends on another record through a released carrier lies in the
+other's cone, in the corpus's own network of records.
+
+**8. What remains.** For (b) on the torus: the network's carrier is indexed by
+`Fin (N + 1)`, and the bound that would supply the hypothesis is on the lattice's index;
+the identification is not made in Lean. A pointer off the fibre (a term of the energy that
+depends on time). The converse of both. The tail (M6).
+
+**9. Recommended next action.** M1 of §7: one flow with a Bell record, clocks and a
+messenger on the torus. The identification owed in point 8 belongs to it, since it is the
+same step of putting the network's carrier on the lattice.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

@@ -19,6 +19,7 @@ public import CsdLean4.RecordLayer.GeneralConeRigidity
 public import CsdLean4.RecordLayer.TwoSpeciesOneArena
 public import CsdLean4.RecordLayer.PerpendicularBoosts
 public import CsdLean4.RecordLayer.RecordConeOrder
+public import CsdLean4.RecordLayer.RecordToRecordCone
 
 /-!
 # A common causal cone: what is shared by clocks, messengers and directions, and what is not
@@ -83,6 +84,15 @@ proved here. The list says which task of the programme each one answers.
    (`mem_futureCone_of_response`, `RecordLayer/RecordConeOrder.lean`).
 23. Task 7: a pointer's displacement does not tell the kick, at a resolution, before the cone
    reaches it (`le_detectTime_torus_kick`, `RecordLayer/RecordConeOrder.lean`).
+24. Task 7: outside the cone by a margin, a reading on the torus is the same for every
+   setting of a remote apparatus, up to the tail
+   (`abs_arenaObs_two_settings_outside_cone`, `RecordLayer/RecordToRecordCone.lean`).
+25. Task 7: in the record network, pointer `B` has no record before the cone of pointer
+   `A`'s record reaches it (`RecordNet.not_display_B_before_cone`,
+   `RecordLayer/RecordToRecordCone.lean`).
+26. Task 7: and if `B` displays, the released carrier's clock since `A`'s record exceeds
+   the bound (`RecordNet.record_B_inside_cone_of_A`,
+   `RecordLayer/RecordToRecordCone.lean`).
 
 ## What is not in the theorem
 
@@ -97,7 +107,7 @@ proved here. The list says which task of the programme each one answers.
 
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #448, #447;
 `specs/operational-spacetime-architecture.md` (§10);
-`specs/unified-record-spacetime-plan.md` (UA-25, UD-508 to UD-512, UD-536, UD-544);
+`specs/unified-record-spacetime-plan.md` (UA-25, UD-508 to UD-512, UD-536, UD-544, UD-546);
 `RecordLayer/OperationalSpacetimeFromSigma.lean` (`operationalSpacetime_from_sigma`).
 -/
 
@@ -133,7 +143,10 @@ theorem universal_operational_causal_cone :
     ∧ (type_of% @isPartialOrder_coneBefore)
     ∧ (type_of% @properTime_add_le_of_coneBefore)
     ∧ (type_of% @mem_futureCone_of_response)
-    ∧ (type_of% @le_detectTime_torus_kick) :=
+    ∧ (type_of% @le_detectTime_torus_kick)
+    ∧ (type_of% @abs_arenaObs_two_settings_outside_cone)
+    ∧ (type_of% @RecordNet.not_display_B_before_cone)
+    ∧ (type_of% @RecordNet.record_B_inside_cone_of_A) :=
   ⟨@torus_family_round_cone,
     @norm_weighted_torus_propagator_le,
     @two_clocks_one_displacement,
@@ -156,7 +169,10 @@ theorem universal_operational_causal_cone :
     @isPartialOrder_coneBefore,
     @properTime_add_le_of_coneBefore,
     @mem_futureCone_of_response,
-    @le_detectTime_torus_kick⟩
+    @le_detectTime_torus_kick,
+    @abs_arenaObs_two_settings_outside_cone,
+    @RecordNet.not_display_B_before_cone,
+    @RecordNet.record_B_inside_cone_of_A⟩
 
 end CSD.RecordLayer
 

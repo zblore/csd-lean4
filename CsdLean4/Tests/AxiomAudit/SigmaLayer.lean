@@ -41696,4 +41696,36 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.preparation_independence_status
 
+/-- info: 'CSD.RecordLayer.norm_heisenbergFlow_remote_term_torus_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_heisenbergFlow_remote_term_torus_le
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_two_settings_torus_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_two_settings_torus_le
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_two_settings_outside_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_two_settings_outside_cone
+
+/-- info: 'CSD.RecordLayer.abs_integral_two_settings_outside_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_integral_two_settings_outside_cone
+
+/-- info: 'CSD.RecordLayer.RecordNet.clock_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordNet.clock_mem_Icc
+
+/-- info: 'CSD.RecordLayer.RecordNet.abs_shift_le_of_not_reached' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordNet.abs_shift_le_of_not_reached
+
+/-- info: 'CSD.RecordLayer.RecordNet.not_display_B_before_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordNet.not_display_B_before_cone
+
+/-- info: 'CSD.RecordLayer.RecordNet.record_B_inside_cone_of_A' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.RecordNet.record_B_inside_cone_of_A
+
 end CSD.Tests.AxiomAudit

@@ -50,8 +50,11 @@ The wording below was corrected after the independent review of 2026-12-30 (arch
    before which a confined preparation is not recorded. Conjunct 7 (clauses 20 to 23,
    `RecordLayer/RecordConeOrder.lean`): the cone's order on events is a partial order, and a
    reading that depends on a kick above an explicit tail is after it in that order. **One
-   half of an order, for a kick on the carrier: the relation between two apparatuses'
-   records is not placed on the torus, and arrival inside the cone is not general.**
+   half of an order, and arrival inside the cone is not general.** Clauses 24 to 26
+   (`RecordLayer/RecordToRecordCone.lean`): the same for every setting of a remote
+   apparatus, and, in the record network, one pointer's record only after the cone of
+   another's has reached it, given that the released carrier has not reached the detector
+   earlier; that last condition is a hypothesis and is not derived there for the torus.
 3. **Nonlocality and intervention locality.** Conjunct 2: the CHSH value of the record
    events is `−2√2` (the weights of the basins are the Born weights of the prepared ray, so
    this value is the quantum one, carried by the volumes); no unitary of the form `1 ⊗ V`

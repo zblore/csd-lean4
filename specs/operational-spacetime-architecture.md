@@ -1096,7 +1096,7 @@ not a mechanical trace of every definition used.
 
 ### 11.6 `universal_operational_causal_cone` (SP4; headings 4, 5)
 
-* **Statement.** Twenty-three clauses: the family's cone is round within its errors; the
+* **Statement.** Twenty-six clauses: the family's cone is round within its errors; the
   weighted propagator bound; clock rates within a bound of the Lorentz rate, with the limit;
   both groups read the limiting speed along and across the motion; boosts compose; three
   messengers in one flow, where the same hop with any rest energy is not recorded before
@@ -1106,7 +1106,10 @@ not a mechanical trace of every definition used.
   torus a reading that moves by more than `4 ‖D‖ e^{−λ m}` under a kick has its
   displacement in the future cone opened by the margin `m`, at the speed
   `2|J| sinh λ / λ`; a pointer's displacement does not tell the kick at a resolution
-  before the cone reaches it.
+  before the cone reaches it. Clauses 24 to 26 (UD-546, 2026-12-31,
+  `RecordLayer/RecordToRecordCone.lean`): the same for two settings of a remote
+  apparatus; in the record network, one pointer's record only after the cone of
+  another's has reached it, given a hypothesis on the released carrier.
 * **Reading.** Clocks, messengers and directions on the one carrier share one cone. Species
   with different hops do not (`cone_species_not_similar`); for clocks of different hops,
   `two_clocks_one_displacement` holds with each clock's lengths in units of its own hop. A reading's dependence on a kick, above an
@@ -1153,8 +1156,9 @@ not a mechanical trace of every definition used.
 2. Causal relations between records: an event with its control, a remote record at the
    cone's rate, a time before which there is no record (§11.1). The cone's order on events
    is a partial order, and a reading that depends on a kick above an explicit tail is
-   after it in that order (§11.6, UD-544). The relation between two apparatuses' records
-   is not placed on the torus.
+   after it in that order (§11.6, UD-544). One record after another, in the cone, is
+   proved in the record network under a hypothesis on the released carrier (UD-546);
+   that network's carrier is not identified with the lattice's.
 3. Nonlocality and intervention locality: classified (§11.2); L11, L12 undecided; not one
    model.
 4. An attainable limiting speed: a bound and an arrival (§11.1, §11.6); the speed is the
