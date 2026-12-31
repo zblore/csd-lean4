@@ -84,6 +84,11 @@ the event of `A`'s record, the cone's speed being `v_λ c b_max` and its opening
   `diracNet_record_B_in_cone_of_A`.
 * **The window's height and the release's strength enter the cone's speed.** `c b_max` is
   how fast the released carrier's clock runs against the flow time; it is supplied.
+* **Done before, on rings, and more strongly.** `RecordLayer/UnifiedReleasedNotBefore.lean`
+  (UD-307) and `RecordLayer/UnifiedReleasedTransit.lean` (BACKLOG #437) prove "the
+  detector has counted `0` up to the event's time plus the return's transit" on every
+  fibre and from any start, with a prepared packet as the instance. Part (b) here is the
+  same argument on the fibres only, for the network of `CausalRecordNetwork.lean`.
 * **One direction.** `B`'s record needs `A`'s cone to have reached it. That `B` does record
   once it has is `RecordLayer/CausalRecordNetworkRun.lean`'s, for its own carrier.
 * **The order of flow times is supplied** (UA-7), as in `RecordConeOrder.lean`.

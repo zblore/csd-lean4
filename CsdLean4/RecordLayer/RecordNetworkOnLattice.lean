@@ -47,7 +47,27 @@ any relabelling `e` of the lattice's index, and the hypothesis is a theorem.
   of `A`'s**: the displacement `(v_λ κ (t − s) + ρ + m, dispVec c x)` is in the future cone,
   for every `s ≤ t` before which `A` had not displayed.
 
+* ★★★ `abs_stepShift_released_torus_le` — **the earlier theorem with the torus as its return
+  carrier.** `abs_stepShift_released_le` (BACKLOG #437) holds on every fibre and from any
+  start, for any released matrix. With the lattice Dirac field as the return carrier and the
+  bound above as its hypothesis: while the released clock is at most `τ₀` and
+  `v_λ τ₀ + ρ + m ≤ siteDist c x`, the detector's displacement is at most
+  `|g'(χ₂)| · 2 (√(1 − F₀) + (1 + |g(χ₂)| t) e^{−λm})² t`.
+
 Here `v_λ = 2|J| sinh λ / λ` and `κ` is the release's strength; the window's height is `1`.
+
+## This was done before, on rings, and more strongly
+
+`RecordLayer/UnifiedReleasedNotBefore.lean` (UD-307) and
+`RecordLayer/UnifiedReleasedTransit.lean` (BACKLOG #437) prove that a detector driven by a
+released carrier has counted `0` up to the event's time plus the return's transit: on rings,
+**on every fibre and from any start**, with an event pointer that measures an event
+carrier, and with a prepared packet as the instance (`released_notBefore_transit`). The
+`diracNet` theorems of this module are the same argument on the fibres only, with pointer
+`A` driven by the identity and no instance. What this module adds to the earlier work is
+the carrier: the torus in every direction and from any site, and the conclusion stated as
+membership of the future cone. `abs_stepShift_released_torus_le` joins the two: it is the
+earlier theorem, unweakened, on the torus.
 
 ## Exact scope
 
@@ -86,7 +106,7 @@ References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #4
 noncomputable section
 
 open CSD.CV CSD.LF4 CSD.SigmaLayer Matrix NormedSpace MeasureTheory Projectivization
-open scoped Matrix.Norms.L2Operator
+open scoped Matrix.Norms.L2Operator Kronecker ContDiff Manifold
 
 namespace CSD.RecordLayer
 
@@ -384,6 +404,81 @@ theorem diracNet_record_B_in_cone_of_A (h : IsCliffordFamily α β) (J μ : ℝ)
     hx rB hs hst hpre (not_le.1 hc).le hsmall hdisp
 
 end Cone
+
+/-! ### The earlier, stronger theorem with the torus as the return carrier -/
+
+section EveryFibre
+
+variable {ι S : Type*} [Fintype ι] [DecidableEq ι] [Fintype S] [DecidableEq S] [Nonempty S]
+  {L : ℕ} [NeZero L] {α : ι → Matrix S S ℂ} {β : Matrix S S ℂ} {N : ℕ}
+  {ιe : Type*} [Fintype ιe] [DecidableEq ιe] [Nonempty ιe]
+
+/-- ★★★ **Every fibre and any start: the detector's displacement while the released lattice
+carrier is outside its cone.** `abs_stepShift_released_le` of
+`RecordLayer/UnifiedReleasedTransit.lean` (BACKLOG #437) with the lattice Dirac field as the
+return carrier and the projector on the site `x` as the detector's observable. The event's
+carrier (`Ha`, with the event pointer's observable `P`) is any. `v` is a reference vector
+confined within `ρ` of `c`. If the released clock stays in `[0, τ₀]` up to `T` and
+`v_λ τ₀ + ρ + m ≤ siteDist c x`, then for `t ≤ T`, from any start `z` and any `χ` of the
+detector, the detector's displacement is at most
+`|g'(χ₂)| · 2 (√(1 − F₀) + (1 + |g(χ₂)| t) e^{−λm})² t`, `F₀` the start's overlap with `v`. -/
+theorem abs_stepShift_released_torus_le (h : IsCliffordFamily α β) (J μ : ℝ)
+    (c x : ι → ZMod L) {X Y : Set (ι → ZMod L)} [DecidablePred (· ∈ X)]
+    [DecidablePred (· ∈ Y)] (hX : ∀ z ∈ X, z = x) {lam ρ m : ℝ} (hlam : 0 < lam)
+    (hY : ∀ y ∈ Y, siteDist L c y ≤ ρ) {Ha P : Matrix ιe ιe ℂ} (hHa : Ha.IsHermitian)
+    (hP : P.IsHermitian) {f b g : ℝ → ℝ} (hf : Function.Periodic f 1)
+    (hb : Function.Periodic b 1) (hg : Function.Periodic g 1) (hcf : ContDiff ℝ ∞ f)
+    (hcb : ContDiff ℝ ∞ b) (hcg : ContDiff ℝ ∞ g) (κ : ℝ)
+    (e : ιe × ((ι → ZMod L) × S) ≃ Fin (N + 1))
+    {v : EuclideanSpace ℂ ((ι → ZMod L) × S)} (hv : v ≠ 0)
+    (hPv : Matrix.toEuclideanLin
+      (siteSetProj (Prod.fst : (ι → ZMod L) × S → ι → ZMod L) Y) v = v)
+    (z : KSigma (N + 1)) (χ : KTorus) {T τ₀ : ℝ}
+    (hclk : ∀ s, 0 ≤ s → s ≤ T →
+      0 ≤ releasedFibreClock e Ha P (latticeDiracHam (L := L) α β J μ)
+          (siteSetProj (Prod.fst : (ι → ZMod L) × S → ι → ZMod L) X) hf hb hcf hcb κ
+          (hg.lift χ.2) s z
+        ∧ releasedFibreClock e Ha P (latticeDiracHam (L := L) α β J μ)
+          (siteSetProj (Prod.fst : (ι → ZMod L) × S → ι → ZMod L) X) hf hb hcf hcb κ
+          (hg.lift χ.2) s z ≤ τ₀)
+    (hout : 2 * |J| * Real.sinh lam / lam * τ₀ + ρ + m ≤ siteDist L c x) {t : ℝ}
+    (ht0 : 0 ≤ t) (htT : t ≤ T) :
+    |stepShift
+        (contMDiff_add_const_smul
+          (contMDiff_coupledEnergy
+            (Matrix.reindex e e (Ha ⊗ₖ (1 : Matrix ((ι → ZMod L) × S) ((ι → ZMod L) × S) ℂ)))
+            (Matrix.reindex e e (P ⊗ₖ (1 : Matrix ((ι → ZMod L) × S) ((ι → ZMod L) × S) ℂ)))
+            hf hcf)
+          (contMDiff_controlObs (Matrix.reindex e e ((1 : Matrix ιe ιe ℂ)
+            ⊗ₖ latticeDiracHam (L := L) α β J μ)) hb hcb) κ)
+        (contMDiff_sectorEnergy (contMDiff_schrodingerHamiltonian (m := ∞)
+          (Matrix.reindex e e ((1 : Matrix ιe ιe ℂ)
+            ⊗ₖ siteSetProj (Prod.fst : (ι → ZMod L) × S → ι → ZMod L) X)))) hg hcg (z, χ) t|
+      ≤ |hg.deriv_periodic.lift χ.2|
+        * (2 * (Real.sqrt (1 - arenaObs ((1 : Matrix ιe ιe ℂ)
+                ⊗ₖ arenaDM (Projectivization.mk ℂ v hv)) ((idxArenaEquiv e).symm z.1))
+            + (1 + |hg.lift χ.2| * t) * Real.sqrt (Real.exp (-lam * m) ^ 2)) ^ 2 * t) := by
+  refine abs_stepShift_released_le e hHa hP (latticeDiracHam_isHermitian (L := L) h J μ)
+    (siteSetProj_isHermitian _ X) (siteSetProj_mul_self _ X) hf hb hg hcf hcb hcg κ
+    (Projectivization.mk ℂ v hv) z χ (fun s hs0 hsT => ?_) ht0 htT
+  obtain ⟨c0, c1⟩ := hclk s hs0 hsT
+  refine (arenaObs_detector_confined_le h J μ c x hX hlam.le hY c0 hv hPv).trans ?_
+  refine pow_le_pow_left₀ (Real.exp_pos _).le (Real.exp_le_exp.2 ?_) 2
+  have e1 : lam * (2 * |J| * Real.sinh lam / lam * τ₀) = 2 * |J| * Real.sinh lam * τ₀ := by
+    field_simp
+  have h1 := mul_le_mul_of_nonneg_left hout hlam.le
+  rw [mul_add, mul_add, e1] at h1
+  have h2 : 2 * |J| * Real.sinh lam
+        * releasedFibreClock e Ha P (latticeDiracHam (L := L) α β J μ)
+          (siteSetProj (Prod.fst : (ι → ZMod L) × S → ι → ZMod L) X) hf hb hcf hcb κ
+          (hg.lift χ.2) s z
+      ≤ 2 * |J| * Real.sinh lam * τ₀ := by
+    refine mul_le_mul_of_nonneg_left c1 ?_
+    have := Real.sinh_nonneg_iff.2 hlam.le
+    positivity
+  linarith
+
+end EveryFibre
 
 end CSD.RecordLayer
 

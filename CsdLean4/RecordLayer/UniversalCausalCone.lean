@@ -99,6 +99,10 @@ proved here. The list says which task of the programme each one answers.
    `RecordLayer/RecordNetworkOnLattice.lean`).
 28. Task 7: and if `B` displays, its event is in the future cone of `A`'s
    (`diracNet_record_B_in_cone_of_A`, `RecordLayer/RecordNetworkOnLattice.lean`).
+29. Task 7: on every fibre and from any start, with an event pointer that measures its own
+   carrier: the detector's displacement while the released lattice carrier is outside its
+   cone (`abs_stepShift_released_torus_le`, `RecordLayer/RecordNetworkOnLattice.lean`; the
+   theorem of BACKLOG #437 with the torus as the return carrier).
 
 ## What is not in the theorem
 
@@ -154,7 +158,8 @@ theorem universal_operational_causal_cone :
     ∧ (type_of% @RecordNet.not_display_B_before_cone)
     ∧ (type_of% @RecordNet.record_B_inside_cone_of_A)
     ∧ (type_of% @diracNet_not_display_B_outside_cone)
-    ∧ (type_of% @diracNet_record_B_in_cone_of_A) :=
+    ∧ (type_of% @diracNet_record_B_in_cone_of_A)
+    ∧ (type_of% @abs_stepShift_released_torus_le) :=
   ⟨@torus_family_round_cone,
     @norm_weighted_torus_propagator_le,
     @two_clocks_one_displacement,
@@ -182,7 +187,8 @@ theorem universal_operational_causal_cone :
     @RecordNet.not_display_B_before_cone,
     @RecordNet.record_B_inside_cone_of_A,
     @diracNet_not_display_B_outside_cone,
-    @diracNet_record_B_in_cone_of_A⟩
+    @diracNet_record_B_in_cone_of_A,
+    @abs_stepShift_released_torus_le⟩
 
 end CSD.RecordLayer
 

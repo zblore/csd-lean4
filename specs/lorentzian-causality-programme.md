@@ -466,13 +466,28 @@ depends on an earlier record through the carrier lies in the future cone of that
 record. This is the first statement in the corpus that places the order of two records of
 the flow in the cone's order with places.
 
+**Done before (noticed after landing).** The argument is that of BACKLOG #437:
+`RecordLayer/UnifiedReleasedNotBefore.lean` (UD-307) and
+`RecordLayer/UnifiedReleasedTransit.lean` prove "the detector has counted `0` up to the
+event's time plus the return's transit" on rings, on every fibre and from any start, with
+an event pointer that measures its carrier and a prepared packet as the instance. The
+`diracNet` theorems are that argument on the fibres only. What §10 and §11 add is the
+torus in every direction and the conclusion as cone membership.
+`abs_stepShift_released_torus_le` (clause 29) is the earlier general theorem with the
+torus as its return carrier: every fibre, any start, no weakening. The corpus should have
+been searched before §10 was built; the item M2 (b) of §7 was mostly present.
+
 **8. What remains.** A start with all the hypotheses (a confined vector that reads `0` on
-the lattice energy) is not exhibited. The cone's speed carries the supplied `κ`. `A` is
+the lattice energy) is not exhibited for the `diracNet` theorems; the every-fibre theorem
+does not need one. The cone's speed carries the supplied `κ`. `A` is
 driven by the identity and is not a measurement of the carrier. No Bell pair, clock or
 second wing is in this flow: that is the rest of M1. The converse (arrival) and the tail.
 
-**9. Recommended next action.** Exhibit the start (a witness), then add to the same carrier
-a second detector and the two-wing apparatus, which is M1 proper.
+**9. Recommended next action.** For the torus, the bounds on the released clock
+(`releasedFibreClock_mem`) and a prepared event carrier, so that
+`abs_stepShift_released_torus_le` has an instance as `released_notBefore_transit` has on
+rings. Then a second detector and the two-wing apparatus on the same carrier, which is M1
+proper.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).
