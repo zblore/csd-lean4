@@ -64,8 +64,9 @@ record.
    again). **No equivalence is proved, and none holds as stated**: what no-signalling on
    every event of the earlier records needs is that the conditional law of the fibre
    point, given those records, does not signal; independence is one way to have that.
-   That characterisation is not in Lean (`specs/lorentzian-causality-programme.md` §6,
-   M7). An earlier version of this header said "equivalent"; that was stronger than the
+   That characterisation is `history_rect_eq_iff_conditional` of
+   `RecordLayer/PreparationIndependence.lean` (UD-545), with a correlated preparation
+   that does not signal (`correlated_preparation_no_signalling`). An earlier version of this header said "equivalent"; that was stronger than the
    theorems.
 3. So what protects causality here is a condition on the law of the fibre point of the
    record being formed, not a limit on operations. The corpus has both kinds of run: new

@@ -1018,7 +1018,10 @@ not a mechanical trace of every definition used.
 * **Obligation.** L11 and L12 (a limit; undecided). Whether each record's fibre point is new:
   `RecordLayer/FibrePointKnowledge.lean` (UD-542, 2026-12-31) shows that a record does tell
   the arc of the fibre point, that the rule signals if the same coordinate is read again,
-  and that it does not if the fibre point is independent of the earlier records. The singlet chain as the time-`1` map of a
+  and that it does not if the fibre point is independent of the earlier records. LC1
+  (UD-545, `RecordLayer/PreparationIndependence.lean`): the exact condition is on the
+  conditional law of the fibre point given the history; independence is sufficient and
+  more than is needed. The singlet chain as the time-`1` map of a
   block-diagonal energy; a Bell record formed on the lattice.
 
 ### 11.3 `nonzero_holonomy_from_records` and `flat_control_from_records` (SP1; heading 8)

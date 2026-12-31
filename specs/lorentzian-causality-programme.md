@@ -58,7 +58,8 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
 
 ### 1.3 Tasks
 
-Only LC0 has been given. §7 proposes an order for what follows; the author sets the tasks.
+LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) have been given
+and done. §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -251,10 +252,11 @@ an assumption about `Σ`.
 * **M6. The sharp cone and a limit (UO-32, L11, L12; component 16).** A statement at a
   fixed tolerance in which the tail and the margin go to zero against the scale, and the
   records' cone is the bound's.
-* **M7. Independence of the incoming fibre point (UA-28).** (a) The characterisation of
-  §6 in Lean, with a regression test: a dependent law that does not signal, and the
-  existing one that does. (b) Whether the dynamics gives the independence (a new pair
-  prepared by a flow that does not read the apparatus), or it stays an assumption.
+* **M7. Independence of the incoming fibre point (UA-28).** ~~(a) The characterisation of
+  §6 in Lean, with a regression test.~~ **Done in LC1 (§9).** (b) Whether the dynamics
+  gives the independence: answered in LC1 at the level of laws and maps (it follows from
+  an initial product law and from the history not reading the coordinate, both assumed);
+  still owed is a flow of the corpus that prepares a pair from an unread coordinate.
 * **Not on this list, by the author's rules:** outcome selection (component 5; Posit 1 and
   UO-20 keep their status); the fabric's profile and matter (UA-27; no field equations).
 
@@ -263,6 +265,8 @@ and makes §6 a theorem; then M2 (b) and M2 (a); then M1, which the two before i
 then M3; then M4 and M5 together; M6 last.
 
 ## 8. Cross-reference
+
+(The report of LC1 is §9, after this section.)
 
 * BACKLOG #449: this programme. #448: SP0 to SP6, its residues, and the author's review of
   architecture §11 (2026-12-31). #447: the integration row and the holonomy's history.
@@ -277,6 +281,102 @@ then M3; then M4 and M5 together; M6 last.
   `UniversalCausalCone.lean`, `InternalSpacetimeReconstruction.lean`,
   `InteractingOperationalSpacetime.lean`, `NonzeroHolonomyFromRecords.lean`,
   `FabricProfileGeometry.lean`, `OperationalSpacetimeFromSigma.lean`.
+
+## 9. LC1: independence of the incoming pair from the apparatus's history (2026-12-31)
+
+Lean: [`RecordLayer/PreparationIndependence.lean`](../CsdLean4/RecordLayer/PreparationIndependence.lean)
+(UD-545). No new assumption.
+
+**1. Question.** Where does the statistical independence of an incoming pair's fibre point
+from the apparatus's history come from, is it needed for no-signalling, and how much of it?
+
+**2. Existing results.** `no_signalling_of_new_fibre_point` and
+`no_signalling_of_pairs_fibre_point` (independence is sufficient);
+`cdfSingletModel_signals_of_prior_record` (one dependent law signals);
+`epistemicMeasure_equivariant` (the isolated flow keeps the fibre's law);
+`volume_chainHistory` (new pointers: a product law); `resetHistory_yesCount`,
+`ReusedPointer.lean` (one pointer reused: runs related). UA-2, UA-26, UA-28.
+
+**3 to 5. Statements, proofs, declarations**, by the task's ten points.
+
+1. *State spaces.* `Ω` holds the source's non-fibre state, the apparatus, the accessible
+   environment, the earlier records and the setting devices; records and settings are
+   functions of `Ω`. `Λ` holds the incoming pair's fibre point. No further structure on `Ω`
+   is used, so the theorems hold however it is divided.
+2. *Independence.* `PrepIndependent π`: every rectangle's weight times the total is the
+   product of its sides' weights. `prepIndependent_prod`, `PrepIndependent.eq_prod`. The
+   conditional form: the joint law is `ν ⊗ₘ κ`, and independence is a constant `κ`.
+3. *What follows from the dynamics.* `prepared_pair_independent_of_history`: a product law
+   stays a product law if the history moves by a map of the history alone and the fibre
+   point by a map, possibly depending on the history, that preserves the fibre's law.
+   What must be assumed: the product law at one time, and that the history's motion does
+   not read the coordinate.
+4. *An isolated source and apparatus.* The case of point 3 with the fibre's map independent
+   of the history. Independence is preserved exactly.
+5. *Mixing and coarse-graining.* Exact, not approximate:
+   `turned_fibre_independent_of_history` (an invariant law turned by a history-dependent
+   amount) and `refreshed_fibre_independent_of_read_coordinate` (a read coordinate plus an
+   unread invariant one is independent of the history and of the read coordinate). No
+   approximate statement from a mixing rate is derived; `signalling_advantage_le_preparation_error`
+   is what would turn one into a bound.
+6. *Invertible dynamics keeps the information.* `fibre_function_of_history_zero_one`: a
+   fibre point that is a function of the complete history and independent of it is fixed.
+   So a read coordinate is made new only by a coordinate the history does not hold, and the
+   dependence then sits in the pair (read coordinate, unread coordinate), which is not lost.
+7. *Is independence necessary?* No. `cdfSingletModel_noSignalling_window`: the singlet's
+   rule does not signal under the volume on any window `(c, 1 − c]`, `c ≤ 1/2`.
+   `correlated_preparation_no_signalling`: a preparation that is not independent and gives
+   no signal on any event of the earlier record, for all settings.
+8. *The weakest sufficient condition.* `conditional_fibre_law_no_signalling`: almost every
+   conditional law does not signal for the rule in force. `history_rect_eq_iff_conditional`:
+   for fixed outcome events this is also necessary.
+9. *Stability.* `signalling_advantage_le_preparation_error`: within `ε` of a law that does
+   not tell `A` from `A'` gives weights of `E × A` and `E × A'` within `2 ε ν(E)`.
+10. *The same-coordinate counterexample as a preparation.* `reusedLaw`,
+    `reused_fibre_signalling_obstruction`: the diagonal law is a legitimate joint law, the
+    conditioning event is the earlier record of wing A, and the signal is the earlier one.
+    It is admissible as mathematics. Physically it requires the new pair to carry the
+    coordinate the earlier pair carried; UA-28 excludes that, and nothing in the corpus
+    builds it.
+
+**Counterexamples attempted first.** For "independence is necessary": found (point 7). For
+"a product law is preserved by any measure-preserving joint flow": false in general, since
+a flow that lets the history read the coordinate creates dependence; the hypothesis that
+the history's map is of the history alone is what excludes it, and point 6 is the limit.
+
+**6. Assumptions consumed.** UA-2 (the fibre's invariant law), UA-26 (the record rule of
+the singlet). UA-28 is examined, not used, except where its theorem is quoted in the
+assembly.
+
+**7. What it establishes.** No-signalling with earlier records is a property of the
+conditional law of the incoming fibre point, and is exactly that almost every conditional
+law does not signal. Independence gives it and is more than it. A small departure costs at
+most twice its size. Independence, once present, survives every motion that does not let
+the history read the coordinate, including turning the coordinate by what the history
+knows. A coordinate the history has read cannot be made independent again by the history's
+own dynamics.
+
+**The status of UA-28.**
+
+* Derived under existing assumptions: **no**. It follows from two further statements: one
+  product law between the history and the coordinate the pair will carry, and the history
+  not reading that coordinate before the measurement.
+* Sufficient as an additional principle: **yes**.
+* Stronger than necessary: **yes** (points 7 and 8).
+* Insufficient: **no**, for the rules treated.
+* Inconsistent with an existing construction: **no**. The reset and reused pointers reuse
+  the apparatus's coordinate on successive carriers, with no second wing; UA-28 is about
+  the pair's.
+
+**8. What remains.** A flow of the corpus that prepares a pair from a coordinate the
+apparatus has not read (M7 (b)). Which conditional laws keep the singlet's table as well as
+no-signalling. A stability bound in total variation integrated over the history. An
+approximate independence from a mixing rate. One exceptional null set for all settings.
+
+**9. Recommended next action.** M2 of §7: no-signalling when the other wing's operation is
+a measurement, and the relation between two apparatuses' records placed on the torus. No
+change to the later tasks is required by LC1; it removes M7 (a) from the list and reduces
+M7 (b) to the construction of one flow.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).
