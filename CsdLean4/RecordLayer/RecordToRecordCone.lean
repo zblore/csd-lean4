@@ -80,6 +80,8 @@ the event of `A`'s record, the cone's speed being `v_λ c b_max` and its opening
   `Fin (N + 1)`; the weighted bound of `RecordLayer/TorusRoundCone.lean` is on the torus's
   own index. The paragraph "Reading with the torus" is what the two give together once the
   carrier is identified with the lattice's; that identification is not in this module.
+  It is `RecordLayer/RecordNetworkOnLattice.lean` (UD-547),
+  `diracNet_record_B_in_cone_of_A`.
 * **The window's height and the release's strength enter the cone's speed.** `c b_max` is
   how fast the released carrier's clock runs against the flow time; it is supplied.
 * **One direction.** `B`'s record needs `A`'s cone to have reached it. That `B` does record

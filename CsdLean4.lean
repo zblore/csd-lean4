@@ -941,6 +941,7 @@ public import CsdLean4.RecordLayer.FibrePointKnowledge
 public import CsdLean4.RecordLayer.RecordConeOrder
 public import CsdLean4.RecordLayer.PreparationIndependence
 public import CsdLean4.RecordLayer.RecordToRecordCone
+public import CsdLean4.RecordLayer.RecordNetworkOnLattice
 public import CsdLean4.RecordLayer.InternalSpacetimeReconstruction
 public import CsdLean4.RecordLayer.InteractingOperationalSpacetime
 public import CsdLean4.RecordLayer.UniversalCausalCone

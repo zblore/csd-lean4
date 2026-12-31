@@ -41728,4 +41728,24 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.RecordNet.record_B_inside_cone_of_A
 
+/-- info: 'CSD.RecordLayer.norm_siteSetProj_propagator_round_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_siteSetProj_propagator_round_le
+
+/-- info: 'CSD.RecordLayer.arenaObs_detector_confined_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_detector_confined_le
+
+/-- info: 'CSD.RecordLayer.released_reading_reindex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.released_reading_reindex
+
+/-- info: 'CSD.RecordLayer.diracNet_not_display_B_outside_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diracNet_not_display_B_outside_cone
+
+/-- info: 'CSD.RecordLayer.diracNet_record_B_in_cone_of_A' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.diracNet_record_B_in_cone_of_A
+
 end CSD.Tests.AxiomAudit

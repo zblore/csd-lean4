@@ -54,7 +54,10 @@ The wording below was corrected after the independent review of 2026-12-30 (arch
    (`RecordLayer/RecordToRecordCone.lean`): the same for every setting of a remote
    apparatus, and, in the record network, one pointer's record only after the cone of
    another's has reached it, given that the released carrier has not reached the detector
-   earlier; that last condition is a hypothesis and is not derived there for the torus.
+   earlier. Clauses 27 and 28 (`RecordLayer/RecordNetworkOnLattice.lean`): with the
+   lattice Dirac field as the network's carrier that condition is a theorem, and a
+   record of `B` is in the future cone of `A`'s record, at the lattice's speed times the
+   supplied strength of the release.
 3. **Nonlocality and intervention locality.** Conjunct 2: the CHSH value of the record
    events is `−2√2` (the weights of the basins are the Born weights of the prepared ray, so
    this value is the quantum one, carried by the volumes); no unitary of the form `1 ⊗ V`

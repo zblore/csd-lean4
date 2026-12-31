@@ -59,7 +59,8 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
 ### 1.3 Tasks
 
 LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) have been given
-and done. Item M2 of §7 was then taken on the author's word "continue" (§10). §7 proposes an order for what follows; the author sets the tasks.
+and done. Item M2 of §7 was then taken on the author's word "continue" (§10), and after it the
+first step of M1 (§11). §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -429,6 +430,49 @@ depends on time). The converse of both. The tail (M6).
 **9. Recommended next action.** M1 of §7: one flow with a Bell record, clocks and a
 messenger on the torus. The identification owed in point 8 belongs to it, since it is the
 same step of putting the network's carrier on the lattice.
+
+## 11. The first step of M1: the record network's carrier on the lattice (2026-12-31)
+
+Lean: [`RecordLayer/RecordNetworkOnLattice.lean`](../CsdLean4/RecordLayer/RecordNetworkOnLattice.lean)
+(UD-547); clauses 27 and 28 of `universal_operational_causal_cone`. No new assumption.
+
+**1. Question.** §10 left the cone of one record around another resting on a hypothesis
+about the released carrier. Is that hypothesis a theorem when the network's carrier is the
+lattice Dirac field?
+
+**2. Existing results.** `RecordNet.not_display_B_before_cone` (UD-546);
+`norm_weighted_torus_propagator_le_sqrt`; `projAmp_le_norm_of_fixed`;
+`expectation_reindex_eq`, `arenaKick_reindex`, `reindex_exp_smul` (relabelling an index).
+
+**3 to 5. Statements, proofs, declarations.** `released_reading_reindex`
+(the network's reading on a relabelled carrier is the lattice's reading);
+`norm_siteSetProj_propagator_round_le` and `arenaObs_detector_confined_le` (a carrier
+confined within `ρ` of `c` reads at most the cone's tail squared at `x`); `latticeNet`,
+`diracNet` (the network on a given carrier); `diracNet_not_display_B_outside_cone` and
+`diracNet_record_B_in_cone_of_A`: if `B` displays at `t`, the displacement
+`(v_λ κ (t − s) + ρ + m, x − c)` is in the future cone, for every `s` before which `A` had
+not displayed.
+
+**Counterexample attempted first.** With a carrier that is not confined the statement is
+false (`B` can display at once), so confinement is a hypothesis. With a release stronger
+than the window's height times `κ` allows there is no such bound, which is why `κ` is in
+the cone's speed.
+
+**6. Assumptions consumed.** UA-8 (the lattice Dirac energy), UA-20, UA-22 (the pointer
+read by a pointer and the release), UA-7.
+
+**7. What it establishes.** In one flow of one energy, on the lattice, a record that
+depends on an earlier record through the carrier lies in the future cone of that earlier
+record. This is the first statement in the corpus that places the order of two records of
+the flow in the cone's order with places.
+
+**8. What remains.** A start with all the hypotheses (a confined vector that reads `0` on
+the lattice energy) is not exhibited. The cone's speed carries the supplied `κ`. `A` is
+driven by the identity and is not a measurement of the carrier. No Bell pair, clock or
+second wing is in this flow: that is the rest of M1. The converse (arrival) and the tail.
+
+**9. Recommended next action.** Exhibit the start (a witness), then add to the same carrier
+a second detector and the two-wing apparatus, which is M1 proper.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).
