@@ -21,6 +21,7 @@ public import CsdLean4.RecordLayer.PerpendicularBoosts
 public import CsdLean4.RecordLayer.RecordConeOrder
 public import CsdLean4.RecordLayer.RecordToRecordCone
 public import CsdLean4.RecordLayer.RecordNetworkOnLattice
+public import CsdLean4.RecordLayer.TwoParticleLatticeWings
 
 /-!
 # A common causal cone: what is shared by clocks, messengers and directions, and what is not
@@ -103,6 +104,10 @@ proved here. The list says which task of the programme each one answers.
    carrier: the detector's displacement while the released lattice carrier is outside its
    cone (`abs_stepShift_released_torus_le`, `RecordLayer/RecordNetworkOnLattice.lean`; the
    theorem of BACKLOG #437 with the torus as the return carrier).
+30. Tasks 4, 7: two particles on the torus, any joint ray: outside the cone by a margin, one
+   wing's reading is the same for every setting of the other wing's apparatus, up to the
+   tail (`abs_arenaObs_pair_two_settings_outside_cone`,
+   `RecordLayer/TwoParticleLatticeWings.lean`).
 
 ## What is not in the theorem
 
@@ -117,7 +122,7 @@ proved here. The list says which task of the programme each one answers.
 
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #448, #447;
 `specs/operational-spacetime-architecture.md` (§10);
-`specs/unified-record-spacetime-plan.md` (UA-25, UD-508 to UD-512, UD-536, UD-544, UD-546, UD-547);
+`specs/unified-record-spacetime-plan.md` (UA-25, UD-508 to UD-512, UD-536, UD-544, UD-546, UD-547, UD-548);
 `RecordLayer/OperationalSpacetimeFromSigma.lean` (`operationalSpacetime_from_sigma`).
 -/
 
@@ -159,7 +164,8 @@ theorem universal_operational_causal_cone :
     ∧ (type_of% @RecordNet.record_B_inside_cone_of_A)
     ∧ (type_of% @diracNet_not_display_B_outside_cone)
     ∧ (type_of% @diracNet_record_B_in_cone_of_A)
-    ∧ (type_of% @abs_stepShift_released_torus_le) :=
+    ∧ (type_of% @abs_stepShift_released_torus_le)
+    ∧ (type_of% @abs_arenaObs_pair_two_settings_outside_cone) :=
   ⟨@torus_family_round_cone,
     @norm_weighted_torus_propagator_le,
     @two_clocks_one_displacement,
@@ -188,7 +194,8 @@ theorem universal_operational_causal_cone :
     @RecordNet.record_B_inside_cone_of_A,
     @diracNet_not_display_B_outside_cone,
     @diracNet_record_B_in_cone_of_A,
-    @abs_stepShift_released_torus_le⟩
+    @abs_stepShift_released_torus_le,
+    @abs_arenaObs_pair_two_settings_outside_cone⟩
 
 end CSD.RecordLayer
 

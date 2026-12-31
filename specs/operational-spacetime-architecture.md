@@ -1096,7 +1096,7 @@ not a mechanical trace of every definition used.
 
 ### 11.6 `universal_operational_causal_cone` (SP4; headings 4, 5)
 
-* **Statement.** Twenty-nine clauses: the family's cone is round within its errors; the
+* **Statement.** Thirty clauses: the family's cone is round within its errors; the
   weighted propagator bound; clock rates within a bound of the Lorentz rate, with the limit;
   both groups read the limiting speed along and across the motion; boosts compose; three
   messengers in one flow, where the same hop with any rest energy is not recorded before
@@ -1113,7 +1113,9 @@ not a mechanical trace of every definition used.
   28 (UD-547, `RecordLayer/RecordNetworkOnLattice.lean`): with the lattice Dirac field
   as that network's carrier the hypothesis is a theorem, and `B`'s record is in the
   future cone of `A`'s. Clause 29: the theorem of BACKLOG #437 (every fibre, any start)
-  with the torus as the return carrier.
+  with the torus as the return carrier. Clause 30 (UD-548,
+  `RecordLayer/TwoParticleLatticeWings.lean`): two particles on the torus, any joint ray:
+  one wing's reading against the other wing's setting, outside the cone.
 * **Reading.** Clocks, messengers and directions on the one carrier share one cone. Species
   with different hops do not (`cone_species_not_similar`); for clocks of different hops,
   `two_clocks_one_displacement` holds with each clock's lengths in units of its own hop. A reading's dependence on a kick, above an

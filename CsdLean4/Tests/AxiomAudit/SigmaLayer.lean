@@ -41752,4 +41752,20 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.abs_stepShift_released_torus_le
 
+/-- info: 'CSD.RecordLayer.heisenbergFlow_add_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.heisenbergFlow_add_of_commute
+
+/-- info: 'CSD.RecordLayer.heisenbergFlow_twoBody' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.heisenbergFlow_twoBody
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_pair_two_settings_torus_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_pair_two_settings_torus_le
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_pair_two_settings_outside_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_pair_two_settings_outside_cone
+
 end CSD.Tests.AxiomAudit

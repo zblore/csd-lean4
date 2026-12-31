@@ -60,7 +60,7 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
 
 LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) have been given
 and done. Item M2 of §7 was then taken on the author's word "continue" (§10), and after it the
-first step of M1 (§11). §7 proposes an order for what follows; the author sets the tasks.
+first step of M1 (§11) and its first statement for a pair (§12). §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -488,6 +488,47 @@ second wing is in this flow: that is the rest of M1. The converse (arrival) and 
 `abs_stepShift_released_torus_le` has an instance as `released_notBefore_transit` has on
 rings. Then a second detector and the two-wing apparatus on the same carrier, which is M1
 proper.
+
+## 12. Item M1, first statement: a pair on the torus and the other wing's setting (2026-12-31)
+
+Lean: [`RecordLayer/TwoParticleLatticeWings.lean`](../CsdLean4/RecordLayer/TwoParticleLatticeWings.lean)
+(UD-548); clause 30 of `universal_operational_causal_cone`. No new assumption.
+
+**Survey first.** The corpus's Bell record (`LF6/TwoWingBell.lean`, `LF6/TwoWingRecord.lean`)
+is on a sixteen-dimensional arena; its two wings are joined by a graph put in by hand with
+no edge between them (`CV/TwoWingCone.lean`), so no-signalling there is exact and there are
+no places. No module has a pair of particles on a lattice. So this is new.
+
+**1. Question.** With an entangled pair on the lattice, does wing A's reading depend on wing
+B's setting outside the cone?
+
+**2. Existing results.** `norm_heisenbergFlow_remote_term_torus_le` (one carrier);
+`heisenbergFlow_local_sum`, `heisenbergFlow_kronecker_one` (two factors).
+
+**3 to 5.** `twoBody X = X ⊗ 1 + 1 ⊗ X`; `heisenbergFlow_twoBody` (the pair's flow of a
+one-particle observable is the one-particle flow of it);
+`abs_arenaObs_pair_two_settings_torus_le` and
+`abs_arenaObs_pair_two_settings_outside_cone`: for every joint ray, the reading
+`D ⊗ 1 + 1 ⊗ D` at `x` is the same for two settings of an apparatus near `c` within
+`4 ‖D‖ (‖V‖ + ‖V'‖) e^{−λ m} t` outside the cone by `m`.
+
+**Counterexample attempted first.** Is the statement exact, as on the sixteen-dimensional
+arena? No: the apparatus acts on whichever particle is at its place, so the particle wing A
+reads is affected if it is there. Exactness would need an apparatus that acts on one named
+particle, which is not a place. So the bound, not an identity, is the right statement.
+
+**6. Assumptions consumed.** UA-8, UA-7. UA-26 is not used: no record is formed.
+
+**7. What it establishes.** An entangled pair on the lattice gives no faster channel than a
+single carrier: the bound does not see the joint ray.
+
+**8. What remains for M1.** The Bell record itself on the lattice: the singlet in the
+internal space with the particles at two separated sites, the four joint weights read at
+those sites, the CHSH value there. Coincidence readings. A clock and a messenger in the
+same flow. The apparatus off the fibre.
+
+**9. Recommended next action.** The Bell record's weights at two sites (a statement about a
+ray, no dynamics), then its flow to the detectors.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).
