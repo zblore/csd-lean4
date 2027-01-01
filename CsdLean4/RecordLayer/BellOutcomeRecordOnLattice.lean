@@ -62,7 +62,8 @@ record against both entities (UA-26).
   the pointer says `Yes` or `No` to it. A single detector with four outcomes is not built.
 * **The detector is coupled to both sites at once**: its energy holds the coincidence
   projector. It is a coincidence detector, not two wing detectors, and nothing is said here
-  about one wing's statistics under the other's setting.
+  about one wing's statistics under the other's setting. Two wing detectors are
+  `RecordLayer/TwoWingDetectors.lean` (UD-566).
 * **After the flow the detector is the carried one**: `(W A Wᴴ) ⊗ (W B Wᴴ)`, a projector
   fixed before the run and not confined to two regions. Cut to two regions it is within the
   cone's tail of this one (`abs_arenaObs_flowed_coincidence_torus_le`), but the cut matrix

@@ -42220,4 +42220,28 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_form_in_moving_chart
 
+/-- info: 'CSD.RecordLayer.volume_binaryYes_after_commuting_detector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_binaryYes_after_commuting_detector
+
+/-- info: 'CSD.RecordLayer.pairWingA_commute_pairWingB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairWingA_commute_pairWingB
+
+/-- info: 'CSD.RecordLayer.arenaObs_pairWingA_latticeSinglet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_pairWingA_latticeSinglet
+
+/-- info: 'CSD.RecordLayer.pairWingA_record_after_pairWingB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairWingA_record_after_pairWingB
+
+/-- info: 'CSD.RecordLayer.pairWingA_record_same_for_every_pairWingB_pointer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairWingA_record_same_for_every_pairWingB_pointer
+
+/-- info: 'CSD.RecordLayer.half_ne_two_mul_P_st' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.half_ne_two_mul_P_st
+
 end CSD.Tests.AxiomAudit

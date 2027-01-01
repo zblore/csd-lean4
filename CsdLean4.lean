@@ -953,6 +953,7 @@ public import CsdLean4.RecordLayer.CommonSpeedForcing
 public import CsdLean4.RecordLayer.SharpConeAtTolerance
 public import CsdLean4.RecordLayer.BellOutcomeRecordOnLattice
 public import CsdLean4.RecordLayer.BellPairJoinedArena
+public import CsdLean4.RecordLayer.TwoWingDetectors
 public import CsdLean4.RecordLayer.ConeOrderBoostInvariant
 public import CsdLean4.RecordLayer.PreparationAfterDetector
 public import CsdLean4.RecordLayer.FabricSynchronisation

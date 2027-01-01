@@ -65,7 +65,7 @@ first step of M1 (§11), its first statement for a pair (§12) and the Bell reco
 weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16), the search of M3 (§17, §18, §19), the two assumptions it led to (§20), item M5 (§21), the search for the common speed
 (§22) and item M6 (§23). The state after all of these is §24. §25 works through
 the open items of §24.4, each surveyed first. §26 records the author's decisions
-on items 1 and 5 and does item 5. §7 proposes an order for what follows; the author sets the tasks.
+on items 1 and 5 and does item 5. §27 has two wing detectors. §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -1480,6 +1480,49 @@ one Lorentzian form from the same records, within errors that fall as `1/k`.
 the group's own fitting error is not carried into the bound, and no flow has the
 triangles' events charted by a group. One boost, along the first axis. By UA-25 the
 resting group's places are the fabric's, so for it there is nothing to fit.
+
+## 27. Two wing detectors, each with its own record (2027-01-01)
+
+Lean: [`RecordLayer/TwoWingDetectors.lean`](../CsdLean4/RecordLayer/TwoWingDetectors.lean)
+(UD-566). Assumption UA-24; no new assumption.
+
+**Already in the repo.** No operation of the form `1 ⊗ V` changes an expectation of `A ⊗ 1`
+(`arenaObs_remote_operation`): expectations, with no record. The detector of #445 conserves
+the expectation of its own projector (`expectation_binaryFlow`) and of every Hermitian
+matrix that commutes with it (`expectation_binaryFlow_of_commute`, #445; I wrote this
+lemma again before the build showed it was there, and removed mine). Two runs on one system
+with a new pointer have a product law (`joint_law_new_pointer`). The coincidence
+detector's record has the singlet's weight (§25.1). **Not in the repo:** a detector on each
+wing of a pair, run in turn.
+
+**1. Question.** With a detector on each wing, each with its own pointer, does wing B's
+setting change wing A's record statistics, and are the two records correlated as the
+singlet's are?
+
+**3 to 5.** `volume_binaryYes_after_commuting_detector`
+(a second detector after a first that commutes with it reads its own expectation at the
+carrier before the first ran); `pairWingA_record_after_pairWingB` (wing A's `Yes` volume is half
+the ready volume after wing B's detector, at any setting, time and pointer start);
+`pairWingA_record_same_for_every_pairWingB_pointer`; `half_ne_two_mul_P_st`.
+
+**Counterexample attempted first.** The claim tested was "two wing detectors, each with a
+record, reproduce the singlet's table". It fails: wing A's record does not depend on wing
+B's pointer at all, so the joint law of the two records is a product, and the singlet's is
+not unless `a·b = 0`. The detector moves the carrier by a unitary that commutes with its
+projector and selects no branch; the correlation is not carried by two such pointers.
+
+**7. What it establishes.** Two things, and they pull apart. Operational no-signalling
+holds for records, not only for expectations: nothing done at wing B changes what wing A's
+pointer shows, in volume. And the singlet's correlations are not in two separate records;
+they are in the one record of the coincidence (§25.1). That is UA-26, the author's
+statement that measuring one of an entangled pair forms one record against both, here
+borne out by a theorem on the lattice pair: two records of this kind cannot do it.
+
+**8. What remains.** The statement is for the detectors of #445. A detector that left the
+carrier in the eigenstate it recorded would correlate two records, and whether such a
+detector can be a flow of the arena is the question of outcome selection, which this
+programme leaves with Posit 1 and UO-20. The joint volume is not computed. The wings are
+the index's two factors.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).
