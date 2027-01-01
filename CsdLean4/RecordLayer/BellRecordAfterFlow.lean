@@ -60,8 +60,8 @@ cut costs the cone's tail.
 * **The flow is the free one**: the lattice Dirac energy on each particle, no apparatus
   term, no term between the particles. The hop is supplied (UA-8), the flow time's order
   is supplied (UA-7).
-* **Expectations of a ray.** No record of an outcome is formed by a flow; UA-26 is not
-  consumed. Distinguishable factors.
+* **Expectations of a ray.** No record of an outcome is formed by a flow here; that is
+  `RecordLayer/BellOutcomeRecordOnLattice.lean` (UD-561). Distinguishable factors.
 
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #449, #131;
 `specs/lorentzian-causality-programme.md` (§7 M1, §13, §14);

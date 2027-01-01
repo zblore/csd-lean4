@@ -63,7 +63,8 @@ LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) hav
 and done. Item M2 of §7 was then taken on the author's word "continue" (§10), and after it the
 first step of M1 (§11), its first statement for a pair (§12) and the Bell record's
 weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16), the search of M3 (§17, §18, §19), the two assumptions it led to (§20), item M5 (§21), the search for the common speed
-(§22) and item M6 (§23). The state after all of these is §24. §7 proposes an order for what follows; the author sets the tasks.
+(§22) and item M6 (§23). The state after all of these is §24. §25 works through
+the open items of §24.4, each surveyed first. §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -1261,6 +1262,47 @@ a list of what is missing: each item needs its own survey.
 5. **The form in coordinates the observers fit** (objective 6); the author has not decided.
 6. **UA-28 from a flow**: a preparation of a pair from a coordinate the apparatus has not
    read (M7 (b)).
+
+## 25. Working through the open items of §24.4, each surveyed first (2027-01-01)
+
+The author's instruction: "Work through them check if they already exist in the repo."
+Each item below says what the repo already had, and only then what was added.
+
+### 25.1 Item 3: a record of a Bell outcome formed by a flow, on the pair's arena
+
+Lean: [`RecordLayer/BellOutcomeRecordOnLattice.lean`](../CsdLean4/RecordLayer/BellOutcomeRecordOnLattice.lean)
+(UD-561). Assumption UA-24; no new assumption.
+
+**Already in the repo.** The machinery, whole: the measurement programme's smooth binary
+detector (`binaryMeasurement_ramp`, #445) forms a `Yes`/`No` record by the flow of one
+energy on any arena `ℂℙᴺ × 𝕋²`, for any Hermitian projector, with the `Yes` volume equal
+to the projector's expectation; and the bridges from an arena over any finite index
+(`expectation_reindex_eq`, `idxArenaEquiv`). A Bell record formed by a flow also exists, on
+the sixteen-dimensional arena (`toReal_measure_preimage_wingEvent_eq_P_st`,
+`LF6/TwoWingRecord.lean`). **Not in the repo:** the detector on a pair of carriers with
+places.
+
+**Added.** `volume_binaryYes_of_ray` (the detector on any index);
+`bell_outcome_record_at_two_sites` (the coincidence detector of the outcome `(s, t)` at the
+two sites carries into `Yes` the fraction `P_st a b s t` of the ready pointers);
+`bell_outcome_record_after_flow` (after the pair's free flow, the detector of the carried
+coincidence gives the same fraction).
+
+**Counterexample attempted first.** Can the detector after the flow be the one confined to
+two regions (§14)? Not with this theorem: the cut of a projector to a region is not a
+projector, and the detector's theorem is for projectors. So the detector after the flow is
+the carried projector, which is fixed before the run and is within the tail of the
+confined one.
+
+**What it establishes.** Objective (2) with objective (3), on the pair's arena: a Bell
+outcome has a record formed by a flow, and the volume of the starts that give it is the
+singlet's weight, before and after the pair's flow. The record is one pointer's for the
+coincidence of both particles, as UA-26 has it.
+
+**What remains.** The weight is UA-24's calibration. One detector per outcome. The
+detector is coupled to both sites at once; two wing detectors, each with its own record,
+and one wing's statistics under the other's setting with records, are not on this arena.
+The pair's flow and the detector's are two flows in turn.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

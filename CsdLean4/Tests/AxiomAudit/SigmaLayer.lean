@@ -42120,4 +42120,28 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_record_cone_at_tolerance
 
+/-- info: 'CSD.RecordLayer.volume_binaryYes_of_ray' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.volume_binaryYes_of_ray
+
+/-- info: 'CSD.RecordLayer.coincidence_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincidence_isHermitian
+
+/-- info: 'CSD.RecordLayer.coincidence_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coincidence_mul_self
+
+/-- info: 'CSD.RecordLayer.carried_coincidence_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.carried_coincidence_mul_self
+
+/-- info: 'CSD.RecordLayer.bell_outcome_record_at_two_sites' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bell_outcome_record_at_two_sites
+
+/-- info: 'CSD.RecordLayer.bell_outcome_record_after_flow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bell_outcome_record_after_flow
+
 end CSD.Tests.AxiomAudit
