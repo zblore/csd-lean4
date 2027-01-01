@@ -41960,4 +41960,36 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.eq_zero_of_reflection_one
 
+/-- info: 'CSD.RecordLayer.isDoubled_linSymbol' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isDoubled_linSymbol
+
+/-- info: 'CSD.RecordLayer.mul_self_of_doubled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mul_self_of_doubled
+
+/-- info: 'CSD.RecordLayer.singleShell_of_doubled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.singleShell_of_doubled
+
+/-- info: 'CSD.RecordLayer.cliffordThree_isDoubled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cliffordThree_isDoubled
+
+/-- info: 'CSD.RecordLayer.cliffordThree_trace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cliffordThree_trace
+
+/-- info: 'CSD.RecordLayer.cliffordThree_singleShell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cliffordThree_singleShell
+
+/-- info: 'CSD.RecordLayer.doubledLevels_isDoubled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.doubledLevels_isDoubled
+
+/-- info: 'CSD.RecordLayer.not_singleShell_doubledLevels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_singleShell_doubledLevels
+
 end CSD.Tests.AxiomAudit

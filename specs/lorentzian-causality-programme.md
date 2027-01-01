@@ -61,7 +61,7 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
 LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) have been given
 and done. Item M2 of §7 was then taken on the author's word "continue" (§10), and after it the
 first step of M1 (§11), its first statement for a pair (§12) and the Bell record's
-weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16) and the search of M3 (§17). §7 proposes an order for what follows; the author sets the tasks.
+weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16) and the search of M3 (§17, §18). §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -859,6 +859,69 @@ symmetry mixing the blocks would force one speed) and test whether it gives the 
 relations. (b) First order: test whether the requirement that a moving clock's count
 depends on its motion at all (a fact of records, UD-353 against `lattice_dirac_d`) forces
 a term of first order. After these, M5.
+
+## 18. The search of M3, second step: four components (2027-01-01)
+
+Lean: [`RecordLayer/ConeLawDoubling.lean`](../CsdLean4/RecordLayer/ConeLawDoubling.lean)
+(UD-554); clause 35 of `universal_operational_causal_cone`. No new assumption.
+
+**Survey first.** Nothing in the corpus is about an anti-linear symmetry of the law or
+about doubled levels: the modules that mention anti-unitary maps are those of Wigner's
+theorem on the arena (`LF4/KahlerWignerLift.lean` and the staged
+`Projectivization/Wigner*.lean`), which concern symmetries of rays and not the law.
+`RecordLayer/CliffordTurn.lean` has the spinor's turn under a quarter turn of the plane,
+for a Clifford family already given.
+
+**1. Question.** §17 left four components open: trace zero and a reflection do not give
+one shell there. Is there a further property, not containing the shell, that does?
+
+**2. Existing results.** `not_singleShell_fourSpeeds`, `trace_eq_zero_of_inversion` (§17);
+`cliffordThree`.
+
+**3 to 5. The candidates tested.**
+
+* *D1: covariance under rotations, the internal space irreducible.* **Fails, on paper
+  only.** The spin-`3/2` matrices are covariant under every rotation, irreducible, Hermitian
+  and of trace zero, and `x · J` has the magnitudes `|x|/2` and `3|x|/2`. Not put in Lean.
+* *D2: every level doubled.* The matrices commute with the anti-linear map "conjugate, then
+  `J`", `J = σ_z ⊗ iσ_y`, whose square is `−1`. `mul_self_of_doubled`: **a Hermitian doubled
+  matrix of trace zero squares to a multiple of the identity.** `singleShell_of_doubled`:
+  so a first-order law with doubled matrices of trace zero has one shell.
+* *D2 on the corpus's family.* `cliffordThree_isDoubled`, `cliffordThree_trace`,
+  `cliffordThree_singleShell`: the family has both properties, so the hypotheses are not
+  empty and the family's shell follows from them.
+* *D3: doubling without trace zero.* **Fails**: `not_singleShell_doubledLevels`.
+
+**Counterexample attempted first.** For D2 I looked for a Hermitian doubled `4 × 4` matrix
+of trace zero with two magnitudes. The commutation forces the form
+`[[a, Q], [Q†, b]]` with `a`, `b` real and `Q` a quaternion, and trace zero forces
+`b = −a`; its square is `(a² + |Q|²) · 1`. So there is none, and the proof is that
+computation. For the spin-`3/2` matrices no such anti-linear map exists, which is
+consistent.
+
+**6. Assumptions consumed.** None.
+
+**7. What it establishes.** For four components: first order, every level doubled at each
+momentum, and trace zero give the mass shell, and the corpus's own law is an instance. So
+in the two cases the corpus uses (two components in one or two dimensions, four in three)
+the shell is a consequence of properties that do not contain it:
+
+| internal components | what gives one shell |
+|---|---|
+| 1 | nothing: no first-order law with no preferred direction exists |
+| 2 | first order; trace zero (from a reflection) |
+| 4 | first order; trace zero; every level doubled |
+
+**8. What remains.** None of these is derived from `Σ`. First order is untouched by both
+steps. The doubling is proved in one form; that every anti-linear symmetry of square `−1`
+is that form in another basis is not proved. D1 is on paper. Why the internal space has
+two or four components is not asked. That a shell is quadratic near its least value is
+not proved.
+
+**9. Recommended next action.** The remaining search step is first order: test whether
+the requirement that a moving clock's count depends on its motion at all forces a term of
+first order in the hop. Survey first: `lattice_schr_clock`, `schr_clock_count`,
+`lattice_dirac_d`, `lattice_dilation_defect_d` and UD-353 to UD-356 are the previous work.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

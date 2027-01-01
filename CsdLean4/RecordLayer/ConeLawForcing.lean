@@ -63,7 +63,8 @@ negative with the rest energy reversed, the level is zero. With one component no
 direction leaves no first-order term in the hop, which is why the one-component carrier of
 the corpus is of second order and its clock is not dilated. With four components (the
 corpus's family in three dimensions with a rest energy)
-the shell does not follow, and the Clifford relations remain supplied there.
+the shell does not follow from these. `RecordLayer/ConeLawDoubling.lean` (UD-554) adds
+the property that gives it there: every level doubled.
 
 ## Exact scope
 
