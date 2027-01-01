@@ -63,7 +63,7 @@ LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) hav
 and done. Item M2 of §7 was then taken on the author's word "continue" (§10), and after it the
 first step of M1 (§11), its first statement for a pair (§12) and the Bell record's
 weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16), the search of M3 (§17, §18, §19), the two assumptions it led to (§20), item M5 (§21), the search for the common speed
-(§22) and item M6 (§23). §7 proposes an order for what follows; the author sets the tasks.
+(§22) and item M6 (§23). The state after all of these is §24. §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -1209,6 +1209,58 @@ records, is not touched. The commutator at a tolerance is along one direction.
 
 **9. Recommended next action.** Of the items of §7, M1 to M7 now each have a report. What
 is open across them is collected in §24, to be written next as the programme's state.
+
+## 24. The programme's state after M1 to M7 (2027-01-01)
+
+A summary of §9 to §23, with no new result. "Established" means a theorem of the corpus
+with the scope its own section states; the section is the authority, this table is an
+index to it.
+
+### 24.1 Against the seven objectives of §1
+
+| # | Objective | Established | Not established |
+|---|---|---|---|
+| 1 | Definite evolving configurations | One flow of one energy on the arena; a run is one trajectory (as in §3, row 1; not revisited). | Nothing new in this programme. |
+| 2 | Nonseparable composites with Bell correlations | On the torus with two carriers: the placed singlet has the singlet's four weights and the CHSH value `−2√2` at two sites (§13); after the pair's free flow the weights are read, within the cone's tail, by the carried readings cut to two regions (§14). | A fixed detector that reads them after the flow (undecided). The record of an outcome formed by a flow on this arena. |
+| 3 | Records from the dynamics | The corpus's records of clocks and messengers (#447), and one record in the cone of another with the lattice field as carrier (§10, §11). | A record of a Bell outcome on the pair's arena; a clock and a messenger in the same flow as the pair. |
+| 4 | No communication outside the cone | For every joint ray of the pair, one wing's reading does not depend on the other wing's setting outside the cone, up to the tail (§12, §13). The commutator outside every faster cone is below any tolerance after a flow time that does not depend on the lattice (§23). With a used apparatus, no signal under UA-28 (§9). | UA-28 is assumed, not derived from a flow. The other wing's operation as a measurement with a record. The lattice's rest frame: nothing for observers in relative motion. |
+| 5 | A universal limiting speed from `Σ` | What the law assumes, exactly (§15). The mass shell from UA-29 and UA-30, which do not contain it (§17, §18, §20). Within one doubled carrier, one speed for its two halves (§22). | **Not met.** First order in the hop is equivalent to the clock's dilation law (§19); one form for different species is one shell for the law taken whole and nothing forces it (§22); the properties of `Σ` in the account force none of it. |
+| 6 | Observers reconstruct compatible Lorentzian geometry | What was already in #447 and #448. The form of six triangles is now a tested fit: eight tests of the time row and one of the space part (§21). The moving group's one-way reading is shown to hold the synchronisation, and the round trip not to (§16). | The form in coordinates the observers fit (the author: not sure; not started). The synchronisation `ε = 1/2` is a convention. The seventh direction in the one flow. |
+| 7 | Coexistence in one model | The Bell weights and the cone bound for one ray of one arena (§13); the metric, the speed and the records in one flow (#447). | One flow with the Bell pair, its records, a clock and a messenger. The pair's arena and the metric's arena are still two. |
+
+### 24.2 The assumptions, after this programme
+
+* UA-8 (the supplied law) keeps: the hop to nearest neighbours; first order in the hop; the
+  number of internal components; one form for all carriers.
+* UA-29 (no preferred direction; carried to its negative) and UA-30 (every level doubled)
+  are new, by the author's decision (§20). With them the mass shell is a theorem for two
+  and for four components.
+* UA-25 (the fabric sets a group's clocks and places) and UA-28 (the unknown microstate
+  comes with the pair) are unchanged. UA-28 is sufficient, not necessary, and not derived
+  (§9).
+* No axiom was added. Posit 1 and UO-20 keep their status.
+
+### 24.3 Corrections this programme made to the audit of §3 and §4
+
+The audit under-reported the corpus three times, each found by a survey before the work:
+M2 (b) repeated a stronger theorem of #437 (§11); row 11 missed the synchronisation
+freedom and the moving clock's round trip (§16); the line on UO-32 missed that both halves
+were in one statement for the family's records (§23). So §3 and §4 are a first map and not
+a list of what is missing: each item needs its own survey.
+
+### 24.4 What is open, in order of how much the claim depends on it
+
+1. **First order, and one form between species** (objective 5). Each is a kinematic fact
+   or an equivalence; no property of `Σ` found forces it. This is the programme's main
+   negative result.
+2. **One flow with the pair, its records, a clock and a messenger** (objectives 3 and 7).
+3. **A record of a Bell outcome formed by a flow on the pair's arena**, and a fixed
+   detector after the flow (objective 2).
+4. **Observers in relative motion** for the no-signalling and commutator statements
+   (objective 4); L12.
+5. **The form in coordinates the observers fit** (objective 6); the author has not decided.
+6. **UA-28 from a flow**: a preparation of a pair from a coordinate the apparatus has not
+   read (M7 (b)).
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).
