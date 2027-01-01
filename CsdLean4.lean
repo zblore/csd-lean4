@@ -948,6 +948,7 @@ public import CsdLean4.RecordLayer.BellRecordAfterFlow
 public import CsdLean4.RecordLayer.ConeLawClassification
 public import CsdLean4.RecordLayer.ConeLawForcing
 public import CsdLean4.RecordLayer.ConeLawDoubling
+public import CsdLean4.RecordLayer.ConeLawFirstOrder
 public import CsdLean4.RecordLayer.FabricSynchronisation
 public import CsdLean4.RecordLayer.InternalSpacetimeReconstruction
 public import CsdLean4.RecordLayer.InteractingOperationalSpacetime

@@ -1098,7 +1098,7 @@ not a mechanical trace of every definition used.
 
 ### 11.6 `universal_operational_causal_cone` (SP4; headings 4, 5)
 
-* **Statement.** Thirty-five clauses: the family's cone is round within its errors; the
+* **Statement.** Thirty-six clauses: the family's cone is round within its errors; the
   weighted propagator bound; clock rates within a bound of the Lorentz rate, with the limit;
   both groups read the limiting speed along and across the motion; boosts compose; three
   messengers in one flow, where the same hop with any rest energy is not recorded before
@@ -1128,7 +1128,9 @@ not a mechanical trace of every definition used.
   and is not derived. Clause 34 (UD-553, `RecordLayer/ConeLawForcing.lean`): with two
   internal components, a first-order law carried to its negative has one shell. Clause
   35 (UD-554, `RecordLayer/ConeLawDoubling.lean`): with four, doubled levels and trace
-  zero give it, and the family has both.
+  zero give it, and the family has both. Clause 36 (UD-555,
+  `RecordLayer/ConeLawFirstOrder.lean`): given a shell, first order is the clock's
+  dilation law.
 * **Reading.** Clocks, messengers and directions on the one carrier share one cone. Species
   with different hops do not (`cone_species_not_similar`); for clocks of different hops,
   `two_clocks_one_displacement` holds with each clock's lengths in units of its own hop. A reading's dependence on a kick, above an

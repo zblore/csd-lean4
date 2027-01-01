@@ -41992,4 +41992,40 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.not_singleShell_doubledLevels
 
+/-- info: 'CSD.RecordLayer.level_energies_of_common_hop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.level_energies_of_common_hop
+
+/-- info: 'CSD.RecordLayer.mul_self_add_rest_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mul_self_add_rest_two
+
+/-- info: 'CSD.RecordLayer.hasDerivAt_shellEnergy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hasDerivAt_shellEnergy
+
+/-- info: 'CSD.RecordLayer.dilation_law_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.dilation_law_iff
+
+/-- info: 'CSD.RecordLayer.first_order_of_dilation_law' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.first_order_of_dilation_law
+
+/-- info: 'CSD.RecordLayer.dilation_law_of_first_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.dilation_law_of_first_order
+
+/-- info: 'CSD.RecordLayer.hasDerivAt_firstOrderShell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hasDerivAt_firstOrderShell
+
+/-- info: 'CSD.RecordLayer.hasDerivAt_latticeShell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.hasDerivAt_latticeShell
+
+/-- info: 'CSD.RecordLayer.lattice_dilation_law_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lattice_dilation_law_iff
+
 end CSD.Tests.AxiomAudit

@@ -61,7 +61,7 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
 LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) have been given
 and done. Item M2 of §7 was then taken on the author's word "continue" (§10), and after it the
 first step of M1 (§11), its first statement for a pair (§12) and the Bell record's
-weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16) and the search of M3 (§17, §18). §7 proposes an order for what follows; the author sets the tasks.
+weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16) and the search of M3 (§17, §18, §19). §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -922,6 +922,77 @@ not proved.
 the requirement that a moving clock's count depends on its motion at all forces a term of
 first order in the hop. Survey first: `lattice_schr_clock`, `schr_clock_count`,
 `lattice_dirac_d`, `lattice_dilation_defect_d` and UD-353 to UD-356 are the previous work.
+
+## 19. The search of M3, third step: first order (2027-01-01)
+
+Lean: [`RecordLayer/ConeLawFirstOrder.lean`](../CsdLean4/RecordLayer/ConeLawFirstOrder.lean)
+(UD-555); clause 36 of `universal_operational_causal_cone`. No new assumption.
+
+**Survey first.** Previous work on a clock's rate against its motion: for the lattice Dirac
+law, the exact defect of the dilation factor read from the group velocity
+(`lattice_dilation_defect`, `lattice_dilation_defect_d`, `sq_div_latticeED`) and the count's
+rate within a bound of the Lorentz factor (`clock_rate_sub_lorentz_le`); for the
+one-component carrier, a clock that is not slowed (`lattice_schr_clock`, `schr_clock_count`,
+UD-353 to UD-356). Each is for one law. No statement says which laws have the dilation law.
+
+**1. Question.** §17 and §18 give one shell and leave "first order in the hop" a
+hypothesis. Does the fact that a moving clock is slowed force it?
+
+**2. Existing results.** Those above; `mul_self_of_trace_eq_zero_two` (§17).
+
+**3 to 5. The candidates tested.**
+
+* *E1: "a moving clock's count depends on its motion at all".* **Too weak.** It excludes
+  every law whose hop acts alike on the clock's two levels
+  (`level_energies_of_common_hop`: their energies then differ by the rest difference at
+  every momentum), so every one-component hop. It does not give first order: with two
+  components any hop that does not commute with the rest matrix makes the rate depend on
+  the momentum (`mul_self_add_rest_two` gives the shell `μ² + μ tr(K β) + n`).
+* *E2: the dilation law.* On a shell `E² = μ² + n(k)` a clock has the velocity
+  `v = n'/(2E)` (`hasDerivAt_shellEnergy`). `dilation_law_iff`: **`E² (1 − v²/c²) = μ²` at a
+  momentum exactly when `n'² = 4 c² n` there.** `first_order_of_dilation_law`,
+  `dilation_law_of_first_order`: so the law holds for the shell exactly when the square
+  root of `n` has slope `±c`, which is first order with the speed `c`.
+* *E2 on the lattice.* `lattice_dilation_law_iff`: `n = (2J sin k)²` obeys it exactly only
+  where `sin k = 0`. Elsewhere it holds within the defect already in the corpus.
+
+**Counterexample attempted first.** For E1: a two-component law of second order whose
+clock is slowed. `K = cos k · σ_x` with the rest matrix `σ_z` has `E² = μ² + cos² k` (by
+`mul_self_add_rest_two`; the instance itself is not in Lean): the
+rate depends on the momentum and the hop has no term of first order at `k = 0`. It is the
+Dirac law with the momentum's origin moved to `π/2`, which shows that "first order" has to
+mean a statement about `n`, not about the hop's form at one chosen origin. Hence E2.
+
+**6. Assumptions consumed.** None.
+
+**7. What it establishes, and the result of the search.** Given a shell, first order is
+equivalent to the dilation law for clocks. That law relates two things observers record, a
+clock's rate and its velocity, and it **contains the Lorentz kinematics of clocks**; it is
+named here as doing so. So the three steps leave the assumption behind the cone in this
+form:
+
+| what was assumed (§15) | what it is reduced to | contains the conclusion? |
+|---|---|---|
+| one energy magnitude for all internal states | two components and trace zero, or four components, trace zero and doubled levels (§17, §18) | no |
+| first order in the hop | the dilation law for clocks (§19) | yes, for clocks |
+| no direction without propagation | linear independence of the matrices (§15) | no |
+| one form for all carriers | not reduced (`exp_scaled_species`) | yes, it is the common speed |
+
+**No property of `Σ` was found that forces the law.** The properties of `Σ` in the account
+are satisfied by the one-component carrier (§17, C1). The mass shell was reduced to
+symmetries of the law that do not contain it. First order and the common speed were not:
+each is equivalent to, or is, a kinematic fact. Objective (5) of §1 is therefore not met by
+a derivation, and the search has said exactly where it is not.
+
+**8. What remains.** The statements are at the symbol and in one momentum variable. That
+`n'² = 4 c² n` on an interval gives `√n = c |k − k₀|` is not proved. The symmetries of §17
+and §18 are not shown to be properties of `Σ`; whether the author's `Σ` has them is a
+question about the fabric, not about the corpus. Why two or four components.
+
+**9. Recommended next action.** The search has reached what it can at the symbol. Two
+things are the author's: whether the reflection and the doubling are to be stated as
+properties of `Σ` (they would be new assumptions with UA numbers), and whether the common
+speed of all carriers is to be searched in the same way. Independently, M5.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

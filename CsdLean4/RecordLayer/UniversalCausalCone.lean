@@ -27,6 +27,7 @@ public import CsdLean4.RecordLayer.BellRecordAfterFlow
 public import CsdLean4.RecordLayer.ConeLawClassification
 public import CsdLean4.RecordLayer.ConeLawForcing
 public import CsdLean4.RecordLayer.ConeLawDoubling
+public import CsdLean4.RecordLayer.ConeLawFirstOrder
 
 /-!
 # A common causal cone: what is shared by clocks, messengers and directions, and what is not
@@ -134,6 +135,10 @@ proved here. The list says which task of the programme each one answers.
    matrices are doubled and of trace zero has one shell (`singleShell_of_doubled`,
    `RecordLayer/ConeLawDoubling.lean`); the corpus's family has both properties
    (`cliffordThree_isDoubled`, `cliffordThree_trace`).
+36. Tasks 3, 14: a shell `E² = μ² + n(k)` whose clocks obey the dilation law
+   `E² (1 − v²/c²) = μ²` at a momentum has `n'² = 4 c² n` there: it is of first order
+   (`first_order_of_dilation_law`, `RecordLayer/ConeLawFirstOrder.lean`). The dilation
+   law is a relation between records and contains the kinematics of clocks.
 
 ## What is not in the theorem
 
@@ -149,7 +154,8 @@ proved here. The list says which task of the programme each one answers.
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #448, #447;
 `specs/operational-spacetime-architecture.md` (§10);
 `specs/unified-record-spacetime-plan.md` (UA-25, UD-508 to UD-512, UD-536, UD-544, UD-546, UD-547, UD-548,
-UD-549, UD-550, UD-551, UD-553, UD-554);
+UD-549, UD-550, UD-551, UD-553, UD-554,
+UD-555);
 `RecordLayer/OperationalSpacetimeFromSigma.lean` (`operationalSpacetime_from_sigma`).
 -/
 
@@ -197,7 +203,8 @@ theorem universal_operational_causal_cone :
     ∧ (type_of% @bell_weights_after_flow)
     ∧ (type_of% @isCliffordFamily_iff_mass_shell)
     ∧ (type_of% @singleShell_of_inversion_two)
-    ∧ (type_of% @singleShell_of_doubled) :=
+    ∧ (type_of% @singleShell_of_doubled)
+    ∧ (type_of% @first_order_of_dilation_law) :=
   ⟨@torus_family_round_cone,
     @norm_weighted_torus_propagator_le,
     @two_clocks_one_displacement,
@@ -232,7 +239,8 @@ theorem universal_operational_causal_cone :
     @bell_weights_after_flow,
     @isCliffordFamily_iff_mass_shell,
     @singleShell_of_inversion_two,
-    @singleShell_of_doubled⟩
+    @singleShell_of_doubled,
+    @first_order_of_dilation_law⟩
 
 end CSD.RecordLayer
 
