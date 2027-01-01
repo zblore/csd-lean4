@@ -62,7 +62,8 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
 LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) have been given
 and done. Item M2 of §7 was then taken on the author's word "continue" (§10), and after it the
 first step of M1 (§11), its first statement for a pair (§12) and the Bell record's
-weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16), the search of M3 (§17, §18, §19), the two assumptions it led to (§20) and item M5 (§21). §7 proposes an order for what follows; the author sets the tasks.
+weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16), the search of M3 (§17, §18, §19), the two assumptions it led to (§20), item M5 (§21) and the search for the common speed
+(§22). §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -1079,6 +1080,62 @@ among the lattice's thirty gives one test of the space part, and the family's tr
 every such direction exists (`torus_family_triangle_dir`). (c) is the substantial one and
 needs the author's view, since by UA-25 places are the fabric's and not fitted. After M5,
 M6 (the sharp cone).
+
+## 22. The search extended: what forces one speed for two carriers (2027-01-01)
+
+Lean: [`RecordLayer/CommonSpeedForcing.lean`](../CsdLean4/RecordLayer/CommonSpeedForcing.lean)
+(UD-558); clauses 38 and 39 of `universal_operational_causal_cone`. No new assumption. The
+author's answer to §19's second question: "Yes search".
+
+**Survey first.** Previous work is on the obstruction only: `exp_scaled_species` (a hop
+multiplied by `c` gives the cone scaled), `torus_three_species_one_arena` (three species,
+two cones, in one flow), `cone_species_not_similar`, `minkowskiSqC_boostD_ne` (the boosts
+of one limiting speed do not keep another's interval), and the rate `2|J|` for every rest
+energy at one hop (`norm_weighted_torus_propagator_le`). Nothing says what would make two
+speeds equal.
+
+**1. Question.** Is there a property, not itself the common speed, from which two carriers
+have one speed?
+
+**2. Existing results.** `singleShell_iff_exists_cliffordForm` (§15); `IsDoubled`,
+`mul_self_of_doubled` (§18); those above.
+
+**3 to 5. The candidates tested.**
+
+* *H1: the properties of `Σ` in the account.* **Fail**: two carriers with two hops satisfy
+  them all and have two cones (`exp_scaled_species`, existing).
+* *H2: one shell for the law taken whole.* `singleShell_blockLaw_iff`: two carriers with no
+  term between them, as one law, have one shell exactly when each has a shell and the two
+  are the same. **An equivalence**: it says what "one form for all carriers" is, and does
+  not reduce it.
+* *H3: a doubling that exchanges the two carriers.* `weylPair_isDoubledBy_iff`: two
+  two-component carriers of opposite handedness with speeds `c₁`, `c₂` are doubled by
+  `σ_x ⊗ iσ_y` exactly when `c₁ = c₂`; `weylPair_singleShell_iff`: they have one shell
+  exactly when `c₁² = c₂²`. So here UA-30 gives the common speed.
+* *H4: two different species.* **Nothing found.** A map exchanging two carriers makes them
+  alike in all the law has, so it cannot relate a carrier to one with another rest energy.
+
+**Counterexample attempted first.** For H3: two halves with different speeds that are
+still doubled by the exchange. There is none: the commutation at one entry is `c₁ = c₂`.
+For H2 read as a reduction: it is not one, and is recorded as an equivalence.
+
+**6. Assumptions consumed.** None.
+
+**7. What it establishes.** Two parts of the common speed are now apart. *Within one
+doubled carrier*, its two halves have one speed by UA-30: for the corpus's four-component
+family this is why one speed serves both handednesses. *Between different species*, the
+common speed is one shell for the law of all the species together, and nothing found
+forces it. The table of §19 keeps its last row with this precision: "one form for all
+carriers" is reduced for the halves of one carrier, and is not reduced between species.
+
+**8. What remains.** Between species: whether a term joining two carriers (an exchange of
+one into the other) forces their speeds equal is not examined; the corpus has no such
+term (UA-17 has none between the messenger and the clock). The two forms of the doubling
+map are not related by a proved change of basis.
+
+**9. Recommended next action.** The search at the symbol is complete as far as the
+author's two questions go. Next, the owed test of the space part of the form (a seventh
+direction, §21), then M6.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

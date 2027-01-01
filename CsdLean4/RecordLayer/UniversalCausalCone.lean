@@ -28,6 +28,7 @@ public import CsdLean4.RecordLayer.ConeLawClassification
 public import CsdLean4.RecordLayer.ConeLawForcing
 public import CsdLean4.RecordLayer.ConeLawDoubling
 public import CsdLean4.RecordLayer.ConeLawFirstOrder
+public import CsdLean4.RecordLayer.CommonSpeedForcing
 
 /-!
 # A common causal cone: what is shared by clocks, messengers and directions, and what is not
@@ -142,6 +143,12 @@ proved here. The list says which task of the programme each one answers.
 37. Tasks 3, 14: with four components, a Hermitian first-order law that is carried to its
    negative and has doubled levels (UA-29 (b), UA-30) has one shell
    (`singleShell_of_inversion_doubled`, `RecordLayer/ConeLawDoubling.lean`).
+38. Tasks 3, 14: two carriers with no term between them, as one law: the whole has one
+   shell exactly when each has a shell and the two are the same
+   (`singleShell_blockLaw_iff`, `RecordLayer/CommonSpeedForcing.lean`). One form for all
+   carriers is one shell for the law taken whole.
+39. Tasks 3, 14: two two-component carriers of opposite handedness are doubled by the map
+   that exchanges them exactly when their speeds are equal (`weylPair_isDoubledBy_iff`).
 
 ## What is not in the theorem
 
@@ -158,7 +165,7 @@ References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #4
 `specs/operational-spacetime-architecture.md` (§10);
 `specs/unified-record-spacetime-plan.md` (UA-25, UA-29, UA-30, UD-508 to UD-512, UD-536, UD-544, UD-546, UD-547, UD-548,
 UD-549, UD-550, UD-551, UD-553, UD-554,
-UD-555);
+UD-555, UD-556, UD-558);
 `RecordLayer/OperationalSpacetimeFromSigma.lean` (`operationalSpacetime_from_sigma`).
 -/
 
@@ -208,7 +215,9 @@ theorem universal_operational_causal_cone :
     ∧ (type_of% @singleShell_of_inversion_two)
     ∧ (type_of% @singleShell_of_doubled)
     ∧ (type_of% @first_order_of_dilation_law)
-    ∧ (type_of% @singleShell_of_inversion_doubled) :=
+    ∧ (type_of% @singleShell_of_inversion_doubled)
+    ∧ (type_of% @singleShell_blockLaw_iff)
+    ∧ (type_of% @weylPair_isDoubledBy_iff) :=
   ⟨@torus_family_round_cone,
     @norm_weighted_torus_propagator_le,
     @two_clocks_one_displacement,
@@ -245,7 +254,9 @@ theorem universal_operational_causal_cone :
     @singleShell_of_inversion_two,
     @singleShell_of_doubled,
     @first_order_of_dilation_law,
-    @singleShell_of_inversion_doubled⟩
+    @singleShell_of_inversion_doubled,
+    @singleShell_blockLaw_iff,
+    @weylPair_isDoubledBy_iff⟩
 
 end CSD.RecordLayer
 

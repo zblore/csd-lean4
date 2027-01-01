@@ -42064,4 +42064,20 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_six_triangles_tests
 
+/-- info: 'CSD.RecordLayer.linSymbol_blockLaw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.linSymbol_blockLaw
+
+/-- info: 'CSD.RecordLayer.singleShell_blockLaw_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.singleShell_blockLaw_iff
+
+/-- info: 'CSD.RecordLayer.weylPair_singleShell_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.weylPair_singleShell_iff
+
+/-- info: 'CSD.RecordLayer.weylPair_isDoubledBy_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.weylPair_isDoubledBy_iff
+
 end CSD.Tests.AxiomAudit
