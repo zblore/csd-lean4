@@ -60,7 +60,8 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
 
 LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) have been given
 and done. Item M2 of §7 was then taken on the author's word "continue" (§10), and after it the
-first step of M1 (§11) and its first statement for a pair (§12). §7 proposes an order for what follows; the author sets the tasks.
+first step of M1 (§11), its first statement for a pair (§12) and the Bell record's
+weights at two sites (§13). §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -529,6 +530,65 @@ same flow. The apparatus off the fibre.
 
 **9. Recommended next action.** The Bell record's weights at two sites (a statement about a
 ray, no dynamics), then its flow to the detectors.
+
+## 13. Item M1, second statement: the Bell record at two sites (2027-01-01)
+
+Lean: [`RecordLayer/BellRecordAtTwoSites.lean`](../CsdLean4/RecordLayer/BellRecordAtTwoSites.lean)
+(UD-549); clause 31 of `universal_operational_causal_cone`. No new assumption.
+
+**Survey first.** The singlet's four weights are computed on the four-dimensional spin space
+(`singlet_jointSpinProj_expectation`) and its CHSH value for the record on the
+sixteen-dimensional arena (`LF6/TwoWingBell.lean`). `arenaObs_mk_isometry`
+(`RecordLayer/ConeStateTransfer.lean`) reads a ray placed through an isometry. Nothing
+places the singlet at sites, so the placement is new and the weights are reused.
+
+**1. Question.** Is there a ray of the pair on the torus whose coincidence readings at two
+sites are the singlet's four weights, so that the CHSH violation and the cone bound of §12
+are statements about one ray of one arena?
+
+**2. Existing results.** `singlet_jointSpinProj_expectation`, `marginal_a_eq_half`,
+`marginal_b_eq_half`, `chsh_singlet_at_optimal_angles`, `chsh_classical_bound_violated`;
+`arenaObs_mk_isometry`; `abs_arenaObs_pair_two_settings_outside_cone` (§12).
+
+**3 to 5.** `atSite x A` (an internal matrix on a site); `pairPlace xA xB` (an isometry of
+the internal pair into the pair of carriers) and `placedPair`;
+`arenaObs_coincidence_placedPair` (the coincidence at the two sites reads `A ⊗ B` on the
+internal ray); `arenaObs_twoBody_placedPair` (the one-particle reading of §12 reads `A ⊗ 1`,
+sites different); `bell_weights_at_two_sites` (`P_st a b s t`); `bell_wing_weight_at_site`
+(`1/2`); `chsh_lattice_eq_neg_two_sqrt_two`, `bellClassicalBound_lt_abs_chsh_lattice`;
+`bell_pair_on_torus` (the weights, the CHSH value and the cone bound for the placed
+singlet on the torus).
+
+**Counterexample attempted first.** Does the one-particle reading at `xA` give wing A's
+weight for any two sites? No: with both particles on one site it reads both wings, and the
+singlet's value is `1`, not `1/2` (`bell_wing_weight_same_site`). So the sites must differ,
+and that is a hypothesis. Does a coincidence reading need the particles' labels? No: with
+the labels exchanged it reads `0` when the sites differ (`arenaObs_swapped_placedPair`), so
+a reading blind to the labels gives the same weights.
+
+**6. Assumptions consumed.** None for the weights (they are the QM calculation for a ray).
+UA-8 and UA-7 for the cone conjunct. UA-26 is not used: no record is formed by a flow.
+
+**7. What it establishes.** On one arena, the torus with two carriers, one ray has both
+properties: its coincidence statistics at two sites violate the CHSH bound of every local
+hidden-variable model, and no setting of an apparatus outside the cone changes what the
+other wing reads of it, up to the tail. Objectives (2) and (4) of §1 are there statements
+about the same ray.
+
+**8. What remains.** The two properties are at two times: the weights before the flow, the
+bound after it. The flow that carries the two particles apart to two detectors, with the
+weights read there, is not proved, and the lattice Dirac flow spreads each particle. The
+readings are expectations of a ray; the record of an outcome formed by a flow (UA-26, one
+record against both entities) is not on this arena. Coincidence readings after a flow; a
+clock and a messenger in the same flow; the apparatus off the fibre.
+
+**9. Recommended next action.** The weights after the free flow. The pair's flow is the
+product of the two one-particle flows, and the lattice Dirac energy mixes the internal
+index with the place, so the weights are not carried unchanged. The next statement to test
+is a bound: the coincidence of two regions that hold the two packets at time `t`, against
+the singlet's weights, with the packets' leak as the error. Attempt the counterexample
+first: the Dirac energy turns the internal index as the particle moves, so the weights read
+at `t` may be those of turned settings.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

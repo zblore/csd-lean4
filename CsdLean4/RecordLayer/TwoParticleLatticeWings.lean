@@ -63,7 +63,8 @@ the ray, so the pair's nonseparability gives nothing more than a single carrier 
   not act back. Wing A's own apparatus is not in the energy; its reading is an observable.
 * **No Bell record is formed in this module.** That the singlet's four joint weights are
   read at two separated sites, and that their correlations violate the local bound there, is
-  not proved here. The theorem holds for every joint ray and so for that one.
+  not proved here. The theorem holds for every joint ray and so for that one. The
+  weights of the placed singlet are `RecordLayer/BellRecordAtTwoSites.lean` (UD-549).
 * **Distinguishable factors.** The two particles are two factors of the index; no symmetry
   or antisymmetry of the ray is imposed, and none is needed for the bound.
 * **One-particle readings.** A coincidence reading (`D ⊗ D'`) is not treated.

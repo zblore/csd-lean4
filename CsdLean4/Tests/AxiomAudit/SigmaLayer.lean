@@ -41768,4 +41768,48 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.abs_arenaObs_pair_two_settings_outside_cone
 
+/-- info: 'CSD.RecordLayer.pairPlace_isometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairPlace_isometry
+
+/-- info: 'CSD.RecordLayer.arenaObs_coincidence_placedPair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_coincidence_placedPair
+
+/-- info: 'CSD.RecordLayer.arenaObs_twoBody_placedPair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_twoBody_placedPair
+
+/-- info: 'CSD.RecordLayer.arenaObs_twoBody_placedPair_same' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_twoBody_placedPair_same
+
+/-- info: 'CSD.RecordLayer.arenaObs_swapped_placedPair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_swapped_placedPair
+
+/-- info: 'CSD.RecordLayer.bell_weights_at_two_sites' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bell_weights_at_two_sites
+
+/-- info: 'CSD.RecordLayer.bell_wing_weight_at_site' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bell_wing_weight_at_site
+
+/-- info: 'CSD.RecordLayer.bell_wing_weight_same_site' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bell_wing_weight_same_site
+
+/-- info: 'CSD.RecordLayer.chsh_lattice_eq_neg_two_sqrt_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.chsh_lattice_eq_neg_two_sqrt_two
+
+/-- info: 'CSD.RecordLayer.bellClassicalBound_lt_abs_chsh_lattice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bellClassicalBound_lt_abs_chsh_lattice
+
+/-- info: 'CSD.RecordLayer.bell_pair_on_torus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bell_pair_on_torus
+
 end CSD.Tests.AxiomAudit
