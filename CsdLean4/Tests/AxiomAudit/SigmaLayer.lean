@@ -41848,4 +41848,40 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.kronU_idxFreeU_val
 
+/-- info: 'CSD.RecordLayer.CliffordForm.mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.CliffordForm.mul_self
+
+/-- info: 'CSD.RecordLayer.singleShell_iff_exists_cliffordForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.singleShell_iff_exists_cliffordForm
+
+/-- info: 'CSD.RecordLayer.sum_norm_sq_of_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sum_norm_sq_of_mul_self
+
+/-- info: 'CSD.RecordLayer.CliffordForm.form_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.CliffordForm.form_nonneg
+
+/-- info: 'CSD.RecordLayer.CliffordForm.form_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.CliffordForm.form_eq_zero_iff
+
+/-- info: 'CSD.RecordLayer.isCliffordFamily_iff_mass_shell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isCliffordFamily_iff_mass_shell
+
+/-- info: 'CSD.RecordLayer.anisotropic_mass_shell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.anisotropic_mass_shell
+
+/-- info: 'CSD.RecordLayer.not_singleShell_twoSpeeds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_singleShell_twoSpeeds
+
+/-- info: 'CSD.RecordLayer.linSymbol_repeated_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.linSymbol_repeated_degenerate
+
 end CSD.Tests.AxiomAudit

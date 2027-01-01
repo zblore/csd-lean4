@@ -24,6 +24,7 @@ public import CsdLean4.RecordLayer.RecordNetworkOnLattice
 public import CsdLean4.RecordLayer.TwoParticleLatticeWings
 public import CsdLean4.RecordLayer.BellRecordAtTwoSites
 public import CsdLean4.RecordLayer.BellRecordAfterFlow
+public import CsdLean4.RecordLayer.ConeLawClassification
 
 /-!
 # A common causal cone: what is shared by clocks, messengers and directions, and what is not
@@ -119,6 +120,10 @@ proved here. The list says which task of the programme each one answers.
    the cone's tail times the number of sites, by the carried spin projectors cut to two
    regions around the two starting sites (`bell_weights_after_flow`,
    `RecordLayer/BellRecordAfterFlow.lean`).
+33. Tasks 3, 14: what the cone's law assumes. Hermitian `α_i`, `β` are a Clifford family
+   exactly when the symbol squares to `(μ² + Σ_i s_i²) · 1` at every `s`, `μ`
+   (`isCliffordFamily_iff_mass_shell`, `RecordLayer/ConeLawClassification.lean`): the
+   supplied law is equivalent to the mass shell, and is not derived.
 
 ## What is not in the theorem
 
@@ -134,7 +139,7 @@ proved here. The list says which task of the programme each one answers.
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #448, #447;
 `specs/operational-spacetime-architecture.md` (§10);
 `specs/unified-record-spacetime-plan.md` (UA-25, UD-508 to UD-512, UD-536, UD-544, UD-546, UD-547, UD-548,
-UD-549, UD-550);
+UD-549, UD-550, UD-551);
 `RecordLayer/OperationalSpacetimeFromSigma.lean` (`operationalSpacetime_from_sigma`).
 -/
 
@@ -179,7 +184,8 @@ theorem universal_operational_causal_cone :
     ∧ (type_of% @abs_stepShift_released_torus_le)
     ∧ (type_of% @abs_arenaObs_pair_two_settings_outside_cone)
     ∧ (type_of% @bell_pair_on_torus)
-    ∧ (type_of% @bell_weights_after_flow) :=
+    ∧ (type_of% @bell_weights_after_flow)
+    ∧ (type_of% @isCliffordFamily_iff_mass_shell) :=
   ⟨@torus_family_round_cone,
     @norm_weighted_torus_propagator_le,
     @two_clocks_one_displacement,
@@ -211,7 +217,8 @@ theorem universal_operational_causal_cone :
     @abs_stepShift_released_torus_le,
     @abs_arenaObs_pair_two_settings_outside_cone,
     @bell_pair_on_torus,
-    @bell_weights_after_flow⟩
+    @bell_weights_after_flow,
+    @isCliffordFamily_iff_mass_shell⟩
 
 end CSD.RecordLayer
 

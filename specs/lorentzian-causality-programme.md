@@ -61,7 +61,7 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
 LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) have been given
 and done. Item M2 of §7 was then taken on the author's word "continue" (§10), and after it the
 first step of M1 (§11), its first statement for a pair (§12) and the Bell record's
-weights at two sites (§13) and after the flow (§14). §7 proposes an order for what follows; the author sets the tasks.
+weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15). §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -243,7 +243,9 @@ an assumption about `Σ`.
   first-order (Clifford) law are each needed, with a counterexample when each is dropped.
   The outcome is either a mechanism or, more likely, the explicit fundamental assumption
   that replaces "Lorentz invariance is supplied by UA-8". Component 15's F stands as the
-  obstruction for unequal hops.
+  obstruction for unequal hops. **Done at the symbol (§15, 2027-01-01):** isotropy of
+  the hop turned out not to be needed; the named assumption is first order plus one
+  energy magnitude for all internal states, which is the mass shell.
 * **M4. Synchronisation from records (objective 6).** A procedure inside the flow (a
   slowly carried clock, or messengers out and back with recorded times), the offsets it
   gives, and the moving group's reading of the speed with those offsets. With it, the test
@@ -642,6 +644,71 @@ clock and a messenger in the same flow.
 two-component lattice Dirac energy compute the carried projector `W (P_x ⊗ Π) Wᴴ` at small
 `t` and see whether its cut to a region is a spin projector of a turned setting plus a
 term that vanishes with the hop. That settles whether a fixed detector suffices.
+
+## 15. Item M3 at the symbol: which first-order laws have one cone (2027-01-01)
+
+Lean: [`RecordLayer/ConeLawClassification.lean`](../CsdLean4/RecordLayer/ConeLawClassification.lean)
+(UD-551); clause 33 of `universal_operational_causal_cone`. No new assumption.
+
+**Survey first.** The corpus has one direction (`cliffordSymbol_mul_self`: Clifford gives
+the mass shell) and two of the three counterexamples §7 expected: unequal hops for two
+carriers (`exp_scaled_species`, `torus_three_species_one_arena`) and a second-order law
+(`schr_clock_count`: its clock is not dilated). It has the lattice's own preferred
+directions at short waves (`massless_anisotropy`). It has no converse, and no law with an
+unequal hop along the axes.
+
+**1. Question.** What, exactly, does the supplied law assume? Which laws of first order in
+the hop have one cone?
+
+**2. Existing results.** `IsCliffordFamily`, `cliffordSymbol`, `cliffordSymbol_mul_self`.
+
+**3 to 5.** `SingleShell A` (the square of the symbol `Σ_a x_a A_a` is a multiple of the
+identity at every `x`: one energy magnitude for all internal states);
+`singleShell_iff_exists_cliffordForm` (this holds exactly when
+`A_a A_b + A_b A_a = 2 g_ab · 1` for some form `g`); `CliffordForm.form_nonneg`,
+`CliffordForm.form_eq_zero_iff`, `sum_norm_sq_of_mul_self` (for Hermitian matrices the form
+is a sum of squares of linear functions of `x` and vanishes exactly where the symbol does);
+`isCliffordFamily_iff_mass_shell` (the corpus's family is Clifford exactly when the shell
+is `μ² + Σ_i s_i²`); `anisotropic_mass_shell`; `not_singleShell_twoSpeeds`;
+`linSymbol_repeated_degenerate`.
+
+**Counterexample attempted first, and it succeeded against §7.** §7 expected isotropy of
+the hop to be needed, "with a counterexample when it is dropped". It is not needed: with a
+hop `c_i` along each axis the shell is `μ² + Σ_i (c_i s_i)²`, which is the isotropic shell
+at the rescaled momentum. A cone that is an ellipsoid in the lattice's coordinates is round
+in coordinates an internal observer has equal right to. More generally every form of
+Hermitian matrices is a sum of squares of linear functions. So the expected shape of M3 is
+corrected: isotropy is a choice of coordinates, not an assumption. What can fail is
+non-degeneracy, and that is a linear relation among the matrices.
+
+**6. Assumptions consumed.** None. The result is about UA-8.
+
+**7. What it establishes.** The assumption behind the cone, named:
+
+1. *First order in the hop.* Needed: the second-order law has no dilation (existing).
+2. *One energy magnitude for all internal states at each momentum.* Needed: with two
+   internal speeds there is no single shell. Given 1, it is equivalent to the Clifford
+   relations, and it is the mass shell itself. **This hypothesis contains the conclusion.**
+3. *No direction without propagation.* Equivalent to linear independence of the matrices.
+4. *One form for all carriers.* Needed: two hops give two cones (existing).
+
+Isotropy of the hop is not on the list. None of 1 to 4 is derived from `Σ`; each is
+supplied, and UA-8 is their conjunction with the unit form. Objective (5) of §1, a
+universal limiting speed "from `Σ`'s properties", is therefore not met: the speed is the
+law's, and the law is an assumption. This is the negative result the programme's rules
+allow for, and it is the present verdict on objective (5).
+
+**8. What remains.** The classification is of symbols. Owed: the lattice statement for a
+general form (the cone bound and the clock rate with `g` in place of the unit form); laws
+of higher order in the hop, beyond the one counterexample; whether any property of `Σ`
+already in the account (the symplectic structure, the unitary class of Posit 6, locality
+of the hop) forces 1 or 2. The last is the only route by which objective (5) could become
+a derivation, and nothing in the corpus points to it.
+
+**9. Recommended next action.** Ask the author whether 1 and 2 are to stand as the named
+fundamental assumption (a restatement of UA-8, no new content), or whether a search for a
+property of `Σ` that forces them is wanted. Independently of that answer, M4
+(synchronisation from records) does not depend on M3 and can proceed.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

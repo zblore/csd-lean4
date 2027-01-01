@@ -945,6 +945,7 @@ public import CsdLean4.RecordLayer.RecordNetworkOnLattice
 public import CsdLean4.RecordLayer.TwoParticleLatticeWings
 public import CsdLean4.RecordLayer.BellRecordAtTwoSites
 public import CsdLean4.RecordLayer.BellRecordAfterFlow
+public import CsdLean4.RecordLayer.ConeLawClassification
 public import CsdLean4.RecordLayer.InternalSpacetimeReconstruction
 public import CsdLean4.RecordLayer.InteractingOperationalSpacetime
 public import CsdLean4.RecordLayer.UniversalCausalCone
