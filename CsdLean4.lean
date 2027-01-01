@@ -957,6 +957,7 @@ public import CsdLean4.RecordLayer.ConeOrderBoostInvariant
 public import CsdLean4.RecordLayer.PreparationAfterDetector
 public import CsdLean4.RecordLayer.FabricSynchronisation
 public import CsdLean4.RecordLayer.FormTestsSixTriangles
+public import CsdLean4.RecordLayer.FormInMovingChart
 public import CsdLean4.RecordLayer.InternalSpacetimeReconstruction
 public import CsdLean4.RecordLayer.InteractingOperationalSpacetime
 public import CsdLean4.RecordLayer.UniversalCausalCone

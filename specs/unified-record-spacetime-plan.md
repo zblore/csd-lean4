@@ -339,7 +339,14 @@ what would discharge or constrain it.
   nearest neighbours; first order in the hop (equivalent to the clock's dilation law,
   UD-555); the number of internal components; one form for all carriers. The last is the
   statement that the law of all the carriers together has one shell
-  (`singleShell_blockLaw_iff`, UD-558); for two different species nothing found forces it. The properties of `Σ` in the
+  (`singleShell_blockLaw_iff`, UD-558); for two different species nothing found forces it.
+* **The author on the two that were left (2027-01-01).** "First order is defined by what
+  was first. Common speed is intrinsic to the fabric." The second sentence is UA-31. The
+  first is recorded here as said; it is not yet turned into a statement, because two
+  readings are open and the author has been asked which is meant: (i) first order is the
+  law's first term, the one that comes first when the law is written out in the hop, so
+  it is a definition and not an assumption; (ii) order in time is fixed by which record
+  was first. Both readings are the assistant's, not the author's. The properties of `Σ` in the
   account do not force the law: the comparison carrier of UD-350 has them.
 
 ### UA-9 — composite structure and locality
@@ -1164,6 +1171,30 @@ what would discharge or constrain it.
   square `−1` is this one in another basis is not proved. That doubled means even
   multiplicity is not proved. The map keeps the momentum, so it is the reversal of motion
   together with the inversion of space.
+
+### UA-31 — the common speed is intrinsic to the fabric (the author's decision, 2027-01-01)
+
+* **Assumed.** BACKLOG #449, item M3, the search extended to the common speed. Told that for
+  two different species nothing found forces one speed, and asked whether it should stay
+  supplied, the author answered: "Common speed is intrinsic to the fabric". So all carriers
+  of `Σ` have one form: the speed is the fabric's, not each carrier's.
+* **This assumption contains the conclusion it is used for**, and is named as doing so (the
+  programme's rule): a universal limiting speed is assumed of `Σ`, not derived from its
+  other properties.
+* **Lean form.** A hypothesis, no axiom: the law of all the carriers together has one
+  shell, which is the same as each carrier having a shell and the shells being equal
+  (`singleShell_blockLaw_iff`, `RecordLayer/CommonSpeedForcing.lean`). In the lattice's
+  terms: one hop for every carrier.
+* **What it gives.** One cone for every carrier and every rest energy
+  (`norm_weighted_torus_propagator_le_sqrt` with the one hop), and the consistency of the
+  groups' boosts.
+* **What it excludes.** The carriers of `exp_scaled_species` and
+  `torus_three_species_one_arena` with a hop multiplied by `c ≠ 1`, which are recorded
+  sooner than the cone allows; those theorems stand as the description of what fails
+  without it.
+* **Not covered.** Why the fabric has one speed. Within one doubled carrier the two halves'
+  common speed is a theorem under UA-30 (`weylPair_isDoubledBy_iff`); between species it is
+  this assumption.
 
 ## 4. Register 2 — derived properties
 
@@ -2196,6 +2227,7 @@ fibres where the profiles vanish (`RecordLayer/UnifiedRadarRun.lean`, BACKLOG ~~
 | UD-562 | **The Bell pair in one flow with any arena of gated pointers (BACKLOG #449, the open item 2 of the specification's §24.4).** The joining of two arenas is `RecordLayer/JoinedArenas.lean` (#447). Here the first arena is the pair of carriers with the singlet placed at `xA`, `xB` and one pointer gated by the coincidence projector of the outcome `(s, t)` at the settings `(a, b)`. *The pointer:* for a pair energy that commutes with the gate, in the joined flow the pointer is displaced at the time `t` by `2 c t · P_st a b s t`, whatever the second arena. *The counts:* every tick count of the second arena is a tick count of the joined flow. A gate that commutes with the energy is read at a constant rate (`freeShift_of_commute`). | identity | `RecordLayer/BellPairJoinedArena.lean` (★★ `freeShift_of_commute`, `bellGate`, ★★★ `bell_pointer_in_joined_flow`, ★★★ `tickCount_kept_beside_bell_pair`) | **the pair's energy commutes with the gate (the zero energy does; the lattice Dirac energy does not, and for it the displacement is an integral not computed here); the pointer reads a rate, not one outcome (the detector of UD-561 is not a gated pointer of this kind and is not joined); a product ray of the pair's ray and the second arena's, on the fibre where every profile vanishes; no term between the pair and the second arena; the second arena is any arena of gated pointers, and the forty-six pointers of `torus_metric_and_speed_one_arena` are not written in as an instance** |
 | UD-563 | **The cone's order is the same for every observer in relative motion (BACKLOG #449, the open item 4 of the specification's §24.4; kinematics).** A boost carries the future cone onto itself; so `ConeBefore` holds between two events exactly when it holds between their boosts, and two events with no order between them have none after every boost. A reading's response to a kick above the tail puts the displacement in the future cone in every boosted frame. Clause 42 of `universal_operational_causal_cone`. | equivalence | `RecordLayer/ConeOrderBoostInvariant.lean` (★★ `boostD_mem_futureCone`, `boostD_mem_futureCone_iff`, ★★★ `coneBefore_boostD_iff`, ★★ `spacelike_boostD_iff`, ★★★ `response_in_cone_every_frame`) | **kinematics of the latent coordinates (the lattice's times and places in the unit in which the cone's speed is `1`); no moving observer's apparatus or record; the tail and the margin keep the lattice's frame; not L12** |
 | UD-564 | **A new pair's fibre point stays independent of an apparatus that a detector's flow has used (BACKLOG #449, the open item 6 of the specification's §24.4, M7 (b); UA-28 examined).** For any map of the apparatus's arena that preserves its volume, the law of (apparatus, a coordinate the map does not touch) after the map is the product it was; in particular after the smooth binary detector's flow of #445, for any projector and flow time; so the two are independent in the sense of `PrepIndependent`, the hypothesis of `no_signalling_of_pairs_fibre_point`. | identity | `RecordLayer/PreparationAfterDetector.lean` (★★ `fibre_independent_after_history`, ★★★ `fibre_independent_after_binaryFlow`, ★★ `prepIndependent_after_binaryFlow`) | **kept, not produced: the product law at the start is assumed; "not touched" is in the statement, and that a new pair's coordinate is of that kind is what UA-28 assumes; no flow of the corpus prepares a pair; the arena's volume is not normalised here** |
+| UD-565 | **The form of six triangles in a moving group's coordinates (BACKLOG #449, the open item 5 of the specification's §24.4; the author's "Yes" of 2027-01-01).** `formPull g M = Mᵀ g M`, the form in coordinates changed by `M`; `boost4 v`, the boost along the first axis. The Minkowski entries are the same in the boosted coordinates; two forms within `ε` in every entry are within `16 Γ² ε` after a change with entries at most `Γ`; so a form within `ε` of the Minkowski entries in one frame is within `16 γ² ε` of them in the frame moving at `v`, with the signature `(1, 3)` when `16 γ² ε < 1/3`. *From the flow:* the form of the eighteen readings of the one flow, in the coordinates of the group moving at `3/5`, is within `47/(4 k)` of the Minkowski entries and has the signature `(1, 3)` for `k ≥ 36`. Clause 15 of `interacting_operationalSpacetime_from_sigma`. | bound | `RecordLayer/FormInMovingChart.lean` (`formPull`, `form4_formPull`, `formPull_symm`, ★★ `abs_formPull_sub_le`, `boost4`, `abs_boost4_le`, ★★ `formPull_mink4_boost4`, ★★★ `form_near_mink4_in_moving_chart`, ★★★ `torus_family_form_in_moving_chart`) | **the moving group's coordinates are taken as the boost of the lattice's: exact in kinematics (`reception_chart_boostD`), within errors and in a limit from the flow (`torus_two_groups_family_tendsto`); the group's fitting error is not carried into the bound, and the triangles' own events are not charted by a group in any flow; a boost along the first axis only; the same eighteen readings, no moving clock reads anything new; the bound is not sharp** |
 
 Exact scope of UD-89 to UD-91. What they give. The records of UD-85 and UD-88 are written by fast
 detectors on a carrier that is at the detector from the start. Here the carrier starts away from

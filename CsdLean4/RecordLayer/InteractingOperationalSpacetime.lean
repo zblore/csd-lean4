@@ -7,6 +7,7 @@ module
 
 public import CsdLean4.RecordLayer.MetricAndSpeedOneArena
 public import CsdLean4.RecordLayer.FormTestsSixTriangles
+public import CsdLean4.RecordLayer.FormInMovingChart
 public import CsdLean4.RecordLayer.TorusOneArenaOpenStarts
 public import CsdLean4.RecordLayer.TriangleOpenPreparation
 public import CsdLean4.RecordLayer.TorusRecordStopsClock
@@ -72,6 +73,9 @@ proved here. The list says which task of the programme each one answers.
     ten numbers to eighteen readings that could fail (`torus_family_six_triangles_tests`,
     `RecordLayer/FormTestsSixTriangles.lean`; the failing readings are
     `formTest_detects`).
+15. Tasks 5, 9: the same form in the coordinates of the group moving at `3/5` is within
+    `47/(4 k)` of the Minkowski entries, of signature `(1, 3)` for `k ≥ 36`
+    (`torus_family_form_in_moving_chart`, `RecordLayer/FormInMovingChart.lean`).
 
 ## What is not in the theorem
 
@@ -119,7 +123,8 @@ theorem interacting_operationalSpacetime_from_sigma :
     ∧ (type_of% @torus_shared_clock_speed_open_starts)
     ∧ (type_of% @torus_shared_clock_open_starts)
     ∧ (type_of% @torus_shared_clock_stopped_reading)
-    ∧ (type_of% @torus_family_six_triangles_tests) :=
+    ∧ (type_of% @torus_family_six_triangles_tests)
+    ∧ (type_of% @torus_family_form_in_moving_chart) :=
   ⟨@torus_metric_and_speed_one_arena,
     @torus_record_and_two_groups_open_starts,
     @hexaMuL_placedStartSet_pos,
@@ -133,7 +138,8 @@ theorem interacting_operationalSpacetime_from_sigma :
     @torus_shared_clock_speed_open_starts,
     @torus_shared_clock_open_starts,
     @torus_shared_clock_stopped_reading,
-    @torus_family_six_triangles_tests⟩
+    @torus_family_six_triangles_tests,
+    @torus_family_form_in_moving_chart⟩
 
 end CSD.RecordLayer
 

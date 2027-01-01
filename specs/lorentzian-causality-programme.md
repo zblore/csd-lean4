@@ -42,7 +42,7 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
   apart.
 * A negative theorem, an obstruction or a counterexample is a successful result.
 * The author's decisions stand (UA-23, UA-25, UA-26, UA-27, UA-28; since 2027-01-01 also
-  UA-29 and UA-30, §20) unless a mathematical
+  UA-29, UA-30 and UA-31, §20 and §26) unless a mathematical
   contradiction requires otherwise. Posit 1 and UO-20 keep their status. The closed
   composite Born-law programme is not reopened.
 * Lean 4, the repository's Mathlib; no `sorry`, no `admit`, no new axioms; reuse existing
@@ -64,7 +64,8 @@ and done. Item M2 of §7 was then taken on the author's word "continue" (§10), 
 first step of M1 (§11), its first statement for a pair (§12) and the Bell record's
 weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16), the search of M3 (§17, §18, §19), the two assumptions it led to (§20), item M5 (§21), the search for the common speed
 (§22) and item M6 (§23). The state after all of these is §24. §25 works through
-the open items of §24.4, each surveyed first. §7 proposes an order for what follows; the author sets the tasks.
+the open items of §24.4, each surveyed first. §26 records the author's decisions
+on items 1 and 5 and does item 5. §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -288,7 +289,7 @@ then M3; then M4 and M5 together; M6 last.
 * [`operational-spacetime-architecture.md`](operational-spacetime-architecture.md): §9
   (locality, the twelve notions), §10 (the survey of SP2 to SP5), §11 (the audit and the
   independent review).
-* [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md): UA-1 to UA-30;
+* [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md): UA-1 to UA-31;
   UD-493 to UD-544 for the SP programme; UO-20, UO-32.
 * Lean: `RecordLayer/EmergentPhysicalSpacetime.lean`, `LocalityCapstone.lean`,
   `BellApparatusInArena.lean`, `FibrePointKnowledge.lean`, `RecordConeOrder.lean`,
@@ -1225,7 +1226,7 @@ index to it.
 | 2 | Nonseparable composites with Bell correlations | On the torus with two carriers: the placed singlet has the singlet's four weights and the CHSH value `−2√2` at two sites (§13); after the pair's free flow the weights are read, within the cone's tail, by the carried readings cut to two regions (§14). | A fixed detector that reads them after the flow (undecided). The record of an outcome formed by a flow on this arena. |
 | 3 | Records from the dynamics | The corpus's records of clocks and messengers (#447), and one record in the cone of another with the lattice field as carrier (§10, §11). | A record of a Bell outcome on the pair's arena; a clock and a messenger in the same flow as the pair. |
 | 4 | No communication outside the cone | For every joint ray of the pair, one wing's reading does not depend on the other wing's setting outside the cone, up to the tail (§12, §13). The commutator outside every faster cone is below any tolerance after a flow time that does not depend on the lattice (§23). With a used apparatus, no signal under UA-28 (§9). | UA-28 is assumed, not derived from a flow. The other wing's operation as a measurement with a record. The lattice's rest frame: nothing for observers in relative motion. |
-| 5 | A universal limiting speed from `Σ` | What the law assumes, exactly (§15). The mass shell from UA-29 and UA-30, which do not contain it (§17, §18, §20). Within one doubled carrier, one speed for its two halves (§22). | **Not met.** First order in the hop is equivalent to the clock's dilation law (§19); one form for different species is one shell for the law taken whole and nothing forces it (§22); the properties of `Σ` in the account force none of it. |
+| 5 | A universal limiting speed from `Σ` (*since §26: assumed of the fabric as UA-31, by the author's decision*) | What the law assumes, exactly (§15). The mass shell from UA-29 and UA-30, which do not contain it (§17, §18, §20). Within one doubled carrier, one speed for its two halves (§22). | **Not met.** First order in the hop is equivalent to the clock's dilation law (§19); one form for different species is one shell for the law taken whole and nothing forces it (§22); the properties of `Σ` in the account force none of it. |
 | 6 | Observers reconstruct compatible Lorentzian geometry | What was already in #447 and #448. The form of six triangles is now a tested fit: eight tests of the time row and one of the space part (§21). The moving group's one-way reading is shown to hold the synchronisation, and the round trip not to (§16). | The form in coordinates the observers fit (the author: not sure; not started). The synchronisation `ε = 1/2` is a convention. The seventh direction in the one flow. |
 | 7 | Coexistence in one model | The Bell weights and the cone bound for one ray of one arena (§13); the metric, the speed and the records in one flow (#447). | One flow with the Bell pair, its records, a clock and a messenger. The pair's arena and the metric's arena are still two. |
 
@@ -1421,6 +1422,64 @@ author, asked on 2027-01-01, was not sure whether this is wanted. Not started.
 | 4 observers in relative motion | boosts and time order (#447) | the cone's order under boosts (UD-563) | met for the order; open for the dynamics and L12 |
 | 5 the form in fitted coordinates | fitting points, the tested form | nothing | not started; the author undecided |
 | 6 UA-28 from a flow | LC1's general statement; the detector's flow | the instance (UD-564) | kept by a flow, not produced |
+
+## 26. The author's decisions of 2027-01-01 on items 1 and 5, and item 5 (2027-01-01)
+
+Asked the two questions of §25.7, the author answered: "1. Yes 2. First order is defined by
+what was first. Common speed is intrinsic to the fabric then continue. Always check the
+repo for previous work".
+
+### 26.1 The common speed: UA-31
+
+"Common speed is intrinsic to the fabric" is recorded as UA-31 of the plan: all carriers of
+`Σ` have one form. It is an assumption that contains the conclusion it is used for, a
+universal limiting speed, and it is named as doing so. Its Lean form is the hypothesis of
+`singleShell_blockLaw_iff`. The obstruction theorems for two hops stand as the description
+of what fails without it. Objective (5) of §1 is therefore, by the author's decision,
+assumed of the fabric and not derived; §24.1's entry reads "not met by a derivation;
+assumed as UA-31".
+
+### 26.2 First order: recorded, one question asked
+
+"First order is defined by what was first" is recorded in the plan under UA-8 as said. It
+is not turned into a statement yet. Two readings are open, both mine: (i) first order is
+the law's first term when it is written out in the hop, so it is a definition; (ii) order
+in time is fixed by which record was first. The author has been asked which.
+
+### 26.3 Item 5: the form in a moving group's coordinates
+
+Lean: [`RecordLayer/FormInMovingChart.lean`](../CsdLean4/RecordLayer/FormInMovingChart.lean)
+(UD-565); clause 15 of `interacting_operationalSpacetime_from_sigma`. No new assumption.
+
+**Already in the repo.** For ideal charts, the boosts themselves, the Minkowski square is
+one interval for all groups (`boostAtlas_hasInterval`). A moving group's chart from its
+receptions is the boost of the event (`reception_chart_boostD`), and along the family the
+groups' fitted points tend to the boosted events (`torus_two_groups_family_tendsto`). The
+form built from records is in the lattice's coordinates (§21). Helpers
+`one_le_boostGamma`, `boostGamma_three_fifths`. **Not in the repo:** the record-built form
+in a moving group's coordinates.
+
+**Added.** `formPull`, `boost4`; `formPull_mink4_boost4`; `abs_formPull_sub_le`;
+`form_near_mink4_in_moving_chart` (a form within `ε` of the Minkowski entries in one frame
+is within `16 γ² ε` of them in the frame moving at `v`);
+`torus_family_form_in_moving_chart` (in the one flow, the form in the coordinates of the
+group moving at `3/5` is within `47/(4 k)` of the Minkowski entries, with the signature
+`(1, 3)` for `k ≥ 36`).
+
+**Counterexample attempted first.** Could the form fail to be Lorentzian for the moving
+group while being so at rest? Only through the error: the Minkowski entries are exactly
+the same in boosted coordinates, so the moving group's form differs from them by the
+resting error enlarged by at most `16 γ²`. At `3/5` that is a factor `25`, which is why
+the signature needs `k ≥ 36` here and `k ≥ 2` at rest. There is no obstruction, only a
+weaker bound.
+
+**What it establishes.** Objective (6): the two groups, each in its own coordinates, find
+one Lorentzian form from the same records, within errors that fall as `1/k`.
+
+**What remains.** The moving group's coordinates are taken as the boost of the lattice's;
+the group's own fitting error is not carried into the bound, and no flow has the
+triangles' events charted by a group. One boost, along the first axis. By UA-25 the
+resting group's places are the fabric's, so for it there is nothing to fit.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

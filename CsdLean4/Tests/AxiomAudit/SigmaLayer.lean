@@ -42192,4 +42192,32 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.prepIndependent_after_binaryFlow
 
+/-- info: 'CSD.RecordLayer.form4_formPull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.form4_formPull
+
+/-- info: 'CSD.RecordLayer.formPull_symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.formPull_symm
+
+/-- info: 'CSD.RecordLayer.abs_formPull_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_formPull_sub_le
+
+/-- info: 'CSD.RecordLayer.abs_boost4_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_boost4_le
+
+/-- info: 'CSD.RecordLayer.formPull_mink4_boost4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.formPull_mink4_boost4
+
+/-- info: 'CSD.RecordLayer.form_near_mink4_in_moving_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.form_near_mink4_in_moving_chart
+
+/-- info: 'CSD.RecordLayer.torus_family_form_in_moving_chart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_form_in_moving_chart
+
 end CSD.Tests.AxiomAudit
