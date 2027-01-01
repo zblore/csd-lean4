@@ -19,6 +19,7 @@ public import CsdLean4.RecordLayer.UniformStrengthScaling
 public import CsdLean4.RecordLayer.FamilyFittingPoints
 public import CsdLean4.RecordLayer.FamilyEventIdentity
 public import CsdLean4.RecordLayer.FamilyStoppedReadings
+public import CsdLean4.RecordLayer.FabricSynchronisation
 
 /-!
 # Internally reconstructed spacetime: what observers recover from their own records
@@ -78,6 +79,10 @@ conjunct 3 only.
 20. Task 3: each of the family's twenty readings stopped by the record of its messenger's
     arrival, the stopped counts giving the same four groups of readings within `52 Q`
     (`torus_family_stopped_readings`, `RecordLayer/FamilyStoppedReadings.lean`).
+21. Task 8: the moving group's counts read the messenger's speed `1` with the Lorentz
+    offsets and `5/8` without them, from the flow: the one-way reading holds the
+    synchronisation (`torus_moving_group_raw_counts`,
+    `RecordLayer/FabricSynchronisation.lean`).
 
 ## What is not in the theorem
 
@@ -125,7 +130,8 @@ theorem internal_spacetime_reconstruction :
     ∧ (type_of% @hasTicks_time_scale)
     ∧ (type_of% @torus_family_fitting_points)
     ∧ (type_of% @torus_family_event_identity)
-    ∧ (type_of% @torus_family_stopped_readings) :=
+    ∧ (type_of% @torus_family_stopped_readings)
+    ∧ (type_of% @torus_moving_group_raw_counts) :=
   ⟨@RadarRecord.chartEps_eq_iff_chart,
     @RadarRecord.eps_out_add_back,
     @latentRecord_chart,
@@ -145,7 +151,8 @@ theorem internal_spacetime_reconstruction :
     @hasTicks_time_scale,
     @torus_family_fitting_points,
     @torus_family_event_identity,
-    @torus_family_stopped_readings⟩
+    @torus_family_stopped_readings,
+    @torus_moving_group_raw_counts⟩
 
 end CSD.RecordLayer
 

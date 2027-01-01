@@ -61,7 +61,7 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
 LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) have been given
 and done. Item M2 of §7 was then taken on the author's word "continue" (§10), and after it the
 first step of M1 (§11), its first statement for a pair (§12) and the Bell record's
-weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15). §7 proposes an order for what follows; the author sets the tasks.
+weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15) and item M4 (§16). §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -99,7 +99,7 @@ supplied. Module names are under `CsdLean4/RecordLayer/` unless a folder is give
 | 8 | Spatial propagation | `‖e^{λw} e^{−itH} e^{−λw}‖ ≤ e^{2|J| sinh(λ) t}` for the lattice Dirac energy of any Clifford family, any rest energy, every direction (`norm_weighted_torus_propagator_le_sqrt`). | B (on UA-8) | A bound. Arrival is C: the family's cut packet is recorded by `t₁`; for another rest energy only the bound is shown. |
 | 9 | Causal ordering | The cone's order is a partial order: A (mathematics). A reading's dependence on a kick above a tail implies that order (`mem_futureCone_of_response`): B (on UA-8). An order between recorded events from the energy (`RecordNet.network_order`): C, with no places. | A, B, C; E for the rest | The order of flow times is supplied (UA-7): D. Open: `HeldBy` placed on the torus; the converse; the sharp cone (UO-32, L11, L12). |
 | 10 | Clock construction | A two-level clock on the carrier whose count follows the level phase within stated errors (`torus_family_triangle_dir`, the family's clocks): C. Its rate is the Lorentz rate within a bound, given that the count follows the phase (`clock_rate_sub_lorentz_le`, `clock_reading_interval`): B. | C, B | The Lorentz rate is the lattice Dirac dispersion `√(μ² + …)`, supplied with UA-8 (D). Clock velocities (`3/5`) are prepared. |
-| 11 | Synchronisation | None derived. The resting group's clocks start at flow time `0`; the moving group's readings subtract the Lorentz offsets at `3/5` (`movReading`). | D | UA-25. A synchronisation from records: E. |
+| 11 | Synchronisation | None derived. The resting group's clocks start at flow time `0`; the moving group's readings subtract the Lorentz offsets at `3/5` (`movReading`). *Corrected 2027-01-01 (§16):* the audit missed that the freedom `ε` and the round trip's independence of it were already proved (`chartEps_eq_iff_chart`, `eps_out_add_back`), and that a moving clock's round trip is read in a flow (`torus_moving_radar_one_run`). | D; A for the freedom | UA-25. A synchronisation from records: excluded as the source by UA-25; a comparison only. |
 | 12 | Coordinate reconstruction | Points fitting the family's twenty readings exist (`torus_family_fitting_points`): C, the fitting point being the event. A radar record's chart is the boost's (`chart_eq_lorentzBoost`): B, in `1 + 1`, on UA-11. | C, B | Places are the fabric's (UA-25): D. The fit is unique only in a limit and for exact logs. Transition not fixed by records (`transition_not_unique`, `MetricConditions.lean`). |
 | 13 | Lorentzian metric reconstruction | The cone theorem (`hyperbolicNorm_lorentzian`, `lorentzian_null_boundary_round`): A as mathematics; its hypotheses are the content. The form from six triangles' counts is within `47/(100k)` of the Minkowski form: C. | A (mathematics), C | In the latent basis, with the supplied leg duration and speed: D. A form in reconstructed coordinates: E. |
 | 14 | Lorentz transformations | Boosts along a line compose, perpendicular boosts do not compose to a boost: A (identities, no record). Two groups' readings related by the boost at `3/5`: C. | A, C | The boost's speed is supplied; the moving group's readings hold the offsets: D. A boost obtained from two groups' records with no supplied speed: E. |
@@ -249,7 +249,9 @@ an assumption about `Σ`.
 * **M4. Synchronisation from records (objective 6).** A procedure inside the flow (a
   slowly carried clock, or messengers out and back with recorded times), the offsets it
   gives, and the moving group's reading of the speed with those offsets. With it, the test
-  that only convention-free quantities (round-trip times) are claimed.
+  that only convention-free quantities (round-trip times) are claimed. **Done as far as
+  UA-25 allows (§16, 2027-01-01):** most of it was in the corpus; the one-way reading is
+  now proved to hold the synchronisation.
 * **M5. The form in reconstructed coordinates, from a fit that can fail.** More events
   than the fit has parameters; the form in the coordinates the observers fit; signature
   from the records.
@@ -709,6 +711,71 @@ a derivation, and nothing in the corpus points to it.
 fundamental assumption (a restatement of UA-8, no new content), or whether a search for a
 property of `Σ` that forces them is wanted. Independently of that answer, M4
 (synchronisation from records) does not depend on M3 and can proceed.
+
+## 16. Item M4: synchronisation, and what the counts read without it (2027-01-01)
+
+Lean: [`RecordLayer/FabricSynchronisation.lean`](../CsdLean4/RecordLayer/FabricSynchronisation.lean)
+(UD-552); clause 21 of `internal_spacetime_reconstruction`. No new assumption.
+
+**Survey first** (the author, 2027-01-01: "always check the repo before beginning new
+work"). Most of M4 as §7 wrote it was already proved, and §3's row 11 under-reported it:
+
+* the synchronisation `ε` of a radar observer is a freedom, every `ε` gives a chart with the
+  same information, and out and back together do not depend on it
+  (`chartEps_eq_iff_chart`, `chartEps_eq_chart_shear`, `eps_out_add_back`,
+  `RecordLayer/InternalObserver.lean`);
+* the offset of a moving group's clock that was started in the resting frame is
+  `v ⟪n, q⟫`, computed and not exchanged (`boostD_started_worldline`,
+  `RecordLayer/ReceptionChart.lean`);
+* a moving clock reads an event by its own round trip, in one flow with the group's five
+  receptions, and the two charts agree within their errors (`torus_moving_radar_one_run`);
+* a moving clock against the resting clock it passes, at one place and one time
+  (`torus_moving_clock_passes_resting`);
+* in the control with no cone, simultaneity is not a convention (`half_anisotropy`,
+  `RecordLayer/SignalCone.lean`).
+
+And §7's wording, "synchronisation from records ... messengers out and back", is against
+UA-25, which this programme keeps: the clocks of a group are set by the fabric, and no
+signal between members sets them. So what M4 can ask is which claims hold the
+synchronisation and which do not. One thing was missing: the architecture's sentence
+"without the offsets the same counts give `2.5`, not `4`" had no theorem.
+
+**1. Question.** Is the moving group's reading of the limiting speed a fact of its counts?
+
+**2. Existing results.** Those above; `torus_two_groups_read_limiting_speed`,
+`torus_family_counts_readings`, `movReading`.
+
+**3 to 5.** `groupReading v κ τ x = τ + (v − κ) x`; `groupReading_out`,
+`groupReading_back`; `groupReading_round_trip` (`2 d` for every `κ`);
+`groupReading_out_eq_back_iff` (`κ = v`); `groupEps`, `groupReading_out_eq_eps` (the
+correction `κ` is the `ε` of `chartEps`: the fabric's start is `ε = (1 + v)/2`, the Lorentz
+offsets `ε = 1/2`); `torus_moving_group_raw_counts` (from the flow, the same counts read
+`1` within `1/(23 k)` with the offsets and `5/8` within `1/(60 k)` without them).
+
+**Counterexample attempted first.** The claim tested was "the moving group reads the speed
+`1` from its counts". It fails as stated: the counts alone read `5/8`, and the flow
+theorem proves it for every member of the family. What survives is the round trip on one
+clock, which no correction changes.
+
+**6. Assumptions consumed.** UA-25 (the fabric's start and places), UA-8, UA-18, UA-7.
+
+**7. What it establishes.** For objective (6): two groups' reconstructions are compatible
+through a boost given the choice `ε = 1/2` in each group. That choice is a convention and
+is now named as one with a theorem behind it. The claims that do not hold it are the round
+trip on one clock, two clocks read at one place, and the relative velocity; the corpus has
+each of these from a flow. The one-way speed `1` between two clocks of the moving group is
+not among them.
+
+**8. What remains.** The flow statement is one way, along the axis, at one event. The
+moving group's round trip between its own two clocks is not read in the flow of
+`torus_moving_group_raw_counts`. A comparison in which each clock's offset is measured by
+a round trip inside the flow, against the fabric's, is not built; UA-25 makes it a
+comparison and not a source.
+
+**9. Recommended next action.** M5, the form in reconstructed coordinates from a fit that
+can fail; survey first, since `fit_and_predict`, `params_unique`,
+`torus_family_fitting_points` and the ether-readings rejection
+(`RecordLayer/UnifiedTorusFamilyEther.lean`) already cover part of it.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

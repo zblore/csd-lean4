@@ -971,7 +971,7 @@ not a mechanical trace of every definition used.
   follows from its nearness to the Minkowski form. `restReading` and `movReading` have the
   factor `4` (the hop's speed) in their definitions, and `movReading` subtracts the offsets
   of the Lorentz synchronisation at `3/5`: without them the same counts give `2.5`, not
-  `4`. The clauses "the boost carries one group's times and places to the other's" are
+  `4` (proved 2027-01-01, `torus_moving_group_raw_counts`, UD-552). The clauses "the boost carries one group's times and places to the other's" are
   identities between real expressions; no record is in them. Behind all of it: the lattice
   Dirac law (UA-8), whose dispersion is the relativistic one, is supplied.
 * **Witness.** The family itself, every `(Q, k)` in the stated range; starts of non-zero
@@ -1053,11 +1053,13 @@ not a mechanical trace of every definition used.
 
 ### 11.4 `internal_spacetime_reconstruction` (SP2; heading 6)
 
-* **Statement.** Twenty clauses: a radar record's chart is the Lorentz boost's; two logs
+* **Statement.** Twenty-one clauses: a radar record's chart is the Lorentz boost's; two logs
   that are related have a fit, which predicts counts within a bound, and its parameters are
   unique; points fitting the family's twenty readings exist; each reading is of a named
   event; each of the twenty clocks is read by a pointer that a detector pointer switches
-  off, the stopped counts within `52 Q`.
+  off, the stopped counts within `52 Q`. Clause 21 (UD-552,
+  `RecordLayer/FabricSynchronisation.lean`): the moving group's counts read the speed
+  `1` with the Lorentz offsets and `5/8` without them.
 * **Reading.** From their own counts, observers of the family recover coordinates that are
   related by a boost, and the readings are stopped by records, not by the flow parameter.
 * **Assumptions consumed.** UA-1, UA-2, UA-8, UA-11 (the radar idealisations), UA-18,
