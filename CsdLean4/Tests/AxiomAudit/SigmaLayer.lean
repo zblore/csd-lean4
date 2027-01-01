@@ -41904,4 +41904,44 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_moving_group_raw_counts
 
+/-- info: 'CSD.RecordLayer.mul_self_fin_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mul_self_fin_two
+
+/-- info: 'CSD.RecordLayer.mul_self_of_trace_eq_zero_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.mul_self_of_trace_eq_zero_two
+
+/-- info: 'CSD.RecordLayer.neg_det_of_isHermitian_trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.neg_det_of_isHermitian_trace_zero
+
+/-- info: 'CSD.RecordLayer.trace_eq_zero_or_scalar_of_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.trace_eq_zero_or_scalar_of_mul_self
+
+/-- info: 'CSD.RecordLayer.singleShell_of_trace_zero_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.singleShell_of_trace_zero_two
+
+/-- info: 'CSD.RecordLayer.trace_eq_zero_of_inversion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.trace_eq_zero_of_inversion
+
+/-- info: 'CSD.RecordLayer.singleShell_of_inversion_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.singleShell_of_inversion_two
+
+/-- info: 'CSD.RecordLayer.eq_zero_of_inversion_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.eq_zero_of_inversion_one
+
+/-- info: 'CSD.RecordLayer.fourSpeeds_inversion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fourSpeeds_inversion
+
+/-- info: 'CSD.RecordLayer.not_singleShell_fourSpeeds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_singleShell_fourSpeeds
+
 end CSD.Tests.AxiomAudit

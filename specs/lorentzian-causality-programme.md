@@ -61,7 +61,7 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
 LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) have been given
 and done. Item M2 of §7 was then taken on the author's word "continue" (§10), and after it the
 first step of M1 (§11), its first statement for a pair (§12) and the Bell record's
-weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15) and item M4 (§16). §7 proposes an order for what follows; the author sets the tasks.
+weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16) and the search of M3 (§17). §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -776,6 +776,74 @@ comparison and not a source.
 can fail; survey first, since `fit_and_predict`, `params_unique`,
 `torus_family_fitting_points` and the ether-readings rejection
 (`RecordLayer/UnifiedTorusFamilyEther.lean`) already cover part of it.
+
+## 17. The search of M3: what forces one shell (2027-01-01)
+
+Lean: [`RecordLayer/ConeLawForcing.lean`](../CsdLean4/RecordLayer/ConeLawForcing.lean)
+(UD-553); clause 34 of `universal_operational_causal_cone`. No new assumption. The author's
+answer to §15's question (2027-01-01): search.
+
+**Survey first.** Previous work on "which assumptions force the geometry" is milestone M8
+and obligation UO-18 of the plan (UD-348 to UD-366, UD-429 to UD-471): comparisons in which
+the observers' five-clock check rejects the ether world, the emission world, the
+one-component carrier's own counts, the identity coupling and laws that are not odd. They
+reject alternatives; they do not say what gives the shell. No module has a statement about
+internal dimension, trace, or a symmetry of the law.
+
+**1. Question.** Is there a property simpler than the mass shell, and not containing it,
+from which the shell follows?
+
+**2. Existing results.** `singleShell_iff_exists_cliffordForm` (§15);
+`lattice_schr_clock`, `schr_clock_count` (the one-component carrier).
+
+**3 to 5. The candidates tested.**
+
+* *C1: the properties of `Σ` already in the account* (a flow of the unitary class, a
+  Hermitian energy, a hop to nearest neighbours, the same at every site). **Fails.** The
+  comparison carrier of UD-350 has every one of them (`latticeSchrHam_isHermitian`,
+  `latticeSchrHam_apply_eq_zero`) and its clock is not dilated (`lattice_schr_clock`). So
+  nothing now in the account forces the law. This is read off existing theorems.
+* *C2: no preferred direction, for a first-order law.* `trace_eq_zero_of_inversion`: every
+  matrix of the law has trace zero, in any internal dimension.
+* *C3: one internal component.* `eq_zero_of_inversion_one`: with C2 the law is zero. A
+  one-component carrier cannot propagate at first order, which is why the comparison
+  carrier is of second order.
+* *C4: two internal components.* `mul_self_of_trace_eq_zero_two`,
+  `singleShell_of_trace_zero_two`, `singleShell_of_inversion_two`: **trace zero gives one
+  shell, so first order and no preferred direction give it.** No Clifford relation is
+  assumed. `trace_eq_zero_or_scalar_of_mul_self` is the converse.
+* *C5: four internal components.* **Fails**: `not_singleShell_fourSpeeds` is Hermitian, of
+  first order, of trace zero, has no preferred direction (`fourSpeeds_inversion`), and has
+  two internal speeds.
+
+**Counterexample attempted first.** For C4 I looked for a two-component law of trace zero
+with two energy magnitudes; there is none, because a `2 × 2` matrix of trace zero has
+eigenvalues `±e`. For the same claim with four components the counterexample exists and is
+C5. So the statement is true exactly in the smallest internal space.
+
+**6. Assumptions consumed.** None.
+
+**7. What it establishes.** A partial positive answer. In the smallest internal space in
+which a first-order law can propagate, the mass shell is not a separate assumption: it
+follows from first order and no preferred direction, and neither of these contains it. The
+list of §15 becomes, for two components: (1) first order in the hop; (2') two internal
+components; (2'') no preferred direction; (3) no direction without propagation; (4) one
+form for all carriers. For four components, which the corpus's family in three dimensions
+with a rest energy has, (2) stays as it was: the Clifford relations are supplied.
+
+**8. What remains.** None of (1), (2'), (2'') is derived from `Σ`; C1 shows the account as
+it stands cannot give them. First order is the hard one: nothing found forces it, and the
+second-order carrier satisfies everything else. Not examined: whether a flow with an exact
+cone (no tail) is possible for the account's energies and what it would force; rotations
+beyond the inversion; four components with a further symmetry that would remove C5; that a
+shell is quadratic near its least value.
+
+**9. Recommended next action.** Two candidates for the next search step, in this order.
+(a) Four components: find the symmetry that excludes C5 (the two speeds are two blocks; a
+symmetry mixing the blocks would force one speed) and test whether it gives the Clifford
+relations. (b) First order: test whether the requirement that a moving clock's count
+depends on its motion at all (a fact of records, UD-353 against `lattice_dirac_d`) forces
+a term of first order. After these, M5.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).
