@@ -41812,4 +41812,40 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.bell_pair_on_torus
 
+/-- info: 'CSD.RecordLayer.exp_smul_twoBody' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exp_smul_twoBody
+
+/-- info: 'CSD.RecordLayer.arenaObs_flowed_coincidence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_flowed_coincidence
+
+/-- info: 'CSD.RecordLayer.norm_sub_compress_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_sub_compress_le
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_compressed_coincidence_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_compressed_coincidence_sub_le
+
+/-- info: 'CSD.RecordLayer.siteSuppG_compress' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.siteSuppG_compress
+
+/-- info: 'CSD.RecordLayer.norm_far_propagator_site_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_far_propagator_site_le
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_flowed_coincidence_torus_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_flowed_coincidence_torus_le
+
+/-- info: 'CSD.RecordLayer.bell_weights_after_flow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.bell_weights_after_flow
+
+/-- info: 'CSD.RecordLayer.kronU_idxFreeU_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kronU_idxFreeU_val
+
 end CSD.Tests.AxiomAudit

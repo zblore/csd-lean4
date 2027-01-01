@@ -61,7 +61,7 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
 LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) have been given
 and done. Item M2 of §7 was then taken on the author's word "continue" (§10), and after it the
 first step of M1 (§11), its first statement for a pair (§12) and the Bell record's
-weights at two sites (§13). §7 proposes an order for what follows; the author sets the tasks.
+weights at two sites (§13) and after the flow (§14). §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -589,6 +589,59 @@ is a bound: the coincidence of two regions that hold the two packets at time `t`
 the singlet's weights, with the packets' leak as the error. Attempt the counterexample
 first: the Dirac energy turns the internal index as the particle moves, so the weights read
 at `t` may be those of turned settings.
+
+## 14. Item M1, third statement: the Bell record after the flow (2027-01-01)
+
+Lean: [`RecordLayer/BellRecordAfterFlow.lean`](../CsdLean4/RecordLayer/BellRecordAfterFlow.lean)
+(UD-550); clause 32 of `universal_operational_causal_cone`. No new assumption.
+
+**Survey first.** `norm_siteSetProj_propagator_round_le` (UD-547) bounds the propagator
+from the sites near one place to one site; `kronU` and `exp_smul_kronecker_one` give the
+product of two propagators; `norm_le_one_of_isHermitian_idem` the norm of a projector.
+Nothing reads a pair's coincidence after a flow on the lattice.
+
+**1. Question.** After the pair has flowed for a time `t`, which readings carry the
+singlet's four weights, and are they readings of two regions?
+
+**2. Existing results.** `bell_weights_at_two_sites` (§13); `arenaObs_kick_conj`;
+`norm_siteSetProj_propagator_round_le`; `idxFreeU`.
+
+**3 to 5.** `exp_smul_twoBody` (the pair's propagator is `W ⊗ W`);
+`arenaObs_flowed_coincidence` (the carried readings `W A Wᴴ`, `W B Wᴴ` give after the flow
+exactly the coincidence `A ⊗ B` gave before it); `norm_sub_compress_le` (cutting a carried
+reading to a region costs twice the propagator's norm from the site to the region's
+complement); `norm_far_propagator_site_le` (that norm on the torus:
+`N exp(−λ r + 2|J| sinh(λ) t)`); `abs_arenaObs_flowed_coincidence_torus_le`;
+`siteSuppG_compress` (the cut readings are supported in the regions);
+`bell_weights_after_flow` (the singlet's four weights, within `4 N exp(−λ r + 2|J| sinh(λ) t)`).
+
+**Counterexample attempted first.** Do the spin projectors on the two starting sites give
+the weights at `t`? Not in general: the particle has left the site. Do the spin projectors
+on two regions? The lattice Dirac energy turns the internal index as the particle moves
+and does so differently for different momenta, so there is no reason for it; I did not
+exhibit a failing case, and the statement is left undecided. With the mass term alone
+(`J = 0`) the turn is the same rotation on both particles and the singlet is unchanged, so
+that case is no counterexample. The statement proved is for the carried readings.
+
+**6. Assumptions consumed.** UA-8 (the lattice Dirac energy), UA-7. UA-26 is not used.
+
+**7. What it establishes.** The Bell correlations are not lost when the pair flows: at the
+time `t` there are readings supported in two regions around the two starting sites whose
+coincidence statistics are the singlet's up to the cone's tail. The regions' radius need
+only exceed `v_λ t` by a margin. With §12 and §13: on one arena the same ray has the Bell
+weights before and after the flow, and no apparatus setting outside the cone changes the
+other wing's reading.
+
+**8. What remains.** The readings at `t` are defined through the flow, not given in
+advance as a detector's: a detector that realises them, or a proof that a fixed detector
+reads weights of turned settings, is owed. The tail's factor `N`. A CHSH value at `t`. The
+flow with an apparatus term. The record of an outcome formed by a flow on this arena. A
+clock and a messenger in the same flow.
+
+**9. Recommended next action.** Decide the undecided statement in one dimension: for the
+two-component lattice Dirac energy compute the carried projector `W (P_x ⊗ Π) Wᴴ` at small
+`t` and see whether its cut to a region is a spin projector of a turned setting plus a
+term that vanishes with the hop. That settles whether a fixed detector suffices.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

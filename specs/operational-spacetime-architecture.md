@@ -1096,7 +1096,7 @@ not a mechanical trace of every definition used.
 
 ### 11.6 `universal_operational_causal_cone` (SP4; headings 4, 5)
 
-* **Statement.** Thirty-one clauses: the family's cone is round within its errors; the
+* **Statement.** Thirty-two clauses: the family's cone is round within its errors; the
   weighted propagator bound; clock rates within a bound of the Lorentz rate, with the limit;
   both groups read the limiting speed along and across the motion; boosts compose; three
   messengers in one flow, where the same hop with any rest energy is not recorded before
@@ -1118,7 +1118,9 @@ not a mechanical trace of every definition used.
   one wing's reading against the other wing's setting, outside the cone. Clause 31
   (UD-549, `RecordLayer/BellRecordAtTwoSites.lean`): the singlet placed at two sites
   has the singlet's weights and CHSH value there, and the bound of clause 30 holds for
-  that ray; the weights are of the ray before the flow.
+  that ray; the weights are of the ray before the flow. Clause 32 (UD-550,
+  `RecordLayer/BellRecordAfterFlow.lean`): after the pair's free flow the weights are
+  read, up to the tail, by the carried readings cut to two regions.
 * **Reading.** Clocks, messengers and directions on the one carrier share one cone. Species
   with different hops do not (`cone_species_not_similar`); for clocks of different hops,
   `two_clocks_one_displacement` holds with each clock's lengths in units of its own hop. A reading's dependence on a kick, above an

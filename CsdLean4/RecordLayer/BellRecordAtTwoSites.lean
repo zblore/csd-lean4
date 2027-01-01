@@ -56,7 +56,9 @@ on the site `xA` and the second on `xB`, through an isometry `pairPlace xA xB`.
 
 * **The weights are of the placed ray, before any flow.** They are read at the two sites
   where the two particles are. That the pair is carried to two detectors and read there
-  after a flow time is not proved: the lattice Dirac flow spreads each particle.
+  after a flow time is not proved here: the lattice Dirac flow spreads each particle.
+  `RecordLayer/BellRecordAfterFlow.lean` (UD-550) reads the weights after the free flow
+  with the carried readings cut to two regions.
 * **The bound in `bell_pair_on_torus` is of the flowed ray** and is
   `abs_arenaObs_pair_two_settings_outside_cone` at this ray; the two conjuncts concern one
   ray at two times, and are not joined by a flow of the weights.

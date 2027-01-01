@@ -23,6 +23,7 @@ public import CsdLean4.RecordLayer.RecordToRecordCone
 public import CsdLean4.RecordLayer.RecordNetworkOnLattice
 public import CsdLean4.RecordLayer.TwoParticleLatticeWings
 public import CsdLean4.RecordLayer.BellRecordAtTwoSites
+public import CsdLean4.RecordLayer.BellRecordAfterFlow
 
 /-!
 # A common causal cone: what is shared by clocks, messengers and directions, and what is not
@@ -114,6 +115,10 @@ proved here. The list says which task of the programme each one answers.
    of that ray is the same for two settings of an apparatus outside the cone, up to the
    tail (`bell_pair_on_torus`, `RecordLayer/BellRecordAtTwoSites.lean`). The weights are
    of the placed ray before the flow.
+32. Tasks 2, 7: after the pair's free flow the singlet's four weights are read, within
+   the cone's tail times the number of sites, by the carried spin projectors cut to two
+   regions around the two starting sites (`bell_weights_after_flow`,
+   `RecordLayer/BellRecordAfterFlow.lean`).
 
 ## What is not in the theorem
 
@@ -129,7 +134,7 @@ proved here. The list says which task of the programme each one answers.
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #448, #447;
 `specs/operational-spacetime-architecture.md` (§10);
 `specs/unified-record-spacetime-plan.md` (UA-25, UD-508 to UD-512, UD-536, UD-544, UD-546, UD-547, UD-548,
-UD-549);
+UD-549, UD-550);
 `RecordLayer/OperationalSpacetimeFromSigma.lean` (`operationalSpacetime_from_sigma`).
 -/
 
@@ -173,7 +178,8 @@ theorem universal_operational_causal_cone :
     ∧ (type_of% @diracNet_record_B_in_cone_of_A)
     ∧ (type_of% @abs_stepShift_released_torus_le)
     ∧ (type_of% @abs_arenaObs_pair_two_settings_outside_cone)
-    ∧ (type_of% @bell_pair_on_torus) :=
+    ∧ (type_of% @bell_pair_on_torus)
+    ∧ (type_of% @bell_weights_after_flow) :=
   ⟨@torus_family_round_cone,
     @norm_weighted_torus_propagator_le,
     @two_clocks_one_displacement,
@@ -204,7 +210,8 @@ theorem universal_operational_causal_cone :
     @diracNet_record_B_in_cone_of_A,
     @abs_stepShift_released_torus_le,
     @abs_arenaObs_pair_two_settings_outside_cone,
-    @bell_pair_on_torus⟩
+    @bell_pair_on_torus,
+    @bell_weights_after_flow⟩
 
 end CSD.RecordLayer
 
