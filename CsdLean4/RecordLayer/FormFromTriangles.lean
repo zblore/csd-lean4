@@ -41,7 +41,8 @@ fixed by its values on six directions, so triangles along the three axes and alo
 * **The form is a definition and fits the readings it is built from.** Of the eighteen
   readings ten combinations are used; the six resting readings give six values of one entry and
   the three oblique triangles three more values of `B(t, n)`. Those eight agreements are tests
-  of the form. They are not stated here.
+  of the form. They are not stated here; they are `RecordLayer/FormTestsSixTriangles.lean`
+  (UD-557).
 * **`abs_gram6_sub_le` compares with the Minkowski entries**, in the unit in which the
   limiting speed is `1` and the legs have the speed `3/5`; that speed is supplied.
 * **The signature is from nearness to the Minkowski entries**, not from the readings' gaps

@@ -62,7 +62,7 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
 LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) have been given
 and done. Item M2 of §7 was then taken on the author's word "continue" (§10), and after it the
 first step of M1 (§11), its first statement for a pair (§12) and the Bell record's
-weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16), the search of M3 (§17, §18, §19) and the two assumptions it led to (§20). §7 proposes an order for what follows; the author sets the tasks.
+weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16), the search of M3 (§17, §18, §19), the two assumptions it led to (§20) and item M5 (§21). §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -1016,6 +1016,69 @@ order and the common form are supplied.
 **What does not change.** Nothing is derived from `Σ`: two assumptions that contain the
 conclusion less than UA-8 did have taken the place of part of it. The statements are at
 the symbol.
+
+## 21. Item M5: a fit that can fail (2027-01-01)
+
+Lean: [`RecordLayer/FormTestsSixTriangles.lean`](../CsdLean4/RecordLayer/FormTestsSixTriangles.lean)
+(UD-557); clause 14 of `interacting_operationalSpacetime_from_sigma`. No new assumption.
+
+**Survey first.** What §7 asked of M5 is partly in the corpus:
+
+* *A fit on fewer events than are read, tested on the rest*: in `1 + 1`, two observers'
+  logs, fit on two events and predict every other, with the parameters unique and the
+  prediction's error bounded (`fit_and_predict`, `params_unique`,
+  `abs_predictCount_sub_le`, `RecordLayer/RecordCoordinateReconstruction.lean`). Readings,
+  not flows.
+* *A check the route can fail*: the five-clock check rejects the ether world, the emission
+  world, the one-component carrier's counts and laws that are not odd (UD-348 to UD-366).
+* *The form and its signature from records*: `record_gram_lorentzian` (a plane),
+  `torus_family_form_of_six_triangles`, `torus_family_six_triangles_one_flow` (`3 + 1`).
+* *How many events fix a transition*: `transition_not_unique`, `transition_unique`.
+
+And the corpus names what it left: the form of six triangles uses ten combinations of
+eighteen readings, and "those eight agreements are tests of the form. They are not stated
+here" (`FormFromTriangles.lean`, `ClockReadingSixTriangles.lean`). So the `3 + 1` form was
+a fit with nothing it could fail. That is the gap taken here.
+
+**1. Question.** Do the family's eighteen readings pass the eight tests the form leaves
+over, and can readings fail them?
+
+**2. Existing results.** `triangle_form_entries`, `tri_entries_near`, `gram6`;
+`six_triangles_dir`.
+
+**3 to 5.** `formTestTT`, `formTestTN` (the eight tests); `formTests_of_bilinear` (every
+symmetric bilinear form passes all eight exactly, whatever the form);
+`abs_formTestTT_le`, `abs_formTestTN_le` (readings within `δ` of the Minkowski values
+pass within stated bounds); `formTest_detects` (readings whose form has the Minkowski time
+row and whose sixth test is `3/20`); `torus_family_six_triangles_tests` (in the one flow
+the readings pass: the five within `17/(1000 k)`, the three within `3/(40 k)`).
+
+**Counterexample attempted first.** Is the test empty, passed by any readings? No:
+`formTest_detects`. The form's entries do not use the oblique triangles' time–space
+readings, so a form built from such readings looks the same and only the test shows the
+difference. Is the test a test of the Minkowski form? No: `formTests_of_bilinear` holds
+for every form, so passing says "these readings are those of one quadratic form", not
+which.
+
+**6. Assumptions consumed.** UA-8, UA-18, UA-25 (the directions and places), UA-7.
+
+**7. What it establishes.** For objective (6): the `3 + 1` form read from records is now a
+fit that is tested, by eight combinations that do not use the unit of time, and the
+family's readings pass them in one flow with errors falling as `1/k`.
+
+**8. What remains.** Four limits, stated in the module. (a) The family passes as a
+consequence of each reading being near its Minkowski value; no reading passes the tests
+that was not already known to be near. (b) The space part of the form is not tested: six
+entries, six combinations; a seventh direction would test it. (c) The coordinates are the
+latent ones, the flow time and the lattice axes with the supplied speed `3/5`: "the form
+in the coordinates the observers fit" is not done. (d) The failing readings are not those
+of a flow.
+
+**9. Recommended next action.** (b) is the cheap one: a seventh direction of length `3`
+among the lattice's thirty gives one test of the space part, and the family's triangle in
+every such direction exists (`torus_family_triangle_dir`). (c) is the substantial one and
+needs the author's view, since by UA-25 places are the fabric's and not fitted. After M5,
+M6 (the sharp cone).
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

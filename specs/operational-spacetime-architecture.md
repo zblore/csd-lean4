@@ -1080,7 +1080,8 @@ not a mechanical trace of every definition used.
 
 ### 11.5 `interacting_operationalSpacetime_from_sigma` (SP3; headings 1, 7)
 
-* **Statement.** Thirteen clauses on arenas with one energy: the metric and the speed in
+* **Statement.** Fourteen clauses on arenas with one energy (the fourteenth, UD-557: the
+  eighteen readings of the six triangles pass the eight tests their form leaves over): the metric and the speed in
   one arena; the record and both groups' rates from open starts of non-zero volume; a record
   that stops a clock; forty-seven pointers with one clock read by three of them; one
   stopped reading with forty-nine pointers.
