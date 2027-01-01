@@ -8,7 +8,7 @@ module
 public import CsdLean4.RecordLayer.ConeLawClassification
 
 /-!
-# What forces one shell: two internal components and no preferred direction
+# What forces one shell: two internal components and a reflection of the law
 
 **Category:** 7-SigmaLayer (the record layer). The author's programme "Emergence of
 Lorentzian Spacetime and Relativistic Causality from Sigma" (2026-12-31), item M3 of
@@ -31,25 +31,38 @@ rejects some; it forces nothing. No module asks which simpler property gives the
   a multiple of the identity has trace zero or is itself a multiple of the identity;
 * ★★★ `singleShell_of_trace_zero_two` — **with two internal components, a Hermitian law
   whose matrices have trace zero has one shell.** No Clifford relation is assumed;
-* ★★ `trace_eq_zero_of_inversion` — **no preferred direction gives trace zero**: if some
-  invertible `P` carries the symbol at `x` to the symbol at `−x`, every matrix of a
-  first-order law has trace zero (any internal dimension);
-* ★★★ `singleShell_of_inversion_two` — **two internal components, first order, no preferred
-  direction: one shell follows**;
-* ★★ `eq_zero_of_inversion_one` — **with one internal component a first-order law with no
-  preferred direction is zero**: a one-component carrier cannot propagate at first order;
+* ★★ `trace_eq_zero_of_inversion` — **a law carried to its negative has matrices of trace
+  zero**: if some invertible `P` carries the symbol at `x` to the symbol at `−x`, `x` all
+  the law's variables (the hop's and the rest energy's), every matrix of a first-order law
+  has trace zero (any internal dimension);
+* ★★★ `singleShell_of_inversion_two` — **two internal components, first order, carried to
+  its negative: one shell follows**;
+* ★★ `trace_eq_zero_of_reflection`, `trace_linSymbol_of_reflection` — **no preferred
+  direction**: if `P` carries the symbol at `x` to the symbol with the hop's variables
+  reversed and the others kept, the matrices of the reversed variables have trace zero, and
+  the symbol's trace does not depend on them;
+* ★★★ `shell_about_level_two` — **two internal components: one shell about a level**: for
+  Hermitian matrices, `H(x)` less half its trace squares to a multiple of the identity. With
+  no preferred direction that level does not depend on the hop's variables, so it is an
+  offset of the energy and not a second speed;
+* ★★ `eq_zero_of_inversion_one`, `eq_zero_of_reflection_one` — **with one internal
+  component a first-order law has no term in a reversed variable**: a one-component carrier
+  with no preferred direction cannot propagate at first order;
 * `fourSpeeds`, `fourSpeeds_isHermitian`, `fourSpeeds_trace`, `fourSpeeds_inversion`,
   ★★ `not_singleShell_fourSpeeds` — **with four internal components the same properties do
-  not give one shell**: a Hermitian first-order law of trace zero with no preferred
-  direction and two internal speeds.
+  not give one shell**: a Hermitian first-order law in one hop variable, of trace zero,
+  carried to its negative by the exchange of the senses (so with no preferred direction),
+  with two internal speeds.
 
 ## What this establishes
 
 In the smallest internal space in which a first-order law can propagate, the mass shell is
-not a separate assumption. It follows from the law being of first order and having no
-preferred direction. With one component those two properties leave no law at all, which is
-why the one-component carrier of the corpus is of second order and its clock is not
-dilated. With four components (the corpus's family in three dimensions with a rest energy)
+not a separate assumption. With no preferred direction a first-order law on two components
+has one shell about a level that the hop does not move. If the law is also carried to its
+negative with the rest energy reversed, the level is zero. With one component no preferred
+direction leaves no first-order term in the hop, which is why the one-component carrier of
+the corpus is of second order and its clock is not dilated. With four components (the
+corpus's family in three dimensions with a rest energy)
 the shell does not follow, and the Clifford relations remain supplied there.
 
 ## Exact scope
@@ -59,9 +72,11 @@ the shell does not follow, and the Clifford relations remain supplied there.
 * **First order is still a hypothesis** of `singleShell_of_inversion_two`.
   `singleShell_of_trace_zero_two` and `mul_self_of_trace_eq_zero_two` do not need it: any
   two-component symbol of trace zero has one shell at each momentum.
-* **"No preferred direction" is the inversion only**: one invertible matrix `P` with
-  `P H(x) P⁻¹ = H(−x)`. Rotations are not used.
-* **Not derived from `Σ`.** Two components, first order and no preferred direction are
+* **Two reflections, kept apart.** "Carried to its negative" is one invertible `P` with
+  `P H(x) P⁻¹ = H(−x)` for all the law's variables, the rest energy among them; since the law
+  is linear this is `−H(x)`. "No preferred direction" is `P H(x) P⁻¹ = H(ε x)` with `ε = −1`
+  on the hop's variables and any values elsewhere. Rotations are not used.
+* **Not derived from `Σ`.** Two components, first order and the two reflections are
   properties of the law. They are simpler than the shell and do not contain it; whether the
   account's `Σ` has them is not answered here.
 * **That a shell is quadratic near its least value**, so of the Lorentz form there, is not
@@ -177,22 +192,90 @@ theorem trace_eq_zero_of_inversion {A : κ → Matrix S S ℂ} {P Pinv : Matrix 
   have h3 : (2 : ℂ) * (A a).trace = 0 := by linear_combination h2
   exact (mul_eq_zero.1 h3).resolve_left two_ne_zero
 
+/-- ★★ **No preferred direction.** If an invertible `P` carries the symbol at `x` to the
+symbol at `ε x`, the matrix of every variable with `ε = −1` has trace zero. -/
+theorem trace_eq_zero_of_reflection {A : κ → Matrix S S ℂ} {P Pinv : Matrix S S ℂ}
+    (hP : Pinv * P = 1) {ε : κ → ℝ}
+    (h : ∀ x : κ → ℝ, P * linSymbol A x * Pinv = linSymbol A (fun a => ε a * x a))
+    {a : κ} (ha : ε a = -1) : (A a).trace = 0 := by
+  have h1 := h (Pi.single a 1)
+  have e : (fun b => ε b * (Pi.single a (1 : ℝ) : κ → ℝ) b) = -Pi.single a 1 := by
+    funext b
+    by_cases hb : b = a
+    · subst hb
+      simp [ha]
+    · simp [Pi.single_eq_of_ne hb]
+  rw [e, linSymbol_neg, linSymbol_single] at h1
+  have h2 := congrArg Matrix.trace h1
+  rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, hP, Matrix.one_mul, Matrix.trace_neg] at h2
+  have h3 : (2 : ℂ) * (A a).trace = 0 := by linear_combination h2
+  exact (mul_eq_zero.1 h3).resolve_left two_ne_zero
+
+omit [DecidableEq κ] [DecidableEq S] in
+/-- With no preferred direction the symbol's trace does not depend on the reversed
+variables. -/
+theorem trace_linSymbol_of_reflection {A : κ → Matrix S S ℂ} {ε : κ → ℝ}
+    (ht : ∀ a, ε a = -1 → (A a).trace = 0) (x : κ → ℝ) :
+    (linSymbol A x).trace
+      = (linSymbol A (fun a => if ε a = -1 then 0 else x a)).trace := by
+  simp only [linSymbol, Matrix.trace_sum, Matrix.trace_smul, smul_eq_mul]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  by_cases ha : ε a = -1
+  · simp [ha, ht a ha]
+  · simp [ha]
+
 end Inversion
 
-/-- ★★★ **Two internal components, first order, no preferred direction: one shell.** -/
+/-- ★★★ **Two internal components, first order, carried to its negative: one shell.** -/
 theorem singleShell_of_inversion_two {κ : Type*} [Fintype κ] [DecidableEq κ]
     {A : κ → Matrix (Fin 2) (Fin 2) ℂ} (hA : ∀ a, (A a).IsHermitian)
     {P Pinv : Matrix (Fin 2) (Fin 2) ℂ} (hP : Pinv * P = 1)
     (h : ∀ x : κ → ℝ, P * linSymbol A x * Pinv = linSymbol A (-x)) : SingleShell A :=
   singleShell_of_trace_zero_two hA (trace_eq_zero_of_inversion hP h)
 
-/-- ★★ **With one internal component a first-order law with no preferred direction is
+/-- ★★★ **Two internal components: one shell about a level.** For Hermitian matrices the
+symbol less half its trace squares to a multiple of the identity. -/
+theorem shell_about_level_two {κ : Type*} [Fintype κ] {A : κ → Matrix (Fin 2) (Fin 2) ℂ}
+    (hA : ∀ a, (A a).IsHermitian) (x : κ → ℝ) :
+    ∃ q : ℝ, (linSymbol A x - ((linSymbol A x).trace / 2) • (1 : Matrix (Fin 2) (Fin 2) ℂ))
+        * (linSymbol A x - ((linSymbol A x).trace / 2) • (1 : Matrix (Fin 2) (Fin 2) ℂ))
+      = (q : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+  have hH := linSymbol_isHermitian hA x
+  set H := linSymbol A x with hHdef
+  have hstar : star (H.trace / 2) = H.trace / 2 := by
+    have h1 : star H.trace = H.trace := by
+      rw [← Matrix.trace_conjTranspose, hH.eq]
+    rw [star_div₀, h1]
+    simp
+  have hH' : (H - (H.trace / 2) • (1 : Matrix (Fin 2) (Fin 2) ℂ)).IsHermitian := by
+    rw [Matrix.IsHermitian, Matrix.conjTranspose_sub, Matrix.conjTranspose_smul,
+      Matrix.conjTranspose_one, hH.eq, hstar]
+  have h0 : (H - (H.trace / 2) • (1 : Matrix (Fin 2) (Fin 2) ℂ)).trace = 0 := by
+    rw [Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_one]
+    simp
+  exact ⟨_, by rw [mul_self_of_trace_eq_zero_two h0,
+    neg_det_of_isHermitian_trace_zero hH' h0]⟩
+
+/-- ★★ **With one internal component a first-order law carried to its negative is
 zero.** -/
 theorem eq_zero_of_inversion_one {κ : Type*} [Fintype κ] [DecidableEq κ]
     {A : κ → Matrix (Fin 1) (Fin 1) ℂ} {P Pinv : Matrix (Fin 1) (Fin 1) ℂ}
     (hP : Pinv * P = 1) (h : ∀ x : κ → ℝ, P * linSymbol A x * Pinv = linSymbol A (-x))
     (a : κ) : A a = 0 := by
   have ht := trace_eq_zero_of_inversion hP h a
+  rw [Matrix.trace_fin_one] at ht
+  ext i j
+  rw [Subsingleton.elim i 0, Subsingleton.elim j 0, ht]
+  rfl
+
+/-- ★★ **With one internal component and no preferred direction, a first-order law has no
+term in the hop.** -/
+theorem eq_zero_of_reflection_one {κ : Type*} [Fintype κ] [DecidableEq κ]
+    {A : κ → Matrix (Fin 1) (Fin 1) ℂ} {P Pinv : Matrix (Fin 1) (Fin 1) ℂ}
+    (hP : Pinv * P = 1) {ε : κ → ℝ}
+    (h : ∀ x : κ → ℝ, P * linSymbol A x * Pinv = linSymbol A (fun a => ε a * x a))
+    {a : κ} (ha : ε a = -1) : A a = 0 := by
+  have ht := trace_eq_zero_of_reflection hP h ha
   rw [Matrix.trace_fin_one] at ht
   ext i j
   rw [Subsingleton.elim i 0, Subsingleton.elim j 0, ht]
@@ -217,7 +300,8 @@ theorem fourSwap_mul_self : fourSwap * fourSwap = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [fourSwap, Matrix.mul_apply, Fin.sum_univ_four]
 
-/-- The law has no preferred direction: the exchange carries `H(x)` to `H(−x)`. -/
+/-- The exchange carries `H(x)` to `H(−x)`: the law is carried to its negative, and, its one
+variable being the hop's, it has no preferred direction. -/
 theorem fourSpeeds_inversion (x : Unit → ℝ) :
     fourSwap * linSymbol fourSpeeds x * fourSwap = linSymbol fourSpeeds (-x) := by
   ext i j
@@ -225,7 +309,7 @@ theorem fourSpeeds_inversion (x : Unit → ℝ) :
     simp [fourSwap, fourSpeeds, linSymbol, Matrix.mul_apply, Fin.sum_univ_four,
       Matrix.vecMul, dotProduct, Matrix.diagonal_apply]
 
-/-- ★★ **Hermitian, first order, trace zero, no preferred direction, and no single
+/-- ★★ **Hermitian, first order, trace zero, carried to its negative, and no single
 shell.** -/
 theorem not_singleShell_fourSpeeds : ¬ SingleShell fourSpeeds := by
   intro h

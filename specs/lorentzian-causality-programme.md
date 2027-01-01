@@ -779,6 +779,8 @@ can fail; survey first, since `fit_and_predict`, `params_unique`,
 
 ## 17. The search of M3: what forces one shell (2027-01-01)
 
+(Wording corrected the same day; see the paragraph "A correction" below.)
+
 Lean: [`RecordLayer/ConeLawForcing.lean`](../CsdLean4/RecordLayer/ConeLawForcing.lean)
 (UD-553); clause 34 of `universal_operational_causal_cone`. No new assumption. The author's
 answer to §15's question (2027-01-01): search.
@@ -803,18 +805,31 @@ from which the shell follows?
   comparison carrier of UD-350 has every one of them (`latticeSchrHam_isHermitian`,
   `latticeSchrHam_apply_eq_zero`) and its clock is not dilated (`lattice_schr_clock`). So
   nothing now in the account forces the law. This is read off existing theorems.
-* *C2: no preferred direction, for a first-order law.* `trace_eq_zero_of_inversion`: every
-  matrix of the law has trace zero, in any internal dimension.
-* *C3: one internal component.* `eq_zero_of_inversion_one`: with C2 the law is zero. A
-  one-component carrier cannot propagate at first order, which is why the comparison
-  carrier is of second order.
+* *C2: two reflections of a first-order law, kept apart.* (a) *No preferred direction*:
+  an invertible `P` carries `H(x)` to the symbol with the hop's variables reversed and
+  the rest kept. `trace_eq_zero_of_reflection`: the matrices of the reversed variables
+  have trace zero; `trace_linSymbol_of_reflection`: the symbol's trace does not depend on
+  them. (b) *Carried to its negative*: `P` carries `H(x)` to `H(−x)`, the rest energy
+  reversed too. `trace_eq_zero_of_inversion`: every matrix has trace zero.
+* *C3: one internal component.* `eq_zero_of_reflection_one`: with C2 (a) the law has no
+  first-order term in the hop. A one-component carrier cannot propagate at first order,
+  which is why the comparison carrier is of second order.
 * *C4: two internal components.* `mul_self_of_trace_eq_zero_two`,
-  `singleShell_of_trace_zero_two`, `singleShell_of_inversion_two`: **trace zero gives one
-  shell, so first order and no preferred direction give it.** No Clifford relation is
-  assumed. `trace_eq_zero_or_scalar_of_mul_self` is the converse.
+  `shell_about_level_two`: **a Hermitian law has one shell about a level, half its
+  trace.** With C2 (a) the hop does not move the level, so it is an offset of the energy
+  and not a second speed. With C2 (b) the level is zero
+  (`singleShell_of_inversion_two`). No Clifford relation is assumed.
+  `trace_eq_zero_or_scalar_of_mul_self` is the converse.
 * *C5: four internal components.* **Fails**: `not_singleShell_fourSpeeds` is Hermitian, of
-  first order, of trace zero, has no preferred direction (`fourSpeeds_inversion`), and has
-  two internal speeds.
+  first order in one hop variable, of trace zero, carried to its negative
+  (`fourSpeeds_inversion`, so with no preferred direction), and has two internal speeds.
+
+**A correction made the same day.** The first version of this section and of the module
+called the hypothesis `P H(x) P⁻¹ = H(−x)` "no preferred direction". It reverses every
+variable of the law, the rest energy among them, so for a law with a rest energy it is
+the statement that the law is carried to its negative. The reversal of the hop's
+variables alone is C2 (a), and its consequence for two components is the shell about a
+level, not the shell at zero. The wording and the theorems now keep the two apart.
 
 **Counterexample attempted first.** For C4 I looked for a two-component law of trace zero
 with two energy magnitudes; there is none, because a `2 × 2` matrix of trace zero has
@@ -824,11 +839,11 @@ C5. So the statement is true exactly in the smallest internal space.
 **6. Assumptions consumed.** None.
 
 **7. What it establishes.** A partial positive answer. In the smallest internal space in
-which a first-order law can propagate, the mass shell is not a separate assumption: it
-follows from first order and no preferred direction, and neither of these contains it. The
-list of §15 becomes, for two components: (1) first order in the hop; (2') two internal
-components; (2'') no preferred direction; (3) no direction without propagation; (4) one
-form for all carriers. For four components, which the corpus's family in three dimensions
+which a first-order law can propagate, the mass shell is not a separate assumption: with
+first order and no preferred direction there is one shell about a level the hop does not
+move, and neither hypothesis contains the shell. The list of §15 becomes, for two
+components: (1) first order in the hop; (2') two internal components; (2'') no preferred
+direction; (3) no direction without propagation; (4) one form for all carriers. For four components, which the corpus's family in three dimensions
 with a rest energy has, (2) stays as it was: the Clifford relations are supplied.
 
 **8. What remains.** None of (1), (2'), (2'') is derived from `Σ`; C1 shows the account as

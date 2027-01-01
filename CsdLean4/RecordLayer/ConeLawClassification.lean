@@ -63,7 +63,8 @@ unit form in linear coordinates.
   (`exp_scaled_species`).
 * **Nothing is derived from `Σ`.** The module characterises the supplied law. The search
   for simpler properties that give the shell is `RecordLayer/ConeLawForcing.lean`
-  (UD-553): with two internal components, first order and no preferred direction do.
+  (UD-553): with two internal components, first order and no preferred direction give
+  one shell about a level the hop does not move.
 
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #449;
 `specs/lorentzian-causality-programme.md` (§7 M3, §15);

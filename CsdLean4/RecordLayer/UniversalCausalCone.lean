@@ -125,10 +125,10 @@ proved here. The list says which task of the programme each one answers.
    exactly when the symbol squares to `(μ² + Σ_i s_i²) · 1` at every `s`, `μ`
    (`isCliffordFamily_iff_mass_shell`, `RecordLayer/ConeLawClassification.lean`): the
    supplied law is equivalent to the mass shell, and is not derived.
-34. Tasks 3, 14: with two internal components, a Hermitian law of first order with no
-   preferred direction has one shell; no Clifford relation is assumed
-   (`singleShell_of_inversion_two`, `RecordLayer/ConeLawForcing.lean`). With four
-   components the same properties do not give it (`not_singleShell_fourSpeeds`).
+34. Tasks 3, 14: with two internal components, a Hermitian law of first order that some
+   invertible matrix carries to its negative has one shell; no Clifford relation is
+   assumed (`singleShell_of_inversion_two`, `RecordLayer/ConeLawForcing.lean`). With
+   four components the same properties do not give it (`not_singleShell_fourSpeeds`).
 
 ## What is not in the theorem
 

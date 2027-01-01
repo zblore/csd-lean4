@@ -1126,7 +1126,7 @@ not a mechanical trace of every definition used.
   `RecordLayer/ConeLawClassification.lean`): the supplied law is a Clifford family
   exactly when its symbol has the mass shell, so the law is equivalent to the shell
   and is not derived. Clause 34 (UD-553, `RecordLayer/ConeLawForcing.lean`): with two
-  internal components, first order and no preferred direction give one shell.
+  internal components, a first-order law carried to its negative has one shell.
 * **Reading.** Clocks, messengers and directions on the one carrier share one cone. Species
   with different hops do not (`cone_species_not_similar`); for clocks of different hops,
   `two_clocks_one_displacement` holds with each clock's lengths in units of its own hop. A reading's dependence on a kick, above an
