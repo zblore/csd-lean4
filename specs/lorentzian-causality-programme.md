@@ -65,7 +65,8 @@ first step of M1 (§11), its first statement for a pair (§12) and the Bell reco
 weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16), the search of M3 (§17, §18, §19), the two assumptions it led to (§20), item M5 (§21), the search for the common speed
 (§22) and item M6 (§23). The state after all of these is §24. §25 works through
 the open items of §24.4, each surveyed first. §26 records the author's decisions
-on items 1 and 5 and does item 5. §27 has two wing detectors. §7 proposes an order for what follows; the author sets the tasks.
+on items 1 and 5 and does item 5. §27 has two wing detectors. §28 formalises "First order is
+defined by what was first" in both readings. §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -1445,6 +1446,7 @@ assumed as UA-31".
 is not turned into a statement yet. Two readings are open, both mine: (i) first order is
 the law's first term when it is written out in the hop, so it is a definition; (ii) order
 in time is fixed by which record was first. The author has been asked which.
+*Answered the same day: "Both". Both are formalised in §28.*
 
 ### 26.3 Item 5: the form in a moving group's coordinates
 
@@ -1523,6 +1525,60 @@ carrier in the eigenstate it recorded would correlate two records, and whether s
 detector can be a flow of the arena is the question of outcome selection, which this
 programme leaves with Posit 1 and UO-20. The joint volume is not computed. The wings are
 the index's two factors.
+
+## 28. "First order is defined by what was first", in both readings (2027-01-01)
+
+Lean: [`RecordLayer/WhatWasFirst.lean`](../CsdLean4/RecordLayer/WhatWasFirst.lean) (UD-567).
+No new assumption: both readings are definitions. The author's answer to §26.2: "Both".
+
+### 28.1 The first reading: first order is the law's first term
+
+**Already in the repo.** The lattice law's symbol at the angles `k` is
+`cliffordSymbol α β (sinS J k) μ` (`latticeDiracHam_mulVec_spinorWave`); `|sin x − x| ≤
+|x|³/4` (`abs_sin_sub_le_cube`); the one-component band `2J (1 − cos θ)` (`schrBand`) with
+velocity `2J sin θ` (`hasDerivAt_schrBand`). **Not in the repo:** what the law's first term
+is, and that the law is that term up to a stated order.
+
+**Added.** `firstTermD` (`Σ_i 2J k_i α_i + μ β`); `norm_latticeSymbol_sub_firstTermD_le`
+(the law differs from its first term by at most `Σ_i (|J|/2) |k_i|³ ‖α_i‖` for `|k_i| ≤ 1`);
+`firstTermD_mul_self` (the first term has the mass shell exactly, for a Clifford family);
+`abs_schrBand_le` (a one-component hop has no first term: its band is at most `|J| θ²`).
+
+**What it establishes.** "First order in the hop" is not an assumption beside the law: it
+is the law's first term, and every law written out in the hop has one. UA-8's remainder
+loses that item. What is left is that the first term does not vanish; for one internal
+component it does vanish, by `abs_schrBand_le` and, at the symbol, by
+`eq_zero_of_reflection_one` (§17).
+
+### 28.2 The second reading: order in time is fixed by which record was first
+
+**Already in the repo.** Most of it. The order of two pointers' first displays is derived
+from the relation "held by", with no time order put in (`HeldBy.exists_lt_firstDisplay`,
+`HeldBy.firstDisplay_lt`); the relation has no cycles and is a strict partial order
+(`not_transGen_feeds_self`, `isStrictOrder_feeds`); a tick count is unchanged by an
+increasing relabelling of the flow parameter (`isTickCount_comp_orderIso`). **Not in the
+repo:** that the order of two first displays is unchanged by such a relabelling.
+
+**Added.** `firstTime`, `RecordFirst`; `firstTime_comp_orderIso`;
+`recordFirst_comp_orderIso` (which of two records was first is the same for every
+increasing relabelling of the flow parameter); `TickReadout.HeldBy.recordFirst`.
+
+**What it establishes.** The order of records is a fact of the run and the readout. The
+flow parameter labels the run and its values are not used by the order. So "earlier" can
+mean "recorded first", which is the author's sentence.
+
+**What remains.** The corpus's reading windows are still stated in the flow parameter
+(UA-7). The order is for records that occur. The first term is written for the lattice
+Dirac law, not for a general hop.
+
+### 28.3 The list of §19, after §20, §26 and §28
+
+| what was assumed (§15) | now |
+|---|---|
+| one energy magnitude for all internal states | a theorem under UA-29 (b) for two components and with UA-30 for four |
+| first order in the hop | a definition: the law's first term (§28.1) |
+| no direction without propagation | the first term does not vanish: still supplied |
+| one form for all carriers | UA-31, the author's: intrinsic to the fabric |
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

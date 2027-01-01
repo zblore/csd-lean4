@@ -42244,4 +42244,28 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.half_ne_two_mul_P_st
 
+/-- info: 'CSD.RecordLayer.norm_latticeSymbol_sub_firstTermD_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_latticeSymbol_sub_firstTermD_le
+
+/-- info: 'CSD.RecordLayer.firstTermD_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.firstTermD_mul_self
+
+/-- info: 'CSD.RecordLayer.abs_schrBand_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_schrBand_le
+
+/-- info: 'CSD.RecordLayer.firstTime_comp_orderIso' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.firstTime_comp_orderIso
+
+/-- info: 'CSD.RecordLayer.recordFirst_comp_orderIso' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.recordFirst_comp_orderIso
+
+/-- info: 'CSD.RecordLayer.TickReadout.HeldBy.recordFirst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.TickReadout.HeldBy.recordFirst
+
 end CSD.Tests.AxiomAudit
