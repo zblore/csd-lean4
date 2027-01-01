@@ -66,7 +66,7 @@ weights at two sites (§13) and after the flow (§14); then item M3 at the symbo
 (§22) and item M6 (§23). The state after all of these is §24. §25 works through
 the open items of §24.4, each surveyed first. §26 records the author's decisions
 on items 1 and 5 and does item 5. §27 has two wing detectors. §28 formalises "First order is
-defined by what was first" in both readings. §7 proposes an order for what follows; the author sets the tasks.
+defined by what was first" in both readings. §29 has the flow that prepares the pair (M7 (b)). §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -273,6 +273,9 @@ an assumption about `Σ`.
   gives the independence: answered in LC1 at the level of laws and maps (it follows from
   an initial product law and from the history not reading the coordinate, both assumed);
   still owed is a flow of the corpus that prepares a pair from an unread coordinate.
+  **Done in the sense available (§25.4, §29, 2027-01-01):** a flow of one energy prepares
+  the singlet from a product ray, and a coordinate no flow has touched keeps its product
+  law with a used apparatus. Kept, not produced.
 * **Not on this list, by the author's rules:** outcome selection (component 5; Posit 1 and
   UO-20 keep their status); the fabric's profile and matter (UA-27; no field equations).
 
@@ -1579,6 +1582,42 @@ Dirac law, not for a general hop.
 | first order in the hop | a definition: the law's first term (§28.1) |
 | no direction without propagation | the first term does not vanish: still supplied |
 | one form for all carriers | UA-31, the author's: intrinsic to the fabric |
+
+## 29. Item M7 (b): a flow that prepares the pair (2027-01-01)
+
+Lean: [`RecordLayer/PairPreparationFlow.lean`](../CsdLean4/RecordLayer/PairPreparationFlow.lean)
+(UD-568). UA-28 is examined, not changed; no new assumption.
+
+**Already in the repo.** A circuit of two gates that carries `|00⟩` to the Bell state
+`|Φ⁺⟩` (`qmBellPrep_yields_phiplus`): gates, not a flow, and not the singlet. The singlet
+as a given ray. For repeated runs on one system, one new pointer for each run gives a
+product joint law (`volume_chainHistory`, #445). That a coordinate a detector's flow has
+not touched keeps its product law with the apparatus (§25.4). **Not in the repo:** a flow
+of one energy that makes the singlet from a product ray.
+
+**1. Question.** Is there a flow of one energy that prepares the pair, and does the pair
+so prepared meet UA-28's premise with an apparatus that has been used?
+
+**3 to 5.** `prepK`, `prepP`, `prepH` (`i` times the rotation between the product states
+`(0, 1)` and `(1, 0)`; Hermitian); `exp_smul_prepK`
+(`exp(t K) = 1 + (cos t − 1) P + sin t · K`); `prepFlow_product_to_singlet` (the flow for
+the time `π/4` carries the product ray of `(0, 1)` to the singlet's ray);
+`prepared_pair_independent_of_used_apparatus`.
+
+**Counterexample attempted first.** Can a flow with no term between the two particles
+prepare the singlet from a product ray? No: such a flow is a product of two one-particle
+flows and carries product rays to product rays (`arenaKick_idxFreeU_composite`). So the
+preparing energy has to join the two particles, and `prepH` does.
+
+**7. What it establishes.** M7 (b) in the sense available: the pair is prepared by a flow
+of one energy; that flow reads no fibre coordinate; so a coordinate the apparatus's
+history has not read is independent of the apparatus after both, which is UA-28's premise.
+
+**8. What remains.** The independence is kept, not produced: the product law at the start
+is assumed, and that the pair's fibre point is an untouched coordinate is what UA-28 says.
+The preparing energy is on the internal pair; on the lattice it would be placed at the
+site where the two particles meet, and that is not proved. After the preparation the two
+particles are at one place; carrying them apart is the free flow of §14.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

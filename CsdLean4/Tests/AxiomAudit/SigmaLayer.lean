@@ -42268,4 +42268,28 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.TickReadout.HeldBy.recordFirst
 
+/-- info: 'CSD.RecordLayer.prepK_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prepK_mul_self
+
+/-- info: 'CSD.RecordLayer.prepH_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prepH_isHermitian
+
+/-- info: 'CSD.RecordLayer.exp_smul_prepK' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.exp_smul_prepK
+
+/-- info: 'CSD.RecordLayer.toEuclideanLin_prepU_single' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.toEuclideanLin_prepU_single
+
+/-- info: 'CSD.RecordLayer.prepFlow_product_to_singlet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prepFlow_product_to_singlet
+
+/-- info: 'CSD.RecordLayer.prepared_pair_independent_of_used_apparatus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prepared_pair_independent_of_used_apparatus
+
 end CSD.Tests.AxiomAudit
