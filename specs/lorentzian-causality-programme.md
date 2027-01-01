@@ -1338,5 +1338,89 @@ not joined. A product ray between the pair and the rest, on the fibre where the 
 vanish, with no term between them. The corpus's forty-six pointers are not written in as
 the second arena.
 
+### 25.3 Item 4: observers in relative motion
+
+Lean: [`RecordLayer/ConeOrderBoostInvariant.lean`](../CsdLean4/RecordLayer/ConeOrderBoostInvariant.lean)
+(UD-563); clause 42 of `universal_operational_causal_cone`. No new assumption.
+
+**Already in the repo.** Every boost keeps the Minkowski square (`minkowskiSqD_boostD`); an
+event later than another by at least their distance is later after every boost
+(`timelike_order_boostD`); two spacelike events are reversed in time by some boost
+(`exists_boostD_reverses_spacelike`); a boost is undone by the opposite one
+(`boostD_neg_boostD`); a boost keeps a future null displacement (`null_future_boostD`).
+**Not in the repo:** that the cone's order, the relation the record theorems conclude, is
+the same after a boost.
+
+**Added.** `boostD_mem_futureCone_iff`, `coneBefore_boostD_iff` (the cone's order holds
+between two events exactly when it holds between their boosts); `spacelike_boostD_iff`;
+`response_in_cone_every_frame` (the conclusion of `mem_futureCone_of_response` in every
+boosted frame).
+
+**What it establishes.** "Outside the cone" in the lattice's theorems names a set of pairs
+of events that does not depend on the observer's motion.
+
+**What remains.** This is kinematics of the lattice's coordinates. No moving observer's
+apparatus, setting or record is in it; the tail and the margin of the bounds keep the
+lattice's frame. L12, locality with distances read from records, is not proved. So item 4
+is met for the order and open for the dynamics.
+
+### 25.4 Item 6: UA-28 from a flow
+
+Lean: [`RecordLayer/PreparationAfterDetector.lean`](../CsdLean4/RecordLayer/PreparationAfterDetector.lean)
+(UD-564). UA-28 is examined, not changed.
+
+**Already in the repo.** LC1's general statement, for any measurable map of the history
+(`prepared_pair_independent_of_history`, §9), with no flow of the corpus put in; that the
+detector's flow preserves the arena's volume (`measurePreserving_binaryFlow`, #445); and,
+for the apparatus's own pointer, that two runs with a new pointer have a product law and
+with the reset pointer do not (`joint_law_new_pointer`, #445). **Not in the repo:** the
+instance with a flow of the corpus as the history.
+
+**Added.** `fibre_independent_after_history`; `fibre_independent_after_binaryFlow` (after
+the detector's flow, for any projector and flow time, the apparatus's state and a
+coordinate the flow has not touched keep their product law);
+`prepIndependent_after_binaryFlow`.
+
+**What it establishes.** UA-28's premise is kept by a flow of the corpus.
+
+**What remains.** Kept, not produced: the product law at the start is assumed, and that a
+new pair's coordinate is one the apparatus's flow does not touch is what UA-28 says. No
+flow of the corpus prepares a pair. So M7 (b) is met in the weak sense only.
+
+### 25.5 Item 1: first order, and one form between species
+
+**Already in the repo.** The search of §17 to §22 (UD-551 to UD-558), and before it the
+comparisons of M8 and UO-18 (UD-348 to UD-366), in which the observers' five-clock check
+rejects the one-component carrier, the ether and emission worlds, the identity coupling
+and laws that are not odd. Nothing else in the repo bears on it.
+
+**Added.** Nothing. The search reduced the mass shell to UA-29 and UA-30 and found first
+order equivalent to the clock's dilation law and the common form equivalent to one shell
+for the law taken whole. No further candidate is known to me; a new one would have to be a
+property of `Σ` not yet in the account.
+
+### 25.6 Item 5: the form in coordinates the observers fit
+
+**Already in the repo.** Points that fit the family's readings exist for each chart
+(`torus_family_fitting_points`); in `1 + 1` a fit on two events predicts the rest
+(`fit_and_predict`, `params_unique`); a radar record's chart is the boost's
+(`chart_eq_lorentzBoost`); how many events fix a transition (`transition_unique`,
+`transition_not_unique`); the form of six triangles, in the latent coordinates, now tested
+(§21). **Not in the repo:** the form built in coordinates fitted from the records.
+
+**Added.** Nothing. By UA-25 a group's places are the fabric's and are not fitted, and the
+author, asked on 2027-01-01, was not sure whether this is wanted. Not started.
+
+### 25.7 The six items after this pass
+
+| item of §24.4 | already in the repo | added | state |
+|---|---|---|---|
+| 1 first order; one form between species | the search (§17 to §22); M8's comparisons | nothing | open; needs a new property of `Σ` |
+| 2 one flow with the pair, a reading of it, clocks and a messenger | the joining of arenas (#447) | the pair as one of the two (UD-562) | met on the fibre for a pair energy that commutes with the gate; the pointer reads a rate |
+| 3 a Bell outcome's record from a flow | the binary detector (#445) | its instance on the pair's arena, before and after the pair's flow (UD-561) | met with UA-24; one detector per outcome, coupled to both sites |
+| 4 observers in relative motion | boosts and time order (#447) | the cone's order under boosts (UD-563) | met for the order; open for the dynamics and L12 |
+| 5 the form in fitted coordinates | fitting points, the tested form | nothing | not started; the author undecided |
+| 6 UA-28 from a flow | LC1's general statement; the detector's flow | the instance (UD-564) | kept by a flow, not produced |
+
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

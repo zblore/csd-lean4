@@ -42160,4 +42160,36 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.tickCount_kept_beside_bell_pair
 
+/-- info: 'CSD.RecordLayer.boostD_mem_futureCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boostD_mem_futureCone
+
+/-- info: 'CSD.RecordLayer.boostD_mem_futureCone_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.boostD_mem_futureCone_iff
+
+/-- info: 'CSD.RecordLayer.coneBefore_boostD_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.coneBefore_boostD_iff
+
+/-- info: 'CSD.RecordLayer.spacelike_boostD_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.spacelike_boostD_iff
+
+/-- info: 'CSD.RecordLayer.response_in_cone_every_frame' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.response_in_cone_every_frame
+
+/-- info: 'CSD.RecordLayer.fibre_independent_after_history' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fibre_independent_after_history
+
+/-- info: 'CSD.RecordLayer.fibre_independent_after_binaryFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.fibre_independent_after_binaryFlow
+
+/-- info: 'CSD.RecordLayer.prepIndependent_after_binaryFlow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prepIndependent_after_binaryFlow
+
 end CSD.Tests.AxiomAudit

@@ -1104,7 +1104,7 @@ not a mechanical trace of every definition used.
 
 ### 11.6 `universal_operational_causal_cone` (SP4; headings 4, 5)
 
-* **Statement.** Forty-one clauses: the family's cone is round within its errors; the
+* **Statement.** Forty-three clauses: the family's cone is round within its errors; the
   weighted propagator bound; clock rates within a bound of the Lorentz rate, with the limit;
   both groups read the limiting speed along and across the motion; boosts compose; three
   messengers in one flow, where the same hop with any rest energy is not recorded before
@@ -1143,6 +1143,9 @@ not a mechanical trace of every definition used.
   Clauses 40 and 41 (UD-560, `RecordLayer/SharpConeAtTolerance.lean`): the commutator
   outside every faster cone is below any tolerance after a flow time that does not
   depend on the lattice, and the record's window is the cone's at every tolerance.
+  Clauses 42 and 43 (UD-563, `RecordLayer/ConeOrderBoostInvariant.lean`): the cone's
+  order is the same in every boosted frame, and a response above the tail puts the
+  displacement in the future cone in every boosted frame.
 * **Reading.** Clocks, messengers and directions on the one carrier share one cone. Species
   with different hops do not (`cone_species_not_similar`); for clocks of different hops,
   `two_clocks_one_displacement` holds with each clock's lengths in units of its own hop. A reading's dependence on a kick, above an

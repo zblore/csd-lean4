@@ -30,6 +30,7 @@ public import CsdLean4.RecordLayer.ConeLawDoubling
 public import CsdLean4.RecordLayer.ConeLawFirstOrder
 public import CsdLean4.RecordLayer.CommonSpeedForcing
 public import CsdLean4.RecordLayer.SharpConeAtTolerance
+public import CsdLean4.RecordLayer.ConeOrderBoostInvariant
 
 /-!
 # A common causal cone: what is shared by clocks, messengers and directions, and what is not
@@ -157,6 +158,11 @@ proved here. The list says which task of the programme each one answers.
 41. Tasks 4, 7: the record's cone at a tolerance: along the family both ends of the
    record's window are within any chosen `ε` of the rate `2J`
    (`torus_record_cone_at_tolerance`).
+42. Tasks 4, 14: the cone's order is the same in every boosted frame
+   (`coneBefore_boostD_iff`, `RecordLayer/ConeOrderBoostInvariant.lean`). Kinematics of the
+   latent coordinates.
+43. Tasks 4, 14: a response above the tail puts the displacement in the future cone in
+   every boosted frame (`response_in_cone_every_frame`).
 
 ## What is not in the theorem
 
@@ -173,7 +179,7 @@ References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #4
 `specs/operational-spacetime-architecture.md` (§10);
 `specs/unified-record-spacetime-plan.md` (UA-25, UA-29, UA-30, UD-508 to UD-512, UD-536, UD-544, UD-546, UD-547, UD-548,
 UD-549, UD-550, UD-551, UD-553, UD-554,
-UD-555, UD-556, UD-558, UD-560);
+UD-555, UD-556, UD-558, UD-560, UD-563);
 `RecordLayer/OperationalSpacetimeFromSigma.lean` (`operationalSpacetime_from_sigma`).
 -/
 
@@ -227,7 +233,9 @@ theorem universal_operational_causal_cone :
     ∧ (type_of% @singleShell_blockLaw_iff)
     ∧ (type_of% @weylPair_isDoubledBy_iff)
     ∧ (type_of% @norm_commutator_torus_le_of_microTime_le)
-    ∧ (type_of% @torus_record_cone_at_tolerance) :=
+    ∧ (type_of% @torus_record_cone_at_tolerance)
+    ∧ (type_of% @coneBefore_boostD_iff)
+    ∧ (type_of% @response_in_cone_every_frame) :=
   ⟨@torus_family_round_cone,
     @norm_weighted_torus_propagator_le,
     @two_clocks_one_displacement,
@@ -268,7 +276,9 @@ theorem universal_operational_causal_cone :
     @singleShell_blockLaw_iff,
     @weylPair_isDoubledBy_iff,
     @norm_commutator_torus_le_of_microTime_le,
-    @torus_record_cone_at_tolerance⟩
+    @torus_record_cone_at_tolerance,
+    @coneBefore_boostD_iff,
+    @response_in_cone_every_frame⟩
 
 end CSD.RecordLayer
 
