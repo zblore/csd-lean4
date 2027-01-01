@@ -42080,4 +42080,24 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.weylPair_isDoubledBy_iff
 
+/-- info: 'CSD.RecordLayer.gram6_seventh' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.gram6_seventh
+
+/-- info: 'CSD.RecordLayer.formTestSpace_of_bilinear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.formTestSpace_of_bilinear
+
+/-- info: 'CSD.RecordLayer.abs_formTestSpace_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_formTestSpace_le
+
+/-- info: 'CSD.RecordLayer.formTestSpace_detects' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.formTestSpace_detects
+
+/-- info: 'CSD.RecordLayer.torus_family_seventh_direction_test' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_family_seventh_direction_test
+
 end CSD.Tests.AxiomAudit

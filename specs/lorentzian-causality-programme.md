@@ -1075,9 +1075,16 @@ latent ones, the flow time and the lattice axes with the supplied speed `3/5`: "
 in the coordinates the observers fit" is not done. (d) The failing readings are not those
 of a flow.
 
-**9. Recommended next action.** (b) is the cheap one: a seventh direction of length `3`
-among the lattice's thirty gives one test of the space part, and the family's triangle in
-every such direction exists (`torus_family_triangle_dir`). (c) is the substantial one and
+**Added the same day (UD-559): the test of the space part.** `formTestSpace`: the space
+entry of a triangle in the direction `(2, 2, −1)/3` less the value the form of the six
+gives there (`gram6_seventh`). Every symmetric bilinear form passes it exactly
+(`formTestSpace_of_bilinear`); readings can fail it (`formTestSpace_detects`); the
+family's triangle in that direction passes within `5/(8 k)`
+(`torus_family_seventh_direction_test`). It is forty-two separate runs, not the one
+flow, and the bound is weak against entries of size `1`. So (b) of item 8 is done for
+one further direction.
+
+**9. Recommended next action.** (b) was the cheap one and is done above. (c) is the substantial one and
 needs the author's view, since by UA-25 places are the fabric's and not fitted. After M5,
 M6 (the sharp cone).
 

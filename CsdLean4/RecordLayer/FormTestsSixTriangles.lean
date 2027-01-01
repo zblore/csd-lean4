@@ -40,7 +40,15 @@ could fail.
   oblique triangles' time–space readings, so the form cannot show it; the test does;
 * ★★★ `torus_family_six_triangles_tests` — **in the one flow of thirteen clocks and
   thirty-six pointers, the readings pass the eight tests**: the five within `17/(1000 k)`,
-  the three within `3/(40 k)`.
+  the three within `3/(40 k)`;
+* `formTestSpace`, `gram6_seventh` — **a test of the space part**: the space entry of a
+  seventh triangle, in the direction `(2, 2, −1)/3`, less the value the form of the six
+  gives there;
+* ★★★ `formTestSpace_of_bilinear` — every symmetric bilinear form passes it exactly;
+  ★★ `abs_formTestSpace_le` — space entries within `η` of `−1` pass within `6 η`;
+  `formTestSpace_detects` — readings that fail it;
+* ★★★ `torus_family_seventh_direction_test` — **the family's triangle in the seventh
+  direction passes**, within `5/(8 k)`: forty-two counts of forty-two runs.
 
 ## What this establishes
 
@@ -54,9 +62,10 @@ readings pass them, within errors that fall as `1/k`.
 * **The family passes as a consequence of its bounds**: each reading is within `21 Q` of
   its Minkowski value, and the tests follow. No reading is shown to pass the tests that is
   not already known to be near the Minkowski value.
-* **The tests are of the time row only.** The six space entries are fixed by six readings'
-  combinations with nothing left over: the space part of the form is not tested. A seventh
-  direction would test it and is not run.
+* **The eight tests are of the time row only.** The six space entries are fixed by six
+  readings' combinations with nothing left over. The seventh direction gives one test of the
+  space part; it is **forty-two separate runs**, not the one flow, whose arena has the six
+  directions only. The bound `5/(8 k)` is weak: the tested entries are of size `1`.
 * **The directions are the lattice's**, supplied: the three axes and `(2, 2, 1)/3`,
   `(2, 1, 2)/3`, `(1, 2, 2)/3`, and the legs' speed `3/5`.
 * **`formTest_detects` is an example of readings**, not of a flow: no carrier of the corpus
@@ -66,7 +75,7 @@ readings pass them, within errors that fall as `1/k`.
 
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #449, #447;
 `specs/lorentzian-causality-programme.md` (§7 M5, §21);
-`specs/unified-record-spacetime-plan.md` (UD-557);
+`specs/unified-record-spacetime-plan.md` (UD-557, UD-559);
 `RecordLayer/FormFromTriangles.lean` (`triTT`, `triTN`, `gram6`, `mink4`,
 `triangle_form_entries`, `tri_entries_near`); `RecordLayer/SixTrianglesOneFlow.lean`
 (`six_triangles_dir`, `torus_family_six_triangles_one_flow`, `sixTrianglesRun`,
@@ -202,6 +211,57 @@ theorem formTest_detects :
   · simp [formTestTN, badA, triTN]
     norm_num
 
+/-! ### A test of the space part: a seventh direction -/
+
+/-- **The test of the space part.** `q j` is the space entry `triQ` of the triangle `j` of
+the six, `q₇` that of the triangle in the direction `(2, 2, −1)/3`; the form of the six
+gives `2 q₃ − q₄ − q₅ + (q₀ + q₁ + 7 q₂)/9` there. -/
+def formTestSpace (q : Fin 6 → ℝ) (q₇ : ℝ) : ℝ :=
+  q₇ - (2 * q 3 - q 4 - q 5 + (q 0 + q 1 + 7 * q 2) / 9)
+
+/-- The value subtracted is the value of the form of the six on `(2, 2, −1)/3`. -/
+theorem gram6_seventh (a b c : Fin 6 → ℝ) (T : ℝ) :
+    (4 * gram6 a b c T 1 1 + 4 * gram6 a b c T 2 2 + gram6 a b c T 3 3
+        + 8 * gram6 a b c T 1 2 - 4 * gram6 a b c T 1 3 - 4 * gram6 a b c T 2 3) / 9
+      = 2 * triQ (a 3) (b 3) (c 3) T - triQ (a 4) (b 4) (c 4) T - triQ (a 5) (b 5) (c 5) T
+        + (triQ (a 0) (b 0) (c 0) T + triQ (a 1) (b 1) (c 1) T
+          + 7 * triQ (a 2) (b 2) (c 2) T) / 9 := by
+  simp only [gram6, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.cons_val]
+  ring
+
+/-- ★★★ **Every symmetric bilinear form passes the test of the space part exactly.** -/
+theorem formTestSpace_of_bilinear {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (hB : ∀ x y, B x y = B y x) (x y z : V) :
+    formTestSpace (fun j => B (sixVec x y z j) (sixVec x y z j))
+      (B ((1 / 3 : ℝ) • (2 • x + 2 • y - z)) ((1 / 3 : ℝ) • (2 • x + 2 • y - z))) = 0 := by
+  have h1 := hB y x
+  have h2 := hB z x
+  have h3 := hB z y
+  simp only [formTestSpace, sixVec, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val, map_add, map_sub, map_smul, LinearMap.add_apply, LinearMap.sub_apply,
+    LinearMap.smul_apply, smul_eq_mul, two_smul, h1, h2, h3]
+  ring
+
+/-- ★★ The test of the space part, for space entries within `η` of `−1`. -/
+theorem abs_formTestSpace_le {q : Fin 6 → ℝ} {q₇ η : ℝ} (hq : ∀ j, |q j - -1| ≤ η)
+    (hq₇ : |q₇ - -1| ≤ η) : |formTestSpace q q₇| ≤ 6 * η := by
+  have h0 := abs_le.1 (hq 0)
+  have h1 := abs_le.1 (hq 1)
+  have h2 := abs_le.1 (hq 2)
+  have h3 := abs_le.1 (hq 3)
+  have h4 := abs_le.1 (hq 4)
+  have h5 := abs_le.1 (hq 5)
+  have h7 := abs_le.1 hq₇
+  rw [formTestSpace, abs_le]
+  constructor <;> linarith [h0.1, h0.2, h1.1, h1.2, h2.1, h2.2, h3.1, h3.2, h4.1, h4.2,
+    h5.1, h5.2, h7.1, h7.2]
+
+/-- Readings that fail the test of the space part: the six with the Minkowski value `−1`,
+the seventh with `0`. -/
+theorem formTestSpace_detects : formTestSpace (fun _ => -1) 0 = 1 := by
+  simp [formTestSpace]
+  norm_num
+
 end CSD.RecordLayer
 
 /-! ### The family's readings pass, in the one flow -/
@@ -279,6 +339,87 @@ theorem torus_family_six_triangles_tests {Q k : ℕ} (hk : 1 ≤ k) (hQ : 10 ^ 4
       ring
     rw [e1, e2]
     exact mul_le_mul_of_nonneg_left (by nlinarith) hQ2.le
+
+/-! ### The seventh direction, from the family's runs -/
+
+/-- The seventh direction, `(2, 2, −1)`, of length `3`. -/
+def seventhDir : Fin 3 → ℤ := ![2, 2, -1]
+
+theorem seventhDir_sq : ∑ l, ((seventhDir l : ℤ) : ℝ) ^ 2 = 9 := by
+  simp [seventhDir, Fin.sum_univ_three]
+  norm_num
+
+theorem seventhDir_two : 2 ≤ |((seventhDir 0 : ℤ) : ℝ)| := by
+  simp [seventhDir]
+
+set_option maxHeartbeats 800000 in
+/-- ★★★ **The family's triangle in the seventh direction passes the test of the space
+part.** For every member of the family there are the thirty-six counts of the six triangles
+and the six counts of the triangle in the direction `(2, 2, −1)`, each of its own run, such
+that the seventh triangle's space entry is within `5/(8 k)` of the value the form of the six
+gives in that direction. -/
+theorem torus_family_seventh_direction_test {m n : ℕ} {Q k : ℕ} (hk : 1 ≤ k)
+    (hQ : 10 ^ 40 * k ^ 8 ≤ Q) (hL : L = 65536 * Q * k)
+    (e₁ : ((Fin 3 → ZMod L) × (Fin 2 × Fin 2)) × Fin 2 ≃ Fin (m + 1))
+    (e₂ : ((Fin 3 → ZMod L) × (Fin 2 × Fin 2)) × Fin 2 ≃ Fin (n + 1))
+    {tAp tCp tAq tBq tBs tCs : ℝ}
+    (hAp : |tAp - 1000 * (Q : ℝ) * k| ≤ 1000 * Q * k / (4600 * k))
+    (hCp : |tCp - 1000 * (Q : ℝ) * k| ≤ 1000 * Q * k / (4600 * k))
+    (hAq : |tAq - 3560 * (Q : ℝ) * k| ≤ 3560 * Q * k / (35000 * k))
+    (hBq : |tBq - 3560 * (Q : ℝ) * k| ≤ 3560 * Q * k / (35000 * k))
+    (hBs : |tBs - 6120 * (Q : ℝ) * k| ≤ 6120 * Q * k / (32500 * k))
+    (hCs : |tCs - 6120 * (Q : ℝ) * k| ≤ 6120 * Q * k / (32500 * k)) :
+    ∃ (NAp NCp NAq NBq NBs NCs : Fin 6 → ℕ) (MAp MCp MAq MBq MBs MCs : ℕ),
+      (∀ j, IsDirTriangle hk hQ hL e₁ e₂ (sixDir j) tAp tCp tAq tBq tBs tCs
+        (NAp j) (NCp j) (NAq j) (NBq j) (NBs j) (NCs j))
+      ∧ IsDirTriangle hk hQ hL e₁ e₂ seventhDir tAp tCp tAq tBq tBs tCs MAp MCp MAq MBq MBs MCs
+      ∧ |formTestSpace
+            (fun j => triQ
+              ((NAq j : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (NAp j : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              ((NBs j : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (NBq j : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              ((NCs j : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (NCp j : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              (2560 * (Q : ℝ) * k))
+            (triQ
+              ((MAq : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (MAp : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              ((MBs : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (MBq : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              ((MCs : ℝ) * (2 * Real.pi / (16 / (Q : ℝ)))
+                - (MCp : ℝ) * (2 * Real.pi / (16 / (Q : ℝ))))
+              (2560 * (Q : ℝ) * k))| ≤ 5 / (8 * (k : ℝ)) := by
+  have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have hk0 : (0 : ℝ) < k := by linarith
+  have hQr : (10 : ℝ) ^ 40 * (k : ℝ) ^ 8 ≤ Q := by exact_mod_cast hQ
+  have hQ0 : (0 : ℝ) < Q := lt_of_lt_of_le (by positivity) hQr
+  have hT : (0 : ℝ) < 2560 * (Q : ℝ) * k := by positivity
+  have hQ2 : (0 : ℝ) < (Q : ℝ) ^ 2 := by positivity
+  choose NAp NCp NAq NBq NBs NCs hN using fun j : Fin 6 =>
+    torus_dir_triangle_readings hk hQ hL (sixDir_sq j) (sixAxis_two j) e₁ e₂ hAp hCp hAq hBq
+      hBs hCs
+  obtain ⟨MAp, MCp, MAq, MBq, MBs, MCs, hM⟩ :=
+    torus_dir_triangle_readings hk hQ hL seventhDir_sq seventhDir_two e₁ e₂ hAp hCp hAq hBq
+      hBs hCs
+  refine ⟨NAp, NCp, NAq, NBq, NBs, NCs, MAp, MCp, MAq, MBq, MBs, MCs, fun j => (hN j).1,
+    hM.1, ?_⟩
+  have hq : ∀ j, _ := fun j => (tri_entries_near (δ := 19 * Q) hT
+    ((hN j).2.1.trans (by linarith)) ((hN j).2.2.1.trans (by linarith)) (hN j).2.2.2).2.1
+  have hq₇ := (tri_entries_near (δ := 19 * Q) hT
+    (hM.2.1.trans (by linarith)) (hM.2.2.1.trans (by linarith)) hM.2.2.2).2.1
+  refine (abs_formTestSpace_le hq hq₇).trans ?_
+  rw [show 6 * (125 * (19 * (Q : ℝ) * (4 * (2560 * (Q : ℝ) * k) + 19 * Q))
+        / (36 * (2560 * (Q : ℝ) * k) ^ 2))
+      = 125 * (19 * (Q : ℝ) * (4 * (2560 * (Q : ℝ) * k) + 19 * Q))
+        / (6 * (2560 * (Q : ℝ) * k) ^ 2) by ring,
+    div_le_div_iff₀ (by positivity) (by positivity)]
+  have e1 : 125 * (19 * (Q : ℝ) * (4 * (2560 * (Q : ℝ) * k) + 19 * Q)) * (8 * k)
+      = (Q : ℝ) ^ 2 * (194560000 * (k : ℝ) ^ 2 + 361000 * k) := by ring
+  have e2 : 5 * (6 * (2560 * (Q : ℝ) * k) ^ 2) = (Q : ℝ) ^ 2 * (196608000 * (k : ℝ) ^ 2) := by
+    ring
+  rw [e1, e2]
+  exact mul_le_mul_of_nonneg_left (by nlinarith) hQ2.le
 
 end CSD.RecordLayer
 
