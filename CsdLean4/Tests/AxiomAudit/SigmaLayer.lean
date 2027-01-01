@@ -42100,4 +42100,24 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.torus_family_seventh_direction_test
 
+/-- info: 'CSD.RecordLayer.abs_arenaObs_kick_sub_torus_outside_faster' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_kick_sub_torus_outside_faster
+
+/-- info: 'CSD.RecordLayer.norm_commutator_torus_outside_faster' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_commutator_torus_outside_faster
+
+/-- info: 'CSD.RecordLayer.two_mul_exp_neg_le_of_microTime_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.two_mul_exp_neg_le_of_microTime_le
+
+/-- info: 'CSD.RecordLayer.norm_commutator_torus_le_of_microTime_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.norm_commutator_torus_le_of_microTime_le
+
+/-- info: 'CSD.RecordLayer.torus_record_cone_at_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.torus_record_cone_at_tolerance
+
 end CSD.Tests.AxiomAudit

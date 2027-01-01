@@ -29,6 +29,7 @@ public import CsdLean4.RecordLayer.ConeLawForcing
 public import CsdLean4.RecordLayer.ConeLawDoubling
 public import CsdLean4.RecordLayer.ConeLawFirstOrder
 public import CsdLean4.RecordLayer.CommonSpeedForcing
+public import CsdLean4.RecordLayer.SharpConeAtTolerance
 
 /-!
 # A common causal cone: what is shared by clocks, messengers and directions, and what is not
@@ -149,6 +150,13 @@ proved here. The list says which task of the programme each one answers.
    carriers is one shell for the law taken whole.
 39. Tasks 3, 14: two two-component carriers of opposite handedness are doubled by the map
    that exchanges them exactly when their speeds are equal (`weylPair_isDoubledBy_iff`).
+40. Tasks 4, 7: the commutator at a tolerance: after a flow time that depends on the hop,
+   the excess of speed and the tolerance only, the commutator at a separation of at least
+   `(2|J| + ε) u` is below the tolerance, on every torus
+   (`norm_commutator_torus_le_of_microTime_le`, `RecordLayer/SharpConeAtTolerance.lean`).
+41. Tasks 4, 7: the record's cone at a tolerance: along the family both ends of the
+   record's window are within any chosen `ε` of the rate `2J`
+   (`torus_record_cone_at_tolerance`).
 
 ## What is not in the theorem
 
@@ -165,7 +173,7 @@ References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #4
 `specs/operational-spacetime-architecture.md` (§10);
 `specs/unified-record-spacetime-plan.md` (UA-25, UA-29, UA-30, UD-508 to UD-512, UD-536, UD-544, UD-546, UD-547, UD-548,
 UD-549, UD-550, UD-551, UD-553, UD-554,
-UD-555, UD-556, UD-558);
+UD-555, UD-556, UD-558, UD-560);
 `RecordLayer/OperationalSpacetimeFromSigma.lean` (`operationalSpacetime_from_sigma`).
 -/
 
@@ -217,7 +225,9 @@ theorem universal_operational_causal_cone :
     ∧ (type_of% @first_order_of_dilation_law)
     ∧ (type_of% @singleShell_of_inversion_doubled)
     ∧ (type_of% @singleShell_blockLaw_iff)
-    ∧ (type_of% @weylPair_isDoubledBy_iff) :=
+    ∧ (type_of% @weylPair_isDoubledBy_iff)
+    ∧ (type_of% @norm_commutator_torus_le_of_microTime_le)
+    ∧ (type_of% @torus_record_cone_at_tolerance) :=
   ⟨@torus_family_round_cone,
     @norm_weighted_torus_propagator_le,
     @two_clocks_one_displacement,
@@ -256,7 +266,9 @@ theorem universal_operational_causal_cone :
     @first_order_of_dilation_law,
     @singleShell_of_inversion_doubled,
     @singleShell_blockLaw_iff,
-    @weylPair_isDoubledBy_iff⟩
+    @weylPair_isDoubledBy_iff,
+    @norm_commutator_torus_le_of_microTime_le,
+    @torus_record_cone_at_tolerance⟩
 
 end CSD.RecordLayer
 

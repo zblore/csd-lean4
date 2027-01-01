@@ -62,8 +62,8 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
 LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) have been given
 and done. Item M2 of §7 was then taken on the author's word "continue" (§10), and after it the
 first step of M1 (§11), its first statement for a pair (§12) and the Bell record's
-weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16), the search of M3 (§17, §18, §19), the two assumptions it led to (§20), item M5 (§21) and the search for the common speed
-(§22). §7 proposes an order for what follows; the author sets the tasks.
+weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16), the search of M3 (§17, §18, §19), the two assumptions it led to (§20), item M5 (§21), the search for the common speed
+(§22) and item M6 (§23). §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -144,6 +144,11 @@ radar arenas. No flow has a Bell record, a clock and a messenger together.
 * **UO-32, L11, L12.** Open. What exists is a bound with an exponential tail
   (`norm_commutator_le_exp_neg`, `abs_arenaObs_kick_sub_outside_cone`); no statement
   removes the tail in a limit, and none identifies the records' cone with the bound's.
+  *Corrected 2027-01-01 (§23):* the last two clauses were wrong.
+  `torus_confined_messenger_record` (UD-384) has the record's window with both ends at
+  the cone's rate and a lower end for every confined preparation, and
+  `torus_one_arena_rates_tendsto` the limit; on a ring the tail falls as `exp(−κ t)`
+  outside every faster cone (`abs_arenaObs_dirac_kick_sub_le_of_outside`).
 
 ## 5. The eight declarations not read by the independent review
 
@@ -1143,6 +1148,67 @@ map are not related by a proved change of basis.
 **9. Recommended next action.** The search at the symbol is complete as far as the
 author's two questions go. Next, the owed test of the space part of the form (a seventh
 direction, §21), then M6.
+
+## 23. Item M6: the sharp cone at a fixed tolerance (2027-01-01)
+
+Lean: [`RecordLayer/SharpConeAtTolerance.lean`](../CsdLean4/RecordLayer/SharpConeAtTolerance.lean)
+(UD-560); clauses 40 and 41 of `universal_operational_causal_cone`. No new assumption.
+
+**Survey first, and a correction of §4.** §4 said of UO-32, L11 and L12 that "no statement
+removes the tail in a limit, and none identifies the records' cone with the bound's". Both
+clauses were wrong, and are corrected there. The corpus had:
+
+* `torus_confined_messenger_record` (UD-384): on the torus family, no preparation confined
+  to the source box is recorded at the detector before `t₀`, for every such preparation;
+  the family's messenger is recorded by `t₁` from open sets of starts; and the detector's
+  distance over `t₀` and over `t₁` is within `1/(200 k)` of the cone's rate. The module's
+  header says "obligation UO-32, both halves in one statement";
+* `torus_one_arena_rates_tendsto`: the readings of the rate tend to `2J`;
+* on a ring, `abs_arenaObs_dirac_kick_sub_le_of_outside`: outside every cone of speed
+  `2|J| + ε` the response is at most a constant times `exp(−κ t)`;
+* on the torus, round, a tail `exp(−λ m)` for a margin `m` at a fixed `λ`
+  (`abs_arenaObs_kick_sub_outside_cone`, `norm_commutator_torus_dir_le`, UD-544).
+
+The plan's own text of UO-32 still read "Not met; no Lean statement"; a dated note is added
+there. What was missing: the round statement on the torus with the tail falling in the
+flow time; any statement with the tolerance chosen first; the record statement at a
+tolerance.
+
+**1. Question.** At a tolerance fixed in advance, does the influence outside the cone fall
+below it as the scale grows, and is the records' cone the bound's?
+
+**2. Existing results.** Those above; `coneRate`, `two_mul_sinh_coneRate_le`.
+
+**3 to 5.** `abs_arenaObs_kick_sub_torus_outside_faster` (round, on the torus: the
+response at distance at least `(2|J| + ε) u + ρ` is at most `4 ‖D‖ exp(−κ u)`);
+`norm_commutator_torus_outside_faster`; `microTime`,
+`norm_commutator_torus_le_of_microTime_le` (for every `η > 0`, once the flow time is at
+least `microTime J ε η` the commutator at a separation of at least `(2|J| + ε) u` is at
+most `η ‖D‖ ‖B‖`; the time depends on `J`, `ε`, `η` only);
+`torus_record_cone_at_tolerance` (for every `ε > 0` there is `k₀` beyond which both ends of
+the record's window are within `ε` of `2J`).
+
+**Counterexample attempted first.** Can the statement be made on the cone itself,
+`ε = 0`? No: the decay rate `κ = coneRate J ε · ε/2` tends to zero with `ε`, and on the
+cone the family's messenger arrives (`torus_confined_messenger_record`, part 3), so a
+reading there does depend on the preparation. (That the commutator itself is large on the
+cone is not proved.) The statement is for every faster cone.
+
+**6. Assumptions consumed.** UA-8, UA-7; for the record statement UA-18, UA-20.
+
+**7. What it establishes.** L11 in the sense available on a lattice: at a separation that
+outruns the cone by any fixed fraction, the commutator falls below any chosen tolerance
+after a flow time that does not depend on the lattice's size, its Clifford family or the
+rest energy. The cone is that of the speed `2|J|`, and it is the cone at which records
+arrive. Objective (4) of §1 holds in that form for the lattice's frame.
+
+**8. What remains.** The arrival in every direction (the record's lower end is round; the
+arrival is along an axis). Observers in relative motion: the lattice has a rest frame, and
+the commutator statement is in it. L12, locality stated with the distances read from
+records, is not touched. The commutator at a tolerance is along one direction.
+
+**9. Recommended next action.** Of the items of §7, M1 to M7 now each have a report. What
+is open across them is collected in §24, to be written next as the programme's state.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

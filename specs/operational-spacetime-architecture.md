@@ -677,6 +677,11 @@ of any expectation to any far operation, are at most `2e^{−d}` times the norms
 time the bound tends to `0` with the distance. This is finite-resolution causal locality.
 It is not L11: the influence is bounded, not shown to vanish; the cone is the bound's,
 wider than the records' cone; and the lattice has a rest frame. L11 and L12 stay undecided.
+*Since UD-560 (2027-01-01, `RecordLayer/SharpConeAtTolerance.lean`):* on the torus the
+commutator outside every faster cone of the speed `2|J|` falls below any tolerance after a
+flow time that does not depend on the lattice, and that speed is the rate at which the
+family's records arrive. The rest frame remains, so L11 holds in the lattice's frame
+only; L12 stays undecided.
 
 **Three distances** (UD-500, `RecordLayer/OnticInteractionDistance.lean`). `dΣ` is the
 number of steps in the graph of the energy's nonzero entries. It bounds influence (L4)
@@ -1099,7 +1104,7 @@ not a mechanical trace of every definition used.
 
 ### 11.6 `universal_operational_causal_cone` (SP4; headings 4, 5)
 
-* **Statement.** Thirty-nine clauses: the family's cone is round within its errors; the
+* **Statement.** Forty-one clauses: the family's cone is round within its errors; the
   weighted propagator bound; clock rates within a bound of the Lorentz rate, with the limit;
   both groups read the limiting speed along and across the motion; boosts compose; three
   messengers in one flow, where the same hop with any rest energy is not recorded before
@@ -1135,6 +1140,9 @@ not a mechanical trace of every definition used.
   components has one shell. Clauses 38 and 39 (UD-558,
   `RecordLayer/CommonSpeedForcing.lean`): one form for two carriers is one shell for
   their law taken whole, and a doubling that exchanges two carriers forces one speed.
+  Clauses 40 and 41 (UD-560, `RecordLayer/SharpConeAtTolerance.lean`): the commutator
+  outside every faster cone is below any tolerance after a flow time that does not
+  depend on the lattice, and the record's window is the cone's at every tolerance.
 * **Reading.** Clocks, messengers and directions on the one carrier share one cone. Species
   with different hops do not (`cone_species_not_similar`); for clocks of different hops,
   `two_clocks_one_displacement` holds with each clock's lengths in units of its own hop. A reading's dependence on a kick, above an
