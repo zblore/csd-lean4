@@ -36,7 +36,15 @@ Hermitian doubled matrix has even multiplicity (not proved here; it is why the n
   corpus's family has both properties**: `σ_x ⊗ σ_i` and `σ_z ⊗ 1` are doubled and of trace
   zero, so its one shell follows from them; the hypotheses are not empty;
 * ★★ `doubledLevels`, `doubledLevels_isDoubled`, `not_singleShell_doubledLevels` — **trace
-  zero cannot be dropped**: a Hermitian doubled law with two energy magnitudes.
+  zero cannot be dropped**: a Hermitian doubled law with two energy magnitudes;
+* ★★ `cliffordThree_inversion`, `cliffordThree_reflection` — **the family has both
+  reflections** (UA-29): `σ_y ⊗ 1` carries it to its negative, and its rest matrix
+  `σ_z ⊗ 1` reverses the hop's variables and keeps the rest energy;
+* ★★★ `singleShell_of_inversion_doubled` — UA-29 (b) and UA-30 together give one shell on
+  four components.
+
+Since 2027-01-01 the reflection and the doubling are assumptions about `Σ`'s law, by the
+author's decision: UA-29 and UA-30 of `specs/unified-record-spacetime-plan.md`.
 
 ## What this establishes
 
@@ -61,7 +69,8 @@ them is the Clifford relations or the mass shell.
 
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #449;
 `specs/lorentzian-causality-programme.md` (§7 M3, §17, §18);
-`specs/unified-record-spacetime-plan.md` (UA-8, UD-551, UD-553, UD-554);
+`specs/unified-record-spacetime-plan.md` (UA-8, UA-29, UA-30, UD-551, UD-553, UD-554,
+UD-556);
 `RecordLayer/ConeLawForcing.lean` (`singleShell_of_trace_zero_two`,
 `trace_eq_zero_of_inversion`, `not_singleShell_fourSpeeds`);
 `RecordLayer/ConeLawClassification.lean` (`linSymbol`, `SingleShell`,
@@ -225,6 +234,75 @@ theorem cliffordThreeLaw_isHermitian (a : Fin 3 ⊕ Unit) : (cliffordThreeLaw a)
 theorem cliffordThree_singleShell : SingleShell cliffordThreeLaw :=
   singleShell_of_doubled cliffordThreeLaw_isHermitian cliffordThree_isDoubled
     cliffordThree_trace
+
+/-! ### The two reflections, for the family -/
+
+/-- If `P` carries each matrix of a law to its negative, it carries the symbol at `x` to the
+symbol at `−x`. -/
+theorem inversion_of_generators {κ S : Type*} [Fintype κ] [Fintype S]
+    {A : κ → Matrix S S ℂ} {P Pinv : Matrix S S ℂ} (h : ∀ a, P * A a * Pinv = -A a)
+    (x : κ → ℝ) : P * linSymbol A x * Pinv = linSymbol A (-x) := by
+  rw [linSymbol_neg]
+  simp only [linSymbol, Finset.mul_sum, Finset.sum_mul, Matrix.mul_smul, Matrix.smul_mul, h,
+    smul_neg, Finset.sum_neg_distrib]
+
+/-- ★★ **The family is carried to its negative** by `σ_y ⊗ 1` (UA-29 (b)). -/
+theorem cliffordThree_inversion (x : Fin 3 ⊕ Unit → ℝ) :
+    (pauli 1 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) * linSymbol cliffordThreeLaw x
+        * (pauli 1 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ))
+      = linSymbol cliffordThreeLaw (-x) := by
+  refine inversion_of_generators (fun a => ?_) x
+  rcases a with i | u
+  · ext ⟨p, y⟩ ⟨q, z⟩
+    fin_cases i <;> fin_cases p <;> fin_cases y <;> fin_cases q <;> fin_cases z <;>
+      simp [cliffordThreeLaw, pauli, diracSx, diracSy, diracSz, Matrix.mul_apply,
+        Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.kroneckerMap_apply, Matrix.one_apply]
+  · ext ⟨p, y⟩ ⟨q, z⟩
+    fin_cases p <;> fin_cases y <;> fin_cases q <;> fin_cases z <;>
+      simp [cliffordThreeLaw, pauli, diracSx, diracSy, diracSz, Matrix.mul_apply,
+        Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.kroneckerMap_apply, Matrix.one_apply]
+
+theorem pauliOne_kronecker_one_mul_self :
+    (pauli 1 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) * (pauli 1 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ))
+      = 1 := by
+  rw [← Matrix.mul_kronecker_mul, pauli_mul_self, Matrix.one_mul, Matrix.one_kronecker_one]
+
+/-- ★★ **The family has no preferred direction**: its rest matrix `σ_z ⊗ 1` carries the
+symbol to the symbol with the hop's three variables reversed and the rest energy kept
+(UA-29 (a)). -/
+theorem cliffordThree_reflection (x : Fin 3 ⊕ Unit → ℝ) :
+    (pauli 2 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) * linSymbol cliffordThreeLaw x
+        * (pauli 2 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ))
+      = linSymbol cliffordThreeLaw
+          (fun a => Sum.elim (fun _ => (-1 : ℝ)) (fun _ => 1) a * x a) := by
+  have h : ∀ a, (pauli 2 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) * cliffordThreeLaw a
+        * (pauli 2 ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ))
+      = ((Sum.elim (fun _ => (-1 : ℝ)) (fun _ => 1) a : ℝ) : ℂ) • cliffordThreeLaw a := by
+    intro a
+    rcases a with i | u
+    · ext ⟨p, y⟩ ⟨q, z⟩
+      fin_cases i <;> fin_cases p <;> fin_cases y <;> fin_cases q <;> fin_cases z <;>
+        simp [cliffordThreeLaw, pauli, diracSx, diracSy, diracSz, Matrix.mul_apply,
+          Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.kroneckerMap_apply, Matrix.one_apply]
+    · ext ⟨p, y⟩ ⟨q, z⟩
+      fin_cases p <;> fin_cases y <;> fin_cases q <;> fin_cases z <;>
+        simp [cliffordThreeLaw, pauli, diracSx, diracSy, diracSz, Matrix.mul_apply,
+          Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.kroneckerMap_apply, Matrix.one_apply]
+  simp only [linSymbol, Finset.mul_sum, Finset.sum_mul, Matrix.mul_smul, Matrix.smul_mul, h,
+    smul_smul]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  congr 1
+  push_cast
+  ring
+
+/-- ★★★ **Four components: carried to its negative and doubled, so one shell** (UA-29 (b)
+and UA-30 together). -/
+theorem singleShell_of_inversion_doubled {κ : Type*} [Fintype κ] [DecidableEq κ]
+    {A : κ → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ} (hA : ∀ a, (A a).IsHermitian)
+    (hd : ∀ a, IsDoubled (A a)) {P Pinv : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}
+    (hP : Pinv * P = 1) (h : ∀ x : κ → ℝ, P * linSymbol A x * Pinv = linSymbol A (-x)) :
+    SingleShell A :=
+  singleShell_of_doubled hA hd (trace_eq_zero_of_inversion hP h)
 
 /-! ### Trace zero cannot be dropped -/
 

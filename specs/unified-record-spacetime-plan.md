@@ -332,7 +332,12 @@ what would discharge or constrain it.
   momentum exactly when `n'² = 4 c² n` there (`dilation_law_iff`); the lattice's own
   shell obeys it exactly only where `sin k = 0` (`lattice_dilation_law_iff`). So first
   order is a relation between records that contains the kinematics of clocks; no
-  property of `Σ` was found that forces it. The properties of `Σ` in the
+  property of `Σ` was found that forces it.
+* **What is left of UA-8 after UA-29 and UA-30 (2027-01-01).** The reflection and the
+  doubling are now assumptions of their own (the author's decision). With them the mass
+  shell is a theorem for two and for four internal components. UA-8 keeps: the hop to
+  nearest neighbours; first order in the hop (equivalent to the clock's dilation law,
+  UD-555); the number of internal components; one form for all carriers. The properties of `Σ` in the
   account do not force the law: the comparison carrier of UD-350 has them.
 
 ### UA-9 — composite structure and locality
@@ -1104,6 +1109,52 @@ what would discharge or constrain it.
   a pair's outcome fixed by a coordinate the earlier records have read. It adds no term
   between carriers and no randomness in `Σ`: the pair's microstate is unknown, with the
   law the isolated flow preserves.
+
+### UA-29 — the law has no preferred direction and is carried to its negative (the author's decision, 2027-01-01)
+
+* **Assumed.** BACKLOG #449, item M3, the search. Asked whether the reflection and the
+  doubling of UD-553 and UD-554 are to be stated as properties of `Σ`, the author answered
+  "1" (yes). The property is of `Σ`'s law, the rule by which the fabric carries an isolated
+  carrier, at the symbol (the law's matrix at a momentum). Two clauses, kept apart.
+  (a) *No preferred direction*: an invertible matrix carries the symbol to the symbol with
+  the hop's variables reversed and the rest energy kept. (b) *Carried to its negative*: an
+  invertible matrix carries the symbol to its negative, the rest energy reversed with the
+  hop.
+* **Lean form.** Hypotheses of theorems, no axiom. (a):
+  `P * linSymbol A x * Pinv = linSymbol A (fun a => ε a * x a)` with `ε = −1` on the hop's
+  variables (`trace_eq_zero_of_reflection`). (b): `P * linSymbol A x * Pinv = linSymbol A (−x)`
+  (`trace_eq_zero_of_inversion`). `RecordLayer/ConeLawForcing.lean`.
+* **What it gives.** (a): the matrices of the hop's variables have trace zero; with one
+  internal component no first-order term in the hop; with two, one shell about a level the
+  hop does not move. (b): every matrix has trace zero; with two components one shell
+  (`singleShell_of_inversion_two`); with four, one shell together with UA-30
+  (`singleShell_of_inversion_doubled`).
+* **The corpus's family has both** (`cliffordThree_reflection`, `cliffordThree_inversion`):
+  its rest matrix `σ_z ⊗ 1` is the `P` of (a), and `σ_y ⊗ 1` the `P` of (b).
+* **What it does not give.** First order in the hop; the number of internal components; one
+  form for all carriers. The statements are at the symbol: that the lattice's energy has the
+  symmetry as a map of the torus is not written. Rotations are not assumed.
+* **Standing.** It replaces part of UA-8: the mass shell is no longer supplied where these
+  theorems apply. It is simpler than the shell and does not contain it.
+
+### UA-30 — every level of the law is doubled (the author's decision, 2027-01-01)
+
+* **Assumed.** BACKLOG #449, item M3, the search; the author's answer "1" of 2027-01-01, as
+  for UA-29. For a law on four internal components: at each momentum the symbol commutes
+  with an anti-linear map of square `−1`. Every energy level then occurs twice.
+* **Lean form.** A hypothesis, no axiom: `IsDoubled H`, that is `H J = J H̄` with
+  `J = σ_z ⊗ iσ_y` (`RecordLayer/ConeLawDoubling.lean`).
+* **What it gives.** With trace zero (UA-29 (b)), one shell for a Hermitian first-order law
+  on four components, with no Clifford relation assumed (`singleShell_of_doubled`,
+  `singleShell_of_inversion_doubled`).
+* **The corpus's family has it** (`cliffordThree_isDoubled`), so its shell follows from
+  UA-29 (b) and UA-30 (`cliffordThree_singleShell`).
+* **What it does not give.** Anything for two components, where it is not needed. The shell
+  without trace zero (`not_singleShell_doubledLevels`). First order.
+* **Not covered.** The doubling is in one form of `J`; that another anti-linear map of
+  square `−1` is this one in another basis is not proved. That doubled means even
+  multiplicity is not proved. The map keeps the momentum, so it is the reversal of motion
+  together with the inversion of space.
 
 ## 4. Register 2 — derived properties
 
@@ -2127,6 +2178,7 @@ fibres where the profiles vanish (`RecordLayer/UnifiedRadarRun.lean`, BACKLOG ~~
 | UD-553 | **What forces one shell: two internal components and a reflection of the law (BACKLOG #449, item M3, the search the author asked for on 2027-01-01).** At the symbol. *Two components:* every `2 × 2` matrix of trace zero squares to a multiple of the identity, and conversely a `2 × 2` matrix with such a square has trace zero or is a multiple of the identity; so a Hermitian law on two components whose matrices have trace zero has one shell, with no Clifford relation assumed. *Carried to its negative:* if an invertible `P` carries `H(x)` to `H(−x)`, `x` all the law's variables, every matrix of a first-order law has trace zero (any internal dimension); with two components one shell follows. *No preferred direction* (corrected the same day: the hypothesis above reverses the rest energy too and is not this): if `P` carries `H(x)` to `H(ε x)`, the matrices of the variables with `ε = −1` have trace zero and the symbol's trace does not depend on them; with two components the symbol less half its trace squares to a multiple of the identity, so there is one shell about a level the hop does not move. *One component:* no first-order term in a reversed variable. *Four components:* a Hermitian first-order law of trace zero with no preferred direction and two internal speeds has no single shell. Clause 34 of `universal_operational_causal_cone`. | implication, with its failure at four components | `RecordLayer/ConeLawForcing.lean` (`mul_self_fin_two`, ★★ `mul_self_of_trace_eq_zero_two`, `neg_det_of_isHermitian_trace_zero`, ★★ `trace_eq_zero_or_scalar_of_mul_self`, ★★★ `singleShell_of_trace_zero_two`, ★★ `trace_eq_zero_of_inversion`, ★★★ `singleShell_of_inversion_two`, ★★ `trace_eq_zero_of_reflection`, `trace_linSymbol_of_reflection`, ★★★ `shell_about_level_two`, ★★ `eq_zero_of_inversion_one`, ★★ `eq_zero_of_reflection_one`, `fourSpeeds`, `fourSpeeds_inversion`, ★★ `not_singleShell_fourSpeeds`) | **symbols; first order is still a hypothesis of the combined statements; the two reflections are kept apart and rotations are not used; two components, first order and the reflections are properties of the law, simpler than the shell and not containing it, and are not derived from `Σ`; for four components (three dimensions with a rest energy) the Clifford relations remain supplied; that a shell is quadratic near its least value is not proved** |
 | UD-554 | **Four internal components: doubled levels and trace zero give one shell (BACKLOG #449, item M3, the search, second step).** The internal index is `Fin 2 × Fin 2`; `kramersJ = σ_z ⊗ iσ_y`; a matrix is doubled when `H J = J H̄` (it commutes with the anti-linear map "conjugate, then `J`", whose square is `−1`). *The theorem:* a Hermitian doubled matrix of trace zero squares to `((H₀₀)² + |u|² + |v|²) · 1`; so a Hermitian first-order law whose matrices are doubled and of trace zero has one shell, with no Clifford relation assumed. *The corpus's family:* `σ_x ⊗ σ_i` and `σ_z ⊗ 1` are doubled and of trace zero, so its shell follows from these two properties. *Trace zero cannot be dropped:* a Hermitian doubled law with the levels `1`, `1`, `2`, `2`. Clause 35 of `universal_operational_causal_cone`. | implication, with a failure when a hypothesis is dropped | `RecordLayer/ConeLawDoubling.lean` (`kramersJ`, `IsDoubled`, `isDoubled_linSymbol`, ★★★ `mul_self_of_doubled`, ★★★ `singleShell_of_doubled`, `cliffordThreeLaw`, ★★ `cliffordThree_isDoubled`, `cliffordThree_trace`, ★★ `cliffordThree_singleShell`, `doubledLevels`, ★★ `not_singleShell_doubledLevels`) | **symbols; the doubling is in the one form `J = σ_z ⊗ iσ_y` (another anti-linear symmetry of square `−1` is this one in another basis, not proved); the symmetry keeps the momentum, so it is the reversal of motion together with the inversion of space; that doubled means even multiplicity is not proved; the four-component counterexample of UD-553 is not shown to have no doubling of any form; doubling and trace zero are properties of the law, not derived from `Σ`** |
 | UD-555 | **First order in the hop is the clock's dilation law (BACKLOG #449, item M3, the search, third step).** A shell is `E(k)² = μ² + n(k)`; a clock at the momentum `k` has the velocity `v = E'(k) = n'/(2E)`. *The equivalence:* the dilation law `E² (1 − v²/c²) = μ²` holds at a momentum exactly when `n'² = 4 c² n` there, so a shell whose clocks obey it is of first order with the speed `c`, and `n = c² (k − k₀)²` obeys it at every momentum and rest energy. *The lattice:* `n = (2J sin k)²` obeys it exactly only where `sin k = 0`. *Why a one-component hop does not slow a clock:* if the hop acts alike on the clock's two levels their energies differ by the rest difference at every momentum. *Two components:* `(K + μ β)² = (−det K + μ tr(K β) − μ² det β) · 1` for trace-zero `K`, `β`. Clause 36 of `universal_operational_causal_cone`. | equivalence (pointwise) | `RecordLayer/ConeLawFirstOrder.lean` (`level_energies_of_common_hop`, `mul_self_add_rest_two`, `shellEnergy`, `hasDerivAt_shellEnergy`, ★★★ `dilation_law_iff`, ★★★ `first_order_of_dilation_law`, ★★ `dilation_law_of_first_order`, `hasDerivAt_firstOrderShell`, `hasDerivAt_latticeShell`, ★★ `lattice_dilation_law_iff`) | **one momentum variable; pointwise (`n'² = 4 c² n` at a point; that `√n` is then `c |k − k₀|` on an interval is not proved); the dilation law is a hypothesis about records and contains the Lorentz kinematics of clocks, named as doing so; it is not a property of `Σ` and nothing derives it; with `tr(K β) ≠ 0` the shell is about a shifted rest energy and is not analysed** |
+| UD-556 | **The corpus's family has the reflections of UA-29, and UA-29 (b) with UA-30 give one shell on four components (BACKLOG #449, item M3; the author's decision of 2027-01-01 to state the reflection and the doubling as properties of `Σ`'s law).** `σ_y ⊗ 1` carries the family's symbol to its negative; its rest matrix `σ_z ⊗ 1` carries it to the symbol with the hop's three variables reversed and the rest energy kept; a Hermitian first-order law on four components that is carried to its negative and has doubled levels has one shell. Clause 37 of `universal_operational_causal_cone`. | identity; implication | `RecordLayer/ConeLawDoubling.lean` (`inversion_of_generators`, ★★ `cliffordThree_inversion`, ★★ `cliffordThree_reflection`, ★★★ `singleShell_of_inversion_doubled`) | **symbols; the two assumptions are hypotheses of theorems and are shown to hold for the family, so they are not empty; they are not derived from anything** |
 
 Exact scope of UD-89 to UD-91. What they give. The records of UD-85 and UD-88 are written by fast
 detectors on a carrier that is at the detector from the start. Here the carrier starts away from

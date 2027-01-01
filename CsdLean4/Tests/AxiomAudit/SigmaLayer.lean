@@ -42028,4 +42028,20 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.lattice_dilation_law_iff
 
+/-- info: 'CSD.RecordLayer.inversion_of_generators' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.inversion_of_generators
+
+/-- info: 'CSD.RecordLayer.cliffordThree_inversion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cliffordThree_inversion
+
+/-- info: 'CSD.RecordLayer.cliffordThree_reflection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.cliffordThree_reflection
+
+/-- info: 'CSD.RecordLayer.singleShell_of_inversion_doubled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.singleShell_of_inversion_doubled
+
 end CSD.Tests.AxiomAudit

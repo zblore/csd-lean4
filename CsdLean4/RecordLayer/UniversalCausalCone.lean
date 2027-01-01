@@ -139,6 +139,9 @@ proved here. The list says which task of the programme each one answers.
    `E² (1 − v²/c²) = μ²` at a momentum has `n'² = 4 c² n` there: it is of first order
    (`first_order_of_dilation_law`, `RecordLayer/ConeLawFirstOrder.lean`). The dilation
    law is a relation between records and contains the kinematics of clocks.
+37. Tasks 3, 14: with four components, a Hermitian first-order law that is carried to its
+   negative and has doubled levels (UA-29 (b), UA-30) has one shell
+   (`singleShell_of_inversion_doubled`, `RecordLayer/ConeLawDoubling.lean`).
 
 ## What is not in the theorem
 
@@ -153,7 +156,7 @@ proved here. The list says which task of the programme each one answers.
 
 References: `specs/future-work.md` (records to spacetime); `specs/BACKLOG.md` #448, #447;
 `specs/operational-spacetime-architecture.md` (§10);
-`specs/unified-record-spacetime-plan.md` (UA-25, UD-508 to UD-512, UD-536, UD-544, UD-546, UD-547, UD-548,
+`specs/unified-record-spacetime-plan.md` (UA-25, UA-29, UA-30, UD-508 to UD-512, UD-536, UD-544, UD-546, UD-547, UD-548,
 UD-549, UD-550, UD-551, UD-553, UD-554,
 UD-555);
 `RecordLayer/OperationalSpacetimeFromSigma.lean` (`operationalSpacetime_from_sigma`).
@@ -204,7 +207,8 @@ theorem universal_operational_causal_cone :
     ∧ (type_of% @isCliffordFamily_iff_mass_shell)
     ∧ (type_of% @singleShell_of_inversion_two)
     ∧ (type_of% @singleShell_of_doubled)
-    ∧ (type_of% @first_order_of_dilation_law) :=
+    ∧ (type_of% @first_order_of_dilation_law)
+    ∧ (type_of% @singleShell_of_inversion_doubled) :=
   ⟨@torus_family_round_cone,
     @norm_weighted_torus_propagator_le,
     @two_clocks_one_displacement,
@@ -240,7 +244,8 @@ theorem universal_operational_causal_cone :
     @isCliffordFamily_iff_mass_shell,
     @singleShell_of_inversion_two,
     @singleShell_of_doubled,
-    @first_order_of_dilation_law⟩
+    @first_order_of_dilation_law,
+    @singleShell_of_inversion_doubled⟩
 
 end CSD.RecordLayer
 

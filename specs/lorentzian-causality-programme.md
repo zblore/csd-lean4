@@ -41,7 +41,8 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
   statistical correlation, controllable causal influence and information transfer are kept
   apart.
 * A negative theorem, an obstruction or a counterexample is a successful result.
-* The author's decisions stand (UA-23, UA-25, UA-26, UA-27, UA-28) unless a mathematical
+* The author's decisions stand (UA-23, UA-25, UA-26, UA-27, UA-28; since 2027-01-01 also
+  UA-29 and UA-30, §20) unless a mathematical
   contradiction requires otherwise. Posit 1 and UO-20 keep their status. The closed
   composite Born-law programme is not reopened.
 * Lean 4, the repository's Mathlib; no `sorry`, no `admit`, no new axioms; reuse existing
@@ -61,7 +62,7 @@ Determine whether the fundamental dynamics of `Σ` can support a regime in which
 LC0 (the audit, §2 to §7) and LC1 (independence of the incoming pair, §9) have been given
 and done. Item M2 of §7 was then taken on the author's word "continue" (§10), and after it the
 first step of M1 (§11), its first statement for a pair (§12) and the Bell record's
-weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16) and the search of M3 (§17, §18, §19). §7 proposes an order for what follows; the author sets the tasks.
+weights at two sites (§13) and after the flow (§14); then item M3 at the symbol (§15), item M4 (§16), the search of M3 (§17, §18, §19) and the two assumptions it led to (§20). §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -280,7 +281,7 @@ then M3; then M4 and M5 together; M6 last.
 * [`operational-spacetime-architecture.md`](operational-spacetime-architecture.md): §9
   (locality, the twelve notions), §10 (the survey of SP2 to SP5), §11 (the audit and the
   independent review).
-* [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md): UA-1 to UA-28;
+* [`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md): UA-1 to UA-30;
   UD-493 to UD-544 for the SP programme; UO-20, UO-32.
 * Lean: `RecordLayer/EmergentPhysicalSpacetime.lean`, `LocalityCapstone.lean`,
   `BellApparatusInArena.lean`, `FibrePointKnowledge.lean`, `RecordConeOrder.lean`,
@@ -993,6 +994,28 @@ question about the fabric, not about the corpus. Why two or four components.
 things are the author's: whether the reflection and the doubling are to be stated as
 properties of `Σ` (they would be new assumptions with UA numbers), and whether the common
 speed of all carriers is to be searched in the same way. Independently, M5.
+
+## 20. UA-29 and UA-30: the reflection and the doubling as properties of `Σ`'s law (2027-01-01)
+
+The author's answer to the first question of §19: yes. They are UA-29 (two clauses: no
+preferred direction; carried to its negative) and UA-30 (every level doubled) of
+[`unified-record-spacetime-plan.md`](unified-record-spacetime-plan.md). Both are hypotheses
+of theorems, and no axiom is added.
+
+**Checked before stating them.** That they are not empty, and that the corpus's own law
+has them: `cliffordThree_reflection`, `cliffordThree_inversion`, `cliffordThree_isDoubled`
+(UD-554, UD-556). No earlier assumption of the plan is about a symmetry of the law.
+
+**What changes.** The dependency map of §3, row 15 and the list of §15: the mass shell is
+a theorem under UA-29 (b) for two components and under UA-29 (b) with UA-30 for four
+(`singleShell_of_inversion_two`, `singleShell_of_inversion_doubled`; clauses 34 and 37).
+UA-8 keeps the hop to nearest neighbours, first order, the number of components and one
+form for all carriers. Objective (5) is still not met: the speed is the law's, and first
+order and the common form are supplied.
+
+**What does not change.** Nothing is derived from `Σ`: two assumptions that contain the
+conclusion less than UA-8 did have taken the place of part of it. The statements are at
+the symbol.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).
