@@ -1304,5 +1304,39 @@ detector is coupled to both sites at once; two wing detectors, each with its own
 and one wing's statistics under the other's setting with records, are not on this arena.
 The pair's flow and the detector's are two flows in turn.
 
+### 25.2 Item 2: one flow with the pair, a pointer that reads it, and the clocks and messenger
+
+Lean: [`RecordLayer/BellPairJoinedArena.lean`](../CsdLean4/RecordLayer/BellPairJoinedArena.lean)
+(UD-562). No new assumption.
+
+**Already in the repo.** The joining, whole: `RecordLayer/JoinedArenas.lean` puts any two
+carriers with their gated pointers in one carrier with no term between them and one flow,
+and proves each pointer moves as in its own arena and each tick count is kept
+(`joinRun_pointer_left`, `joinRun_pointer_right`, `isTickCount_joinRun_left`,
+`isTickCount_joinRun_right`). #447 used it for the metric's arena and the messenger's
+(`torus_metric_and_speed_one_arena`). **Not in the repo:** the pair as one of the two
+arenas.
+
+**Added.** `freeShift_of_commute` (a gate that commutes with the carrier's energy is read
+at a constant rate); `bell_pointer_in_joined_flow` (in the joined flow the pair's pointer,
+gated by a Bell coincidence, is displaced by `2 c t · P_st a b s t`, whatever the second
+arena); `tickCount_kept_beside_bell_pair` (every tick count of the second arena is a tick
+count of the joined flow).
+
+**Counterexample attempted first.** Does the pointer turn at the weight for the lattice
+Dirac energy? No: that energy does not commute with the coincidence projector, the
+particles leave their sites, and the displacement is the integral of a weight that
+changes. The statement is therefore for pair energies that commute with the gate.
+
+**What it establishes.** Objective (7) in the sense #447 used for its own joined arena:
+one energy and one flow with the entangled pair, a pointer reading a Bell weight, and any
+arena of gated pointers with all its counts.
+
+**What remains.** The pair does not move in the sense the gate reads. The pointer reads a
+rate and not one outcome; the outcome's detector (§25.1) is a different kind of flow and is
+not joined. A product ray between the pair and the rest, on the fibre where the profiles
+vanish, with no term between them. The corpus's forty-six pointers are not written in as
+the second arena.
+
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

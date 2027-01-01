@@ -952,6 +952,7 @@ public import CsdLean4.RecordLayer.ConeLawFirstOrder
 public import CsdLean4.RecordLayer.CommonSpeedForcing
 public import CsdLean4.RecordLayer.SharpConeAtTolerance
 public import CsdLean4.RecordLayer.BellOutcomeRecordOnLattice
+public import CsdLean4.RecordLayer.BellPairJoinedArena
 public import CsdLean4.RecordLayer.FabricSynchronisation
 public import CsdLean4.RecordLayer.FormTestsSixTriangles
 public import CsdLean4.RecordLayer.InternalSpacetimeReconstruction
