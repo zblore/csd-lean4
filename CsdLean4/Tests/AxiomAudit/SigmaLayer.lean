@@ -42292,4 +42292,24 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.prepared_pair_independent_of_used_apparatus
 
+/-- info: 'CSD.RecordLayer.arenaKick_idxFreeU_placed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaKick_idxFreeU_placed
+
+/-- info: 'CSD.RecordLayer.placed_apply_eq_zero_of_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.placed_apply_eq_zero_of_left
+
+/-- info: 'CSD.RecordLayer.placed_apply_eq_zero_of_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.placed_apply_eq_zero_of_right
+
+/-- info: 'CSD.RecordLayer.latticePrepH_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.latticePrepH_isHermitian
+
+/-- info: 'CSD.RecordLayer.prepFlow_on_lattice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.prepFlow_on_lattice
+
 end CSD.Tests.AxiomAudit

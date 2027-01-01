@@ -49,8 +49,8 @@ independent of the apparatus, which is the premise UA-28 states.
 ## Exact scope
 
 * **The internal pair, not the lattice.** The preparing energy is on `Fin 2 × Fin 2`. On
-  the pair of carriers at two sites it would be that energy placed by `pairPlace`; that
-  the placed energy's flow is the placed flow is not proved here.
+  the pair of carriers it is that energy placed by `pairPlace` with both particles on one
+  site: `RecordLayer/PairPreparationOnLattice.lean` (UD-569).
 * **The energy joins the two particles**: it exchanges their internal states. It is an
   interaction at a meeting, not a free flow.
 * **The independence is kept, not produced**, as in

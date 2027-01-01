@@ -958,6 +958,7 @@ public import CsdLean4.RecordLayer.WhatWasFirst
 public import CsdLean4.RecordLayer.ConeOrderBoostInvariant
 public import CsdLean4.RecordLayer.PreparationAfterDetector
 public import CsdLean4.RecordLayer.PairPreparationFlow
+public import CsdLean4.RecordLayer.PairPreparationOnLattice
 public import CsdLean4.RecordLayer.FabricSynchronisation
 public import CsdLean4.RecordLayer.FormTestsSixTriangles
 public import CsdLean4.RecordLayer.FormInMovingChart

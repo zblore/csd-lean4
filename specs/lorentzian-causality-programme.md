@@ -66,7 +66,8 @@ weights at two sites (§13) and after the flow (§14); then item M3 at the symbo
 (§22) and item M6 (§23). The state after all of these is §24. §25 works through
 the open items of §24.4, each surveyed first. §26 records the author's decisions
 on items 1 and 5 and does item 5. §27 has two wing detectors. §28 formalises "First order is
-defined by what was first" in both readings. §29 has the flow that prepares the pair (M7 (b)). §7 proposes an order for what follows; the author sets the tasks.
+defined by what was first" in both readings. §29 has the flow that prepares the pair (M7 (b)). §30 places it on
+the lattice and lists the chain of M1 as it stands. §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -1618,6 +1619,49 @@ is assumed, and that the pair's fibre point is an untouched coordinate is what U
 The preparing energy is on the internal pair; on the lattice it would be placed at the
 site where the two particles meet, and that is not proved. After the preparation the two
 particles are at one place; carrying them apart is the free flow of §14.
+
+## 30. Item M1: the pair prepared at a site of the lattice, and the chain so far (2027-01-01)
+
+Lean: [`RecordLayer/PairPreparationOnLattice.lean`](../CsdLean4/RecordLayer/PairPreparationOnLattice.lean)
+(UD-569). No new assumption.
+
+**Already in the repo.** The lemma the step needs, whole: the exponential of a matrix
+embedded by an isometry is the embedded exponential plus the identity off the image
+(`exp_conj_isometry`, `RecordLayer/RegionTransfer.lean`, #447). The placement `pairPlace`
+and the preparing flow on the internal pair (§13, §29). **Not in the repo:** the placed
+ray under the placed energy, and the preparing energy on the lattice.
+
+**Added.** `arenaKick_idxFreeU_placed` (a ray placed through an isometry flows, under the
+placed energy, as the placed flow); `latticePrepH`; `placed_apply_eq_zero_of_left`,
+`placed_apply_eq_zero_of_right` (the energy has no entry where the two particles are not
+both on the site); `prepFlow_on_lattice` (its flow for the time `π/4` carries the product
+ray with both particles on `x` to the singlet placed on `x`).
+
+**The chain of M1 on the pair of carriers, as it now stands.** Each step is a theorem; the
+steps are flows in turn, not one energy.
+
+1. *Preparation*: a product ray with both particles on a site → the singlet on that site
+   (`prepFlow_on_lattice`).
+2. *Weights at the sites*: the singlet's four weights and the CHSH value `−2√2`
+   (`bell_weights_at_two_sites`, `chsh_lattice_eq_neg_two_sqrt_two`), for any two sites,
+   these two equal.
+3. *The pair's free flow*: the weights are read after it by the carried readings, and
+   within the cone's tail by readings cut to regions (`arenaObs_flowed_coincidence`,
+   `bell_weights_after_flow`).
+4. *A record of the outcome*: the coincidence detector's `Yes` volume is the weight, before
+   and after the flow (`bell_outcome_record_at_two_sites`,
+   `bell_outcome_record_after_flow`).
+5. *No signalling*: for expectations against a remote setting, with the cone's tail
+   (`abs_arenaObs_pair_two_settings_outside_cone`); for records of two wing detectors,
+   exactly (`pairWingA_record_after_pairWingB`).
+6. *Beside the clocks and the messenger*: the pair's pointer in one flow with any arena of
+   gated pointers, every count kept (`bell_pointer_in_joined_flow`,
+   `tickCount_kept_beside_bell_pair`).
+
+**What remains for M1.** One energy for the whole chain in place of flows in turn. The
+pair moving while its pointer reads it in the joined flow (step 6 is for a pair energy
+that commutes with the gate). Two particles that are not told apart by a label. The
+preparing energy from the carriers' own law.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).
