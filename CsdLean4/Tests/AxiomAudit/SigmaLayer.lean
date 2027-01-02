@@ -42312,4 +42312,20 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.prepFlow_on_lattice
 
+/-- info: 'CSD.RecordLayer.pairChainFlow_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pairChainFlow_one
+
+/-- info: 'CSD.RecordLayer.arenaObs_latticePrepH_product' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.arenaObs_latticePrepH_product
+
+/-- info: 'CSD.RecordLayer.pair_chain_one_energy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pair_chain_one_energy
+
+/-- info: 'CSD.RecordLayer.pair_chain_record_volume' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.pair_chain_record_volume
+
 end CSD.Tests.AxiomAudit

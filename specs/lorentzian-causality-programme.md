@@ -67,7 +67,8 @@ weights at two sites (§13) and after the flow (§14); then item M3 at the symbo
 the open items of §24.4, each surveyed first. §26 records the author's decisions
 on items 1 and 5 and does item 5. §27 has two wing detectors. §28 formalises "First order is
 defined by what was first" in both readings. §29 has the flow that prepares the pair (M7 (b)). §30 places it on
-the lattice and lists the chain of M1 as it stands. §7 proposes an order for what follows; the author sets the tasks.
+the lattice and lists the chain of M1 as it stands. §31 makes that chain the
+time-1 map of one energy. §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -1662,6 +1663,34 @@ steps are flows in turn, not one energy.
 pair moving while its pointer reads it in the joined flow (step 6 is for a pair energy
 that commutes with the gate). Two particles that are not told apart by a label. The
 preparing energy from the carriers' own law.
+
+## 31. Item M1: the chain as the time-1 map of one energy (2027-01-02)
+
+Lean: [`RecordLayer/PairChainOneEnergy.lean`](../CsdLean4/RecordLayer/PairChainOneEnergy.lean)
+(UD-570). No new assumption.
+
+**Already in the repo.** Three stages on one clock torus as the time-`1` map of one energy
+(`seqFlow_one`, `RecordLayer/ClockedProtocol.lean`, #445); the detector's energy bounded at
+a ready pointer (`detectorEnergy_bounds`); a relabelled ray's flow as the Schrödinger flow
+(`idxArenaEquiv_kick_free`); the carrier's flow as a flow of the arena
+(`hamiltonianFlow_sectorEnergy_schrodinger`). **Not in the repo:** the clock applied to
+carrier stages followed by a detector, and to the pair.
+
+**Added.** `pairChainFlow`, `pairChainFlow_one` (two carrier energies and a detector on one clock);
+`arenaObs_latticePrepH_product` (the preparing energy reads `0` on the product ray, so its
+stage meets the budget with `M = 0`); `pair_chain_one_energy` (steps 1, 3 and 4 of §30's
+chain are the time-`1` map of one energy fixed in advance); `pair_chain_record_volume` (the
+`Yes` volume of that one flow is `⟨P⟩` on the flowed singlet).
+
+**Scope.** The budget `|b₀| + 32 t |⟨H₂⟩| < 1/16`, with `⟨H₂⟩` read on the singlet at the
+site, restricts the level `H₂` is measured from and not its flow of rays. The clock starts
+at `σ₁ = 0` exactly. The three terms are windowed: at most one is on at a time. One
+detector and one projector, fixed in advance.
+
+**What remains for M1.** Clock starts on arcs of positive volume (the design exists:
+`RecordLayer/AutonomousRecordNetwork.lean`). The three terms on at once with no windows.
+The pair moving under its pointer in the joined flow beside the clocks. Particles without
+a label. The preparing energy from the carriers' own law.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).

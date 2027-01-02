@@ -51,8 +51,8 @@ equal (`bell_weights_after_flow`, `bell_outcome_record_after_flow`).
 
 * **Both particles on one site.** The preparation is where they meet. Carrying them apart
   is the free flow of `RecordLayer/BellRecordAfterFlow.lean`, a second flow after this one.
-* **Two flows in turn**, the preparing energy and then the lattice Dirac energy; not one
-  energy with both terms.
+* **Two flows in turn** here; as the time-`1` map of one energy on a clock,
+  `RecordLayer/PairChainOneEnergy.lean` (UD-570).
 * **The preparing energy is put in**: that two carriers of the corpus's law meet and
   interact so is not derived.
 * **Distinguishable factors.**
