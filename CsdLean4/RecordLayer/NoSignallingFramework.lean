@@ -36,6 +36,8 @@ and whatever of a shared carrier the observer's couplings respond to.
   ★★★ `adaptive_protocol_view_eq` — **for one sequence of local maps and any two
   sequences of remote maps, the view after every stage is the same point.** So the whole
   accessible history is the same function of the microstate: ★★ `protocol_history_eq`.
+* ★★ `abs_reading_runProtocol_sub_le` — remote maps that move a reading a little:
+  the errors add along the stages.
 * ★★ `not_isLocalFor_of_reads_remote` — **regression**: a map that sets the observer's
   record from a coordinate outside the view is not local (a setting taken from the other
   side's record is communication).
@@ -184,6 +186,31 @@ theorem not_isLocalFor_of_reads_remote :
   simp at this
 
 end View
+
+/-! ### Maps that move a reading a little -/
+
+section Within
+
+variable {X : Type*}
+
+/-- ★★ **Errors add along a protocol.** `g i` is the reading pulled back to stage `i`
+(`g (i + 1) ∘ U i = g i`). If the remote map of stage `i` moves `g i` by at most `ε i`,
+the reading after `n` stages is within `∑ ε i` of the reading with no remote map. -/
+theorem abs_reading_runProtocol_sub_le (g : ℕ → X → ℝ) (U W : ℕ → X → X) (ε : ℕ → ℝ)
+    (hg : ∀ i x, g (i + 1) (U i x) = g i x) (hW : ∀ i x, |g i (W i x) - g i x| ≤ ε i)
+    (x : X) : ∀ n : ℕ, |g n (runProtocol U W n x) - g 0 x| ≤ ∑ i ∈ Finset.range n, ε i
+  | 0 => by simp [runProtocol]
+  | n + 1 => by
+    have ih := abs_reading_runProtocol_sub_le g U W ε hg hW x n
+    have h1 : g (n + 1) (runProtocol U W (n + 1) x) = g n (W n (runProtocol U W n x)) :=
+      hg n _
+    have h2 := hW n (runProtocol U W n x)
+    have h3 := abs_sub_le (g n (W n (runProtocol U W n x))) (g n (runProtocol U W n x))
+      (g 0 x)
+    rw [h1, Finset.sum_range_succ]
+    linarith
+
+end Within
 
 /-! ### Laws -/
 

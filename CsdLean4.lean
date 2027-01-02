@@ -963,6 +963,7 @@ public import CsdLean4.RecordLayer.PairChainOneEnergy
 public import CsdLean4.RecordLayer.NoSignallingFramework
 public import CsdLean4.RecordLayer.LocalInterventionsOnArena
 public import CsdLean4.RecordLayer.RepeatedBellRuns
+public import CsdLean4.RecordLayer.RemoteProtocolOutsideCone
 public import CsdLean4.RecordLayer.FabricSynchronisation
 public import CsdLean4.RecordLayer.FormTestsSixTriangles
 public import CsdLean4.RecordLayer.FormInMovingChart

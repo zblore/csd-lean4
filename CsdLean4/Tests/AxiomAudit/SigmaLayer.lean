@@ -42408,4 +42408,32 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.remote_conditioning_depends_on_setting
 
+/-- info: 'CSD.RecordLayer.abs_reading_runProtocol_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_reading_runProtocol_sub_le
+
+/-- info: 'CSD.RecordLayer.IdOffG.mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.IdOffG.mul
+
+/-- info: 'CSD.RecordLayer.idOffG_exp_of_siteSuppG' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idOffG_exp_of_siteSuppG
+
+/-- info: 'CSD.RecordLayer.idOffG_idxFreeU_of_siteSuppG' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idOffG_idxFreeU_of_siteSuppG
+
+/-- info: 'CSD.RecordLayer.idxFreeU_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.idxFreeU_add
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_remote_protocol_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_remote_protocol_sub_le
+
+/-- info: 'CSD.RecordLayer.abs_arenaObs_remote_protocol_sub_le_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.abs_arenaObs_remote_protocol_sub_le_of_margin
+
 end CSD.Tests.AxiomAudit

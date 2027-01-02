@@ -33,6 +33,7 @@ public import CsdLean4.RecordLayer.SharpConeAtTolerance
 public import CsdLean4.RecordLayer.ConeOrderBoostInvariant
 public import CsdLean4.RecordLayer.LocalInterventionsOnArena
 public import CsdLean4.RecordLayer.RepeatedBellRuns
+public import CsdLean4.RecordLayer.RemoteProtocolOutsideCone
 
 /-!
 # A common causal cone: what is shared by clocks, messengers and directions, and what is not
@@ -176,6 +177,10 @@ proved here. The list says which task of the programme each one answers.
    the same coordinate is read in a second
    (`memory_correlations_signalling_counterexample`,
    `RecordLayer/RepeatedBellRuns.lean`).
+47. LC2 joined to distance: `n` remote operations on sites within `ρ` of `c`, at any
+   times during the flow and chosen in any way, move a reading at `x` by at most `n`
+   tails (`abs_arenaObs_remote_protocol_sub_le`,
+   `RecordLayer/RemoteProtocolOutsideCone.lean`).
 
 ## What is not in the theorem
 
@@ -251,7 +256,8 @@ theorem universal_operational_causal_cone :
     ∧ (type_of% @response_in_cone_every_frame)
     ∧ (type_of% @local_instrument_preserves_remote_records)
     ∧ (type_of% @adaptive_protocol_no_signalling)
-    ∧ (type_of% @memory_correlations_signalling_counterexample) :=
+    ∧ (type_of% @memory_correlations_signalling_counterexample)
+    ∧ (type_of% @abs_arenaObs_remote_protocol_sub_le) :=
   ⟨@torus_family_round_cone,
     @norm_weighted_torus_propagator_le,
     @two_clocks_one_displacement,
@@ -297,7 +303,8 @@ theorem universal_operational_causal_cone :
     @response_in_cone_every_frame,
     @local_instrument_preserves_remote_records,
     @adaptive_protocol_no_signalling,
-    @memory_correlations_signalling_counterexample⟩
+    @memory_correlations_signalling_counterexample,
+    @abs_arenaObs_remote_protocol_sub_le⟩
 
 end CSD.RecordLayer
 

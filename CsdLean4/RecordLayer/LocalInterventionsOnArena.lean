@@ -69,6 +69,8 @@ from this class. No law of the microstate is used.
 
 ## Exact scope
 
+* **No distance here**: the classes are defined by commutation. With distance and the
+  cone's tail: `RecordLayer/RemoteProtocolOutsideCone.lean` (UD-572).
 * **The detector is the smooth binary detector with the ramp** (#445). Its record is the
   pointer's place; the observer's pointer reads only weights of `localAlg 𝓑`.
 * **A record formed against both entities at once** (UA-26: the coincidence projector

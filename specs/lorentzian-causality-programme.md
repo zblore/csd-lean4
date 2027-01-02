@@ -68,7 +68,7 @@ the open items of §24.4, each surveyed first. §26 records the author's decisio
 on items 1 and 5 and does item 5. §27 has two wing detectors. §28 formalises "First order is
 defined by what was first" in both readings. §29 has the flow that prepares the pair (M7 (b)). §30 places it on
 the lattice and lists the chain of M1 as it stands. §31 makes that chain the
-time-1 map of one energy. LC2 (a framework for operational no-signalling) was then given and is §32. §7 proposes an order for what follows; the author sets the tasks.
+time-1 map of one energy. LC2 (a framework for operational no-signalling) was then given and is §32. §33 joins its classes to the cone. §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -1825,6 +1825,47 @@ correspondence as a theorem.
 
 Join the classes to the cone: `𝓑` as the matrices supported outside the observer's
 region at the time of reading, with the tail as the error.
+
+## 33. LC2, item 9 of §32: the classes joined to the cone (2027-01-02)
+
+Lean: [`RecordLayer/RemoteProtocolOutsideCone.lean`](../CsdLean4/RecordLayer/RemoteProtocolOutsideCone.lean)
+(UD-572). No new assumption. Clause 47 of `universal_operational_causal_cone`.
+
+**Already in the repo.** One kick that is the identity off sites within `ρ` of `c`, before
+the flow: the reading at `x` a time `u` later moves by at most
+`4‖D‖ exp(−λ(dist(c,x) − ρ) + 2|J| sinh(λ) u)` (`abs_arenaObs_kick_sub_torus_le`).
+**Not in the repo:** closure of the kicks; operations at several times; which flows are
+kicks of this kind.
+
+**Counterexample tried first.** *Is the class closed with no cost?* At one time, yes
+(`IdOffG.mul`). At different times, no: a kick followed by the flow and another kick is
+not the identity off the sites, since the flow spreads the first. So the statement for
+several times is a sum of tails, one for each time.
+
+**Added.**
+
+* `IdOffG.mul`, `idOffG_exp_of_siteSuppG`, `idOffG_idxFreeU_of_siteSuppG`: sequences at
+  one time, and flows of energies supported on the sites, are in the class.
+  `arenaKick_shifted_energy_eq`: the same for such an energy minus a constant, which is
+  the form of the binary detector's motion of the carrier.
+* `abs_reading_runProtocol_sub_le` (framework): errors add along a protocol.
+* `abs_arenaObs_remote_protocol_sub_le`: `n` operations at any times, chosen in any way,
+  each at most `T` before the reading: at most `n` tails.
+  `abs_arenaObs_remote_protocol_sub_le_of_margin`: with the margin `m`, `n · 4‖D‖ e^{−λm}`.
+
+**What this changes in §32.** The criterion now has its clause on time: for two allowed
+remote protocols on sites within `ρ` of `c`, and a reading at `x`, the readings differ by
+at most `2n` tails as long as `x` is outside the cone from `c` over the time `T`. The
+classes of §32 defined by commutation give an identity; the classes defined by distance
+give this bound.
+
+**Scope.** An error, not an identity. Linear in the number of operation times. The
+reading is an expectation on the carrier; the observer's own detector flow between the
+operations is not in the statement. The lattice Dirac law on the torus.
+
+**What remains of §32.8.** The runs' theorem for the coincidence detector's flow in place
+of the abstract rule. The channel correspondence as a theorem. Here: the observer's
+detector flow between the operations; whether the sum of tails can be one tail.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).
