@@ -28,7 +28,11 @@ permissions:
 jobs:
   docs-smoke:
     name: doc-gen4 build + representative-page smoke
-    runs-on: ubuntu-latest
+    # Pinned on purpose. On ubuntu-26.04 (ubuntu-latest since Nov 2026) doc-gen4's
+    # srcUri.github steps, which start `git`, fail with "resource exhausted (error
+    # code: 12, not enough memory)". zblore/csd-lean4-docs is pinned for the same
+    # reason. Try a newer image by hand before changing this.
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
