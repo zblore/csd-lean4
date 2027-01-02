@@ -31,6 +31,8 @@ public import CsdLean4.RecordLayer.ConeLawFirstOrder
 public import CsdLean4.RecordLayer.CommonSpeedForcing
 public import CsdLean4.RecordLayer.SharpConeAtTolerance
 public import CsdLean4.RecordLayer.ConeOrderBoostInvariant
+public import CsdLean4.RecordLayer.LocalInterventionsOnArena
+public import CsdLean4.RecordLayer.RepeatedBellRuns
 
 /-!
 # A common causal cone: what is shared by clocks, messengers and directions, and what is not
@@ -163,6 +165,17 @@ proved here. The list says which task of the programme each one answers.
    latent coordinates.
 43. Tasks 4, 14: a response above the tail puts the displacement in the future cone in
    every boosted frame (`response_in_cone_every_frame`).
+44. LC2: a detector on the other side, with any projector the other side may couple,
+   leaves the observer's pointer at the same point
+   (`local_instrument_preserves_remote_records`,
+   `RecordLayer/LocalInterventionsOnArena.lean`).
+45. LC2: over any number of runs with a new fibre point each, adaptive strategies and
+   memory on both sides, the accessible history has one law
+   (`adaptive_protocol_no_signalling`, `RecordLayer/NoSignallingFramework.lean`).
+46. LC2, the regression: the singlet's rule does not signal in one run and does when
+   the same coordinate is read in a second
+   (`memory_correlations_signalling_counterexample`,
+   `RecordLayer/RepeatedBellRuns.lean`).
 
 ## What is not in the theorem
 
@@ -235,7 +248,10 @@ theorem universal_operational_causal_cone :
     ∧ (type_of% @norm_commutator_torus_le_of_microTime_le)
     ∧ (type_of% @torus_record_cone_at_tolerance)
     ∧ (type_of% @coneBefore_boostD_iff)
-    ∧ (type_of% @response_in_cone_every_frame) :=
+    ∧ (type_of% @response_in_cone_every_frame)
+    ∧ (type_of% @local_instrument_preserves_remote_records)
+    ∧ (type_of% @adaptive_protocol_no_signalling)
+    ∧ (type_of% @memory_correlations_signalling_counterexample) :=
   ⟨@torus_family_round_cone,
     @norm_weighted_torus_propagator_le,
     @two_clocks_one_displacement,
@@ -278,7 +294,10 @@ theorem universal_operational_causal_cone :
     @norm_commutator_torus_le_of_microTime_le,
     @torus_record_cone_at_tolerance,
     @coneBefore_boostD_iff,
-    @response_in_cone_every_frame⟩
+    @response_in_cone_every_frame,
+    @local_instrument_preserves_remote_records,
+    @adaptive_protocol_no_signalling,
+    @memory_correlations_signalling_counterexample⟩
 
 end CSD.RecordLayer
 

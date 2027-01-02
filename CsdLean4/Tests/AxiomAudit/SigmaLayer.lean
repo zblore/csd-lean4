@@ -42328,4 +42328,84 @@ open CSD CSD.LF1 CSD.LF1.OnticSetup CSD.LF2 CSD.LF3
 #guard_msgs (whitespace := lax) in
 #print axioms CSD.RecordLayer.pair_chain_record_volume
 
+/-- info: 'CSD.RecordLayer.adaptive_protocol_view_eq' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.adaptive_protocol_view_eq
+
+/-- info: 'CSD.RecordLayer.protocol_history_eq' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.protocol_history_eq
+
+/-- info: 'CSD.RecordLayer.not_isLocalFor_of_reads_remote' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.not_isLocalFor_of_reads_remote
+
+/-- info: 'CSD.RecordLayer.no_signalling_closed_under_composition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.no_signalling_closed_under_composition
+
+/-- info: 'CSD.RecordLayer.composition_needs_measure_preservation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.composition_needs_measure_preservation
+
+/-- info: 'CSD.RecordLayer.run_step_no_signalling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.run_step_no_signalling
+
+/-- info: 'CSD.RecordLayer.adaptive_protocol_no_signalling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.adaptive_protocol_no_signalling
+
+/-- info: 'CSD.RecordLayer.history_conditioned_no_signalling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.history_conditioned_no_signalling
+
+/-- info: 'CSD.RecordLayer.conj_mem_localAlg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.conj_mem_localAlg
+
+/-- info: 'CSD.RecordLayer.isRemoteFor_remoteUnitary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isRemoteFor_remoteUnitary
+
+/-- info: 'CSD.RecordLayer.isRemoteFor_remoteDetector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isRemoteFor_remoteDetector
+
+/-- info: 'CSD.RecordLayer.isLocalFor_localUnitary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isLocalFor_localUnitary
+
+/-- info: 'CSD.RecordLayer.isLocalFor_localDetector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.isLocalFor_localDetector
+
+/-- info: 'CSD.RecordLayer.local_instrument_preserves_remote_records' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.local_instrument_preserves_remote_records
+
+/-- info: 'CSD.RecordLayer.lab_protocol_pointer_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.lab_protocol_pointer_eq
+
+/-- info: 'CSD.RecordLayer.kron_left_mem_localAlg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.kron_left_mem_localAlg
+
+/-- info: 'CSD.RecordLayer.singlet_run_no_signalling_after_history' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.singlet_run_no_signalling_after_history
+
+/-- info: 'CSD.RecordLayer.sameCoordinate_joint_volume' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.sameCoordinate_joint_volume
+
+/-- info: 'CSD.RecordLayer.memory_correlations_signalling_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.memory_correlations_signalling_counterexample
+
+/-- info: 'CSD.RecordLayer.remote_conditioning_depends_on_setting' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CSD.RecordLayer.remote_conditioning_depends_on_setting
+
 end CSD.Tests.AxiomAudit

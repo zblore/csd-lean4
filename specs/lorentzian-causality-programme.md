@@ -68,7 +68,7 @@ the open items of §24.4, each surveyed first. §26 records the author's decisio
 on items 1 and 5 and does item 5. §27 has two wing detectors. §28 formalises "First order is
 defined by what was first" in both readings. §29 has the flow that prepares the pair (M7 (b)). §30 places it on
 the lattice and lists the chain of M1 as it stands. §31 makes that chain the
-time-1 map of one energy. §7 proposes an order for what follows; the author sets the tasks.
+time-1 map of one energy. LC2 (a framework for operational no-signalling) was then given and is §32. §7 proposes an order for what follows; the author sets the tasks.
 
 ## 2. LC0: the question and the method
 
@@ -1691,6 +1691,140 @@ detector and one projector, fixed in advance.
 `RecordLayer/AutonomousRecordNetwork.lean`). The three terms on at once with no windows.
 The pair moving under its pointer in the joined flow beside the clocks. Particles without
 a label. The preparing energy from the carriers' own law.
+
+## 32. LC2: a framework for operational no-signalling (2027-01-02)
+
+Lean: [`RecordLayer/NoSignallingFramework.lean`](../CsdLean4/RecordLayer/NoSignallingFramework.lean),
+[`RecordLayer/LocalInterventionsOnArena.lean`](../CsdLean4/RecordLayer/LocalInterventionsOnArena.lean),
+[`RecordLayer/RepeatedBellRuns.lean`](../CsdLean4/RecordLayer/RepeatedBellRuns.lean)
+(UD-571). No new assumption. Three clauses added to `universal_operational_causal_cone`
+(44 to 46).
+
+### 32.1 Scientific question
+
+For which interventions of one side is every event the other side can access unchanged,
+before communication arrives; does that survive sequences, adaptive choices and memory;
+and where does it fail.
+
+### 32.2 Existing results (surveyed first)
+
+* Remote unitaries on a composite, as quantum statements: `Empirical/QM/NoCommunication.lean`,
+  `RecordLayer/LocalLuders.lean`, `SigmaLayer/TensorSector.lean`. **Not used here** as a
+  substitute: they are about density matrices, not about the corpus's flows and records.
+* One operation before one reading, in the corpus's flows:
+  `expectation_binaryFlow_of_commute`, `volume_binaryYes_after_commuting_detector`,
+  `pairWingA_record_after_pairWingB`, `expectation_conserved_iff_commute`.
+* One record after an arbitrary history, as a statement of laws (LC1, §9):
+  `no_signalling_of_pairs_fibre_point`, `conditional_fibre_law_no_signalling`,
+  `history_rect_eq_iff_conditional`.
+* The rule that signals when its coordinate is known: `cdfSingletModel_signals_of_prior_record`.
+* **Not in the repo:** a class of interventions closed under sequence and choice; the
+  observer's information as an object; a statement for `n` runs; a composition theorem
+  for laws.
+
+### 32.3 Statements
+
+**The information available to an observer** is a function of the microstate: a *view*
+`v : X → V` for the pointwise theory, an *accessible history* `acc : H → HA` for the runs.
+
+**The four kinds of probability.**
+
+| kind | here | status |
+|---|---|---|
+| unconditional local marginal | an event of `v`, or of `acc`, alone | unchanged (theorems below) |
+| conditioned on locally available information | an event of the accessible history with earlier records in it | unchanged (`history_conditioned_no_signalling`) |
+| conditioned on information held remotely | an event that uses the other side's record | **changes** with the other side's setting (`remote_conditioning_depends_on_setting`); not a signal until that record arrives |
+| postselection requiring classical communication | the same event once the record has arrived | **a signal if the same fibre coordinate is then read again** (`memory_correlations_signalling_counterexample`); not one with a new coordinate (`adaptive_protocol_no_signalling`, in which the other side's strategy may use everything) |
+
+**The criterion**, in the form asked: for two allowed remote protocols `B`, `B'` and every
+accessible event `E`, the probability of `E` is the same. Pointwise form: the view is the
+same point (`adaptive_protocol_view_eq`), for every law. Law form: `NoSignalLaw μ h B B'`,
+and for runs `runLaw … (acc ⁻¹' E)` equal.
+
+**The hierarchy.**
+
+| # | intervention | CSD implementation | class | theorem |
+|---|---|---|---|---|
+| 1 | local unitary | the carrier's flow by an energy of `𝓑` | remote | `isRemoteFor_remoteUnitary` |
+| 2 | local apparatus coupling | the binary detector's flow, projector in `𝓑`, any time | remote | `isRemoteFor_remoteDetector` |
+| 3 | measurement, outcome discarded | the same flow; the pointer is in `y` and not used | remote | the same |
+| 4 | measurement, record retained | the same flow; the pointer stays in `y`, may be copied | remote | the same, `isRemoteFor_remoteMemory` |
+| 5 | ancillary systems | a factor of the carrier's index, coupled by matrices of `𝓑` | remote | `kron_left_mem_localAlg` with `β := β × γ` |
+| 6 | preparation and reset | any map of the other side's registers; a carrier factor renewed by exchange with an ancilla | remote | `isRemoteFor_remoteMemory`, item 1 |
+| 7 | sequential operations | composition, iteration, `n` stages | closed | `IsRemoteFor.comp`, `.iterate`, `adaptive_protocol_view_eq` |
+| 8 | adaptive settings | a remote map chosen by any function of the microstate; a local one by a function of the view | closed | `isRemoteFor_adaptive`, `isLocalFor_adaptive` |
+| 9 | shared classical randomness | a coordinate both read and neither changes | closed | `isRemoteFor_shared`, `isLocalFor_shared` |
+| 10 | repeated Bell experiments | `n` runs, a new fibre point each, memory on both sides | one law | `adaptive_protocol_no_signalling` |
+
+### 32.4 Proof or counterexample
+
+Each theorem was tried against a counterexample first; three survived as regressions.
+
+* *A local choice may read anything?* No: `not_isLocalFor_of_reads_remote`.
+* *No-signalling of laws composes?* Not without measure preservation:
+  `composition_needs_measure_preservation`. With it: `no_signalling_closed_under_composition`.
+  The corpus's flows preserve the arena's volume (`arenaVolume_map_binaryFlow`).
+* *Single-run no-signalling extends to many runs with memory?* Yes for memory of records,
+  pointers and registers on either side (`adaptive_protocol_no_signalling`,
+  `lab_protocol_pointer_eq`). **No for memory of the fibre point**
+  (`memory_correlations_signalling_counterexample`).
+
+The arena's proof is one step: a matrix of the observer's, conjugated by a flow of the
+observer's, is still the observer's (`conj_mem_localAlg`), and a matrix of the observer's
+keeps its weight under a flow of the other side's.
+
+### 32.5 Lean declarations
+
+As listed in UD-571. Targets named by the task:
+`local_instrument_preserves_remote_records` (arena),
+`adaptive_protocol_no_signalling` (runs; pointwise form `adaptive_protocol_view_eq`),
+`history_conditioned_no_signalling`, `no_signalling_closed_under_composition`,
+`memory_correlations_signalling_counterexample`.
+
+### 32.6 Assumptions consumed
+
+* Pointwise theory and the arena: none. No law of the microstate is used.
+* Runs: **UA-28**, as the product `ρ.prod μ` in `run_step_no_signalling`, and that the
+  rule does not signal under the fibre point's law (for the singlet's rule a theorem:
+  `cdfSingletModel_noSignalling_window`).
+* The bridge to quantum instruments: a trace-preserving map on the other side's factor
+  corresponds here to a flow of `𝓑` on that factor with an ancilla and registers, with the
+  registers not read. The correspondence is not proved as a theorem about channels; what
+  is proved is that every map of that form is remote.
+
+### 32.7 What it establishes
+
+The largest class supported: everything generated, by sequence and by choice from any
+function of the microstate, from the carrier's flows by energies of `𝓑`, binary detectors
+with projectors of `𝓑` on any pointer, and arbitrary maps of the other side's registers;
+against local maps generated, by sequence and choice from the view, from the observer's
+flows, detectors and pointer maps. For these, no-signalling holds for each microstate.
+For records formed against both entities it holds for laws, run by run, under UA-28.
+
+### 32.8 What remains, and what is excluded
+
+Excluded, with the reason:
+
+1. **A coupling outside `𝓑`** (a matrix that does not commute with the observer's): it is
+   an action on the observer's side.
+2. **A local choice that reads the other side's registers**: communication.
+3. **A reset of a carrier factor to a fixed ray**: for an entangled ray no ray with that
+   factor fixed has the other factor's weights (stated, not proved in Lean); the related
+   no-go for a pointer is `RecordLayer/FreshPointer.lean` (`no_fresh_pointer_of_equiv`).
+4. **A second reading of the same fibre coordinate after its record has been
+   communicated**: signals.
+5. **Detectors other than the smooth binary one**: not treated.
+
+Remaining: the timing ("before ordinary causal communication can arrive") is carried by
+which registers are in the view, not by the cone of the lattice; joining the classes to
+the cone's tail (`abs_arenaObs_pair_two_settings_outside_cone`) is not done. The runs'
+theorem for the coincidence detector's flow in place of the abstract rule. The channel
+correspondence as a theorem.
+
+### 32.9 Recommended next action
+
+Join the classes to the cone: `𝓑` as the matrices supported outside the observer's
+region at the time of reading, with the tail as the error.
 
 References: `specs/BACKLOG.md` #445 to #449; [`future-work.md`](future-work.md);
 [`CSD-CHARTER.md`](CSD-CHARTER.md).
